@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026 The mmp authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import MinimalModel.Statements.Foundations
+import MinimalModel.Statements.LowDim
+import MinimalModel.Statements.Termination
+import MinimalModel.Statements.Models
+
+/-!
+# Fidelity check F1 for the statements of milestone S0
+
+Check F1 of spec 06.3: the file of a statement builds with the pinned toolchain, it has no escape hatch, `axiom` or `opaque`, and `#print axioms` of the statement shows at most `propext`, `Classical.choice` and `Quot.sound`.
+
+The command below fails the build when one of these conditions does not hold for the statements S04, S10, S11, S12, S20, S22 and S33. For each statement it checks that:
+
+* the statement is a definition whose value is a `Prop`, not an `axiom` or an `opaque`;
+* the axioms that the statement uses (the result of `#print axioms`) are among `propext`, `Classical.choice` and `Quot.sound`. The `sorry` of Lean is the axiom `sorryAx`, so this also shows that the statement has no `sorry`;
+* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean` and `Models.lean` declare no `axiom` and no `opaque`.
+
+The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
+
+`scripts/axioms.py` in CI checks the axioms of each declaration of the package from the record of the build. This file makes the check for the statements of milestone S0 a part of `lake build`.
+-/
+
+open Lean Meta Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let standard : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let statements : List Name := [`MinimalModel.ConeTheoremKlt, `MinimalModel.Castelnuovo,
+    `MinimalModel.SurfaceConeTheorem, `MinimalModel.SurfaceMMP, `MinimalModel.Termination,
+    `MinimalModel.TerminationLc4Rational, `MinimalModel.MinimalModelConj]
+  let modules : List Name := [`MinimalModel.Statements.Basic, `MinimalModel.Statements.Foundations,
+    `MinimalModel.Statements.LowDim, `MinimalModel.Statements.Termination,
+    `MinimalModel.Statements.Models]
+  -- The axioms of `n` that are not standard.
+  let other (n : Name) : CommandElabM (List Name) := do
+    let axioms ← liftCoreM <| collectAxioms n
+    return axioms.toList.filter (· ∉ standard)
+  unless (← other `sorryAx) == [`sorryAx] do
+    throwError "the check of the axioms does not see the axiom sorryAx"
+  for n in statements do
+    let some (.defnInfo info) := env.find? n
+      | throwError "the statement {n} is not a definition"
+    let isProp ← liftTermElabM <| forallTelescope info.type fun _ b => return b.isProp
+    unless isProp do
+      throwError "the statement {n} is not a Prop"
+    let bad ← other n
+    unless bad.isEmpty do
+      throwError "the statement {n} uses the axioms {bad}, which are not standard"
+  for m in modules do
+    let some idx := env.getModuleIdx? m | throwError "the module {m} is not imported"
+    for n in env.header.moduleData[idx.toNat]!.constNames do
+      match env.find? n with
+      | some (.axiomInfo _) => throwError "the module {m} declares the axiom {n}"
+      | some (.opaqueInfo _) => throwError "the module {m} declares the opaque constant {n}"
+      | _ => pure ()
