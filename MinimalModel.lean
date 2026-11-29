@@ -19,6 +19,7 @@ import MinimalModel.Statements.LinearSystems
 import MinimalModel.Statements.Cones
 import MinimalModel.Statements.Sarkisov
 import MinimalModel.Statements.GeneralizedPairs
+import MinimalModel.Statements.Foliations
 import MinimalModel.Statements.OtherSettings
 import MinimalModel.Statements.LcTrivial
 import MinimalModel.Fidelity.Basic
@@ -67,3 +68,4 @@ import MinimalModel.Fidelity.LcTrivial
 import MinimalModel.Fidelity.Instances
 import MinimalModel.Fidelity.Axioms
 import MinimalModel.Fidelity.Milestone0
+import MinimalModel.Fidelity.Foliations

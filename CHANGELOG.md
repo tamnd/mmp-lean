@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - The fidelity checks F1 to F3 of spec 06.3 for the statements S04, S10, S11, S12, S20, S22 and S33 of milestone S0. The new file `MinimalModel/Fidelity/Axioms.lean` makes the build fail when one of these statements is not a `Prop` definition, when it uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`, or when a statement file declares an `axiom` or an `opaque`. The new file `MinimalModel/Fidelity/Milestone0.lean` shows that each lc model with no curves has a minimal model (S33), that each model with no curves satisfies the conclusions of S04, S20 and S22, and that S20 and S22 with "some program is finite" in place of "each program is finite" hold in each dimension.
+- The statement S60 `AlgIntFoliationMMP` (Liu-Meng-Xie, Theorem 1.4) in `MinimalModel/Statements/OtherSettings.lean` (family H), with its vocabulary in the new file `MinimalModel/Statements/Foliations.lean`: algebraically integrable foliations, given by the field of their rational first integrals, the canonical divisor of a foliation, foliated triples, their discrepancies and lc singularities, and the steps of the program for foliated triples, with scaling and Mori fibre spaces. The new file `MinimalModel/Fidelity/Foliations.lean` has the checks F2 and F3 for S60, and `MinimalModel/Fidelity/Axioms.lean` now also checks S60 and the new file.
 
 ## v0.0.16 - 2026-11-29
 
