@@ -62,3 +62,4 @@ import MinimalModel.Fidelity.Cones
 import MinimalModel.Fidelity.Sarkisov
 import MinimalModel.Fidelity.GeneralizedPairs
 import MinimalModel.Fidelity.LcTrivial
+import MinimalModel.Fidelity.Instances
