@@ -69,3 +69,8 @@ import MinimalModel.Fidelity.Instances
 import MinimalModel.Fidelity.Axioms
 import MinimalModel.Fidelity.Milestone0
 import MinimalModel.Fidelity.Foliations
+import MinimalModel.ForMathlib.HomogeneousLocalization
+import MinimalModel.ForMathlib.ProjIntegral
+import MinimalModel.ForMathlib.TopologicalKrullDim
+import MinimalModel.ForMathlib.OpenImmersionStalk
+import MinimalModel.Fidelity.ProjectiveLine
