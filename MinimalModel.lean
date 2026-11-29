@@ -19,6 +19,7 @@ import MinimalModel.Statements.LinearSystems
 import MinimalModel.Statements.Cones
 import MinimalModel.Statements.Sarkisov
 import MinimalModel.Statements.GeneralizedPairs
+import MinimalModel.Statements.OtherSettings
 import MinimalModel.Statements.LcTrivial
 import MinimalModel.Fidelity.Basic
 import MinimalModel.Fidelity.Point
@@ -61,5 +62,6 @@ import MinimalModel.Fidelity.Cohomology
 import MinimalModel.Fidelity.Cones
 import MinimalModel.Fidelity.Sarkisov
 import MinimalModel.Fidelity.GeneralizedPairs
+import MinimalModel.Fidelity.OtherSettings
 import MinimalModel.Fidelity.LcTrivial
 import MinimalModel.Fidelity.Instances

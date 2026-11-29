@@ -7,6 +7,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - The statement S47 `BSemiampleness` (Bakker-Filipazzi-Mauri-Tsimerman, Theorem 1.5, and Hu-Liu-Shen, Corollary 5.10) in `MinimalModel/Statements/Abundance.lean`, with its vocabulary in the new file `MinimalModel/Statements/LcTrivial.lean` (lc-trivial fibrations, the boundary divisor, Shokurov's moduli divisor and b-semiampleness) and the fidelity checks `MinimalModel/Fidelity/LcTrivial.lean`.
+- The statement S58 `CharP3foldLcMMP` (Hashizume-Nakamura-Tanaka, Theorem 1.1, and Hacon-Witaszek for p = 5) in the new file `MinimalModel/Statements/OtherSettings.lean` (family H), with the fidelity checks `MinimalModel/Fidelity/OtherSettings.lean`. The check of the instances in `MinimalModel/Fidelity/Instances.lean` now also reads `OtherSettings.lean`, and it asks S58 for `[PerfectField k]` and `[CharP k p]`.
+
+### Changed
+
+- The intersection numbers of `Basic.lean` count each place of a curve with its degree over `k` (`Place.degree`). Over an algebraically closed field each degree is one, so the statements of families A to G do not change.
 
 ### Fixed
 

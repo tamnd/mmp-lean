@@ -19,7 +19,7 @@ This file gives the definitions that the statements of `MinimalModel/Statements/
 * The intersection numbers of divisors and curves are a structure `IntersectionData`. Its field `dot_cartier` fixes each value by the degree of the restriction to the normalization of the curve, so the structure has at most one value on each `ℝ`-Cartier divisor. Its field `finiteDim` is the theorem of the base, which is a hypothesis (spec 03.14).
 * The steps of a program (`IsMMPStep`) are the divisorial contractions and the flips of the lc minimal model program in the sense of Fujino. A step is a flip when the contraction is small.
 
-The definitions of intersection numbers assume that `k` is algebraically closed, because they count each place of a curve with degree one. The statements of families A to G assume `[IsAlgClosed k] [CharZero k]`.
+The definitions work over any field `k`. The intersection numbers count each place of a curve with its degree over `k` (`Place.degree`), so they are the degrees over `k` of the restrictions to the normalization of the curve. Over an algebraically closed field each place has degree one. The statements of families A to G assume `[IsAlgClosed k] [CharZero k]`. The statement S58 of family H assumes a perfect field of characteristic `p`.
 -/
 
 universe u
@@ -373,6 +373,11 @@ def Place (C : Curve X) : Type u :=
   {w : Valuation (X.toScheme.residueField C.1) VZ //
     (∀ a : k, a ≠ 0 → w (X.toResidueField C.1 a) = 1) ∧ ∃ π, w π = WithZero.exp (-1 : ℤ)}
 
+/-- The degree `[κ(w) : k]` of the place `w`, where `κ(w)` is the residue field of the valuation ring of `w`. It is the largest `n` such that there are `n` elements of the valuation ring whose classes in `κ(w)` are linearly independent over `k`: each nonzero combination with coefficients in `k` is a unit of the valuation ring. The residue field of a place of a curve is a finite extension of `k`, so the degree is finite. Over an algebraically closed field it is one. -/
+noncomputable def Place.degree {C : Curve X} (w : Place C) : ℕ :=
+  sSup {n : ℕ | ∃ a : Fin n → X.toScheme.residueField C.1, (∀ i, w.1 (a i) ≤ 1) ∧
+    ∀ c : Fin n → k, c ≠ 0 → w.1 (∑ i, X.toResidueField C.1 (c i) * a i) = 1}
+
 /-- The point `p` of the closure of `C` is the centre of the place `w`. -/
 def IsPlaceCentre {C : Curve X} (w : Place C) (p : X.toScheme) (h : C.1 ⤳ p) : Prop :=
   (∀ s : X.toScheme.presheaf.stalk p,
@@ -380,9 +385,9 @@ def IsPlaceCentre {C : Curve X} (w : Place C) (p : X.toScheme) (h : C.1 ⤳ p) :
   ∀ s ∈ IsLocalRing.maximalIdeal (X.toScheme.presheaf.stalk p),
     w.1 ((X.toScheme.presheaf.stalkSpecializes h ≫ X.toScheme.residue C.1).hom s) < 1
 
-/-- `d` is the intersection number `D · C` of a Cartier divisor and a curve: the degree of `𝒪(D)` on the normalization of `C`. Move `D` by the divisor of `g` so that `C` is not in its support. At each place `w` of `C`, take a local equation `s` of `D + div g` near the centre of `w`; it is a unit at `C`, and `w` gives the order of its restriction. The sum of these orders is `d`. Each place has degree one, because `k` is algebraically closed. -/
+/-- `d` is the intersection number `D · C` of a Cartier divisor and a curve: the degree of `𝒪(D)` on the normalization of `C`. Move `D` by the divisor of `g` so that `C` is not in its support. At each place `w` of `C`, take a local equation `s` of `D + div g` near the centre of `w`; it is a unit at `C`, and `w` gives the order `e w` of its restriction. Then `d` is the sum of the orders `e w`, each times the degree of `w` over `k`. Over an algebraically closed field each degree is one, and `d` is the sum of the orders. -/
 def IsIntersectionNumber (D : Divisor ℤ X) (C : Curve X) (d : ℤ) : Prop :=
-  ∃ g : FF X, g ≠ 0 ∧ ∃ e : Place C → ℤ, (Function.support e).Finite ∧ d = ∑ᶠ w, e w ∧
+  ∃ g : FF X, g ≠ 0 ∧ ∃ e : Place C → ℤ, (Function.support e).Finite ∧ d = ∑ᶠ w, e w * (w.degree : ℤ) ∧
     ∀ w : Place C, ∃ p : X.toScheme, ∃ h : C.1 ⤳ p, IsPlaceCentre w p h ∧
       ∃ U : X.toScheme.Opens, p ∈ U ∧ ∃ s : X.toScheme.presheaf.stalk C.1, IsUnit s ∧
         (∀ Q : PrimeDivisor X, Q.1 ∈ U → D Q + ordAt g Q = ordAt (algebraMap _ (FF X) s) Q) ∧

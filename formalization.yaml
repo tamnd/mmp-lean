@@ -177,6 +177,22 @@ sources:
     relationship: background
     note: The source of statement S27 (Theorem 1.1) and of the generalized pairs (Definitions 2.5, 2.7 and 2.9) that it uses. The claim is not refereed.
     author_endorsement: false
+  - title: Minimal model program for log canonical threefolds in positive characteristic
+    authors: [Kenta Hashizume, Yusuke Nakamura, Hiromu Tanaka]
+    id: "mmp:HNT20"
+    type: paper
+    location: Mathematical Research Letters 27 (2020), arXiv:1711.10706
+    relationship: background
+    note: The source of statement S58 for p > 5 (Theorem 1.1, with Z = Spec k) and of the steps of its program (4.9.1, after Fujino).
+    author_endorsement: false
+  - title: The minimal model program for threefolds in characteristic five
+    authors: [Christopher D. Hacon, Jakub Witaszek]
+    id: "mmp:HW22"
+    type: paper
+    location: Duke Mathematical Journal 171 (2022), arXiv:1911.12895
+    relationship: background
+    note: The source of statement S58 for p = 5. Theorem 1.1 gives the flips of Q-factorial dlt 3-folds, and Section 1 says that the results of HNT20 extend to characteristic five with it.
+    author_endorsement: false
   - title: Baily-Borel compactifications of period images and the b-semiampleness conjecture
     authors: [Benjamin Bakker, Stefano Filipazzi, Mirko Mauri, Jacob Tsimerman]
     id: "mmp:BFMT25"
@@ -446,6 +462,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for S27. With the boundary of a pair, the log discrepancy of GeneralizedPairs.lean is the log discrepancy of the pair. A generalized pair with M_X = 0 gives a pair (GenPair.toPair), and the pullback of the zero divisor is zero (isRPullback_zero).
+    - name: MinimalModel.CharP3foldLcMMP
+      kind: statement
+      status: known
+      note: S58, HNT20 Theorem 1.1 with Z = Spec k for p > 5, and Hacon-Witaszek for p = 5. Over a perfect field of characteristic p >= 5, some program from a projective lc 3-fold ends with a minimal model or a Mori fibre space.
+    - name: MinimalModel.charP3foldLcMMPFinite
+      kind: theorem
+      status: proved
+      note: Check F3 for S58. Without the completeness of the program the statement holds with the program of length zero. charP3foldLcMMP_of_everyProgramEnds shows that the form of S18 over k gives S58.
+    - name: MinimalModel.pointModel_exists_isComplete
+      kind: theorem
+      status: proved
+      note: Check F2 for the conclusion of S58 in dimension 0. The model (Spec k, 0) is lc and it has a complete program, over each field.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open

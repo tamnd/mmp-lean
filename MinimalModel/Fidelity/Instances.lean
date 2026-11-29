@@ -9,17 +9,19 @@ import MinimalModel.Statements.Models
 import MinimalModel.Statements.Abundance
 import MinimalModel.Statements.Boundedness
 import MinimalModel.Statements.Effective
+import MinimalModel.Statements.OtherSettings
 
 /-!
-# Fidelity: the field of each statement of families A to G
+# Fidelity: the field of each statement of families A to H
 
 The statements of families A to G of spec 06.2 are stated over an algebraically closed field of characteristic zero (spec 06.2.3). Each statement must have the instance arguments `[IsAlgClosed k]` and `[CharZero k]` in its type.
 
 Lean adds an instance argument of a `variable` line to a definition only when the definition uses it. The statements do not use `IsAlgClosed k` or `CharZero k`, so a `variable` line with these instances does not put them in the type. Then the statement is about each field. Each statement of the family files must therefore have the instances in its own signature.
 
-The command below fails the build when a statement of a family file does not have these instance arguments. It checks each definition of the seven family files whose value is a `Prop`. The table `special` gives the statements and the definitions of the vocabulary with other instance arguments:
+The command below fails the build when a statement of a family file does not have these instance arguments. It checks each definition of the seven family files of families A to G and of `OtherSettings.lean` (family H) whose value is a `Prop`. The table `special` gives the statements and the definitions of the vocabulary with other instance arguments:
 
 * `KleimanCriterion` (S01) holds in each characteristic, so it has `[IsAlgClosed k]` only.
+* `CharP3foldLcMMP` (S58) is over a perfect field of characteristic `p` (spec 06.2.3), so it has `[PerfectField k]` and `[CharP k p]`, and no `CharZero k`. The field is not algebraically closed in the source, so the statement does not assume it.
 * `IsEpsLc` and `PairModel.IsSmoothSurface` are definitions of the vocabulary, not statements, so they have no required instances.
 
 The command also checks itself: it must find the two missing instances of `IsEpsLc`, which is stated over each field.
@@ -32,9 +34,10 @@ run_cmd do
   let families : List Name := [`MinimalModel.Statements.Foundations, `MinimalModel.Statements.LowDim,
     `MinimalModel.Statements.Termination, `MinimalModel.Statements.Models,
     `MinimalModel.Statements.Abundance, `MinimalModel.Statements.Boundedness,
-    `MinimalModel.Statements.Effective]
+    `MinimalModel.Statements.Effective, `MinimalModel.Statements.OtherSettings]
   let default : List Name := [`IsAlgClosed, `CharZero]
   let special : List (Name × List Name) := [(`MinimalModel.KleimanCriterion, [`IsAlgClosed]),
+    (`MinimalModel.CharP3foldLcMMP, [`PerfectField, `CharP]),
     (`MinimalModel.IsEpsLc, []), (`MinimalModel.PairModel.IsSmoothSurface, [])]
   -- The classes of `required` that are not the class of an instance argument of the type of `n`.
   let missing (n : Name) (required : List Name) : CommandElabM (List Name) := liftTermElabM do
