@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.15 - 2026-11-29
+
 ### Added
 
 - Toric flips, part 14: toric steps have a projective base, and the toric minimal model program S39 is proved (`MinimalModel.toricMMP`).
