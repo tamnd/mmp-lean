@@ -4,6 +4,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The statement S58 `CharP3foldLcMMP` (Hashizume-Nakamura-Tanaka, Theorem 1.1, and Hacon-Witaszek for p = 5) in the new file `MinimalModel/Statements/OtherSettings.lean` (family H), with the fidelity checks `MinimalModel/Fidelity/OtherSettings.lean`.
+
+### Changed
+
+- The intersection numbers of `Basic.lean` count each place of a curve with its degree over `k` (`Place.degree`). Over an algebraically closed field each degree is one, so the statements of families A to G do not change.
+
 ## v0.0.15 - 2026-11-29
 
 ### Added
