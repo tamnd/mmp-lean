@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Toric flips, part 13: the second conjunct of ToricMMP fails for abstract steps (a counterexample through a non-projective twisted fan, documented), the degree obstruction lemmas, and toricMMP_of_isAmple (#47).
 - Toric flips, part 11: termination of the toric program for every sequence of abstract toric steps, conjunct 1 of ToricMMP (#45).
 - Toric flips, part 12: the divisorial step, the Mori fibre space case, preservation of completeness, simpliciality and rationality along steps, and the trichotomy at a last model with an ample divisor (#46).
 - Toric flips, part 10: relative Picard number one and -D ample over the contraction fan, and the existence of toric flips, Fan.IsExtremalRay.flipExists (#44).
