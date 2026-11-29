@@ -22,7 +22,7 @@ Let `R` be a `D`-negative extremal ray, `c` the class of a wall curve in `R`, an
 
 ## Steps preserve the hypotheses
 
-A toric step `A → B` keeps completeness (`IsToricStep.isComplete`: `A`, `G` and `B` have the same support), simpliciality (part of the step), the inclusion of the rays (`IsToricStep.rays_subset`) and the rationality of the coefficients (`IsToricStep.rational`). The abstract step does not keep projectivity in an evident way: an ample divisor of `B` would come from an ample divisor of the base `G`, and the definition of the step does not ask `G` to be projective. So the trichotomy at the last model of a sequence of steps is proved when that model has an ample divisor (`toricMMP_trichotomy`).
+A toric step `A → B` keeps completeness (`IsToricStep.isComplete`: `A`, `G` and `B` have the same support), simpliciality (part of the step), the inclusion of the rays (`IsToricStep.rays_subset`) and the rationality of the coefficients (`IsToricStep.rational`). The steps of this file have a projective base, the contraction fan (`Fan.IsExtremalRay.isProjectiveFan_contractionFan`). Here the trichotomy at the last model of a sequence of steps is proved when that model has an ample divisor (`toricMMP_trichotomy`). Each step keeps projectivity (`IsToricStep.isProjectiveFan` in `MinimalModel/Toric/MMP.lean`), so this hypothesis holds for a program from a projective fan.
 
 ## Main results
 
@@ -336,8 +336,9 @@ theorem IsExtremalRay.divisorialStep (hc : F.IsComplete) (hs : F.IsSimplicialFan
     {D : F.TDivisor ℝ} (hD : W₀.degree D < 0) :
     IsToricStep ⟨F, D⟩ ⟨hR.flippedFan hc hs hw₀ W₀ hW₀,
       strictTransform D _ (hR.rays_flippedFan_subset_of_unique hc hs hw₀ W₀ hW₀ hk huniq)⟩ :=
-  ⟨hR.contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩, hR.refines_contraction hc hs hw₀ W₀ hW₀,
-    hR.hasRelPicardOne_contraction hc hs hw₀ W₀ hW₀ hD.ne,
+  ⟨hR.contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
+    hR.isProjectiveFan_contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
+    hR.refines_contraction hc hs hw₀ W₀ hW₀, hR.hasRelPicardOne_contraction hc hs hw₀ W₀ hW₀ hD.ne,
     hR.isAmpleOver_contraction hc hs hw₀ W₀ hW₀ hD,
     hR.isSimplicialFan_flippedFan hc hs hw₀ W₀ hW₀,
     hR.refines_flippedFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
@@ -450,19 +451,19 @@ variable {A B : ToricModel n}
 
 /-- **A toric step keeps completeness**: `A.F`, the base `G` and `B.F` have the same support. -/
 theorem isComplete (h : IsToricStep A B) (hA : A.F.IsComplete) : B.F.IsComplete := by
-  obtain ⟨G, hAG, -, -, -, hBG, -⟩ := h
+  obtain ⟨G, -, hAG, -, -, -, hBG, -⟩ := h
   unfold Fan.IsComplete
   rw [← Fan.support_eq_of_refines hBG, Fan.support_eq_of_refines hAG]
   exact hA
 
 /-- A toric step gives a simplicial fan. -/
 theorem isSimplicialFan (h : IsToricStep A B) : B.F.IsSimplicialFan := by
-  obtain ⟨G, -, -, -, hB, -⟩ := h
+  obtain ⟨G, -, -, -, -, hB, -⟩ := h
   exact hB
 
 /-- **A toric step does not add rays**: the rays of `B.F` are the rays of the base, which are rays of `A.F`. -/
 theorem rays_subset (h : IsToricStep A B) : B.F.rays ⊆ A.F.rays := by
-  obtain ⟨G, hAG, -, -, -, -, hrays, -⟩ := h
+  obtain ⟨G, -, hAG, -, -, -, -, hrays, -⟩ := h
   rw [hrays]
   rintro τ ⟨hτ, hray⟩
   exact ⟨Fan.mem_cones_of_refines hAG hτ hray, hray⟩
@@ -472,7 +473,7 @@ theorem rational (h : IsToricStep A B) (hA : ∀ ρ, A.D ρ ∈ Set.range ((↑)
     ∀ ρ, B.D ρ ∈ Set.range ((↑) : ℚ → ℝ) := by
   intro ρ
   have hsub := h.rays_subset
-  obtain ⟨G, -, -, -, -, -, -, -, hD⟩ := h
+  obtain ⟨G, -, -, -, -, -, -, -, -, hD⟩ := h
   rw [hD ρ ⟨ρ.1, hsub ρ.2⟩ rfl]
   exact hA _
 

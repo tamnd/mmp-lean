@@ -213,7 +213,7 @@ theorem IsExtremalRay.isAmpleOver_flippedFan (hc : F.IsComplete) (hs : F.IsSimpl
     rw [contractCone_of_not_le hν.mem hneg] at hxν
     exact absurd hxν hxσ
 
-/-- **The flip as a toric step, on the side of `F⁺`.** Let `D` be a divisor with `D · c < 0`, and let `J₋` have two rays. Then the flipped fan with the strict transform of `D` is a toric step from `(F, D)` over the contraction fan `G`, as soon as `F` has relative Picard number one over `G` and `-D` is ample over `G`. The conditions on the side of `F⁺` are proved: `F⁺` is simplicial, refines `G`, has the rays of `G`, and the strict transform is ample over `G`. -/
+/-- **The flip as a toric step, on the side of `F⁺`.** Let `D` be a divisor with `D · c < 0`, and let `J₋` have two rays. Then the flipped fan with the strict transform of `D` is a toric step from `(F, D)` over the contraction fan `G`, as soon as `F` has relative Picard number one over `G` and `-D` is ample over `G`. The other conditions are proved: `G` is projective (`Fan.IsExtremalRay.isProjectiveFan_contractionFan`), `F⁺` is simplicial, refines `G`, has the rays of `G`, and the strict transform is ample over `G`. -/
 theorem IsExtremalRay.isToricStep_flippedFan (hc : F.IsComplete) (hs : F.IsSimplicialFan)
     (hR : F.IsExtremalRay R) {σ₀ σ₀' : PointedCone ℝ (NR n)} (hw₀ : F.IsWallPair σ₀ σ₀')
     (W₀ : F.WallData σ₀ σ₀') (hW₀ : W₀.curveClass ∈ R) {k k' : F.Ray}
@@ -223,7 +223,9 @@ theorem IsExtremalRay.isToricStep_flippedFan (hc : F.IsComplete) (hs : F.IsSimpl
     (hamp : F.IsAmpleOver (hR.contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩).cones (-D)) :
     IsToricStep ⟨F, D⟩ ⟨hR.flippedFan hc hs hw₀ W₀ hW₀,
       strictTransform D _ (hR.rays_flippedFan hc hs hw₀ W₀ hW₀ hk hk' hkk').subset⟩ :=
-  ⟨hR.contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩, hR.refines_contraction hc hs hw₀ W₀ hW₀, hpic,
+  ⟨hR.contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
+    hR.isProjectiveFan_contractionFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
+    hR.refines_contraction hc hs hw₀ W₀ hW₀, hpic,
     hamp, hR.isSimplicialFan_flippedFan hc hs hw₀ W₀ hW₀,
     hR.refines_flippedFan hc hs hw₀ W₀ hW₀ ⟨k, hk⟩,
     (hR.rays_flippedFan hc hs hw₀ W₀ hW₀ hk hk' hkk').trans
