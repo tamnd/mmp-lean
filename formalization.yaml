@@ -193,6 +193,14 @@ sources:
     relationship: background
     note: The source of statement S58 for p = 5. Theorem 1.1 gives the flips of Q-factorial dlt 3-folds, and Section 1 says that the results of HNT20 extend to characteristic five with it.
     author_endorsement: false
+  - title: Minimal model program for algebraically integrable foliations on klt varieties
+    authors: [Jihao Liu, Fanjun Meng, Lingyao Xie]
+    id: "mmp:LMX25"
+    type: paper
+    location: Compositio Mathematica 161 (2025), arXiv:2404.01559
+    relationship: background
+    note: The source of statement S60 (Theorem 1.4, with U = Spec k) and of its vocabulary, the foliations, the canonical divisor of a foliation, the foliated triples and their singularities (Definitions 2.6, 2.8 and 2.9, Lemma 2.10) and the steps of the program (Theorem 1.2, Definitions 2.18 to 2.20).
+    author_endorsement: false
   - title: Baily-Borel compactifications of period images and the b-semiampleness conjecture
     authors: [Benjamin Bakker, Stefano Filipazzi, Mirko Mauri, Jacob Tsimerman]
     id: "mmp:BFMT25"
@@ -474,6 +482,26 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for the conclusion of S58 in dimension 0. The model (Spec k, 0) is lc and it has a complete program, over each field.
+    - name: MinimalModel.AlgIntFoliationMMP
+      kind: statement
+      status: known
+      note: S60, LMX25 Theorem 1.4 with U = Spec k. Let (X, F, B) be a projective lc foliated triple with F algebraically integrable and (X, D) klt for some 0 <= D <= B. If K_F + B is not pseudo-effective, each (K_F + B)-program with scaling of an ample divisor ends with a Mori fibre space.
+    - name: MinimalModel.AlgIntFoliation.points_isDivOfForm
+      kind: theorem
+      status: proved
+      note: Check F2 for the vocabulary of S60. The foliation by points has rank zero and canonical divisor zero on each normal variety, as in LMX25 Definition 2.6. points_formOrd gives the order zero of its form along each valuation.
+    - name: MinimalModel.pointFoliatedModel_hypotheses
+      kind: theorem
+      status: proved
+      note: Check F2 for the hypotheses of S60. The point with the foliation by points and B = 0 is an lc foliated triple, and (Spec k, 0) is klt.
+    - name: MinimalModel.AlgIntFoliationMMP.exists_mfs
+      kind: theorem
+      status: proved
+      note: Check F2 for the form of S60. The conclusion of S60 gives a program with scaling of an ample divisor that ends with a Mori fibre space, the "we may run" part of LMX25 Theorem 1.4.
+    - name: MinimalModel.not_algIntFoliationMMPPseff
+      kind: theorem
+      status: proved
+      note: Check F3 for S60. Without the condition that K_F + B is not pseudo-effective, the statement is false on the point. not_isFoliatedLc_of_one_lt shows that a coefficient of B above 1 is not lc.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open

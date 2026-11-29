@@ -6,21 +6,22 @@ import MinimalModel.Statements.Foundations
 import MinimalModel.Statements.LowDim
 import MinimalModel.Statements.Termination
 import MinimalModel.Statements.Models
+import MinimalModel.Statements.OtherSettings
 
 /-!
-# Fidelity check F1 for the statements of milestone S0
+# Fidelity check F1 for the statements of milestone S0 and for S60
 
 Check F1 of spec 06.3: the file of a statement builds with the pinned toolchain, it has no escape hatch, `axiom` or `opaque`, and `#print axioms` of the statement shows at most `propext`, `Classical.choice` and `Quot.sound`.
 
-The command below fails the build when one of these conditions does not hold for the statements S04, S10, S11, S12, S20, S22 and S33. For each statement it checks that:
+The command below fails the build when one of these conditions does not hold for the statements S04, S10, S11, S12, S20, S22 and S33 of milestone S0, and for the statement S60 of milestone S6. For each statement it checks that:
 
 * the statement is a definition whose value is a `Prop`, not an `axiom` or an `opaque`;
 * the axioms that the statement uses (the result of `#print axioms`) are among `propext`, `Classical.choice` and `Quot.sound`. The `sorry` of Lean is the axiom `sorryAx`, so this also shows that the statement has no `sorry`;
-* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean` and `Models.lean` declare no `axiom` and no `opaque`.
+* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `BasicRelative.lean`, `Foliations.lean` and `OtherSettings.lean` declare no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
-`scripts/axioms.py` in CI checks the axioms of each declaration of the package from the record of the build. This file makes the check for the statements of milestone S0 a part of `lake build`.
+`scripts/axioms.py` in CI checks the axioms of each declaration of the package from the record of the build. This file makes the check for these statements a part of `lake build`.
 -/
 
 open Lean Meta Elab Command
@@ -30,10 +31,12 @@ run_cmd do
   let standard : List Name := [`propext, `Classical.choice, `Quot.sound]
   let statements : List Name := [`MinimalModel.ConeTheoremKlt, `MinimalModel.Castelnuovo,
     `MinimalModel.SurfaceConeTheorem, `MinimalModel.SurfaceMMP, `MinimalModel.Termination,
-    `MinimalModel.TerminationLc4Rational, `MinimalModel.MinimalModelConj]
+    `MinimalModel.TerminationLc4Rational, `MinimalModel.MinimalModelConj,
+    `MinimalModel.AlgIntFoliationMMP]
   let modules : List Name := [`MinimalModel.Statements.Basic, `MinimalModel.Statements.Foundations,
     `MinimalModel.Statements.LowDim, `MinimalModel.Statements.Termination,
-    `MinimalModel.Statements.Models]
+    `MinimalModel.Statements.Models, `MinimalModel.Statements.BasicRelative,
+    `MinimalModel.Statements.Foliations, `MinimalModel.Statements.OtherSettings]
   -- The axioms of `n` that are not standard.
   let other (n : Name) : CommandElabM (List Name) := do
     let axioms ← liftCoreM <| collectAxioms n

@@ -22,6 +22,7 @@ The command below fails the build when a statement of a family file does not hav
 
 * `KleimanCriterion` (S01) holds in each characteristic, so it has `[IsAlgClosed k]` only.
 * `CharP3foldLcMMP` (S58) is over a perfect field of characteristic `p` (spec 06.2.3), so it has `[PerfectField k]` and `[CharP k p]`, and no `CharZero k`. The field is not algebraically closed in the source, so the statement does not assume it.
+* `AlgIntFoliationMMP` (S60) of `OtherSettings.lean` has the default instances, so it is not in the table. Its vocabulary is in `Foliations.lean`, which is not a family file.
 * `IsEpsLc` and `PairModel.IsSmoothSurface` are definitions of the vocabulary, not statements, so they have no required instances.
 
 The command also checks itself: it must find the two missing instances of `IsEpsLc`, which is stated over each field.
