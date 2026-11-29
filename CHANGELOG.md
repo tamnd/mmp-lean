@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The statement S47 `BSemiampleness` (Bakker-Filipazzi-Mauri-Tsimerman, Theorem 1.5, and Hu-Liu-Shen, Corollary 5.10) in `MinimalModel/Statements/Abundance.lean`, with its vocabulary in the new file `MinimalModel/Statements/LcTrivial.lean` (lc-trivial fibrations, the boundary divisor, Shokurov's moduli divisor and b-semiampleness) and the fidelity checks `MinimalModel/Fidelity/LcTrivial.lean`.
+
 ## v0.0.15 - 2026-11-29
 
 ### Added

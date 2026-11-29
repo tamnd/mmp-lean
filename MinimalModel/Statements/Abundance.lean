@@ -2,12 +2,12 @@
 Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import MinimalModel.Statements.BasicRelative
+import MinimalModel.Statements.LcTrivial
 
 /-!
 # Family E: abundance and non-vanishing
 
-The statements of family E of spec 06.2.2 that are planned at S0, S1 and S2. The statements S45 and S46 use numerical equivalence and the Kodaira dimension of `BasicRelative.lean`.
+The statements of family E of spec 06.2.2 that are planned at S0, S1, S2 and S4. The statements S45 and S46 use numerical equivalence and the Kodaira dimension of `BasicRelative.lean`. The statement S47 uses the lc-trivial fibrations and the moduli b-divisor of `LcTrivial.lean`.
 -/
 
 universe u
@@ -59,5 +59,13 @@ def IitakaConj (n m : ℕ) : Prop :=
         ∀ (F : NormalVariety k) (e : F.toScheme ≅ f.fiber y), e.hom ≫ f.fiberι y ≫ X.str = F.str →
           ∀ (KX : CanonicalDivisor X) (KY : CanonicalDivisor Y) (KF : CanonicalDivisor F),
             kodairaDim KF + kodairaDim KY ≤ kodairaDim KX
+
+/-- S47, the b-semiampleness conjecture of Prokhorov and Shokurov (Towards the second main theorem on complements, J. Algebraic Geom. 18 (2009), arXiv:math/0511489, Conjecture 7.13.1), in the form of Bakker, Filipazzi, Mauri and Tsimerman. Let `f : (Y, Δ) → X` be an lc-trivial fibration such that `Δ` is effective over the generic point of `X`. Then the moduli b-divisor of `f` is b-semiample: on some birational model `X'` of `X` it descends and its trace is semiample.
+
+Bakker, Filipazzi, Mauri and Tsimerman claim this in Baily-Borel compactifications of period images and the b-semiampleness conjecture, arXiv:2508.19215 v2, Theorem 1.5, with the lc-trivial fibrations of Definition 6.18. Hu, Liu and Shen claim it in Semiampleness of Hodge line bundles and b-semiampleness of the moduli part, arXiv:2611.12744, Corollary 5.10. Both claims are not refereed, so the class is claimed and no statement takes S47 as a hypothesis (spec 06.6). The sources work over `ℂ`. The statement is over an algebraically closed field of characteristic zero (spec 06.2.3). The field and its two instances are binders of the definition, because Lean drops the instance variables of a section that a definition does not use.
+
+The statement uses Shokurov's moduli divisor `N` (BFMT Definition 6.21). Theorem 1.5 of BFMT is for the Hodge-theoretic moduli part `M`, and their Remark 6.30 says that the b-semiampleness of `N` is equivalent to the b-semiampleness of `M`. -/
+def BSemiampleness (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] : Prop :=
+  ∀ (X : NormalVariety k) (F : LcTrivialFibration X), F.IsEffectiveOverGeneric → F.IsBSemiample
 
 end MinimalModel
