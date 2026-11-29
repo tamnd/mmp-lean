@@ -357,7 +357,7 @@ status:
     - name: MinimalModel.ToricMMP
       kind: statement
       status: known
-      note: S39, each toric program of a complete simplicial projective fan and a rational divisor ends with a minimal model or a Mori fibre space.
+      note: "S39, each toric program of a complete simplicial projective fan and a rational divisor ends with a minimal model or a Mori fibre space. As pinned, with the abstract step IsToricStep whose base need not be projective, the second conjunct fails: a step from a projective fan can reach a complete simplicial fan that is not projective, where the program stops. See the counterexample in MinimalModel/Toric/NonProjective.lean, and `toricMMP_of_isAmple` for the form that holds."
     - name: MinimalModel.AbundanceNuZero
       kind: statement
       status: known
@@ -1358,6 +1358,46 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 12 (toric flips, part 12). See `toricMMP_trichotomy` in MinimalModel/Toric/Trichotomy.lean."
+    - name: MinimalModel.Toric.Fan.WallData.degree_neg
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `WallData.degree_neg` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.Fan.WallData.degree_neg_of_isAmpleOver
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `WallData.degree_neg_of_isAmpleOver` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.Fan.WallData.not_le_of_degree_nonneg
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `WallData.not_le_of_degree_nonneg` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.IsToricStep.degree_neg_of_le
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `IsToricStep.degree_neg_of_le` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.IsToricMoriFibreSpace.degree_neg_of_le
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `IsToricMoriFibreSpace.degree_neg_of_le` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.TwistedFan.u_eq
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `TwistedFan.u_eq` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.TwistedFan.relation_diagonal
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `TwistedFan.relation_diagonal` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.TwistedFan.diagonal_degree_sum
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `TwistedFan.diagonal_degree_sum` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.TwistedFan.not_forall_diagonal_degree_pos
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `TwistedFan.not_forall_diagonal_degree_pos` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.toricMMP_of_isAmple
+      kind: theorem
+      status: proved
+      note: "Route R3, step 13 (toric flips, part 13). See `toricMMP_of_isAmple` in MinimalModel/Toric/NonProjective.lean."
     - name: MinimalModel.IsPlt
       kind: def
       status: proved
