@@ -193,6 +193,22 @@ sources:
     relationship: background
     note: The source of statement S58 for p = 5. Theorem 1.1 gives the flips of Q-factorial dlt 3-folds, and Section 1 says that the results of HNT20 extend to characteristic five with it.
     author_endorsement: false
+  - title: Baily-Borel compactifications of period images and the b-semiampleness conjecture
+    authors: [Benjamin Bakker, Stefano Filipazzi, Mirko Mauri, Jacob Tsimerman]
+    id: "mmp:BFMT25"
+    type: paper
+    location: arXiv:2508.19215 v2
+    relationship: background
+    note: The source of statement S47 (Theorem 1.5) and of the lc-trivial fibrations, the boundary divisor and Shokurov's moduli divisor (Definitions 6.18, 6.20 and 6.21) that it uses. Remark 6.30 says that the b-semiampleness of the moduli divisor N is equivalent to the b-semiampleness of the moduli part M. The claim is not refereed.
+    author_endorsement: false
+  - title: Semiampleness of Hodge line bundles and b-semiampleness of the moduli part
+    authors: [Zhengyu Hu, Kefeng Liu, Yang Shen]
+    id: "mmp:HLS26"
+    type: paper
+    location: arXiv:2611.12744
+    relationship: background
+    note: A second source of statement S47 (Corollary 5.10), for a projective lc-trivial fibration over a normal variety with a boundary that is effective over the generic point. The claim is not refereed.
+    author_endorsement: false
   - title: AxiomMath/MMP
     authors: [AxiomMath]
     id: "mmp:AxiomMMP"
@@ -386,6 +402,18 @@ status:
       kind: statement
       status: open
       note: S46, the Iitaka conjecture C(n, m).
+    - name: MinimalModel.BSemiampleness
+      kind: statement
+      status: claimed
+      note: S47, the b-semiampleness conjecture of Prokhorov and Shokurov, claimed by BFMT25 (Theorem 1.5) and by HLS26 (Corollary 5.10). For an lc-trivial fibration whose boundary is effective over the generic point of the base, the moduli b-divisor is b-semiample. The claims are not refereed, and no statement takes S47 as a hypothesis.
+    - name: MinimalModel.LcTrivialFibration.IsBoundaryPart.unique
+      kind: theorem
+      status: proved
+      note: A check for the vocabulary of S47. The boundary divisor of an lc-trivial fibration is unique.
+    - name: MinimalModel.IsQSemiample.isSemiample
+      kind: theorem
+      status: proved
+      note: A check for the vocabulary of S47. A semiample Q-divisor is semiample in the sense of Basic.lean, and QLinEquivR.rLinEquiv shows that a Q-linear equivalence is an R-linear equivalence.
     - name: MinimalModel.IndexConj
       kind: statement
       status: open

@@ -6,11 +6,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- The statement S58 `CharP3foldLcMMP` (Hashizume-Nakamura-Tanaka, Theorem 1.1, and Hacon-Witaszek for p = 5) in the new file `MinimalModel/Statements/OtherSettings.lean` (family H), with the fidelity checks `MinimalModel/Fidelity/OtherSettings.lean`.
+- The statement S47 `BSemiampleness` (Bakker-Filipazzi-Mauri-Tsimerman, Theorem 1.5, and Hu-Liu-Shen, Corollary 5.10) in `MinimalModel/Statements/Abundance.lean`, with its vocabulary in the new file `MinimalModel/Statements/LcTrivial.lean` (lc-trivial fibrations, the boundary divisor, Shokurov's moduli divisor and b-semiampleness) and the fidelity checks `MinimalModel/Fidelity/LcTrivial.lean`.
+- The statement S58 `CharP3foldLcMMP` (Hashizume-Nakamura-Tanaka, Theorem 1.1, and Hacon-Witaszek for p = 5) in the new file `MinimalModel/Statements/OtherSettings.lean` (family H), with the fidelity checks `MinimalModel/Fidelity/OtherSettings.lean`. The check of the instances in `MinimalModel/Fidelity/Instances.lean` now also reads `OtherSettings.lean`, and it asks S58 for `[PerfectField k]` and `[CharP k p]`.
 
 ### Changed
 
 - The intersection numbers of `Basic.lean` count each place of a curve with its degree over `k` (`Place.degree`). Over an algebraically closed field each degree is one, so the statements of families A to G do not change.
+
+### Fixed
+
+- The statements of families A to G were stated over every field. The family files put `[IsAlgClosed k] [CharZero k]` on a `variable` line, but Lean adds an instance argument of a `variable` line to a definition only when the definition uses it, and no statement uses these instances. So the types of 59 statements had `[Field k]` only. This includes S01 `KleimanCriterion`, which did not assume that `k` is algebraically closed. Each statement of `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `Abundance.lean`, `Boundedness.lean` and `Effective.lean` now has the instances in its own signature, as spec 06.2.3 says. S01 has `[IsAlgClosed k]` only, because it holds in each characteristic. The new file `MinimalModel/Fidelity/Instances.lean` makes the build fail when a statement of these files does not have the instances.
 
 ## v0.0.15 - 2026-11-29
 
