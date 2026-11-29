@@ -36,6 +36,7 @@ The relation `c` is the only linear relation among the generators of the rays of
 * `Fan.IsExtremalRay.isQuasiFan_contraction`, `Fan.IsExtremalRay.refines_contraction`: the contraction is a quasi-fan, and `F` refines it.
 * `Fan.IsExtremalRay.contractionFan`, `Fan.IsExtremalRay.support_contractionFan`: when `J₋` is not empty, the contraction is a fan with the same support as `F`.
 * `Fan.IsExtremalRay.rays_contractionFan`: when `J₋` has two rays, the contraction has the same rays as `F`.
+* `Fan.IsExtremalRay.isProjectiveFan_contractionFan`: the contraction fan is projective, with the supporting divisor as an ample divisor.
 -/
 
 open Set
@@ -814,6 +815,44 @@ theorem IsExtremalRay.rays_contractionFan (hc : F.IsComplete) (hs : F.IsSimplici
         (ρ := ⟨τ, hτ, hray⟩) hτν
     · rw [contractCone_of_not_le hν.mem hneg]
       exact F.isFaceOf_of_le hν.mem ⟨τ, hτ, hray⟩ hτν
+
+
+/-- **A fan with a strictly convex support function is projective.** Let `G` be a complete fan and `φ` a support function of `G` that is strictly convex at each maximal cone. Then the divisor `H` with the coefficients `-φ(u_ρ)` has the support function `φ`, so it is `ℝ`-Cartier and ample. -/
+theorem isProjectiveFan_of_isSupportFunction {G : Fan n} (hG : G.IsComplete)
+    {φ : NR n → ℝ} (hφ : G.IsSupportFunction φ)
+    (hstr : ∀ τ, G.IsMaximalCone τ → IsStrictAt φ τ Set.univ) : G.IsProjectiveFan := by
+  let H : G.TDivisor ℝ := Finsupp.equivFunOnFinite.symm fun ρ => -φ (toNR (G.generator ρ))
+  have hH : G.IsSupportFunctionOf H φ := ⟨hφ, fun ρ => by simp [H]⟩
+  refine ⟨hG, H, hH.isRCartier, φ, hH, fun _ _ τ hτ _ => ?_⟩
+  obtain ⟨m, hm, hlt⟩ := hstr τ hτ
+  exact ⟨m, hm, fun x _ hx => hlt x (Set.mem_univ x) hx⟩
+
+/-- **The contraction fan is projective** (Reid 1983, Section 2; Cox, Little and Schenck, Theorem 15.4.3). Let `φ` be the support function of the divisor that supports `R` (`Fan.IsExtremalRay.exists_isRaySupport`). It is linear on each cone of the contraction fan `G`. Each maximal cone of `G` is a cone `K_ν`, and `K_ν` is the set where `φ` agrees with the linear form `m_ν` of `ν` (`Fan.IsRaySupport.mem_contractCone_iff`). As `φ ≤ m_ν` everywhere, `φ < m_ν` outside `K_ν`. So `φ` is strictly convex at each maximal cone of `G`, and `G` is complete, so `G` is projective (`Fan.isProjectiveFan_of_isSupportFunction`). -/
+theorem IsExtremalRay.isProjectiveFan_contractionFan (hc : F.IsComplete)
+    (hs : F.IsSimplicialFan) (hR : F.IsExtremalRay R) {σ₀ σ₀' : PointedCone ℝ (NR n)}
+    (hw₀ : F.IsWallPair σ₀ σ₀') (W₀ : F.WallData σ₀ σ₀') (hW₀ : W₀.curveClass ∈ R)
+    (hJ : ∃ k, W₀.curveClass k < 0) :
+    (hR.contractionFan hc hs hw₀ W₀ hW₀ hJ).IsProjectiveFan := by
+  obtain ⟨_, φ, h⟩ := hR.exists_isRaySupport hc hs
+  have hcones := hR.cones_contractionFan hc hs hw₀ W₀ hW₀ hJ
+  refine isProjectiveFan_of_isSupportFunction (hR.isComplete_contractionFan hc hs hw₀ W₀ hW₀ hJ)
+    (φ := φ) (fun τ hτ => ?_) fun τ hτ => ?_
+  · rw [hcones] at hτ
+    obtain ⟨ν, hν, hτν⟩ := hτ
+    obtain ⟨m, hm⟩ := h.isSupportFunctionOf.1 ν hν.mem
+    exact ⟨m, fun x hx => h.apply_eq_of_mem_contractCone hc hs hw₀ W₀ hW₀ hν hm (hτν.le hx)⟩
+  have hτmem := hτ.mem
+  rw [hcones] at hτmem
+  obtain ⟨ν, hν, hτν⟩ := hτmem
+  have hK : F.contractCone W₀.curveClass ν ∈ (hR.contractionFan hc hs hw₀ W₀ hW₀ hJ).cones := by
+    rw [hcones]
+    exact ⟨ν, hν, PointedCone.IsFaceOf.refl _⟩
+  have heq : τ = F.contractCone W₀.curveClass ν := le_antisymm hτν.le (hτ.le_of_le hK hτν.le)
+  subst heq
+  obtain ⟨m, hm⟩ := h.isSupportFunctionOf.1 ν hν.mem
+  refine ⟨m, fun x hx => (h.mem_contractCone_iff hc hs hR hw₀ W₀ hW₀ hν hm).mp hx,
+    fun x _ hx => lt_of_le_of_ne (h.le_linear ν hν m hm x) fun hxm => hx ?_⟩
+  exact (h.mem_contractCone_iff hc hs hR hw₀ W₀ hW₀ hν hm).mpr hxm
 
 end Fan
 

@@ -188,7 +188,7 @@ end Fan
 theorem IsToricStep.supportFunction_le {A B : ToricModel n} (h : IsToricStep A B)
     (hA : A.F.IsComplete) {φA φB : NR n → ℝ} (hφA : A.F.IsSupportFunctionOf A.D φA)
     (hφB : B.F.IsSupportFunctionOf B.D φB) : φA ≤ φB := by
-  obtain ⟨G, hAG, -, ⟨ψ, hψ, hstrA⟩, -, hBG, hrays, -, hD⟩ := h
+  obtain ⟨G, -, hAG, -, ⟨ψ, hψ, hstrA⟩, -, hBG, hrays, -, hD⟩ := h
   intro x
   obtain ⟨σ₀, hσ₀, hxσ₀⟩ := Fan.exists_mem_of_isComplete hA x
   obtain ⟨σ, hσ₀σ, hσ⟩ := A.F.exists_le_isMaximalCone hσ₀
@@ -229,7 +229,7 @@ theorem IsToricStep.supportFunction_ne {A B : ToricModel n} (h : IsToricStep A B
     (hA : A.F.IsComplete) {φA φB : NR n → ℝ} (hφA : A.F.IsSupportFunctionOf A.D φA)
     (hφB : B.F.IsSupportFunctionOf B.D φB) : φA ≠ φB := by
   intro heq
-  obtain ⟨G, hAG, ⟨D₀, hD₀, hnot, -⟩, ⟨ψ, hψ, hstrA⟩, -, hBG, -,
+  obtain ⟨G, -, hAG, ⟨D₀, hD₀, hnot, -⟩, ⟨ψ, hψ, hstrA⟩, -, hBG, -,
     ⟨ψB, hψB, hstrB⟩, -⟩ := h
   have hG : G.IsComplete := hAG.isComplete_base hA
   have hB : B.F.IsComplete := hBG.isComplete_of_base hG
@@ -319,7 +319,7 @@ theorem not_exists_infinite_toricStep {F : Fan n} (hF : F.IsComplete) (D : F.TDi
     induction i with
     | zero => rw [h0]; exact hF
     | succ i ih =>
-      obtain ⟨G, hAG, -, -, -, hBG, -, -, -⟩ := hstep i
+      obtain ⟨G, -, hAG, -, -, -, hBG, -, -, -⟩ := hstep i
       exact hBG.isComplete_of_base (hAG.isComplete_base ih)
   have hray : ∀ i, ∀ ρ : (model i).F.Ray,
       ∃ ρ₀ : F.Ray, ρ₀.1 = ρ.1 ∧ (model i).D ρ = D ρ₀ := by
@@ -333,7 +333,7 @@ theorem not_exists_infinite_toricStep {F : Fan n} (hF : F.IsComplete) (D : F.TDi
       exact key _ h0
     | succ i ih =>
       intro ρ'
-      obtain ⟨G, hAG, -, -, -, -, hrays, -, hD⟩ := hstep i
+      obtain ⟨G, -, hAG, -, -, -, -, hrays, -, hD⟩ := hstep i
       have hρG : ρ'.1 ∈ G.rays := hrays ▸ ρ'.2
       obtain ⟨ρ₀, h1, h2⟩ := ih ⟨ρ'.1, hAG.rays_subset hρG⟩
       exact ⟨ρ₀, h1, (hD ρ' ⟨ρ'.1, hAG.rays_subset hρG⟩ rfl).trans h2⟩
@@ -345,7 +345,7 @@ theorem not_exists_infinite_toricStep {F : Fan n} (hF : F.IsComplete) (D : F.TDi
     exact ρ₀.2
   have hex : ∀ i, ∃ φ : NR n → ℝ, (model i).F.IsSupportFunctionOf (model i).D φ := by
     intro i
-    obtain ⟨G, -, -, ⟨ψ, hψ, -⟩, -⟩ := hstep i
+    obtain ⟨G, -, -, -, ⟨ψ, hψ, -⟩, -⟩ := hstep i
     exact ⟨-ψ, hψ.of_neg⟩
   choose Φ hΦ using hex
   have hmono : StrictMono Φ := strictMono_nat_of_lt_succ fun i =>

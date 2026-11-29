@@ -17,7 +17,7 @@ open Toric
 /-- S39, the toric minimal model program (Reid, Decomposition of toric morphisms, 1983; Fujino and Sato, Introduction to the toric Mori theory, Michigan Math. J. 52 (2004); Matsuki, Introduction to the Mori program, Chapter 14; Cox, Little and Schenck, Toric varieties, Chapter 15). Let `F` be a complete simplicial projective fan and `D` a torus-invariant divisor with rational coefficients. Then each toric `D`-program from `(F, D)` runs and ends:
 1. no infinite sequence of toric steps starts at `(F, D)`;
 2. at the last model of each finite sequence of steps, `D` is nef, or the model is a toric Mori fibre space for `D`, or one more step exists.
-So each toric `D`-program ends with a minimal model (`D` nef) or a Mori fibre space. The divisor is arbitrary, as in the toric program of the sources; with `D = K` this is the `K`-program.
+So each toric `D`-program ends with a minimal model (`D` nef) or a Mori fibre space. The divisor is arbitrary, as in the toric program of the sources; with `D = K` this is the `K`-program. Each step has a projective base, so each model is projective (`MinimalModel/Toric/NonProjective.lean` shows why the step needs this condition).
 
 The row of spec 06.2.2 also names the toric formula for the mld at a torus-fixed point (the minimum of a linear function on the lattice points of the cone, Ambro). That part needs the toric variety as a scheme, to compare with `mld` of `Basic.lean`, and it is not stated here. -/
 def ToricMMP : Prop :=

@@ -74,17 +74,18 @@ structure ToricModel (n : ℕ) where
   D : F.TDivisor ℝ
 
 /-- One step of the toric `D`-program from `A` to `B` (Cox, Little and Schenck, Section 15.4; Matsuki, Chapter 14). There is a fan `G`, the base of the step, such that:
+* `G` is projective: the contraction of an extremal ray of a projective variety is projective (Reid 1983, Section 2; Cox, Little and Schenck, Theorem 15.4.3), and without this condition a step from a projective fan can reach a fan that is not projective (`MinimalModel/Toric/NonProjective.lean`);
 * `A.F` refines `G` with relative Picard number one, and `-D` is ample over `G`: the morphism to the variety of `G` is the contraction of a `D`-negative extremal ray, and it is birational because the cones of `G` are strongly convex;
 * `B.F` is a simplicial fan that refines `G`, with the same rays as `G`, and `B.D` is ample over `G`;
 * `B.D` is the strict transform of `A.D`: each ray of `B.F` is a ray of `A.F` with the same coefficient.
 For a divisorial contraction `B.F = G`. For a flip `G` has the rays of `A.F`, and `B.F` is the flip. -/
 def IsToricStep (A B : ToricModel n) : Prop :=
-  ∃ G : Fan n, A.F.Refines G.cones ∧ A.F.HasRelPicardOne G.cones ∧ A.F.IsAmpleOver G.cones (-A.D) ∧
-    B.F.IsSimplicialFan ∧ B.F.Refines G.cones ∧ B.F.rays = G.rays ∧
+  ∃ G : Fan n, G.IsProjectiveFan ∧ A.F.Refines G.cones ∧ A.F.HasRelPicardOne G.cones ∧
+    A.F.IsAmpleOver G.cones (-A.D) ∧ B.F.IsSimplicialFan ∧ B.F.Refines G.cones ∧ B.F.rays = G.rays ∧
     B.F.IsAmpleOver G.cones B.D ∧
     ∀ (ρ' : B.F.Ray) (ρ : A.F.Ray), ρ'.1 = ρ.1 → B.D ρ' = A.D ρ
 
-/-- A toric Mori fibre space for the divisor: the contraction of a `D`-negative extremal ray to a variety of smaller dimension. The fan refines a quasi-fan `T` with relative Picard number one, a cone of `T` contains a line, and `-D` is ample over `T`. -/
+/-- A toric Mori fibre space for the divisor: the contraction of a `D`-negative extremal ray to a variety of smaller dimension. The fan refines a quasi-fan `T` with relative Picard number one, a cone of `T` contains a line, and `-D` is ample over `T`. The program stops at a Mori fibre space, so no model is built over `T`, and the definition does not ask `T` to be projective. -/
 def IsToricMoriFibreSpace (A : ToricModel n) : Prop :=
   ∃ T : Set (PointedCone ℝ (NR n)), IsQuasiFan T ∧ (∃ τ ∈ T, ¬ IsStronglyConvex τ) ∧
     A.F.Refines T ∧ A.F.HasRelPicardOne T ∧ A.F.IsAmpleOver T (-A.D)

@@ -357,7 +357,7 @@ status:
     - name: MinimalModel.ToricMMP
       kind: statement
       status: known
-      note: "S39, each toric program of a complete simplicial projective fan and a rational divisor ends with a minimal model or a Mori fibre space. As pinned, with the abstract step IsToricStep whose base need not be projective, the second conjunct fails: a step from a projective fan can reach a complete simplicial fan that is not projective, where the program stops. See the counterexample in MinimalModel/Toric/NonProjective.lean, and `toricMMP_of_isAmple` for the form that holds."
+      note: "S39, each toric program of a complete simplicial projective fan and a rational divisor ends with a minimal model or a Mori fibre space, in MinimalModel/Statements/ToricMMP.lean. The step IsToricStep asks its base to be projective (part 14). Without this condition the second conjunct fails, see MinimalModel/Toric/NonProjective.lean. Row Q4 of spec 14 compares toricMMP with it."
     - name: MinimalModel.AbundanceNuZero
       kind: statement
       status: known
@@ -1398,6 +1398,26 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 13 (toric flips, part 13). See `toricMMP_of_isAmple` in MinimalModel/Toric/NonProjective.lean."
+    - name: MinimalModel.Toric.Fan.isProjectiveFan_of_isSupportFunction
+      kind: theorem
+      status: proved
+      note: "Route R3, step 14 (toric flips, part 14). See `isProjectiveFan_of_isSupportFunction` in MinimalModel/Toric/FlipContract.lean."
+    - name: MinimalModel.Toric.Fan.IsExtremalRay.isProjectiveFan_contractionFan
+      kind: theorem
+      status: proved
+      note: "Route R3, step 14 (toric flips, part 14). See `isProjectiveFan_contractionFan` in MinimalModel/Toric/FlipContract.lean."
+    - name: MinimalModel.Toric.IsToricStep.isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "Route R3, step 14 (toric flips, part 14). See `IsToricStep.isProjectiveFan` in MinimalModel/Toric/MMP.lean."
+    - name: MinimalModel.Toric.isProjectiveFan_of_steps
+      kind: theorem
+      status: proved
+      note: "Route R3, step 14 (toric flips, part 14). See `isProjectiveFan_of_steps` in MinimalModel/Toric/MMP.lean."
+    - name: MinimalModel.toricMMP
+      kind: theorem
+      status: proved
+      note: "Route R3, step 14, milestone S4. The toric minimal model program in the form of the pinned statement ToricMMP, from toricMMP_not_exists_infinite, toricMMP_trichotomy and isProjectiveFan_of_steps. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
     - name: MinimalModel.IsPlt
       kind: def
       status: proved

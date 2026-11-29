@@ -6,9 +6,9 @@ import MinimalModel.Toric.Termination
 import MinimalModel.Toric.Trichotomy
 
 /-!
-# Toric flips, part 13: a toric step can leave the projective fans
+# Toric flips, part 13: why a toric step needs a projective base
 
-The toric step `IsToricStep` of `MinimalModel/Toric/Program.lean` does not ask its base `G` to be projective. This file shows, on paper, that this matters: the second conjunct of the pinned statement `MinimalModel.ToricMMP` (S39) fails for a step from a projective fan to a complete simplicial fan that is not projective. So `MinimalModel.ToricMMP` is false as stated. In Lean the file proves the obstruction that the counterexample uses (`Fan.WallData.degree_neg_of_isAmpleOver`), its consequences for steps and Mori fibre spaces, the arithmetic of the example (`TwistedFan`), and the strongest form of S39 that the parts 11 and 12 give (`toricMMP_of_isAmple`). The statement `MinimalModel.ToricMMP` is not changed.
+Up to part 13, the toric step `IsToricStep` of `MinimalModel/Toric/Program.lean` did not ask its base `G` to be projective. This file shows, on paper, that this mattered: with that step, the second conjunct of the pinned statement `MinimalModel.ToricMMP` (S39) fails for a step from a projective fan to a complete simplicial fan that is not projective. Part 14 adds the condition that `G` is projective. Now the step of the example below is not a toric step, because its base `Y` is not projective, and S39 holds (`MinimalModel.toricMMP` in `MinimalModel/Toric/MMP.lean`). The file stays as a remark on the condition. In Lean the file proves the obstruction that the counterexample uses (`Fan.WallData.degree_neg_of_isAmpleOver`), its consequences for steps and Mori fibre spaces, the arithmetic of the example (`TwistedFan`), and the form of S39 with an ample divisor on the last model (`toricMMP_of_isAmple`).
 
 ## The obstruction
 
@@ -22,15 +22,15 @@ The curves `Cᵢ` of the diagonal walls `cone(aᵢ, bᵢ₊₁)` have the wall r
 
 The fan `X` is the star subdivision of `Y` at `u = a₁ + b₂ = (0, -3, 2)`, the blow up of the curve `C₁`: it replaces `cone(a₁, a₂, b₂)` and `cone(a₁, b₂, b₁)` by `cone(a₂, b₂, u)`, `cone(a₁, a₂, u)`, `cone(b₁, b₂, u)` and `cone(a₁, b₁, u)`. It is complete and simplicial, and it is projective: `7 D_{a₁} + 3 D_{a₂} + 5 D_{a₃} + 16 D_e + D_u` has positive degree on its eighteen walls.
 
-Let `D_X = -(D_{a₁} + D_{a₂} + D_{a₃})` on `X` and `D_Y = -(D_{a₁} + D_{a₂} + D_{a₃})` on `Y`. Then `IsToricStep ⟨X, D_X⟩ ⟨Y, D_Y⟩` with the base `G = Y`: `X` refines `Y`; the exceptional divisor `D_u` is not a pullback and each divisor is a multiple of it up to a pullback, so the relative Picard number is one; `-D_X` is ample over `Y`, since `D_X` has degree `-1` on the two walls `cone(a₂, u)` and `cone(b₁, u)` inside the two subdivided cones; `Y` is simplicial, refines itself and has its own rays; `D_Y` is ample over `Y` because the strict convexity on a maximal cone of `Y` inside itself is empty; and `D_Y` is the strict transform of `D_X`. The coefficients are rational.
+Let `D_X = -(D_{a₁} + D_{a₂} + D_{a₃})` on `X` and `D_Y = -(D_{a₁} + D_{a₂} + D_{a₃})` on `Y`. Without the condition that the base is projective, `IsToricStep ⟨X, D_X⟩ ⟨Y, D_Y⟩` holds with the base `G = Y`: `X` refines `Y`; the exceptional divisor `D_u` is not a pullback and each divisor is a multiple of it up to a pullback, so the relative Picard number is one; `-D_X` is ample over `Y`, since `D_X` has degree `-1` on the two walls `cone(a₂, u)` and `cone(b₁, u)` inside the two subdivided cones; `Y` is simplicial, refines itself and has its own rays; `D_Y` is ample over `Y` because the strict convexity on a maximal cone of `Y` inside itself is empty; and `D_Y` is the strict transform of `D_X`. The coefficients are rational.
 
 At the last model `(Y, D_Y)` the trichotomy fails.
 * `D_Y` is not nef: its degree is `-1` on the walls of `cone(b₁, b₂, b₃)` (and negative on the walls `cone(aᵢ, bᵢ)` and `cone(aᵢ, e)`). Its degree is `0` on the three diagonal walls and `1` on the walls `cone(aᵢ, aᵢ₊₁)`.
 * No step and no Mori fibre space starts at `(Y, D_Y)`. Let `T` be the base, and `τ` a cone of `T` with two adjacent maximal cones of `Y`. By the obstruction, `D_Y` is negative on their wall, so the wall is a wall of `cone(b₁, b₂, b₃)`, a wall `cone(aᵢ, bᵢ)`, or a wall `cone(aᵢ, e)`. In the first two cases, by the symmetry, the convex hull of the two cones is `cone(a₁, b₂, b₃) ∋ b₁` or `cone(a₁, a₂, b₃) ∋ b₂`, and the point `bᵢ` is in its interior (the origin is inside the triangle `a₁ b₂ b₃`, resp. `a₁ a₂ b₃`, and `bᵢ` is between it and `aᵢ`). In the third case the hull of two cones `cone(aᵢ, aᵢ₊₁, e)` is `ℝ³`. In each case `τ` has a point `bᵢ` in its interior, so it contains the four maximal cones of `Y` at `bᵢ`, among them the two cones of the diagonal wall `cone(aᵢ₋₁, bᵢ)`, where `D_Y` has degree `0`. This contradicts the obstruction.
 
-So with `F = X`, `D = D_X`, `m = 1`, `model 0 = ⟨X, D_X⟩` and `model 1 = ⟨Y, D_Y⟩`, the second conjunct of `MinimalModel.ToricMMP` fails. The numbers were checked with exact arithmetic (the wall relations of `X` and `Y`, the ample divisor of `X`, the absence of an ample divisor of `Y` by linear programming, and the hulls above). The source of the gap: in the program of the sources (Reid 1983; Fujino and Sato 2004) one contracts an extremal ray of the cone of curves of a projective fan, and the base is projective. Here `X` is projective but the class of the fibres of `X → Y` does not span an extremal ray of the cone of curves of `X`, since the contraction of an extremal ray of a projective fan has a projective base (Reid 1983, Section 2), and `Y` is not projective. For complete fans that are not projective the cone of curves need not be strongly convex and the program can stop (Fujino, Notes on toric varieties from Mori theoretic viewpoint, Tohoku Math. J. 55 (2003); Fujino and Payne, Smooth complete toric threefolds with no nontrivial nef line bundles, Proc. Japan Acad. 81 (2005)).
+So with `F = X`, `D = D_X`, `m = 1`, `model 0 = ⟨X, D_X⟩` and `model 1 = ⟨Y, D_Y⟩`, the second conjunct of `MinimalModel.ToricMMP` would fail for the old step. The numbers were checked with exact arithmetic (the wall relations of `X` and `Y`, the ample divisor of `X`, the absence of an ample divisor of `Y` by linear programming, and the hulls above). The source of the gap: in the program of the sources (Reid 1983; Fujino and Sato 2004) one contracts an extremal ray of the cone of curves of a projective fan, and the base is projective. Here `X` is projective but the class of the fibres of `X → Y` does not span an extremal ray of the cone of curves of `X`, since the contraction of an extremal ray of a projective fan has a projective base (Reid 1983, Section 2), and `Y` is not projective. For complete fans that are not projective the cone of curves need not be strongly convex and the program can stop (Fujino, Notes on toric varieties from Mori theoretic viewpoint, Tohoku Math. J. 55 (2003); Fujino and Payne, Smooth complete toric threefolds with no nontrivial nef line bundles, Proc. Japan Acad. 81 (2005)).
 
-A statement that holds asks the base of each step to be projective, or the contracted class to span an extremal ray of the cone of curves. With that change each model is projective, and `toricMMP_of_isAmple` gives the rest.
+So the step now asks its base to be projective. With that change each model is projective (`isProjectiveFan_of_steps`), and `toricMMP_of_isAmple` gives the rest.
 
 ## Main results
 
@@ -81,7 +81,7 @@ theorem IsToricStep.degree_neg_of_le {A B : ToricModel n} (h : IsToricStep A B) 
     ∃ G : Fan n, A.F.Refines G.cones ∧ A.F.HasRelPicardOne G.cones ∧
       ∀ (σ σ' : PointedCone ℝ (NR n)), A.F.IsMaximalCone σ → ∀ W : A.F.WallData σ σ',
         ∀ τ ∈ G.cones, σ ≤ τ → σ' ≤ τ → W.degree A.D < 0 := by
-  obtain ⟨G, hAG, hrel, hamp, -⟩ := h
+  obtain ⟨G, -, hAG, hrel, hamp, -⟩ := h
   exact ⟨G, hAG, hrel, fun _ _ hσ W _ hτ h1 h2 =>
     W.degree_neg_of_isAmpleOver hσ hamp hτ h1 h2⟩
 
@@ -147,7 +147,7 @@ end TwistedFan
 
 /-! ### The strongest form of S39 given by parts 11 and 12 -/
 
-/-- **S39 with projective last models.** The statement of `MinimalModel.ToricMMP`, with the extra hypothesis in the second conjunct that the fan of the last model has an ample divisor. The first conjunct is `toricMMP_not_exists_infinite`, and the second is `toricMMP_trichotomy`. Without the extra hypothesis the second conjunct fails (see the module docstring). -/
+/-- **S39 with projective last models.** The statement of `MinimalModel.ToricMMP`, with the extra hypothesis in the second conjunct that the fan of the last model has an ample divisor. The first conjunct is `toricMMP_not_exists_infinite`, and the second is `toricMMP_trichotomy`. The extra hypothesis holds for each program from a projective fan (`isProjectiveFan_of_steps`), so `MinimalModel.toricMMP` drops it. -/
 theorem toricMMP_of_isAmple :
     ∀ (n : ℕ) (F : Fan n), F.IsSimplicialFan → F.IsProjectiveFan →
       ∀ D : F.TDivisor ℝ, (∀ ρ, D ρ ∈ Set.range ((↑) : ℚ → ℝ)) →
