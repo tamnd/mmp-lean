@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The fidelity checks F1 to F3 of spec 06.3 for the statements S04, S10, S11, S12, S20, S22 and S33 of milestone S0. The new file `MinimalModel/Fidelity/Axioms.lean` makes the build fail when one of these statements is not a `Prop` definition, when it uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`, or when a statement file declares an `axiom` or an `opaque`. The new file `MinimalModel/Fidelity/Milestone0.lean` shows that each lc model with no curves has a minimal model (S33), that each model with no curves satisfies the conclusions of S04, S20 and S22, and that S20 and S22 with "some program is finite" in place of "each program is finite" hold in each dimension.
+
 ## v0.0.16 - 2026-11-29
 
 ### Added

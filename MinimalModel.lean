@@ -65,3 +65,5 @@ import MinimalModel.Fidelity.GeneralizedPairs
 import MinimalModel.Fidelity.OtherSettings
 import MinimalModel.Fidelity.LcTrivial
 import MinimalModel.Fidelity.Instances
+import MinimalModel.Fidelity.Axioms
+import MinimalModel.Fidelity.Milestone0
