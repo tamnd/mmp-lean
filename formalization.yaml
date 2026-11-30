@@ -622,6 +622,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the convergent power series of route R9. The series of k! z^k is not convergent, so convergence is a real condition and C{z} is smaller than the ring of formal power series.
+    - name: MvPowerSeries.IsRegularOfOrder.exists_div
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/WeierstrassDivision.lean. Weierstrass division for convergent power series. If g is convergent and regular of order d in the variable w = X i, that is g(0, w) = w^d times a unit, then each convergent f is q g + r with q and r convergent and r of degree less than d in w. The quotient and the remainder are unique (IsRegularOfOrder.eq_zero_of_mul_add_eq_zero, and ConvergentPowerSeries.existsUnique_div in the ring). The proof is the one of Grauert and Remmert with the weighted l1 norm. The Rückert basis theorem and S59 are not stated.
+    - name: MvPowerSeries.IsRegularOfOrder.exists_weierstrass
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/WeierstrassDivision.lean. Weierstrass preparation for convergent power series. A convergent g that is regular of order d in w is v (w^d - r) with v a convergent unit and r convergent, of degree less than d in w and zero for z = 0, so w^d - r is a Weierstrass polynomial. The unit and r are unique (IsRegularOfOrder.weierstrass_unique). That the ring of convergent power series is noetherian is not shown yet.
+    - name: MinimalModel.div_w_by_w_sub_z
+      kind: theorem
+      status: proved
+      note: Check F2 for Weierstrass division of route R9. In C{z, w}, w - z is regular of order one in w, and the Weierstrass division of w by w - z has quotient 1 and remainder z. The Weierstrass preparation of (1 + w)(w - z) has unit 1 + w and Weierstrass polynomial w - z (weierstrass_one_add_w_mul).
+    - name: MinimalModel.not_div_w_by_z
+      kind: theorem
+      status: proved
+      note: Check F3 for Weierstrass division of route R9. In C{z, w}, z is not regular of any order in w (not_isRegularOfOrder_z), and w is not q z + r with r of degree zero in w. So the hypothesis of regularity is needed.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved

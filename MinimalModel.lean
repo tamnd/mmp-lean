@@ -120,6 +120,8 @@ import MinimalModel.Kahler.ComplexWeilDivisor
 import MinimalModel.Fidelity.ComplexWeilDivisors
 import MinimalModel.ForMathlib.ConvergentPowerSeries
 import MinimalModel.Fidelity.ConvergentPowerSeries
+import MinimalModel.ForMathlib.WeierstrassDivision
+import MinimalModel.Fidelity.WeierstrassDivision
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
