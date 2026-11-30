@@ -562,6 +562,26 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for the normal points of route R9. The cusp z1^2 = z0^3 is not normal at the origin. The element z1 / z0 of the field of fractions of the local ring is integral, because its square is z0, but it is not in the local ring.
+    - name: MinimalModel.ReducedComplexSpace.CartierDivisor
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A Cartier divisor on a reduced complex space is a global section of the sheaf M*/O*, given as a family of elements of the stalks Q(O_x)*/O_x* that is locally the family of the classes of a quotient g / h of holomorphic functions whose germs are not zero divisors. The stalk of the sheaf of meromorphic functions is the total ring of fractions of the local ring (FractionRing). divisorOf gives the divisor of a holomorphic function, IsEffective the effective divisors and support the support. Weil divisors, the map from Cartier divisors to Weil divisors and S59 are not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisorGerm
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A prime divisor through a point, read in the local ring, is a prime ideal of height one. A prime divisor of a normal complex space is an irreducible analytic subset of codimension one. Mathlib has no irreducible analytic subsets and no codimension, so the definition sees the prime divisors only near one point, and it does not glue the germs at different points to a global prime divisor.
+    - name: MinimalModel.complexLine_isPrimeDivisorGerm_iff
+      kind: theorem
+      status: proved
+      note: Check F2 for the divisors of route R9. At each point of the complex line, the only prime ideal of height one of the local ring is the maximal ideal, so a point of the line is a prime divisor.
+    - name: MinimalModel.support_lineDivisor
+      kind: theorem
+      status: proved
+      note: Check F2 for the divisors of route R9. The divisor of z - p on the complex line is effective and its support is the point p. Its local equation at p generates the maximal ideal (maximalIdeal_eq_span_lineUniformizer), so it is the point p with multiplicity one.
+    - name: MinimalModel.not_isEffective_neg_lineDivisor
+      kind: theorem
+      status: proved
+      note: Check F3 for the divisors of route R9. The divisor of z - p on the complex line is not zero (lineDivisor_ne_zero), and its negative is not effective. So the class of a germ in M*/O* sees the zeros of the germ, and effectivity is not a trivial condition.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
