@@ -92,3 +92,6 @@ import MinimalModel.Fidelity.ProjectivePlaneDivisors
 import MinimalModel.ForMathlib.ValuativeCentre
 import MinimalModel.ForMathlib.FinitePoles
 import MinimalModel.Fidelity.ProjectivePlanePlaces
+import MinimalModel.ForMathlib.ValuationSimpleExtension
+import MinimalModel.ForMathlib.StalkFunctionField
+import MinimalModel.Fidelity.ProjectivePlaneIntersection
