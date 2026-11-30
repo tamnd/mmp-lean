@@ -23,6 +23,8 @@ The structure over `ℂ` is a map of locally ringed spaces to `Spec ℂ` (`Reduc
 * `ComplexLocalModel.toReducedComplexSpace`: a local model is a reduced complex space. `ComplexLocalModel.toReducedComplexSpaceHom`: the map given by a holomorphic map of the ambient open sets is a holomorphic map.
 
 The structure sheaf is not given as a sheaf with values in the category `CommAlgCat ℂ`, because Mathlib does not yet show that the forgetful functor of `CommAlgCat ℂ` preserves limits. The `ℂ`-algebra structures on the sections give the same information.
+
+`MinimalModel/Kahler/ComplexSpacePoints.lean` gives the normal points, the regular points and the dimension of a reduced complex space.
 -/
 
 open Set TopologicalSpace CategoryTheory Opposite AlgebraicGeometry

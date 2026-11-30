@@ -550,6 +550,58 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the reduced complex spaces of route R9. Complex conjugation gives a second map from a local model to Spec C, which is not the structure map. So the map to Spec C is extra data, and the definition asks for it.
+    - name: MinimalModel.ReducedComplexSpace.IsNormalAt
+      kind: def
+      status: proved
+      note: Route R9, layer 1 (complex spaces), in MinimalModel/Kahler/ComplexSpacePoints.lean. A normal point of a reduced complex space, a point where the local ring is an integrally closed domain. IsRegularAt gives the regular points, the points with an open neighbourhood that is isomorphic over C to an open set of C^n. dimAt and dim give the dimension, the Krull dimension of the local rings. Terminal singularities, Q-factoriality and S59 are not stated.
+    - name: MinimalModel.complexLineComplexSpace_isNormal
+      kind: theorem
+      status: proved
+      note: Check F2 for the normal points of route R9. The local ring of the complex line at each point is a discrete valuation ring, so the complex line is normal and has dimension one (complexLineComplexSpace_dim). Each of its points is regular (complexLineComplexSpace_isRegularAt).
+    - name: MinimalModel.cuspComplexSpace_not_isNormalAt
+      kind: theorem
+      status: proved
+      note: Check F2 for the normal points of route R9. The cusp z1^2 = z0^3 is not normal at the origin. The element z1 / z0 of the field of fractions of the local ring is integral, because its square is z0, but it is not in the local ring.
+    - name: MinimalModel.ReducedComplexSpace.CartierDivisor
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A Cartier divisor on a reduced complex space is a global section of the sheaf M*/O*, given as a family of elements of the stalks Q(O_x)*/O_x* that is locally the family of the classes of a quotient g / h of holomorphic functions whose germs are not zero divisors. The stalk of the sheaf of meromorphic functions is the total ring of fractions of the local ring (FractionRing). divisorOf gives the divisor of a holomorphic function, IsEffective the effective divisors and support the support. Weil divisors, the map from Cartier divisors to Weil divisors and S59 are not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisorGerm
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A prime divisor through a point, read in the local ring, is a prime ideal of height one. A prime divisor of a normal complex space is an irreducible analytic subset of codimension one. Mathlib has no irreducible analytic subsets and no codimension, so the definition sees the prime divisors only near one point, and it does not glue the germs at different points to a global prime divisor.
+    - name: MinimalModel.complexLine_isPrimeDivisorGerm_iff
+      kind: theorem
+      status: proved
+      note: Check F2 for the divisors of route R9. At each point of the complex line, the only prime ideal of height one of the local ring is the maximal ideal, so a point of the line is a prime divisor.
+    - name: MinimalModel.support_lineDivisor
+      kind: theorem
+      status: proved
+      note: Check F2 for the divisors of route R9. The divisor of z - p on the complex line is effective and its support is the point p. Its local equation at p generates the maximal ideal (maximalIdeal_eq_span_lineUniformizer), so it is the point p with multiplicity one.
+    - name: MinimalModel.not_isEffective_neg_lineDivisor
+      kind: theorem
+      status: proved
+      note: Check F3 for the divisors of route R9. The divisor of z - p on the complex line is not zero (lineDivisor_ne_zero), and its negative is not effective. So the class of a germ in M*/O* sees the zeros of the germ, and effectivity is not a trivial condition.
+    - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
+      kind: def
+      status: proved
+      note: Route R9, layer 5 (Kähler forms), in MinimalModel/Kahler/KahlerSpace.lean. A Kähler form on a reduced complex space, given by local potentials as in Höring-Peternell 2016, Definition 2.2. Near each point the potential is the restriction of a strictly plurisubharmonic C^infinity function on an open set of C^n in a chart, and on overlaps two potentials differ by the restriction of a pluriharmonic function. IsKahler and IsCompactKahler use it. Each local model is Kähler with the flat potential (ComplexLocalModel.isKahler). On an open set of C^n, a Kähler form of the manifold gives one of the space with the same potentials (KahlerPotentials.toComplexSpace, isKahler_ofOpen_iff). S59 is not stated.
+    - name: MinimalModel.cuspComplexSpace_isKahler
+      kind: theorem
+      status: proved
+      note: Check F2 for the Kähler forms on reduced complex spaces of route R9. The cusp z1^2 = z0^3 is Kähler, with the restriction of |z0|^2 + |z1|^2 as the potential. The point C^0 is a compact Kähler space (pointComplexSpace_isCompactKahler).
+    - name: MinimalModel.complexLineComplexSpace_potential_ne_indicator
+      kind: theorem
+      status: proved
+      note: Check F3 for the Kähler forms on reduced complex spaces of route R9. A potential is continuous on its domain (KahlerPotentials.continuousOn_potential), so on the complex line the potential at a point is never the indicator function of that point.
+    - name: MinimalModel.ReducedComplexSpace.KahlerPotentials.toManifold
+      kind: def
+      status: proved
+      note: Route R9, layer 5 (Kähler forms), in MinimalModel/Kahler/KahlerSpaceCharts.lean. On an open set of C^n, a Kähler form of the reduced complex space is a Kähler form of the manifold with the same potentials, and this map is inverse to KahlerPotentials.toComplexSpace. The proof shows that a map over C of local models is holomorphic (ComplexLocalModel.exists_analyticOnNhd_base), so the charts of a local model and their inverses are holomorphic. It uses the chain rule for the Levi form under holomorphic maps (leviForm_comp in MinimalModel/ForMathlib/LeviForm.lean). On a general reduced complex space, the move of charts along the isomorphism at a regular point is not done. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.KahlerPotentials.potential_not_const_ofOpen
+      kind: theorem
+      status: proved
+      note: Check F3 for the Kähler forms on reduced complex spaces of route R9. On an open set of C^n with n > 0, a potential is not constant on any nonempty open subset of its domain, so on the complex line a potential is never constant near a point (complexLineComplexSpace_potential_not_const). The proof uses KahlerPotentials.toManifold. The check at a regular point of a general reduced complex space is not done.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open

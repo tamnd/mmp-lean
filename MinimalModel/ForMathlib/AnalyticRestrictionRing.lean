@@ -17,6 +17,7 @@ Let `𝕜` be a nontrivially normed field, let `E` be a normed space over `𝕜`
 * `analyticRestrictionSheafCommRing 𝕜 A`: the sheaf of commutative rings. Its underlying sheaf of types is `analyticRestrictionSheaf 𝕜 A` (`analyticRestrictionSheafCommRing_forget`).
 * `analyticRestrictionSheafCommRing.eval`: evaluation at `x` on the stalk at `x`, as a ring homomorphism to `𝕜`. `eval_germ` computes it on a germ.
 * `analyticRestrictionSheafCommRing.isUnit_stalk_iff`: a germ at `x` is a unit exactly when its value at `x` is not zero. So the stalks are local rings (`isLocalRing_stalk`), and the maximal ideal is the kernel of `eval`.
+* `analyticRestrictionSheafCommRing.germ_eq_of_forall` and `analyticRestrictionSheafCommRing.exists_forall_of_germ_eq`: two sections have the same germ at `x` exactly when they agree on an open neighbourhood of `x`.
 * `analyticRestrictionLocallyRingedSpace 𝕜 A`: the set `A` with this sheaf, as a locally ringed space.
 * `analyticRestrictionMap`: a map `φ : E → F` that is analytic on an open set `V ⊇ A` and maps `A` to a set `B` in `F` gives a map of locally ringed spaces from `A` to `B`. It pulls back a function `g` on `B` to `g ∘ φ`. Its stalk maps commute with evaluation (`analyticRestrictionPresheafedMap_stalkMap_eval`).
 
@@ -158,6 +159,26 @@ instance isLocalRing_stalk (x : TopCat.of A) :
   intro f g hf hg
   rw [mem_nonunits_iff, isUnit_stalk_iff, not_not] at hf hg ⊢
   rw [map_add, hf, hg, add_zero]
+
+/-- Two sections have the same germ at `x` when they agree on an open neighbourhood `W` of `x`. -/
+theorem germ_eq_of_forall {U U' W : Opens (TopCat.of A)} (hWU : W ≤ U) (hWU' : W ≤ U')
+    {x : TopCat.of A} (hx : x ∈ W) (f : (analyticRestrictionPresheafCommRing 𝕜 A).obj (op U))
+    (g : (analyticRestrictionPresheafCommRing 𝕜 A).obj (op U'))
+    (h : ∀ y : W, f.1 ⟨y.1, hWU y.2⟩ = g.1 ⟨y.1, hWU' y.2⟩) :
+    (analyticRestrictionPresheafCommRing 𝕜 A).germ U x (hWU hx) f =
+      (analyticRestrictionPresheafCommRing 𝕜 A).germ U' x (hWU' hx) g :=
+  TopCat.Presheaf.germ_ext _ W hx (homOfLE hWU) (homOfLE hWU') (Subtype.ext (funext h))
+
+/-- Two sections with the same germ at `x` agree on an open neighbourhood of `x`. -/
+theorem exists_forall_of_germ_eq {U U' : Opens (TopCat.of A)} {x : TopCat.of A} (hx : x ∈ U)
+    (hx' : x ∈ U') (f : (analyticRestrictionPresheafCommRing 𝕜 A).obj (op U))
+    (g : (analyticRestrictionPresheafCommRing 𝕜 A).obj (op U'))
+    (h : (analyticRestrictionPresheafCommRing 𝕜 A).germ U x hx f =
+      (analyticRestrictionPresheafCommRing 𝕜 A).germ U' x hx' g) :
+    ∃ (W : Opens (TopCat.of A)) (_ : x ∈ W) (hWU : W ≤ U) (hWU' : W ≤ U'),
+      ∀ y : W, f.1 ⟨y.1, hWU y.2⟩ = g.1 ⟨y.1, hWU' y.2⟩ := by
+  obtain ⟨W, hxW, iU, iU', e⟩ := TopCat.Presheaf.germ_eq _ x hx hx' f g h
+  exact ⟨W, hxW, iU.le, iU'.le, fun y => congr_fun (congrArg Subtype.val e) y⟩
 
 end analyticRestrictionSheafCommRing
 

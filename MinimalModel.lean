@@ -109,6 +109,13 @@ import MinimalModel.Kahler.LocalModel
 import MinimalModel.Fidelity.AnalyticSubsets
 import MinimalModel.Kahler.ComplexSpace
 import MinimalModel.Fidelity.ComplexSpaces
+import MinimalModel.Kahler.ComplexSpacePoints
+import MinimalModel.Fidelity.ComplexSpacePoints
+import MinimalModel.Kahler.KahlerSpace
+import MinimalModel.Kahler.KahlerSpaceCharts
+import MinimalModel.Fidelity.KahlerSpaces
+import MinimalModel.Kahler.ComplexDivisor
+import MinimalModel.Fidelity.ComplexDivisors
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
