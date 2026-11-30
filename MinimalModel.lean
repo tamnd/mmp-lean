@@ -120,3 +120,7 @@ import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
 import MinimalModel.Fidelity.BlowUpPlaneDivisors
+import MinimalModel.Fidelity.PlaneChart
+import MinimalModel.Fidelity.BlowUpPlaneTorus
+import MinimalModel.Fidelity.BlowUpPlaneIntersection
+import MinimalModel.Fidelity.BlowUpPlaneCanonical
