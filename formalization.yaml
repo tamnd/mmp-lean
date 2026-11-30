@@ -538,6 +538,18 @@ status:
       kind: def
       status: proved
       note: Check F2 for the local models of route R9 as locally ringed spaces. The normalization t -> (t^2, t^3) of the cusp z1^2 = z0^3 is a map of locally ringed spaces from the complex line to the cusp. not_isUnit_germ_cuspCoord and isUnit_germ_cuspCoord_sub_one show that the germ of z0 at the origin of the cusp is not a unit and that the germ of z0 - 1 is a unit.
+    - name: MinimalModel.ReducedComplexSpace
+      kind: def
+      status: proved
+      note: Route R9, layer 1 (complex spaces), in MinimalModel/Kahler/ComplexSpace.lean. A reduced complex space, a locally ringed space with a map to Spec C and a Hausdorff underlying space, such that each point has an open neighbourhood that is isomorphic over C to a local model. The sections of the structure sheaf are C-algebras. ReducedComplexSpace.Hom gives the holomorphic maps, the maps of locally ringed spaces over C. Complex spaces that are not reduced and S59 are not stated.
+    - name: MinimalModel.cuspNormalizationHom
+      kind: def
+      status: proved
+      note: Check F2 for the reduced complex spaces of route R9. The cusp z1^2 = z0^3 is a reduced complex space (cuspComplexSpace), its constants are the constant functions, and its normalization t -> (t^2, t^3) is a holomorphic map from the complex line.
+    - name: MinimalModel.ComplexLocalModel.conjStructureMap_ne
+      kind: theorem
+      status: proved
+      note: Check F3 for the reduced complex spaces of route R9. Complex conjugation gives a second map from a local model to Spec C, which is not the structure map. So the map to Spec C is extra data, and the definition asks for it.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
