@@ -74,3 +74,7 @@ import MinimalModel.ForMathlib.ProjIntegral
 import MinimalModel.ForMathlib.TopologicalKrullDim
 import MinimalModel.ForMathlib.OpenImmersionStalk
 import MinimalModel.Fidelity.ProjectiveLine
+import MinimalModel.ForMathlib.ValuationDVR
+import MinimalModel.ForMathlib.FunctionFieldOpenImmersion
+import MinimalModel.Fidelity.Places
+import MinimalModel.Fidelity.ProjectiveLineDivisors

@@ -3,6 +3,7 @@ Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import MinimalModel.Statements.Abundance
+import MinimalModel.Fidelity.Places
 
 /-!
 # Fidelity: the vocabulary of S47
@@ -26,13 +27,6 @@ noncomputable section
 namespace MinimalModel
 
 variable {k : Type u} [Field k] {X : NormalVariety k}
-
-/-- The order of the function `1` along each prime divisor is zero. -/
-theorem ordAt_one (P : PrimeDivisor X) : ordAt (1 : FF X) P = 0 := by
-  have h := Scheme.ord_mul (X := X.toScheme) (x := P.1) (one_ne_zero (α := FF X)) one_ne_zero
-  rw [mul_one] at h
-  unfold ordAt
-  omega
 
 /-- The zero divisor is the divisor of the function `1` on each set. -/
 theorem isDivOn_zero_one (U : Set X.toScheme) : IsDivOn (0 : Divisor ℤ X) 1 U :=
