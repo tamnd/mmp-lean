@@ -20,7 +20,7 @@ A local model of a reduced complex space is an analytic subset `A` of an open se
 * `ComplexLocalModel.toLocallyRingedSpace`: the local model as a locally ringed space. Its stalks are local rings, and a germ is a unit exactly when its value is not zero (`ComplexLocalModel.isUnit_germ_iff`).
 * `ComplexLocalModel.map`: a map `φ : ℂⁿ → ℂᵐ` that is holomorphic on `U` and maps `A` into the set `A` of a second local model gives a map of locally ringed spaces. It pulls back a function `g` to `g ∘ φ`.
 
-By the theorem of Oka and Cartan, the structure sheaf is `𝒪_U / ℐ_A`, where `ℐ_A` is the sheaf of holomorphic functions that vanish on `A`. This file does not prove this, and it does not use it. Each holomorphic map between local models is locally of the form `ComplexLocalModel.map`, but a global map need not extend to all of `U`. This file only gives the maps of this form. The next step of layer 1 is reduced complex spaces: locally ringed spaces over `ℂ` that are locally isomorphic to local models.
+By the theorem of Oka and Cartan, the structure sheaf is `𝒪_U / ℐ_A`, where `ℐ_A` is the sheaf of holomorphic functions that vanish on `A`. This file does not prove this, and it does not use it. Each holomorphic map between local models is locally of the form `ComplexLocalModel.map`, but a global map need not extend to all of `U`. This file only gives the maps of this form. `MinimalModel/Kahler/ComplexSpace.lean` uses the local models to define reduced complex spaces: locally ringed spaces over `ℂ` that are locally isomorphic to local models.
 -/
 
 open Set TopologicalSpace CategoryTheory Opposite
