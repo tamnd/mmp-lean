@@ -84,3 +84,5 @@ import MinimalModel.Fidelity.ProjectiveLineDegree
 import MinimalModel.Fidelity.ProjectiveLineF2
 import MinimalModel.Fidelity.ProjectiveLinePrincipal
 import MinimalModel.Fidelity.ProjectiveLineFoliation
+import MinimalModel.ForMathlib.HomogeneousLocalizationFin
+import MinimalModel.Fidelity.ProjectivePlane
