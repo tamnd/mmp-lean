@@ -89,3 +89,6 @@ import MinimalModel.Fidelity.ProjectivePlane
 import MinimalModel.ForMathlib.MvPolynomialHomogeneous
 import MinimalModel.Fidelity.AffinePlaneDivisors
 import MinimalModel.Fidelity.ProjectivePlaneDivisors
+import MinimalModel.ForMathlib.ValuativeCentre
+import MinimalModel.ForMathlib.FinitePoles
+import MinimalModel.Fidelity.ProjectivePlanePlaces
