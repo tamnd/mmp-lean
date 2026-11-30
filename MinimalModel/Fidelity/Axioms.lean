@@ -10,6 +10,7 @@ import MinimalModel.Statements.OtherSettings
 import MinimalModel.Kahler.Basic
 import MinimalModel.Kahler.LocalModel
 import MinimalModel.Kahler.ComplexSpace
+import MinimalModel.Kahler.ComplexSpacePoints
 
 /-!
 # Fidelity check F1 for the statements of milestone S0 and for S60
@@ -20,7 +21,7 @@ The command below fails the build when one of these conditions does not hold for
 
 * the statement is a definition whose value is a `Prop`, not an `axiom` or an `opaque`;
 * the axioms that the statement uses (the result of `#print axioms`) are among `propext`, `Classical.choice` and `Quot.sound`. The `sorry` of Lean is the axiom `sorryAx`, so this also shows that the statement has no `sorry`;
-* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `BasicRelative.lean`, `Foliations.lean` and `OtherSettings.lean` declare no `axiom` and no `opaque`. The files `MinimalModel/Kahler/Basic.lean`, `MinimalModel/Kahler/LocalModel.lean` and `MinimalModel/Kahler/ComplexSpace.lean` of the Kähler vocabulary of route R9 also declare no `axiom` and no `opaque`.
+* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `BasicRelative.lean`, `Foliations.lean` and `OtherSettings.lean` declare no `axiom` and no `opaque`. The files `MinimalModel/Kahler/Basic.lean`, `MinimalModel/Kahler/LocalModel.lean`, `MinimalModel/Kahler/ComplexSpace.lean` and `MinimalModel/Kahler/ComplexSpacePoints.lean` of the Kähler vocabulary of route R9 also declare no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
@@ -41,7 +42,7 @@ run_cmd do
     `MinimalModel.Statements.Models, `MinimalModel.Statements.BasicRelative,
     `MinimalModel.Statements.Foliations, `MinimalModel.Statements.OtherSettings,
     `MinimalModel.Kahler.Basic, `MinimalModel.Kahler.LocalModel,
-    `MinimalModel.Kahler.ComplexSpace]
+    `MinimalModel.Kahler.ComplexSpace, `MinimalModel.Kahler.ComplexSpacePoints]
   -- The axioms of `n` that are not standard.
   let other (n : Name) : CommandElabM (List Name) := do
     let axioms ← liftCoreM <| collectAxioms n
