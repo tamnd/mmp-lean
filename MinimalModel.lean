@@ -98,3 +98,6 @@ import MinimalModel.Fidelity.ProjectivePlaneIntersection
 import MinimalModel.ForMathlib.LeviForm
 import MinimalModel.Kahler.Basic
 import MinimalModel.Fidelity.Kahler
+import MinimalModel.ForMathlib.AnalyticSubset
+import MinimalModel.Kahler.LocalModel
+import MinimalModel.Fidelity.AnalyticSubsets

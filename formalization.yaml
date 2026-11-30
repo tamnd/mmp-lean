@@ -518,6 +518,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Kähler vocabulary of route R9. In positive dimension, a potential of a Kähler form is not a constant function, so the positivity condition is not vacuous.
+    - name: MinimalModel.ComplexLocalModel
+      kind: def
+      status: proved
+      note: Route R9, layer 1 (complex spaces), in MinimalModel/Kahler/LocalModel.lean. A local model of a reduced complex space, an analytic subset of an open set of C^n with the sheaf of functions that are locally restrictions of holomorphic functions. Analytic subsets and the sheaf are in MinimalModel/ForMathlib/AnalyticSubset.lean. Complex spaces and S59 are not stated.
+    - name: MinimalModel.cuspLocalModel_coord_mem
+      kind: theorem
+      status: proved
+      note: Check F2 for the local models of route R9. The cusp z1^2 = z0^3 in C^2 is a local model, and the coordinate z0 is a section of its structure sheaf. lineLocalModel and lineUnionCuspLocalModel give the line z0 = 0 and the union of the line and the cusp.
+    - name: MinimalModel.not_isAnalyticSubset_realLine
+      kind: theorem
+      status: proved
+      note: Check F3 for the analytic subsets of route R9. The real line in C is not an analytic subset, so the definition asks for holomorphic functions and not for real analytic functions. not_isAnalyticSubset_compl_zero shows that a set that is not closed is not an analytic subset.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
