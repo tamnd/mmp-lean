@@ -16,7 +16,7 @@ Checks F2 and F3 of spec 06.3 for the statements of milestone S0 on surfaces and
 * F3 for S33: without the condition that `K_Y + Δ_Y` is nef, each lc pair is a minimal model of itself, so the existence of minimal models is trivial in each dimension.
 * F2 for S33 in dimension 0: the model `(Spec k, 0)` satisfies the hypotheses of S33 with `n = 0`, and it is a minimal model of itself.
 
-These checks show that each of the conditions named above carries weight in the statement. There is no F2 for S10, S11 and S12 here: an instance needs a smooth projective surface with its intersection numbers, which is not cheap. S11 is the conclusion of S04 on a smooth surface, and S04 has F2 on the point.
+These checks show that each of the conditions named above carries weight in the statement. The file `MinimalModel/Fidelity/ProjectivePlaneF2.lean` has the checks F2 for S11 and S12 on the projective plane `ℙ²`. There is no F2 for S10 yet: an instance needs a smooth projective surface with a curve `E` with `E² = -1`, for example the blow-up of `ℙ²` at a point.
 -/
 
 universe u
