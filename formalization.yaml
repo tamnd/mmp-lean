@@ -706,6 +706,18 @@ status:
       kind: theorem
       status: proved
       note: A real solution of a system of integer linear equations satisfies each integer linear equation that holds for all the integer solutions. Pair.one_le_of_logDiscrepancyIs uses it.
+    - name: MinimalModel.isPrincipal_sub_spaceDegree
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Each divisor D of the projective space is linearly equivalent to deg(D) H, where H is the hyperplane X_0 = 0. A principal divisor has degree zero (spaceDegree_eq_zero_of_isPrincipal), and each divisor is Cartier (isCartier_projectiveSpace).
+    - name: MinimalModel.isProjective_projectiveSpace
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The hyperplane X_0 = 0 is ample relative to the structure morphism (isRelAmple_hyperplane), so the projective space is projective.
+    - name: MvPolynomial.IsHomogeneous.eq_zero_of_aeval_update_one
+      kind: theorem
+      status: proved
+      note: A homogeneous polynomial over a domain that is zero when one variable is 1 is zero. AffSpace.ordAt_aeval_inv_coordDivisor uses it to find the order of a polynomial along the hyperplane at infinity.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved
