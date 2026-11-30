@@ -78,3 +78,4 @@ import MinimalModel.ForMathlib.ValuationDVR
 import MinimalModel.ForMathlib.FunctionFieldOpenImmersion
 import MinimalModel.Fidelity.Places
 import MinimalModel.Fidelity.ProjectiveLineDivisors
+import MinimalModel.Fidelity.ProjectiveLineCanonical
