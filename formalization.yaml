@@ -565,11 +565,11 @@ status:
     - name: MinimalModel.ReducedComplexSpace.CartierDivisor
       kind: def
       status: proved
-      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A Cartier divisor on a reduced complex space is a global section of the sheaf M*/O*, given as a family of elements of the stalks Q(O_x)*/O_x* that is locally the family of the classes of a quotient g / h of holomorphic functions whose germs are not zero divisors. The stalk of the sheaf of meromorphic functions is the total ring of fractions of the local ring (FractionRing). divisorOf gives the divisor of a holomorphic function, IsEffective the effective divisors and support the support. Weil divisors, the map from Cartier divisors to Weil divisors and S59 are not stated.
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A Cartier divisor on a reduced complex space is a global section of the sheaf M*/O*, given as a family of elements of the stalks Q(O_x)*/O_x* that is locally the family of the classes of a quotient g / h of holomorphic functions whose germs are not zero divisors. The stalk of the sheaf of meromorphic functions is the total ring of fractions of the local ring (FractionRing). divisorOf gives the divisor of a holomorphic function, IsEffective the effective divisors and support the support. The Weil divisors are in MinimalModel/Kahler/ComplexWeilDivisor.lean. The map from Cartier divisors to Weil divisors and S59 are not stated.
     - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisorGerm
       kind: def
       status: proved
-      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A prime divisor through a point, read in the local ring, is a prime ideal of height one. A prime divisor of a normal complex space is an irreducible analytic subset of codimension one. Mathlib has no irreducible analytic subsets and no codimension, so the definition sees the prime divisors only near one point, and it does not glue the germs at different points to a global prime divisor.
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexDivisor.lean. A prime divisor through a point, read in the local ring, is a prime ideal of height one. A prime divisor of a normal complex space is an irreducible analytic subset of codimension one (IsPrimeDivisor in MinimalModel/Kahler/ComplexWeilDivisor.lean). This definition sees the prime divisors only near one point, and it does not glue the germs at different points to a global prime divisor.
     - name: MinimalModel.complexLine_isPrimeDivisorGerm_iff
       kind: theorem
       status: proved
@@ -582,6 +582,30 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the divisors of route R9. The divisor of z - p on the complex line is not zero (lineDivisor_ne_zero), and its negative is not effective. So the class of a germ in M*/O* sees the zeros of the germ, and effectivity is not a trivial condition.
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexWeilDivisor.lean. A prime divisor (IsPrimeDivisor) is an irreducible analytic subset whose dimension at each of its points is one less than the dimension of the space. An analytic subset is locally the common zero set of finitely many holomorphic functions, and its dimension at a point is the Krull dimension of the local ring modulo the ideal of the subset. A Weil divisor is a locally finite function from the prime divisors to the integers. The definitions do not need the local rings to be noetherian, because Mathlib does not have the Rückert basis theorem. The map from Cartier divisors to Weil divisors and S59 are not stated.
+    - name: MinimalModel.ReducedComplexSpace.CartierDivisor.orderAt
+      kind: def
+      status: proved
+      note: Route R9, layer 2 (divisors), in MinimalModel/Kahler/ComplexWeilDivisor.lean. The order of a Cartier divisor along a prime ideal p of the local ring O_x, when O_x is a domain and its localization at p is a discrete valuation ring. It is the valuation of a local equation of the divisor at x. It is additive, it is not negative for an effective divisor and it is zero outside the support. At a normal point these localizations are discrete valuation rings once O_x is known to be noetherian. The independence of the order from the point and the map from Cartier divisors to Weil divisors are not done.
+    - name: MinimalModel.complexLine_isPrimeDivisor_singleton
+      kind: theorem
+      status: proved
+      note: Check F2 for the Weil divisors of route R9. Each point of the complex line is an irreducible analytic subset of dimension zero, so it is a prime divisor and gives a Weil divisor (linePointWeilDivisor).
+    - name: MinimalModel.complexLine_not_isPrimeDivisor_univ
+      kind: theorem
+      status: proved
+      note: Check F3 for the Weil divisors of route R9. The ideal of the whole complex line at a point is zero, so its dimension is one and it is not a prime divisor of the line. So the codimension condition is not trivial.
+    - name: MinimalModel.orderAt_lineDivisor_self
+      kind: theorem
+      status: proved
+      note: Check F2 for the order of route R9. The order of the divisor of z - p on the complex line along the point p is one, and along another point it is zero (orderAt_lineDivisor_of_ne).
+    - name: MinimalModel.orderAt_neg_lineDivisor_self
+      kind: theorem
+      status: proved
+      note: Check F3 for the order of route R9. The order of the negative of the divisor of z - p along p is -1, so the order is not a constant and it sees the sign of a divisor.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Weil divisors on reduced complex spaces and the order of a Cartier divisor, the second part of layer 2 of the Kähler vocabulary of route R9 (milestone S6). The new file `MinimalModel/Kahler/ComplexWeilDivisor.lean` defines the analytic subsets, their dimension at a point, the irreducible analytic subsets, the prime divisors (`MinimalModel.ReducedComplexSpace.IsPrimeDivisor`) and the Weil divisors as the locally finite functions from the prime divisors to `ℤ` (`MinimalModel.ReducedComplexSpace.WeilDivisor`). These definitions do not need the local rings to be noetherian, because Mathlib does not have the Rückert basis theorem for convergent power series. The file also defines the order of a Cartier divisor along a prime ideal of height one of a local ring whose localization is a discrete valuation ring (`MinimalModel.ReducedComplexSpace.CartierDivisor.orderAt`). The independence of the order from the point and the map from Cartier divisors to Weil divisors are not defined. The new file `MinimalModel/Fidelity/ComplexWeilDivisors.lean` has the checks F2 and F3 on the complex line: each point is a prime divisor and the line is not, the order of the divisor of `z - p` is one along `p` and zero along the other points, and the order of its negative along `p` is `-1`. `MinimalModel/Fidelity/Axioms.lean` now also checks that `MinimalModel/Kahler/ComplexWeilDivisor.lean` declares no `axiom` and no `opaque`. S59 is not stated.
+
 ## v0.0.20 - 2026-11-30
 
 ### Added
