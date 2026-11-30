@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduced complex spaces, the third part of layer 1 of the Kähler vocabulary of route R9 (milestone S6). The new file `MinimalModel/Kahler/ComplexSpace.lean` defines a reduced complex space (`MinimalModel.ReducedComplexSpace`) as a locally ringed space with a map to `Spec ℂ` and a Hausdorff underlying space, such that each point has an open neighbourhood that is isomorphic over `ℂ` to a local model. This is how Mathlib defines schemes. The sections of the structure sheaf are `ℂ`-algebras, and the restriction maps are maps of `ℂ`-algebras (`ReducedComplexSpace.resAlgHom`). The holomorphic maps are the maps of locally ringed spaces over `ℂ` (`ReducedComplexSpace.Hom`), and they make reduced complex spaces a category. A local model is a reduced complex space (`ComplexLocalModel.toReducedComplexSpace`), and a holomorphic map of the ambient open sets gives a holomorphic map (`ComplexLocalModel.toReducedComplexSpaceHom`). S59 is not stated. The new file `MinimalModel/Fidelity/ComplexSpaces.lean` has the checks F2 and F3: the cusp is a reduced complex space and its normalization is a holomorphic map, and complex conjugation gives a second map to `Spec ℂ` that is not the structure map (`ComplexLocalModel.conjStructureMap_ne`). `MinimalModel/Fidelity/Axioms.lean` now also checks that `MinimalModel/Kahler/ComplexSpace.lean` declares no `axiom` and no `opaque`.
+
 ## v0.0.19 - 2026-11-30
 
 ### Added

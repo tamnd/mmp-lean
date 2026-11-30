@@ -107,5 +107,7 @@ import MinimalModel.ForMathlib.AnalyticSubset
 import MinimalModel.ForMathlib.AnalyticRestrictionRing
 import MinimalModel.Kahler.LocalModel
 import MinimalModel.Fidelity.AnalyticSubsets
+import MinimalModel.Kahler.ComplexSpace
+import MinimalModel.Fidelity.ComplexSpaces
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
