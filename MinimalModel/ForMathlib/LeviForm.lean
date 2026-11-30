@@ -22,7 +22,12 @@ The main results are:
 * `PluriharmonicOn.leviForm_eq`: two functions whose difference is pluriharmonic have the same Levi form. So local potentials that differ by pluriharmonic functions give one form `i ∂∂̄f`.
 * `StrictPlurisubharmonicOn.add_pluriharmonicOn`: a strictly plurisubharmonic function plus a pluriharmonic function is strictly plurisubharmonic.
 * `leviForm_congr`, `StrictPlurisubharmonicOn.congr`, `PluriharmonicOn.congr`: the Levi form and the two classes depend only on the values of the function near the point or on the set.
+* `StrictPlurisubharmonicOn.mono`: a strictly plurisubharmonic function on `U` is strictly plurisubharmonic on each open subset of `U`.
 * `leviForm_comp_clm`: the Levi form is invariant under a complex linear change of variables.
+* `leviForm_comp`: the chain rule for the Levi form under a holomorphic map `g`. The Levi form of `f ∘ g` at `x` on `v` is the Levi form of `f` at `g x` on `Dg(x) v`.
+* `StrictPlurisubharmonicOn.comp`, `PluriharmonicOn.comp`: the pullback of a strictly plurisubharmonic function by a holomorphic immersion is strictly plurisubharmonic, and the pullback of a pluriharmonic function by a holomorphic map is pluriharmonic.
+* `strictPlurisubharmonicOn_comp_iff`: strict plurisubharmonicity is invariant under biholomorphisms.
+* `StrictPlurisubharmonicOn.of_forall_nhds`, `PluriharmonicOn.of_forall_nhds`: the two classes are local properties.
 * `leviForm_norm_sq`, `strictPlurisubharmonicOn_norm_sq`: on a complex inner product space, the Levi form of `‖z‖²` is `4 ‖v‖²`, so `‖z‖²` is strictly plurisubharmonic. This is the flat potential of `ℂⁿ`.
 * `strictPlurisubharmonicOn_norm_sq_comp`: for an injective complex linear map `L` into a complex inner product space, `‖L z‖²` is strictly plurisubharmonic.
 
@@ -113,6 +118,11 @@ theorem StrictPlurisubharmonicOn.congr {f g : E → ℝ} {U : Set E} (hf : Stric
   rw [leviForm_congr (Filter.eventuallyEq_of_mem (hf.1.mem_nhds hx) h)]
   exact hf.2.2 x hx v hv
 
+/-- A strictly plurisubharmonic function on `U` is strictly plurisubharmonic on each open subset of `U`. -/
+theorem StrictPlurisubharmonicOn.mono {f : E → ℝ} {U V : Set E} (hf : StrictPlurisubharmonicOn f U)
+    (hV : IsOpen V) (hVU : V ⊆ U) : StrictPlurisubharmonicOn f V :=
+  ⟨hV, hf.2.1.mono hVU, fun x hx => hf.2.2 x (hVU hx)⟩
+
 /-- A function that agrees on `U` with a pluriharmonic function on `U` is pluriharmonic on `U`. -/
 theorem PluriharmonicOn.congr {f g : E → ℝ} {U : Set E} (hf : PluriharmonicOn f U)
     (h : Set.EqOn g f U) : PluriharmonicOn g U := by
@@ -166,6 +176,111 @@ theorem leviForm_comp_clm (L : E →L[ℂ] G) {f : G → ℝ} {x : E} (hf : Cont
   simp [precomp, Lr]
 
 end Linear
+
+section Holomorphic
+
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
+
+/-- The chain rule for the Levi form under a holomorphic map: for `g` complex differentiable of class `C²` at `x` and `f` of class `C²` at `g x`, the Levi form of `f ∘ g` at `x` on `v` is the Levi form of `f` at `g x` on `Dg(x) v`. The second derivative of `g` does not appear, because it is complex bilinear. -/
+theorem leviForm_comp {g : E → G} {f : G → ℝ} {x : E} (hg : ContDiffAt ℂ 2 g x)
+    (hf : ContDiffAt ℝ 2 f (g x)) (v : E) :
+    leviForm (f ∘ g) x v = leviForm f (g x) (fderiv ℂ g x v) := by
+  let Dg : E → (E →L[ℝ] G) := fun y => (fderiv ℂ g y).restrictScalars ℝ
+  have hgd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℂ g y :=
+    (hg.eventually (by simp)).mono fun y hy => hy.differentiableAt (by simp)
+  have hfd : ∀ᶠ y in 𝓝 (g x), DifferentiableAt ℝ f y :=
+    (hf.eventually (by simp)).mono fun y hy => hy.differentiableAt (by simp)
+  have h1 : fderiv ℝ (f ∘ g) =ᶠ[𝓝 x] fun y => (fderiv ℝ f (g y)).comp (Dg y) := by
+    filter_upwards [hgd, hg.continuousAt.preimage_mem_nhds hfd] with y hy hy'
+    rw [fderiv_comp y hy' (hy.restrictScalars ℝ), hy.fderiv_restrictScalars ℝ]
+  have hgx : HasFDerivAt g (Dg x) x := hgd.self_of_nhds.hasFDerivAt.restrictScalars ℝ
+  have hDf : DifferentiableAt ℝ (fderiv ℝ f) (g x) :=
+    (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hD2 : DifferentiableAt ℂ (fderiv ℂ g) x :=
+    (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hc : HasFDerivAt (fun y => fderiv ℝ f (g y)) ((fderiv ℝ (fderiv ℝ f) (g x)).comp (Dg x)) x :=
+    hDf.hasFDerivAt.comp x hgx
+  have hd : HasFDerivAt Dg ((ContinuousLinearMap.restrictScalarsL ℂ E G ℝ ℝ).comp
+      ((fderiv ℂ (fderiv ℂ g) x).restrictScalars ℝ)) x :=
+    (ContinuousLinearMap.restrictScalarsL ℂ E G ℝ ℝ).hasFDerivAt.comp x
+      (hD2.hasFDerivAt.restrictScalars ℝ)
+  have h2 := h1.fderiv_eq.trans (hc.clm_comp hd).fderiv
+  have hI : ∀ w : G, Complex.I • Complex.I • w = -w := fun w => by
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul]
+  simp only [leviForm, h2]
+  simp [Dg, hI]
+  ring
+
+/-- The pullback of a strictly plurisubharmonic function by a holomorphic immersion is strictly plurisubharmonic. -/
+theorem StrictPlurisubharmonicOn.comp {f : G → ℝ} {V : Set G} {g : E → G} {U : Set E}
+    (hf : StrictPlurisubharmonicOn f V) (hU : IsOpen U) (hg : ContDiffOn ℂ ∞ g U)
+    (hmaps : Set.MapsTo g U V) (hinj : ∀ x ∈ U, Function.Injective (fderiv ℂ g x)) :
+    StrictPlurisubharmonicOn (f ∘ g) U := by
+  refine ⟨hU, hf.2.1.comp (hg.restrict_scalars ℝ) hmaps, fun x hx v hv => ?_⟩
+  rw [leviForm_comp ((hg.contDiffAt (hU.mem_nhds hx)).of_le (by simp))
+    (hf.2.1.contDiffAt_two_of_isOpen hf.1 (hmaps hx))]
+  exact hf.2.2 _ (hmaps hx) _ fun h => hv (hinj x hx (h.trans (map_zero _).symm))
+
+/-- The pullback of a pluriharmonic function by a holomorphic map is pluriharmonic. -/
+theorem PluriharmonicOn.comp {f : G → ℝ} {V : Set G} {g : E → G} {U : Set E}
+    (hf : PluriharmonicOn f V) (hU : IsOpen U) (hg : ContDiffOn ℂ ∞ g U)
+    (hmaps : Set.MapsTo g U V) : PluriharmonicOn (f ∘ g) U := by
+  refine ⟨hU, hf.2.1.comp (hg.restrict_scalars ℝ) hmaps, fun x hx v => ?_⟩
+  rw [leviForm_comp ((hg.contDiffAt (hU.mem_nhds hx)).of_le (by simp))
+    (hf.2.1.contDiffAt_two_of_isOpen hf.1 (hmaps hx))]
+  exact hf.2.2 _ (hmaps hx) _
+
+/-- A map with a differentiable left inverse near `x` has an injective derivative at `x`. -/
+theorem injective_fderiv_of_leftInvOn {g : E → G} {h : G → E} {U : Set E} (hU : IsOpen U) {x : E}
+    (hx : x ∈ U) (hg : DifferentiableAt ℂ g x) (hh : DifferentiableAt ℂ h (g x))
+    (hhg : ∀ y ∈ U, h (g y) = y) : Function.Injective (fderiv ℂ g x) := by
+  have h1 : fderiv ℂ (h ∘ g) x = ContinuousLinearMap.id ℂ E := by
+    change fderiv ℂ (fun y => h (g y)) x = _
+    rw [(Filter.eventuallyEq_of_mem (hU.mem_nhds hx) hhg).fderiv_eq, fderiv_fun_id]
+  rw [fderiv_comp x hh hg] at h1
+  intro v w hvw
+  have := congrArg (fderiv ℂ h (g x)) hvw
+  simpa using congr($h1 v).symm.trans (this.trans congr($h1 w))
+
+/-- Strict plurisubharmonicity is invariant under biholomorphisms: if `g : U → V` and `h : V → U` are holomorphic and inverse to each other, then `f ∘ g` is strictly plurisubharmonic on `U` if and only if `f` is strictly plurisubharmonic on `V`. -/
+theorem strictPlurisubharmonicOn_comp_iff {f : G → ℝ} {U : Set E} {V : Set G} {g : E → G}
+    {h : G → E} (hU : IsOpen U) (hV : IsOpen V) (hg : ContDiffOn ℂ ∞ g U) (hh : ContDiffOn ℂ ∞ h V)
+    (hgU : Set.MapsTo g U V) (hhV : Set.MapsTo h V U) (hhg : ∀ x ∈ U, h (g x) = x)
+    (hgh : ∀ y ∈ V, g (h y) = y) :
+    StrictPlurisubharmonicOn (f ∘ g) U ↔ StrictPlurisubharmonicOn f V := by
+  have hgd : ∀ x ∈ U, DifferentiableAt ℂ g x := fun x hx =>
+    (hg.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)
+  have hhd : ∀ y ∈ V, DifferentiableAt ℂ h y := fun y hy =>
+    (hh.contDiffAt (hV.mem_nhds hy)).differentiableAt (by simp)
+  constructor
+  · intro hf
+    refine (hf.comp hV hh hhV fun y hy => injective_fderiv_of_leftInvOn hV hy (hhd y hy)
+      (hgd _ (hhV hy)) hgh).congr fun y hy => ?_
+    simp [hgh y hy]
+  · intro hf
+    exact hf.comp hU hg hgU fun x hx => injective_fderiv_of_leftInvOn hU hx (hgd x hx)
+      (hhd _ (hgU hx)) hhg
+
+/-- Strict plurisubharmonicity is a local property: a function that is strictly plurisubharmonic on an open neighbourhood of each point of the open set `U` is strictly plurisubharmonic on `U`. -/
+theorem StrictPlurisubharmonicOn.of_forall_nhds {f : E → ℝ} {U : Set E} (hU : IsOpen U)
+    (h : ∀ x ∈ U, ∃ N, IsOpen N ∧ x ∈ N ∧ StrictPlurisubharmonicOn f N) :
+    StrictPlurisubharmonicOn f U := by
+  refine ⟨hU, contDiffOn_of_locally_contDiffOn fun x hx => ?_, fun x hx v hv => ?_⟩
+  · obtain ⟨N, hN, hxN, hf⟩ := h x hx
+    exact ⟨N, hN, hxN, hf.2.1.mono Set.inter_subset_right⟩
+  · obtain ⟨N, -, hxN, hf⟩ := h x hx
+    exact hf.2.2 x hxN v hv
+
+/-- Pluriharmonicity is a local property: a function that is pluriharmonic on an open neighbourhood of each point of the open set `U` is pluriharmonic on `U`. -/
+theorem PluriharmonicOn.of_forall_nhds {f : E → ℝ} {U : Set E} (hU : IsOpen U)
+    (h : ∀ x ∈ U, ∃ N, IsOpen N ∧ x ∈ N ∧ PluriharmonicOn f N) : PluriharmonicOn f U := by
+  refine ⟨hU, contDiffOn_of_locally_contDiffOn fun x hx => ?_, fun x hx v => ?_⟩
+  · obtain ⟨N, hN, hxN, hf⟩ := h x hx
+    exact ⟨N, hN, hxN, hf.2.1.mono Set.inter_subset_right⟩
+  · obtain ⟨N, -, hxN, hf⟩ := h x hx
+    exact hf.2.2 x hxN v
+
+end Holomorphic
 
 section InnerProduct
 

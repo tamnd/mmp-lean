@@ -574,6 +574,14 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Kähler forms on reduced complex spaces of route R9. A potential is continuous on its domain (KahlerPotentials.continuousOn_potential), so on the complex line the potential at a point is never the indicator function of that point.
+    - name: MinimalModel.ReducedComplexSpace.KahlerPotentials.toManifold
+      kind: def
+      status: proved
+      note: Route R9, layer 5 (Kähler forms), in MinimalModel/Kahler/KahlerSpaceCharts.lean. On an open set of C^n, a Kähler form of the reduced complex space is a Kähler form of the manifold with the same potentials, and this map is inverse to KahlerPotentials.toComplexSpace. The proof shows that a map over C of local models is holomorphic (ComplexLocalModel.exists_analyticOnNhd_base), so the charts of a local model and their inverses are holomorphic. It uses the chain rule for the Levi form under holomorphic maps (leviForm_comp in MinimalModel/ForMathlib/LeviForm.lean). On a general reduced complex space, the move of charts along the isomorphism at a regular point is not done. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.KahlerPotentials.potential_not_const_ofOpen
+      kind: theorem
+      status: proved
+      note: Check F3 for the Kähler forms on reduced complex spaces of route R9. On an open set of C^n with n > 0, a potential is not constant on any nonempty open subset of its domain, so on the complex line a potential is never constant near a point (complexLineComplexSpace_potential_not_const). The proof uses KahlerPotentials.toManifold. The check at a regular point of a general reduced complex space is not done.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
