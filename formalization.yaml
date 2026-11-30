@@ -550,6 +550,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the reduced complex spaces of route R9. Complex conjugation gives a second map from a local model to Spec C, which is not the structure map. So the map to Spec C is extra data, and the definition asks for it.
+    - name: MinimalModel.ReducedComplexSpace.IsNormalAt
+      kind: def
+      status: proved
+      note: Route R9, layer 1 (complex spaces), in MinimalModel/Kahler/ComplexSpacePoints.lean. A normal point of a reduced complex space, a point where the local ring is an integrally closed domain. IsRegularAt gives the regular points, the points with an open neighbourhood that is isomorphic over C to an open set of C^n. dimAt and dim give the dimension, the Krull dimension of the local rings. Terminal singularities, Q-factoriality and S59 are not stated.
+    - name: MinimalModel.complexLineComplexSpace_isNormal
+      kind: theorem
+      status: proved
+      note: Check F2 for the normal points of route R9. The local ring of the complex line at each point is a discrete valuation ring, so the complex line is normal and has dimension one (complexLineComplexSpace_dim). Each of its points is regular (complexLineComplexSpace_isRegularAt).
+    - name: MinimalModel.cuspComplexSpace_not_isNormalAt
+      kind: theorem
+      status: proved
+      note: Check F2 for the normal points of route R9. The cusp z1^2 = z0^3 is not normal at the origin. The element z1 / z0 of the field of fractions of the local ring is integral, because its square is z0, but it is not in the local ring.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
