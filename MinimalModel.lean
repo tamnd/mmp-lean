@@ -95,3 +95,6 @@ import MinimalModel.Fidelity.ProjectivePlanePlaces
 import MinimalModel.ForMathlib.ValuationSimpleExtension
 import MinimalModel.ForMathlib.StalkFunctionField
 import MinimalModel.Fidelity.ProjectivePlaneIntersection
+import MinimalModel.ForMathlib.LeviForm
+import MinimalModel.Kahler.Basic
+import MinimalModel.Fidelity.Kahler
