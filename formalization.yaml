@@ -606,6 +606,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the order of route R9. The order of the negative of the divisor of z - p along p is -1, so the order is not a constant and it sees the sign of a divisor.
+    - name: MvPowerSeries.IsConvergent
+      kind: def
+      status: proved
+      note: Route R9, route A to the noetherian local rings of complex spaces, in MinimalModel/ForMathlib/ConvergentPowerSeries.lean. A formal power series in finitely many variables over a normed field is convergent when its weighted l1 norm, the sum of |a_m| s^m, is finite for a polyradius s with positive entries. isConvergent_iff_exists_bound shows that this is the usual Cauchy bound |a_m| r^m <= C. The weighted norm is submultiplicative, and the inverse of a convergent series is convergent (IsConvergent.inv). Weierstrass division, the Rückert basis theorem and S59 are not stated.
+    - name: ConvergentPowerSeries.isUnit_iff
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentPowerSeries.lean. A convergent power series is a unit exactly when its constant coefficient is not zero. So the ring of convergent power series, for example C{z1, ..., zn}, is a local ring (ConvergentPowerSeries.instIsLocalRing), and its maximal ideal is the ideal of the series without constant term. That the ring is noetherian is not shown yet.
+    - name: MinimalModel.isUnit_one_sub_X
+      kind: theorem
+      status: proved
+      note: Check F2 for the convergent power series of route R9. In C{z}, the series 1 - z is a unit with the geometric series as inverse, and z is in the maximal ideal (X_mem_maximalIdeal), so C{z} is not a field.
+    - name: MinimalModel.not_isConvergent_factorialSeries
+      kind: theorem
+      status: proved
+      note: Check F3 for the convergent power series of route R9. The series of k! z^k is not convergent, so convergence is a real condition and C{z} is smaller than the ring of formal power series.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved

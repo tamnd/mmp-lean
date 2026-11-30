@@ -118,6 +118,8 @@ import MinimalModel.Kahler.ComplexDivisor
 import MinimalModel.Fidelity.ComplexDivisors
 import MinimalModel.Kahler.ComplexWeilDivisor
 import MinimalModel.Fidelity.ComplexWeilDivisors
+import MinimalModel.ForMathlib.ConvergentPowerSeries
+import MinimalModel.Fidelity.ConvergentPowerSeries
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
