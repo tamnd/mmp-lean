@@ -86,3 +86,6 @@ import MinimalModel.Fidelity.ProjectiveLinePrincipal
 import MinimalModel.Fidelity.ProjectiveLineFoliation
 import MinimalModel.ForMathlib.HomogeneousLocalizationFin
 import MinimalModel.Fidelity.ProjectivePlane
+import MinimalModel.ForMathlib.MvPolynomialHomogeneous
+import MinimalModel.Fidelity.AffinePlaneDivisors
+import MinimalModel.Fidelity.ProjectivePlaneDivisors
