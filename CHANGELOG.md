@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.18 - 2026-11-30
+
 ### Added
 
 - The projective line `ℙ¹ = Proj k[X₀, X₁]` as a normal variety over `k` (`MinimalModel.projectiveLine`) in the new file `MinimalModel/Fidelity/ProjectiveLine.lean`. It is the first projective model of positive dimension. The file shows that the structure morphism is proper, that two charts `𝔸¹ ⟶ ℙ¹` cover `ℙ¹`, and that `ℙ¹` has dimension one. It describes the points: the prime divisors are the points of the chart `0` and the point `∞`, and the generic point is the only curve. It gives a `k`-algebra isomorphism of the function field of `ℙ¹` with the function field of `𝔸¹`. The general lemmas that are not in Mathlib are in the new folder `MinimalModel/ForMathlib/`, so they can go upstream: the graded ring `k[X₀, X₁]` and its localizations, the integrality of `Proj` of a graded domain, the Krull dimension of a space with an open cover, and the stalks along an open immersion.
