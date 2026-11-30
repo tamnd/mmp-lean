@@ -217,6 +217,14 @@ theorem awayEquiv_X (i : σ) : c.awayEquiv (k := k) (MvPolynomial.X i) = c.awayC
 theorem awayEquiv_C (a : k) : c.awayEquiv (MvPolynomial.C a) = c.awayConst a := by
   simp [awayEquiv, awayOfMv]
 
+/-- The inverse of `awayEquiv` is `awayToMv`. -/
+theorem awayEquiv_symm_apply (x : Away (gradeBy k deg) (single c.s (1 : k))) :
+    c.awayEquiv.symm x = c.awayToMv x := by
+  rw [RingEquiv.symm_apply_eq]
+  apply c.awayToMv_injective
+  change c.awayToMv x = c.awayToMv (c.awayOfMv (c.awayToMv x))
+  rw [← RingHom.comp_apply, awayToMv_comp_awayOfMv, RingHom.id_apply]
+
 end AwayChart
 
 end AddMonoidAlgebra

@@ -113,3 +113,5 @@ import MinimalModel.Kahler.ComplexSpacePoints
 import MinimalModel.Fidelity.ComplexSpacePoints
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
+import MinimalModel.ForMathlib.MvPolynomialMonomial
+import MinimalModel.Fidelity.BlowUpPlaneDivisors
