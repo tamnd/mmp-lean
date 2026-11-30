@@ -27,7 +27,7 @@ The comparison with the manifold version holds on each open set `s` of `ℂⁿ`:
 * `KahlerPotentials.toComplexSpace`: a Kähler form on the manifold `s` gives a Kähler form on the reduced complex space `s`, with the same potentials (`KahlerPotentials.toComplexSpace_potential`).
 * `isKahler_ofOpen_iff`: the reduced complex space `s` is Kähler if and only if the manifold `s` is Kähler.
 
-This file does not give the converse map, from the local potentials of the reduced complex space `s` to the potentials of the manifold `s`. A potential of the space is strictly plurisubharmonic in some chart, and this chart can be any local model that is isomorphic to an open set of `s`. To move the condition to the identity chart, we need two facts. Strict plurisubharmonicity must be invariant under biholomorphic maps, and a morphism of local models must be given by holomorphic functions. This file does not prove these facts.
+The converse map, from the local potentials of the reduced complex space `s` to the potentials of the manifold `s`, is `ReducedComplexSpace.KahlerPotentials.toManifold` in `MinimalModel/Kahler/KahlerSpaceCharts.lean`. A potential of the space is strictly plurisubharmonic in some chart, and this chart can be any local model that is isomorphic to an open set of `s`. That file moves the condition to the identity chart. It shows that the charts of a local model are holomorphic, and it uses the chain rule for the Levi form under holomorphic maps (`leviForm_comp`).
 
 The checks F2 and F3 are in `MinimalModel/Fidelity/KahlerSpaces.lean`.
 -/
@@ -289,7 +289,7 @@ theorem KahlerPotentials.toComplexSpace_potential (K : KahlerPotentials (Fin n �
     K.toComplexSpace.potential = K.potential :=
   rfl
 
-/-- Let `s` be an open set of `ℂⁿ`. The reduced complex space `s` is Kähler if and only if the manifold `s` is Kähler. Both sides hold: the space by `ComplexLocalModel.isKahler` and the manifold by `isKahler_opens`. The map from the manifold side keeps the potentials. -/
+/-- Let `s` be an open set of `ℂⁿ`. The reduced complex space `s` is Kähler if and only if the manifold `s` is Kähler. Both sides hold: the space by `ComplexLocalModel.isKahler` and the manifold by `isKahler_opens`. The map from the manifold side keeps the potentials. The map from the space side is `ReducedComplexSpace.KahlerPotentials.toManifold` in `MinimalModel/Kahler/KahlerSpaceCharts.lean`. -/
 theorem isKahler_ofOpen_iff :
     (ComplexLocalModel.ofOpen s.isOpen).toReducedComplexSpace.IsKahler ↔ IsKahler (Fin n → ℂ) s :=
   ⟨fun _ => isKahler_opens s, fun ⟨K⟩ => ⟨K.toComplexSpace⟩⟩

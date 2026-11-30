@@ -112,6 +112,7 @@ import MinimalModel.Fidelity.ComplexSpaces
 import MinimalModel.Kahler.ComplexSpacePoints
 import MinimalModel.Fidelity.ComplexSpacePoints
 import MinimalModel.Kahler.KahlerSpace
+import MinimalModel.Kahler.KahlerSpaceCharts
 import MinimalModel.Fidelity.KahlerSpaces
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane

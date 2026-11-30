@@ -3,23 +3,24 @@ Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import MinimalModel.Fidelity.ComplexSpaces
-import MinimalModel.Kahler.KahlerSpace
+import MinimalModel.Kahler.KahlerSpaceCharts
 
 /-!
 # Fidelity: Kähler forms on reduced complex spaces
 
-Checks F2 and F3 of spec 06.3 for the Kähler forms on reduced complex spaces in `MinimalModel/Kahler/KahlerSpace.lean`. This vocabulary does not state S59 `KahlerThreefoldMMP`, so these are checks of the vocabulary only.
+Checks F2 and F3 of spec 06.3 for the Kähler forms on reduced complex spaces in `MinimalModel/Kahler/KahlerSpace.lean` and `MinimalModel/Kahler/KahlerSpaceCharts.lean`. This vocabulary does not state S59 `KahlerThreefoldMMP`, so these are checks of the vocabulary only.
 
 * F2: the cusp `z₁² = z₀³` in `ℂ²` is Kähler (`cuspComplexSpace_isKahler`). Its potential is the restriction of `‖z‖² = |z₀|² + |z₁|²` (`cuspKahlerPotentials_potential`). The cusp is singular at the origin, so this is a Kähler form on a singular space.
 * F2: the complex line is Kähler (`complexLineComplexSpace_isKahler`).
 * F2 for compact Kähler spaces: the point `ℂ⁰` is a compact Kähler space (`pointComplexSpace_isCompactKahler`).
 * F3: on the complex line, the potential at a point `o` is never the indicator function of `o` (`complexLineComplexSpace_potential_ne_indicator`). A potential is continuous on its domain, and the indicator function is not continuous at `o`. So the condition on the potentials is not vacuous.
+* F3: on an open set `s` of `ℂⁿ` with `n > 0`, a potential is not constant on any nonempty open subset of its domain (`ReducedComplexSpace.KahlerPotentials.potential_not_const_ofOpen`). The condition asks for a strictly plurisubharmonic function in some chart, and the chart can embed the space in a larger `ℂᵐ`. The proof moves the condition to the identity chart with `ReducedComplexSpace.KahlerPotentials.toManifold` from `MinimalModel/Kahler/KahlerSpaceCharts.lean`. It uses that the charts of a local model are holomorphic and the chain rule for the Levi form. So on the complex line, a potential is never constant near a point (`complexLineComplexSpace_potential_not_const`).
 
-A stronger check F3 is that a potential is never constant near a point of a space of positive dimension. The proof for manifolds (`KahlerPotentials.potential_ne_const`) uses the identity chart. For a reduced complex space, the condition asks for a strictly plurisubharmonic function in some chart, and the chart can embed the space in a larger `ℂᵐ`. To refute the condition, we need that the restriction of a strictly plurisubharmonic function to a complex submanifold is strictly plurisubharmonic. This needs the chain rule for the Levi form under holomorphic maps, which is not done here.
+For a general reduced complex space, the check F3 at a regular point of positive dimension is not done here. It needs that the charts of the space can be moved to the charts of an open set of `ℂⁿ` along the isomorphism at the point.
 -/
 
 open Set TopologicalSpace Filter
-open scoped Topology
+open scoped Topology Manifold
 
 noncomputable section
 
@@ -76,5 +77,30 @@ theorem complexLineComplexSpace_potential_ne_indicator
     rw [← image_singleton]
     exact e.isOpenMap _ (isOpen_iff_mem_nhds.mpr fun a ha => (mem_singleton_iff.mp ha) ▸ hmem)
   exact not_isOpen_singleton _ ho
+
+/-- Let `s` be an open set of `ℂⁿ` with `n > 0`. A potential of a Kähler form on the reduced complex space `s` is not constant on any nonempty open subset of its domain. -/
+theorem ReducedComplexSpace.KahlerPotentials.potential_not_const_ofOpen {n : ℕ} (hn : 0 < n)
+    {s : Opens (Fin n → ℂ)}
+    (K : (ComplexLocalModel.ofOpen s.isOpen).toReducedComplexSpace.KahlerPotentials)
+    (p : s) {W : Set s} (hW : IsOpen W) (hWne : W.Nonempty) (hWp : W ⊆ K.domain p) (c : ℝ) :
+    ¬ ∀ y ∈ W, K.potential p y = c := by
+  intro h
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨q, hq⟩ := hWne
+  have hK := (K.toManifold.strictPlurisubharmonicOn p q).mono
+    (isOpen_extChartAt_opens_inter q hW) (inter_subset_inter_right _ (preimage_mono hWp))
+  have hne : ((extChartAt 𝓘(ℂ, Fin n → ℂ) q).target ∩
+      (extChartAt 𝓘(ℂ, Fin n → ℂ) q).symm ⁻¹' W).Nonempty := by
+    refine ⟨q.1, mem_extChartAt_opens_target s q q, ?_⟩
+    rw [mem_preimage, extChartAt_opens_symm_apply]
+    exact hq
+  exact not_strictPlurisubharmonicOn_const c hne (hK.congr fun z hz => (h _ hz.2).symm)
+
+/-- On the complex line, a potential of a Kähler form is not constant on any nonempty open subset of its domain. -/
+theorem complexLineComplexSpace_potential_not_const (K : complexLineComplexSpace.KahlerPotentials)
+    (p : complexLineComplexSpace.toLocallyRingedSpace) {W : Set complexLineComplexSpace.toLocallyRingedSpace}
+    (hW : IsOpen W) (hWne : W.Nonempty) (hWp : W ⊆ K.domain p) (c : ℝ) :
+    ¬ ∀ y ∈ W, K.potential p y = c :=
+  ReducedComplexSpace.KahlerPotentials.potential_not_const_ofOpen (s := ⊤) one_pos K p hW hWne hWp c
 
 end MinimalModel
