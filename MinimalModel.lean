@@ -111,6 +111,8 @@ import MinimalModel.Kahler.ComplexSpace
 import MinimalModel.Fidelity.ComplexSpaces
 import MinimalModel.Kahler.ComplexSpacePoints
 import MinimalModel.Fidelity.ComplexSpacePoints
+import MinimalModel.Kahler.KahlerSpace
+import MinimalModel.Fidelity.KahlerSpaces
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial

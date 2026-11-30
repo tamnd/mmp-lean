@@ -18,6 +18,8 @@ A complex manifold `M` modelled on a normed space `E` over `ℂ` is a manifold w
 * `IsCompactKahler E M`: the manifold `M` is compact, has a Kähler form, and `E` has finite dimension over `ℂ`.
 
 The conditions of `KahlerPotentials` are asked in each chart of the atlas, not only in the chart at the point. The changes of charts are holomorphic, so the two forms of the condition are the same, but this file does not prove this.
+
+Kähler forms on reduced complex spaces, which can have singularities, are in `MinimalModel/Kahler/KahlerSpace.lean`.
 -/
 
 open scoped ContDiff Manifold

@@ -21,7 +21,10 @@ The main results are:
 * `leviForm_add`, `leviForm_sub`: the Levi form is additive on functions of class `C²` at the point.
 * `PluriharmonicOn.leviForm_eq`: two functions whose difference is pluriharmonic have the same Levi form. So local potentials that differ by pluriharmonic functions give one form `i ∂∂̄f`.
 * `StrictPlurisubharmonicOn.add_pluriharmonicOn`: a strictly plurisubharmonic function plus a pluriharmonic function is strictly plurisubharmonic.
+* `leviForm_congr`, `StrictPlurisubharmonicOn.congr`, `PluriharmonicOn.congr`: the Levi form and the two classes depend only on the values of the function near the point or on the set.
+* `leviForm_comp_clm`: the Levi form is invariant under a complex linear change of variables.
 * `leviForm_norm_sq`, `strictPlurisubharmonicOn_norm_sq`: on a complex inner product space, the Levi form of `‖z‖²` is `4 ‖v‖²`, so `‖z‖²` is strictly plurisubharmonic. This is the flat potential of `ℂⁿ`.
+* `strictPlurisubharmonicOn_norm_sq_comp`: for an injective complex linear map `L` into a complex inner product space, `‖L z‖²` is strictly plurisubharmonic.
 
 These are general facts that are not in Mathlib. They can go upstream.
 -/
@@ -98,6 +101,25 @@ theorem StrictPlurisubharmonicOn.add_pluriharmonicOn {f h : E → ℝ} {U : Set 
     hh.2.2 x hx v, add_zero]
   exact hf.2.2 x hx v hv
 
+/-- Two functions that agree near `x` have the same Levi form at `x`. -/
+theorem leviForm_congr {f g : E → ℝ} {x : E} (h : f =ᶠ[𝓝 x] g) : leviForm f x = leviForm g x := by
+  ext v
+  simp only [leviForm, h.fderiv.fderiv_eq]
+
+/-- A function that agrees on `U` with a strictly plurisubharmonic function on `U` is strictly plurisubharmonic on `U`. -/
+theorem StrictPlurisubharmonicOn.congr {f g : E → ℝ} {U : Set E} (hf : StrictPlurisubharmonicOn f U)
+    (h : Set.EqOn g f U) : StrictPlurisubharmonicOn g U := by
+  refine ⟨hf.1, hf.2.1.congr h, fun x hx v hv => ?_⟩
+  rw [leviForm_congr (Filter.eventuallyEq_of_mem (hf.1.mem_nhds hx) h)]
+  exact hf.2.2 x hx v hv
+
+/-- A function that agrees on `U` with a pluriharmonic function on `U` is pluriharmonic on `U`. -/
+theorem PluriharmonicOn.congr {f g : E → ℝ} {U : Set E} (hf : PluriharmonicOn f U)
+    (h : Set.EqOn g f U) : PluriharmonicOn g U := by
+  refine ⟨hf.1, hf.2.1.congr h, fun x hx v => ?_⟩
+  rw [leviForm_congr (Filter.eventuallyEq_of_mem (hf.1.mem_nhds hx) h)]
+  exact hf.2.2 x hx v
+
 /-- The Levi form of a constant function is zero. -/
 @[simp]
 theorem leviForm_const (c : ℝ) (x v : E) : leviForm (fun _ : E => c) x v = 0 := by
@@ -115,6 +137,35 @@ theorem not_strictPlurisubharmonicOn_const [Nontrivial E] (c : ℝ) {U : Set E} 
   obtain ⟨x, hx⟩ := hU
   obtain ⟨v, hv⟩ := exists_ne (0 : E)
   simpa using h x hx v hv
+
+section Linear
+
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
+
+/-- The Levi form is invariant under a complex linear change of variables: the Levi form of `f ∘ L` at `x` on `v` is the Levi form of `f` at `L x` on `L v`. -/
+theorem leviForm_comp_clm (L : E →L[ℂ] G) {f : G → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f (L x))
+    (v : E) : leviForm (fun y => f (L y)) x v = leviForm f (L x) (L v) := by
+  let Lr : E →L[ℝ] G := L.restrictScalars ℝ
+  have hd : ∀ᶠ y in 𝓝 (L x), DifferentiableAt ℝ f y :=
+    (hf.eventually (by simp)).mono fun y hy => hy.differentiableAt (by simp)
+  have h1 : fderiv ℝ (fun y => f (L y)) =ᶠ[𝓝 x] fun y => (fderiv ℝ f (Lr y)).comp Lr := by
+    filter_upwards [Lr.continuous.continuousAt.preimage_mem_nhds hd] with y hy
+    have := fderiv_comp (g := f) (f := Lr) y hy Lr.differentiableAt
+    rw [Lr.fderiv] at this
+    exact this
+  let precomp : (G →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) := (ContinuousLinearMap.compL ℝ E G ℝ).flip Lr
+  have hDf : DifferentiableAt ℝ (fderiv ℝ f) (Lr x) :=
+    (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have h3 : HasFDerivAt (fun y => (fderiv ℝ f (Lr y)).comp Lr)
+      (precomp.comp ((fderiv ℝ (fderiv ℝ f) (Lr x)).comp Lr)) x :=
+    precomp.hasFDerivAt.comp x (hDf.hasFDerivAt.comp x Lr.hasFDerivAt)
+  have h2 : fderiv ℝ (fderiv ℝ fun y => f (L y)) x =
+      precomp.comp ((fderiv ℝ (fderiv ℝ f) (Lr x)).comp Lr) :=
+    h1.fderiv_eq.trans h3.fderiv
+  simp only [leviForm, h2]
+  simp [precomp, Lr]
+
+end Linear
 
 section InnerProduct
 
@@ -139,6 +190,18 @@ theorem strictPlurisubharmonicOn_norm_sq {U : Set F} (hU : IsOpen U) :
   refine ⟨hU, (contDiff_norm_sq ℝ).contDiffOn, fun x _ v hv => ?_⟩
   rw [leviForm_norm_sq]
   have := norm_pos_iff.mpr hv
+  positivity
+
+/-- Let `L` be an injective complex linear map into a complex inner product space. Then `‖L z‖²` is strictly plurisubharmonic on each open set. -/
+theorem strictPlurisubharmonicOn_norm_sq_comp (L : E →L[ℂ] F) (hL : Function.Injective L)
+    {U : Set E} (hU : IsOpen U) : StrictPlurisubharmonicOn (fun z : E => ‖L z‖ ^ 2) U := by
+  let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
+  refine ⟨hU, ((contDiff_norm_sq ℝ).comp (L.restrictScalars ℝ).contDiff).contDiffOn,
+    fun x _ v hv => ?_⟩
+  rw [leviForm_comp_clm L (f := fun z : F => ‖z‖ ^ 2) ((contDiff_norm_sq ℝ).contDiffAt),
+    leviForm_norm_sq]
+  have : L v ≠ 0 := fun h => hv (hL (h.trans (map_zero L).symm))
+  have := norm_pos_iff.mpr this
   positivity
 
 end InnerProduct
