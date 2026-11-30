@@ -109,3 +109,5 @@ import MinimalModel.Kahler.LocalModel
 import MinimalModel.Fidelity.AnalyticSubsets
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
+import MinimalModel.ForMathlib.MvPolynomialMonomial
+import MinimalModel.Fidelity.BlowUpPlaneDivisors
