@@ -530,6 +530,14 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the analytic subsets of route R9. The real line in C is not an analytic subset, so the definition asks for holomorphic functions and not for real analytic functions. not_isAnalyticSubset_compl_zero shows that a set that is not closed is not an analytic subset.
+    - name: MinimalModel.ComplexLocalModel.toLocallyRingedSpace
+      kind: def
+      status: proved
+      note: Route R9, layer 1 (complex spaces), in MinimalModel/Kahler/LocalModel.lean. A local model of a reduced complex space as a locally ringed space. Its structure sheaf is a sheaf of commutative rings, and a germ is a unit exactly when its value is not zero. ComplexLocalModel.map gives the map of locally ringed spaces from a holomorphic map of the ambient open sets. The general part is in MinimalModel/ForMathlib/AnalyticRestrictionRing.lean. Reduced complex spaces and S59 are not stated.
+    - name: MinimalModel.cuspNormalization
+      kind: def
+      status: proved
+      note: Check F2 for the local models of route R9 as locally ringed spaces. The normalization t -> (t^2, t^3) of the cusp z1^2 = z0^3 is a map of locally ringed spaces from the complex line to the cusp. not_isUnit_germ_cuspCoord and isUnit_germ_cuspCoord_sub_one show that the germ of z0 at the origin of the cusp is not a unit and that the germ of z0 - 1 is a unit.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
