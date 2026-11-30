@@ -16,7 +16,7 @@ Checks F2 and F3 of spec 06.3 for the statement S60 and its vocabulary in `Folia
 * F3 for S60: without the condition that `K_ℱ + B` is not pseudo-effective, the statement is false over each field (`not_algIntFoliationMMPPseff`). On the point, `K_ℱ + B` is pseudo-effective, and the point has no Mori fibre space and no step.
 * F3 for S60: a foliated triple with a coefficient of `B` above `1` is not lc (`not_isFoliatedLc_of_one_lt`).
 
-The checks do not reach the foliation `T_X` (the field `k`), where S60 is the program for the pair `(X, B)`. That case needs `Ω_{k(X)/k}` as the module of the foliation, and the fact that its dimension is `dim X`. An instance in positive dimension needs a projective variety of positive dimension with its intersection numbers, which is not cheap.
+The checks in this file do not reach the foliation `T_X` (the field `k`), where S60 is the program for the pair `(X, B)`. The file `MinimalModel/Fidelity/ProjectiveLineFoliation.lean` has this case on the projective line `ℙ¹`: the foliation `T_X` has rank one, its canonical divisor is `-2 [∞]`, and the triple `(ℙ¹, T_X, 0)` meets all the hypotheses of S60.
 -/
 
 universe u

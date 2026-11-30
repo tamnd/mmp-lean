@@ -79,3 +79,8 @@ import MinimalModel.ForMathlib.FunctionFieldOpenImmersion
 import MinimalModel.Fidelity.Places
 import MinimalModel.Fidelity.ProjectiveLineDivisors
 import MinimalModel.Fidelity.ProjectiveLineCanonical
+import MinimalModel.ForMathlib.KaehlerBot
+import MinimalModel.Fidelity.ProjectiveLineDegree
+import MinimalModel.Fidelity.ProjectiveLineF2
+import MinimalModel.Fidelity.ProjectiveLinePrincipal
+import MinimalModel.Fidelity.ProjectiveLineFoliation
