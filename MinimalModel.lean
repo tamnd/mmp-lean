@@ -100,3 +100,9 @@ import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.ForMathlib.PlaceOfTranscendental
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
+import MinimalModel.ForMathlib.LeviForm
+import MinimalModel.Kahler.Basic
+import MinimalModel.Fidelity.Kahler
+import MinimalModel.ForMathlib.AnalyticSubset
+import MinimalModel.Kahler.LocalModel
+import MinimalModel.Fidelity.AnalyticSubsets
