@@ -2429,7 +2429,7 @@ status:
     - name: MinimalModel.projectivePlane_finiteGenerationCanonical_std
       kind: theorem
       status: proved
-      note: The check F2 for S32 on ℙ², for the standard canonical divisor -3 L only. The other canonical divisors of ℙ² are not covered, and the case of general type is out of reach.
+      note: The check F2 for S32 on ℙ², for the standard canonical divisor -3 L only. The other canonical divisors of ℙ² are covered by projectivePlane_finiteGenerationCanonical, and the case of general type is out of reach.
     - name: MinimalModel.canonicalRingNoSections
       kind: def
       status: proved
@@ -2450,6 +2450,58 @@ status:
       kind: theorem
       status: proved
       note: The check F3 for S32. The variant of S32 with the canonical ring without the section condition is false on ℙ¹, so the filter of the generators by the sections of m K is load-bearing.
+    - name: MinimalModel.span_D_spaceCoord
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32, in MinimalModel/Fidelity/CanonicalRingForms.lean. The one-forms dT₀, ..., dTₙ₋₁ of the chart 0 span the Kähler differentials of k(ℙⁿ) over k(ℙⁿ).
+    - name: MinimalModel.exists_eq_smul_of_ne_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The top forms of ℙⁿ are a line over k(ℙⁿ), so each top form is g • ω₀ for a fixed nonzero top form ω₀.
+    - name: MinimalModel.IsDivOfForm.eq_add_ordAt
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The divisor of the form g • ω is the divisor of ω plus the divisor of g.
+    - name: MinimalModel.exists_canonicalDivisor_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. Each canonical divisor of ℙⁿ⁺¹ is K + div g for a nonzero rational function g, where K = -(n + 2) H.
+    - name: MinimalModel.sections_canonicalDivisor_eq_bot
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. For m ≥ 1 the divisor m K' of ℙⁿ⁺¹ has no section, for each canonical divisor K'.
+    - name: MinimalModel.canonicalRing_eq_bot
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The canonical ring of each canonical divisor of ℙⁿ⁺¹ is k.
+    - name: MinimalModel.projectiveSpace_finiteGenerationCanonical
+      kind: theorem
+      status: proved
+      note: The check F2 for S32, for each canonical divisor of ℙⁿ⁺¹. ℙⁿ⁺¹ is smooth and projective and the canonical ring of each canonical divisor is finitely generated. This is the degenerate case where the ring is k.
+    - name: MinimalModel.projectivePlane_finiteGenerationCanonical
+      kind: theorem
+      status: proved
+      note: The check F2 for S32 on ℙ², for each canonical divisor, as the conclusion ∀ K of S32 asks. The canonical ring of each canonical divisor of ℙ² is k, so it is finitely generated.
+    - name: MinimalModel.LSCMldUpper
+      kind: def
+      status: proved
+      note: Part of the check F3 for S50, in MinimalModel/Fidelity/LSCMldUpper.lean. The mutation of S50 with the upper semicontinuity of the mld, where the closed points with mld < t are the closed points of an open set.
+    - name: MinimalModel.pointDivisor_ne_zeroDivisor
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S50. The prime divisors [r] and [0] of the affine line are distinct for r ≠ 0.
+    - name: MinimalModel.affineLinePair_mld_pointAt
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S50. The mld of (𝔸¹, c [0]) at the closed point r ≠ 0 is 1.
+    - name: MinimalModel.exists_pointAt_mem_of_isOpen
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S50. Over an infinite field, an open set of the affine line that contains the closed point 0 contains a closed point r ≠ 0.
+    - name: MinimalModel.not_lscMldUpper
+      kind: theorem
+      status: proved
+      note: The check F3 for S50. The mutation LSCMldUpper of S50 is false in dimension one, on (𝔸¹, ½ [0]) with t = ¾, so the direction of the semicontinuity in S50 is load-bearing.
     - name: AlternatingMap.map_smul_add_eq_add_sum
       kind: theorem
       status: proved
