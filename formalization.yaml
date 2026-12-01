@@ -2010,6 +2010,42 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for S01. The point is projective, and both sides of Kleiman's criterion hold on it.
+    - name: AlgebraicGeometry.IsAffineOpen.subsingleton_of_isField
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01, in MinimalModel/ForMathlib/AffineOpenField.lean. An affine open set whose ring of sections is a field has at most one point. The check F2 for S22 also uses it. It can go upstream.
+    - name: MinimalModel.primeDegree_pos
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. Each prime divisor of P^2 has a positive degree.
+    - name: MinimalModel.not_isAffineOpen_top_projectivePlane
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. The projective plane is not affine, because its sections are the constants and it has more than one point.
+    - name: MinimalModel.planeDegree_pos_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. A relatively ample divisor of P^2 over Spec k has a positive degree.
+    - name: MinimalModel.RLinEquiv.planeDegreeReal_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. R-linearly equivalent divisors of P^2 have the same degree.
+    - name: MinimalModel.not_isAmple_zero_projectivePlane
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. The divisor zero of P^2 is not ample.
+    - name: MinimalModel.projectivePlane_kleiman_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S01. On P^2 with D = 0, S01 gives the right answer. D = 0 is not ample, and it fails the condition 0 < z . D at the class [L] of a line, which is not zero.
+    - name: MinimalModel.not_kleimanCriterionNonneg
+      kind: theorem
+      status: proved
+      note: Check F3 for S01, variant A. S01 with 0 <= z . D in place of 0 < z . D is false. On P^2, each class of the cone of curves is zero on D = 0, but D = 0 is not ample.
+    - name: MinimalModel.not_kleimanCriterionWithZero
+      kind: theorem
+      status: proved
+      note: Check F3 for S01, variant B. S01 without the condition z != 0 is false. On the point, each divisor is ample, but z = 0 is in the cone of curves and 0 < 0 . D is false.
     - name: MinimalModel.isEmpty_extremalRay
       kind: theorem
       status: proved

@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import MinimalModel.Fidelity.ProjectiveSpaceSections
 import MinimalModel.ForMathlib.ClosedPointResidueField
 import MinimalModel.ForMathlib.FunctionFieldSections
+import MinimalModel.ForMathlib.AffineOpenField
 import MinimalModel.Statements.Termination
 
 /-!
@@ -16,7 +17,7 @@ Check F2 of spec 06.3 asks for an instance of the hypotheses of each statement. 
 * Let `s` be a step of a program from `(ℙⁿ⁺¹, 0)`. Its contraction `f` contracts a curve `C` to a closed point `z`. Let `V` be an affine open set that contains `z`. By the Hartogs property and the first item, each function with no pole on `f⁻¹ V` is a constant modulo the functions that vanish at `C`. So each function with no pole on `f⁻¹ V` is a constant (`MinimalModel.exists_eq_algebraMap_of_sub_mem_vanishAt`), and the sections on `V` are the constants. Then `V` is the point `z`. The contraction is an isomorphism over a nonempty open set `U`, and `U` contains `z` because `Z` is irreducible. But `f` sends `C` and a point of the closure of `C` to `z`, which is a contradiction (`MinimalModel.not_isMMPStep_projectiveSpacePairModel`).
 * F2 for S22: the model `(ℙ⁴, 0)` has dimension 4, it is lc, its boundary is rational, and it has no infinite program (`MinimalModel.projectiveSpacePairModel_terminates`).
 
-The general facts are in `MinimalModel/ForMathlib/FunctionFieldSections.lean` (a rational function that is regular on an open set is a section) and `MinimalModel/ForMathlib/ClosedPointResidueField.lean` (the residue field at a closed point).
+The general facts are in `MinimalModel/ForMathlib/FunctionFieldSections.lean` (a rational function that is regular on an open set is a section), `MinimalModel/ForMathlib/ClosedPointResidueField.lean` (the residue field at a closed point) and `MinimalModel/ForMathlib/AffineOpenField.lean` (an affine open set whose ring of sections is a field has at most one point).
 -/
 
 universe u
@@ -127,16 +128,8 @@ theorem not_isMMPStep_projectiveSpacePairModel [IsAlgClosed k] [CharZero k] (B :
     exact Scheme.germToFunctionField_injective _ _ ((hψ c).trans hc.symm)
   have hfield : IsField Γ(s.Z.toScheme, V) :=
     MulEquiv.isField (Field.toIsField k) (RingEquiv.ofBijective ψ ⟨ψ.injective, hsurj⟩).symm
-  have : Subsingleton (PrimeSpectrum Γ(s.Z.toScheme, V)) :=
-    PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mpr hfield
   -- so `V` is the point `z`
-  have hVz : ∀ w ∈ V, w = s.f.base C₀.1 := by
-    intro w hw
-    have hw' : w ∈ Set.range hV.fromSpec := by rw [hV.range_fromSpec]; exact hw
-    have hz' : s.f.base C₀.1 ∈ Set.range hV.fromSpec := by rw [hV.range_fromSpec]; exact hzV
-    obtain ⟨p, rfl⟩ := hw'
-    obtain ⟨q, hq⟩ := hz'
-    rw [← hq, Subsingleton.elim (α := PrimeSpectrum Γ(s.Z.toScheme, V)) p q]
+  have hVz : ∀ w ∈ V, w = s.f.base C₀.1 := fun _ hw => hV.subsingleton_of_isField hfield hw hzV
   -- the contraction is an isomorphism over an open set that contains `z`
   obtain ⟨U, hU, hUi⟩ := s.birational_f
   obtain ⟨w, hwU, hwV⟩ := nonempty_preirreducible_inter U.isOpen V.isOpen hU ⟨_, hzV⟩
