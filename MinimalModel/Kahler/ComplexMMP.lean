@@ -16,7 +16,7 @@ This file is the second part of layer 4 of the vocabulary of route R9 (the Kähl
 * `Hom.IsFlip f f⁺`: `f : X → Z` is a small contraction with `-K_X` ample relative to `f`, and `f⁺ : X⁺ → Z` is a bimeromorphic contraction from a `ℚ`-factorial space whose exceptional locus contains no prime divisor, with `K_{X⁺}` ample relative to `f⁺`.
 * `IsKahlerMMPProgram X X'`: there is a finite sequence of divisorial contractions and flips from `X` to `X'`. Each new space is `ℚ`-factorial and compact Kähler, and it has terminal singularities.
 
-Höring and Peternell also ask that the relative Picard number of each step is one. This file omits it, because the Picard group of a complex space and its relative version are not defined yet. The steps of a program are still `K`-negative, by the condition on `-K`. The exceptional locus of a bimeromorphic map is not shown to be analytic, and the target of a divisorial contraction is not shown to be compact.
+Höring and Peternell also ask that the relative Picard number of each step is one, so that each step contracts a `K`-negative extremal ray. This file omits it, because the Picard group of a complex space and its relative version are not defined yet. For a divisorial contraction onto a `ℚ`-factorial space whose exceptional locus is one prime divisor, the relative Picard number is one anyway. The flips are not required to be extremal (relative Picard number one), so the class of programs is wider than that of Höring and Peternell, and an existence statement about these programs is weaker than theirs. The reviewers of the checks F5 and F6 should check this deviation. The steps of a program are still `K`-negative, by the condition on `-K`. The exceptional locus of a bimeromorphic map is not shown to be analytic, and the target of a divisorial contraction is not shown to be compact.
 
 The checks F2 and F3 are in `MinimalModel/Fidelity/ComplexMMP.lean`.
 -/
@@ -51,7 +51,9 @@ def IsSmallContraction : Prop :=
   f.IsBimeromorphicContraction ∧ f.exceptionalLocus.Nonempty ∧
     ∀ E : Y.PrimeDivisor, ¬ E.1 ⊆ f.exceptionalLocus
 
-/-- `f⁺ : X⁺ → Z` is the flip of `f : X → Z`. The map `f` is a small contraction with `-K_X` ample relative to `f`. The map `f⁺` is a bimeromorphic contraction from a `ℚ`-factorial space whose exceptional locus contains no prime divisor, and `K_{X⁺}` is ample relative to `f⁺`. -/
+/-- `f⁺ : X⁺ → Z` is the flip of `f : X → Z`. The map `f` is a small contraction with `-K_X` ample relative to `f`. The map `f⁺` is a bimeromorphic contraction from a `ℚ`-factorial space whose exceptional locus contains no prime divisor, and `K_{X⁺}` is ample relative to `f⁺`.
+
+The map `f` is not required to be extremal (relative Picard number one), as it is in Höring and Peternell, because the relative Picard group is not defined yet. So this is a wider class of flips than theirs, and the reviewers of the checks F5 and F6 should check this deviation. -/
 def IsFlip {Z Xp : ReducedComplexSpace} (f : Y ⟶ Z) (fp : Xp ⟶ Z) : Prop :=
   f.IsSmallContraction ∧ (∃ (m : ℕ) (T : Y.CanonicalPowerFrame m), 0 < m ∧ T.L.inv.IsRelAmple f) ∧
     Xp.IsQFactorial ∧ fp.IsBimeromorphicContraction ∧
@@ -60,7 +62,9 @@ def IsFlip {Z Xp : ReducedComplexSpace} (f : Y ⟶ Z) (fp : Xp ⟶ Z) : Prop :=
 
 end Hom
 
-/-- A program of the Kähler minimal model program from `X` to `X'`: a finite sequence of divisorial contractions and flips. Each new space is `ℚ`-factorial and compact Kähler, and it has terminal singularities. -/
+/-- A program of the Kähler minimal model program from `X` to `X'`: a finite sequence of divisorial contractions and flips. Each new space is `ℚ`-factorial and compact Kähler, and it has terminal singularities.
+
+The flips are not required to be extremal (relative Picard number one), so these programs form a wider class than those of Höring and Peternell, and an existence statement about them is weaker than theirs. The reviewers of the checks F5 and F6 should check this deviation. -/
 inductive IsKahlerMMPProgram : ReducedComplexSpace → ReducedComplexSpace → Prop
   /-- The program with no step. -/
   | refl (X : ReducedComplexSpace) : IsKahlerMMPProgram X X

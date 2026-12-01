@@ -977,7 +977,7 @@ status:
     - name: MinimalModel.ReducedComplexSpace.Hom.IsFlip
       kind: def
       status: proved
-      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. f X -> Z is a small contraction (bimeromorphic onto a normal space, nonempty exceptional locus containing no prime divisor) with -K_X relatively ample, and f+ X+ -> Z is a bimeromorphic contraction from a Q-factorial space whose exceptional locus contains no prime divisor, with K_X+ relatively ample (HP16 Section 2). Relative Picard number one is omitted. S59 is not stated.
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. f X -> Z is a small contraction (bimeromorphic onto a normal space, nonempty exceptional locus containing no prime divisor) with -K_X relatively ample, and f+ X+ -> Z is a bimeromorphic contraction from a Q-factorial space whose exceptional locus contains no prime divisor, with K_X+ relatively ample (HP16 Section 2). Relative Picard number one is omitted, so f need not be extremal, and the flips form a wider class than in HP16. The reviewers of F5 and F6 should check this deviation. S59 is not stated.
     - name: MinimalModel.ReducedComplexSpace.IsKahlerMMPProgram
       kind: def
       status: proved
