@@ -645,12 +645,17 @@ theorem blowUpLcPair_KΔ :
 theorem isPrincipal_blowUpLcPair_sub_exceptional :
     IsPrincipal ((blowUpPlaneCanonical k).K + blowUpLcBoundary k -
       Finsupp.single (blowUpExceptional k) 1) := by
-  have h := (isDivOn_blowUpLine (k := k)).mul (isDivOn_torusMono (k := k) 0 (blowUpDeg_gen 2))
-  convert (⟨_, h⟩ : IsPrincipal _) using 1
-  rw [blowUpPlaneCanonical_K, blowUpLcBoundary, blowUpLcTorus, blowUpTorus_eq, blowUpTorus_eq,
-    blowUpTorus_eq, blowUpGen_val, show (0 : Fin 4).castSucc = 0 from rfl]
+  have key : ∀ {D D' : Divisor ℤ (blowUpPlane k)} {φ : FF (blowUpPlane k)}, D = D' →
+      IsDivOn D' φ Set.univ → IsPrincipal D := fun e h => by
+    subst e
+    exact ⟨_, h⟩
+  refine key ?_
+    ((isDivOn_blowUpLine (k := k)).mul (isDivOn_torusMono (k := k) 0 (blowUpDeg_gen 2)))
+  rw [blowUpPlaneCanonical_K_eq_blowUpTorus, blowUpLcBoundary, blowUpLcTorus, blowUpTorus_eq,
+    blowUpTorus_eq, blowUpTorus_eq, blowUpTorus_eq, blowUpGen_val,
+    show (0 : Fin 4).castSucc = 0 from rfl]
   simp only [blowUpGenVec, Matrix.cons_val, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one,
-    ← blowUpTorusPrime_two, ← blowUpTorusPrime_three, Finsupp.smul_single]
+    ← blowUpTorusPrime_two, ← blowUpTorusPrime_three]
   module
 
 /-- `K + Δ` of `(F₁, E + D_a + F + C₂)` is `ℝ`-linearly equivalent to `E`. -/
@@ -663,7 +668,7 @@ theorem blowUpLcPair_rLinEquiv_exceptional :
       Divisor.toReal ((blowUpPlaneCanonical k).K + blowUpLcBoundary k -
         Finsupp.single (blowUpExceptional k) 1) := by
     ext Q
-    simp [Divisor.toReal]
+    simp only [Divisor.toReal, Finsupp.sub_apply, Finsupp.mapRange_apply, Int.cast_sub]
   rw [h]
   exact Submodule.subset_span ⟨_, ⟨φ, hφ⟩, rfl⟩
 
@@ -686,7 +691,7 @@ theorem dot_blowUpLcPair_exceptional [CharZero k] :
     blowUpLDeg_blowUpECurve, blowUpFDeg_blowUpECurve, blowUpPlaneCanonical_K, blowUpLcBoundary,
     blowUpLcTorus, blowUpTorus_eq]
   simp only [map_add, map_zsmul, (blowUpClassInt_single _ _).1, (blowUpClassInt_single _ _).2,
-    blowUpClass_fibre, blowUpClass_blowUpTorusPrime_zero,
+    blowUpClass_blowUpTorusPrime_zero,
     blowUpClass_blowUpLine, ← blowUpTorusPrime_two, ← blowUpTorusPrime_three]
   simp [blowUpTorusPrime_two, blowUpTorusPrime_three, blowUpClass_exceptional, blowUpClass_fibre]
   norm_num
