@@ -49,7 +49,7 @@ theorem IsStronglyConvex.exists_dotProduct_pos {S : Finset (Fin n → ℤ)}
   have hF : ∀ u ∈ S.filter (· ≠ 0), 0 < F (toNR u) := by
     intro u hu
     rw [Finset.mem_filter] at hu
-    simp only [F, LinearMap.coeFn_sum, Finset.sum_apply]
+    simp only [F, LinearMap.sum_apply]
     exact Finset.sum_pos' (fun v hv => hf0 v (Finset.mem_filter.1 hv).1 (Finset.mem_filter.1 hv).2
       u hu.1) ⟨u, Finset.mem_filter.2 hu, hfpos u hu.1 hu.2⟩
   let c : Fin n → ℝ := fun i => F (fun j => if i = j then 1 else 0)
