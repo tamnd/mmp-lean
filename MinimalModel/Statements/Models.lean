@@ -6,11 +6,12 @@ import MinimalModel.Statements.BasicRelative
 import MinimalModel.Statements.LinearSystems
 import MinimalModel.Statements.Cones
 import MinimalModel.Statements.Sarkisov
+import MinimalModel.Statements.SarkisovDegree
 
 /-!
 # Family D: BCHM, models and the Sarkisov program
 
-The statements of family D of spec 06.2.2 that are planned at S0, S1, S2 and S3. The statements S31 and S34 use the relative notions of `BasicRelative.lean`, S34 uses the linear systems of `LinearSystems.lean`, and S37 uses the Mori dream spaces of `Cones.lean`. S36 uses the Mori fibre spaces and the Sarkisov links of `Sarkisov.lean`.
+The statements of family D of spec 06.2.2 that are planned at S0, S1, S2 and S3. The statements S31 and S34 use the relative notions of `BasicRelative.lean`, S34 uses the linear systems of `LinearSystems.lean`, and S37 uses the Mori dream spaces of `Cones.lean`. S36 uses the Mori fibre spaces and the Sarkisov links of `Sarkisov.lean`. The statement S38 of milestone S4 uses the Sarkisov degree and the untwisting links of `SarkisovDegree.lean`.
 -/
 
 universe u
@@ -111,5 +112,28 @@ def Sarkisov [IsAlgClosed k] [CharZero k] : Prop :=
   ∀ (Z : PairModel k) (M N : MoriFibreSpace k) (σ₁ : FF M.A.X ≃ₐ[k] FF Z.X)
     (σ₂ : FF N.A.X ≃ₐ[k] FF Z.X), IsQFactorial Z.X → IsKlt Z.P →
     IsMMPRun Z M.A σ₁ → IsMMPRun Z N.A σ₂ → SarkisovChain M N (σ₂.trans σ₁.symm)
+
+/-- S38, the strong Sarkisov program in dimension `n` (Y. He, On the strong Sarkisov program, J. Pure Appl. Algebra 230 (2026), arXiv:2311.08750, Conjecture 3.2). Let `f' : X' → S'` be a Mori fibre space with `ℚ`-factorial terminal singularities, of dimension `n`, and let `ℋ' = |m(-K_{X'} + f'^* A')|` be a very ample complete linear system, with `A'` very ample on `S'`. For each Mori fibre space `X → S` with `ℚ`-factorial terminal singularities and each birational map `Φ : X ⇢ X'`:
+* when `Φ` is not a square isomorphism, there is an untwisting of `Φ` with respect to `ℋ'`: the Sarkisov link `X ⇢ X₁` of He, Construction 3.1, that the numbers `μ` and `c` of the Sarkisov degree `(μ, c, e)` of `Φ` choose (`IsUntwisting`);
+* there is no infinite sequence of untwistings `X = X₀ ⇢ X₁ ⇢ X₂ ⇢ ...`, where each link `Xᵢ ⇢ Xᵢ₊₁` is an untwisting of the induced map `Xᵢ ⇢ X'`.
+
+So each sequence of untwistings ends at a square isomorphism, and `Φ` is the composition of the links of the sequence and the square isomorphism. He proves the conjecture in dimension `d` from the termination of certain flips (Theorem 1.8, also Theorem 3.3), and so in dimension at most four (Corollary 1.9, also Corollary 3.4). Han, Liu and Zhuang prove it in dimension five, and Hashizume, arXiv:2609.33679 v2, Corollary 1.7, claims it in all dimensions, from He's Theorem 1.8. The numbers of He are those of arXiv:2311.08750 v2. The claim of Hashizume is not refereed, so the statement is open.
+
+What the Lean form changes:
+* An informal form of the program asks for a chain of links along which the Sarkisov degree strictly decreases. He shows that the degree may stay the same along an untwisting, in the cases 2-(IIIb) and 2-(IVb) of the proof of Theorem 3.3. His augmented degree (Definition 4.2) decreases along each untwisting, strictly except in the case 2-(IVb) (Proposition 4.3 and 4.4). So this statement is He's conjecture: the existence of the untwistings, and the termination of each sequence of them. The degree enters through the choice of the untwisting.
+* He takes `m` sufficiently divisible. This statement takes each positive `m` for which `m(-K_{X'} + f'^* A')` is very ample (`IsSarkisovPolarization`).
+* The links are those of Hacon and McKernan (`Sarkisov.lean`), with a klt pair `Ξ` such that the 2-ray game is a sequence of `(K + Ξ)`-flops. He's links (Definition 2.15) are the 2-ray games of Construction 3.1. Each of these is of this form, as the top variety of the link is of Fano type over the bottom.
+* A birational map from `X` to `X'` is `τ : k(X') ≅ k(X)` over `k`, and the sequence of untwistings is a sequence of Mori fibre spaces `Ms i`, with the maps `τs i : k(X') ≅ k(Xᵢ)` and the links `σs i : k(Xᵢ₊₁) ≅ k(Xᵢ)`, with `τs i = σs i ∘ τs (i + 1)`.
+* `k` is algebraically closed of characteristic zero, where He works over `ℂ`. -/
+def StrongSarkisov [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :=
+  ∀ (N : MoriFibreSpace k) (D' : Divisor ℤ N.A.X), N.A.X.dim = n → IsTerminalMFS N →
+    IsSarkisovPolarization N D' →
+    (∀ (M : MoriFibreSpace k) (τ : FF N.A.X ≃ₐ[k] FF M.A.X), IsTerminalMFS M → ¬ IsSquareIso M N τ →
+      ∃ (M' : MoriFibreSpace k) (σ : FF M'.A.X ≃ₐ[k] FF M.A.X) (τ' : FF N.A.X ≃ₐ[k] FF M'.A.X),
+        τ = τ'.trans σ ∧ IsUntwisting N D' M M' τ σ) ∧
+    ¬ ∃ (Ms : ℕ → MoriFibreSpace k) (τs : ∀ i, FF N.A.X ≃ₐ[k] FF (Ms i).A.X)
+        (σs : ∀ i, FF (Ms (i + 1)).A.X ≃ₐ[k] FF (Ms i).A.X),
+        IsTerminalMFS (Ms 0) ∧
+          ∀ i, τs i = (τs (i + 1)).trans (σs i) ∧ IsUntwisting N D' (Ms i) (Ms (i + 1)) (τs i) (σs i)
 
 end MinimalModel
