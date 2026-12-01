@@ -2874,6 +2874,30 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The degree of a curve C of X against an exponent vector is zero when the monomial of the vector is 1 in each chart that contains C.
+    - name: MinimalModel.flopCurveDegree_eq_of_axis
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCurveDot.lean. Let C be an axis of the chart j₃ and lie in the charts j₁ and j₃ only. Let the monomial of n be 1 in the chart j₁ and Tₗ ^ m in the chart j₃, with Tₗ inverse to a coordinate of the chart j₁. Then the degree of C against n is m.
+    - name: MinimalModel.flopADeg_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree A(C) of the flopping curve C = D₂ ∩ D₄ is one.
+    - name: MinimalModel.flopMDeg_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree M(C) of the flopping curve C = D₂ ∩ D₄ is zero.
+    - name: MinimalModel.dot_flopThree_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, D₃ · C = 1 for the flopping curve C.
+    - name: MinimalModel.dot_flopFour_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, D₄ · C = -1 for the flopping curve C.
+    - name: MinimalModel.dot_flopSpaceCanonical_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, K · C = 0 for the pair (X, 0) and the flopping curve C, so K is trivial on C.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
