@@ -21,7 +21,7 @@ The construction is `Z = Proj R`, where `R` is the ring of sections of the multi
 * At the apex, the chart of `Z` is the conifold `Spec k[N]` (`MinimalModel.flopBaseApexChart`), by `AddMonoidAlgebra.AwayMonoidChart.awayEquiv`. The map `S → N` forgets the exponent `w₀`.
 * The five charts cover `Z` (`MinimalModel.exists_mem_range_flopBaseChart`). So `Z` is normal, because `𝔸³` and the conifold are normal, and `Z` has dimension three (`MinimalModel.flopBase_dim`).
 
-The projectivity of `Z` in the sense of `MinimalModel.IsProjective` needs an ample Cartier divisor, with the order of its local equations at each prime divisor of `Z`. This needs the torus divisors of `Z` through the charts `𝔸³`, the tools of the torus divisors of `X`, and it comes in a later file.
+The projectivity of `Z` in the sense of `MinimalModel.IsProjective` needs an ample Cartier divisor, with the order of its local equations at each prime divisor of `Z`. It is in `MinimalModel/Fidelity/FlopBaseTorus.lean` (`MinimalModel.isProjective_flopBase`), with the torus divisors of `Z`.
 -/
 
 universe u
@@ -388,8 +388,7 @@ def flopBase : NormalVariety k where
   isLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian (FlopZStr k)
   isNormal := isNormalScheme_FlopZ k
 
--- TODO(S20 flip, P3 and P9): prove `isProjective_flopBase : IsProjective (flopBase k)`, with the ample Cartier divisor `D₀` (the base `z = 0`) and the torus divisors of `Z` through the charts `𝔸³`, once the tools of the torus divisors of `X` exist.
-/-- The structure morphism of `Z` is proper. The projectivity of `Z` in the sense of `MinimalModel.IsProjective` needs the torus divisors of `Z`, and it comes in a later file. -/
+/-- The structure morphism of `Z` is proper. The projectivity of `Z` in the sense of `MinimalModel.IsProjective` is `MinimalModel.isProjective_flopBase`, in `MinimalModel/Fidelity/FlopBaseTorus.lean`. -/
 theorem isProper_flopBase : IsProper (flopBase k).str :=
   inferInstanceAs (IsProper (FlopZStr k))
 
