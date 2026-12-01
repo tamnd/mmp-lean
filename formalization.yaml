@@ -910,6 +910,30 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F2 for S22. Under the same condition, each function with no pole on W is a constant.
+    - name: AlgebraicGeometry.Scheme.exists_germToFunctionField_eq
+      kind: theorem
+      status: proved
+      note: Let X be an integral scheme and W a nonempty open set of X. A rational function that is in the image of the stalk at each point of W is the image of a section on W. The proof glues the local sections. It is a general fact that can go upstream.
+    - name: AlgebraicGeometry.surjective_residue_germ_appTop
+      kind: theorem
+      status: proved
+      note: Let K be an algebraically closed field, f a morphism X to Spec K that is locally of finite type, and x a closed point of X. Then the map from K to the residue field at x through the global sections is onto. It is the inverse of the isomorphism residueFieldIsoBase of Mathlib. It is a general fact that can go upstream.
+    - name: MinimalModel.exists_sub_mem_vanishAt_of_isIso_app
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Let f be a morphism X to Z over an algebraically closed field that gives an isomorphism of the sections over an open set V of Z, and let f x be a closed point of V. Then each function that is regular on the preimage of V is a constant modulo the functions that vanish at x. The map of stalks at x is local.
+    - name: MinimalModel.not_isMMPStep_projectiveSpacePairModel
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Over an algebraically closed field of characteristic zero, no step of a program starts at (P^(n + 1), 0). The contraction sends a curve C to a closed point z. Each function with no pole on the preimage of an affine open set V around z is a constant, so V is the point z. The contraction is an isomorphism over a nonempty open set, which contains z, but it sends C and a point of the closure of C to z.
+    - name: MinimalModel.not_hasInfiniteProgram_projectiveSpacePairModel
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Over an algebraically closed field of characteristic zero, (P^(n + 1), 0) has no infinite program, because no step starts at it.
+    - name: MinimalModel.projectiveSpacePairModel_terminates
+      kind: theorem
+      status: proved
+      note: Check F2 for S22. Over an algebraically closed field of characteristic zero, the model (P^4, 0) has dimension 4, it is lc, its boundary is rational, and it has no infinite program. So it satisfies the hypotheses and the conclusion of S22.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved

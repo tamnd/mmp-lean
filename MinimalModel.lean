@@ -156,3 +156,6 @@ import MinimalModel.ForMathlib.AlternatingMapShear
 import MinimalModel.Fidelity.ProjectiveSpaceCanonical
 import MinimalModel.ForMathlib.MvPolynomialIntegral
 import MinimalModel.Fidelity.ProjectiveSpaceSections
+import MinimalModel.ForMathlib.FunctionFieldSections
+import MinimalModel.ForMathlib.ClosedPointResidueField
+import MinimalModel.Fidelity.ProjectiveSpaceTermination
