@@ -12,7 +12,7 @@ import MinimalModel.Fidelity.BlowUpPlaneIntersection
 This file gives the intersection numbers of divisors and curves on the small resolution `X` of the projective quadric cone (`MinimalModel.flopSpace`). The method is the method of `MinimalModel/Fidelity/BlowUpPlaneIntersection.lean` for the blow-up `F₁` of `ℙ²`. Each divisor of `X` is linearly equivalent to `a D₃ + b D₄` (`MinimalModel.exists_isPrincipal_sub_flop`).
 
 * Two classes: `D₁ - D₃`, `D₂ - D₄` and `D₀ - D₃ - D₄` are principal. So for each chart `c` there is a torus divisor `A_c` in the class of `D₃` and an effective torus divisor `M_c` in the class of `D₃ + D₄`, both with support off the chart `c` (`MinimalModel.isPrincipal_flopTorus_aVec_sub`, `MinimalModel.isPrincipal_flopTorus_mVec_sub`).
-* The two degrees of a curve: let `C` be a curve of `X` and let `i` be a chart that contains `C`. At each place `w` of `C`, take the order of the monomial of `A_i` (or of `M_i`) in a chart `j` that contains the centre of `w`. The sum of these orders, each times the degree of `w`, is `MinimalModel.flopADeg C` (or `MinimalModel.flopMDeg C`). They are the intersection numbers of `C` with `D₃` and with `D₃ + D₄`.
+* The two degrees of a curve: let `C` be a curve of `X` and let `i` be the last chart that contains `C` (`MinimalModel.flopChartOf`). At each place `w` of `C`, take the order of the monomial of `A_i` (or of `M_i`) in a chart `j` that contains the centre of `w`. The sum of these orders, each times the degree of `w`, is `MinimalModel.flopADeg C` (or `MinimalModel.flopMDeg C`). They are the intersection numbers of `C` with `D₃` and with `D₃ + D₄`.
 * Intersection numbers: let `k` have characteristic zero, and let `D - a D₃ - b D₄` be principal. Then `(a - b) · A(C) + b · M(C)` is the intersection number `D · C` (`MinimalModel.isIntersectionNumber_flopSpace`). The proof moves `D` to `(a - b) A_i + b M_i`, whose support does not meet the chart `i`.
 * The intersection data: let `k` have characteristic zero. Each prime divisor `P` is linearly equivalent to `a D₃ + b D₄` (`MinimalModel.flopClass`). This gives an `IntersectionData` of `X` (`MinimalModel.flopIntersectionData`). The space of the curve classes is spanned by two classes.
 * A degree is zero when the monomial is `1` in each chart that contains the curve (`MinimalModel.flopCurveDegree_eq_zero`).
@@ -128,14 +128,37 @@ theorem flopMono_notMem {c c' : Fin 6} {y : (affineSpace k 3).toScheme}
     mul_dvd_mul (mul_dvd_mul (pow_dvd_pow _ (hn _)) (pow_dvd_pow _ (hn _))) (pow_dvd_pow _ (hn _))
   exact Ideal.mem_of_dvd _ hd h
 
-/-- A chart that contains the point `x`. -/
+open Classical in
+/-- The last chart that contains the point `x`. -/
 def flopChartOf (x : (flopSpace k).toScheme) : Fin 6 :=
-  (exists_mem_range_flopChart k x).choose
+  if x ∈ Set.range (flopChart k 5) then 5 else if x ∈ Set.range (flopChart k 4) then 4 else
+    if x ∈ Set.range (flopChart k 3) then 3 else if x ∈ Set.range (flopChart k 2) then 2 else
+      if x ∈ Set.range (flopChart k 1) then 1 else 0
 
 /-- The point `x` is in the chart `flopChartOf x`. -/
 theorem mem_range_flopChartOf (x : (flopSpace k).toScheme) :
-    x ∈ Set.range (flopChart k (flopChartOf x)) :=
-  (exists_mem_range_flopChart k x).choose_spec
+    x ∈ Set.range (flopChart k (flopChartOf x)) := by
+  obtain ⟨c, hc⟩ := exists_mem_range_flopChart k x
+  unfold flopChartOf
+  split_ifs with h5 h4 h3 h2 h1
+  · exact h5
+  · exact h4
+  · exact h3
+  · exact h2
+  · exact h1
+  · fin_cases c
+    · exact hc
+    · exact absurd hc h1
+    · exact absurd hc h2
+    · exact absurd hc h3
+    · exact absurd hc h4
+    · exact absurd hc h5
+
+/-- The last chart that contains a point of the chart `5` is the chart `5`. -/
+theorem flopChartOf_of_mem_five {x : (flopSpace k).toScheme}
+    (h : x ∈ Set.range (flopChart k 5)) : flopChartOf x = 5 := by
+  unfold flopChartOf
+  rw [if_pos h]
 
 /-- The germ at `x` of the monomial `flopMono k j n` of the chart `j`. It is `1` when `x` is not in the chart `j`. -/
 def flopGerm (x : (flopSpace k).toScheme) (j : Fin 6) (n : Fin 5 → ℕ) :
