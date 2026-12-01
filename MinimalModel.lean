@@ -49,6 +49,8 @@ import MinimalModel.Toric.Trichotomy
 import MinimalModel.Toric.NonProjective
 import MinimalModel.Statements.ToricMMP
 import MinimalModel.Toric.MMP
+import MinimalModel.ForMathlib.Gordan
+import MinimalModel.Toric.DualMonoid
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs

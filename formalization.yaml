@@ -1138,6 +1138,14 @@ status:
       kind: theorem
       status: proved
       note: Route R3. Each cone of a fan is spanned by the primitive generators of the rays of the fan that lie in it.
+    - name: AddSubmonoid.fg_nonnegLocus
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A1 (the toric variety of a fan), in MinimalModel/ForMathlib/Gordan.lean. Gordan's lemma, which Mathlib does not have. For finitely many additive maps f i from Z^k to Z, with k finite, the monoid of the points m with f i m >= 0 for each i is finitely generated. The proof writes m = p - q with p, q in N^k and reduces to AddSubmonoid.fg_eqLocusM of Mathlib (Dickson's lemma) on N^i x N^k x N^k.
+    - name: MinimalModel.Toric.IsRationalPolyhedral.fg_dualMonoid
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A1, in MinimalModel/Toric/DualMonoid.lean. The dual monoid S_sigma of a rational polyhedral cone sigma, the lattice points m of Z^n with <m, v> >= 0 on sigma (dualMonoid), is finitely generated (CLS11 Proposition 1.2.17). So k[S_sigma] is a finitely generated k-algebra (IsRationalPolyhedral.finiteType_dualMonoid), and Fan.fg_dualMonoid applies it to the cones of a fan. The scheme X_Sigma is not built yet.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
