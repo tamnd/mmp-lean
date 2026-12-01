@@ -49,6 +49,8 @@ import MinimalModel.Toric.Trichotomy
 import MinimalModel.Toric.NonProjective
 import MinimalModel.Statements.ToricMMP
 import MinimalModel.Toric.MMP
+import MinimalModel.ForMathlib.Gordan
+import MinimalModel.Toric.DualMonoid
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -201,3 +203,5 @@ import MinimalModel.ForMathlib.MonoidAlgebraAwayMonoid
 import MinimalModel.ForMathlib.MonoidAlgebraNormal
 import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
+import MinimalModel.ForMathlib.ProjAwayCompat
+import MinimalModel.Fidelity.FlopContraction
