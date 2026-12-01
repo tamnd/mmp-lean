@@ -3,6 +3,7 @@ Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import MinimalModel.Toric.FlipStep
+import MinimalModel.Statements.ToricFlip
 
 /-!
 # Toric flips, part 10: the side of `F` and the existence of flips
@@ -26,6 +27,7 @@ The computation of part 9 with the relation `-c` gives that `-D` is ample over `
 * `Fan.IsExtremalRay.hasRelPicardOne_contractionFan`: `F` has relative Picard number one over the contraction fan.
 * `Fan.IsExtremalRay.isAmpleOver_contraction`, `Fan.IsExtremalRay.hasRelPicardOne_contraction`: the same for the contraction as a set of cones, also when `J₋` is empty.
 * `Fan.IsExtremalRay.flipExists`: **the existence of toric flips.** When `D · c < 0` and `J₋` has two rays, the flipped fan with the strict transform of `D` is a toric step from `(F, D)`.
+* `toricFlipExists`: the pinned statement `ToricFlipExists` of `MinimalModel/Statements/ToricFlip.lean`.
 -/
 
 namespace MinimalModel.Toric
@@ -335,5 +337,30 @@ theorem IsExtremalRay.exists_isToricStep (hc : F.IsComplete) (hs : F.IsSimplicia
     hR.rays_flippedFan hc hs hw₀ W₀ hW₀ hk hk' hkk'⟩
 
 end Fan
+
+/-- The class of a wall curve at a ray `ρ` is the degree `D_ρ · C` of the prime divisor of `ρ` on the curve. -/
+theorem Fan.WallData.curveClass_apply_eq_degree {F : Fan n} {σ σ' : PointedCone ℝ (NR n)}
+    (W : F.WallData σ σ') (ρ : F.Ray) : W.curveClass ρ = W.degree (Finsupp.single ρ 1) := by
+  classical
+  rw [W.degree_eq_sum_curveClass, Finset.sum_eq_single ρ
+    (fun b _ hb => by simp [hb])
+    (fun h => absurd (Finset.mem_univ ρ) h)]
+  simp
+
+/-- The class of a wall curve is the function `ρ ↦ D_ρ · C`. -/
+theorem Fan.WallData.curveClass_eq_degree {F : Fan n} {σ σ' : PointedCone ℝ (NR n)}
+    (W : F.WallData σ σ') : W.curveClass = fun ρ => W.degree (Finsupp.single ρ 1) :=
+  funext W.curveClass_apply_eq_degree
+
+/-- **The existence of toric flips**, in the form of the pinned statement `ToricFlipExists` of `MinimalModel/Statements/ToricFlip.lean`. The statement writes out the class of a wall curve, the cone of curves and the extremal rays (`Fan.WallData.curveClass_eq_degree`), and the theorem is `Fan.IsExtremalRay.exists_isToricStep`. -/
+theorem toricFlipExists : ToricFlipExists := by
+  intro n F hc hs σ σ' hw W R hRf hRc hW k k' hkk' hk hk' D hD
+  have hcone : F.curveCone = PointedCone.hull ℝ {c | ∃ τ τ' : PointedCone ℝ (NR n),
+      F.IsWallPair τ τ' ∧ ∃ V : F.WallData τ τ', (fun ρ => V.degree (Finsupp.single ρ 1)) = c} := by
+    simp only [Fan.curveCone, Fan.WallData.curveClass_eq_degree]
+  have hR : F.IsExtremalRay R := ⟨hcone ▸ hRf, hRc⟩
+  rw [← W.curveClass_eq_degree] at hW
+  rw [← W.curveClass_apply_eq_degree] at hk hk'
+  exact hR.exists_isToricStep hc hs hw W hW hk hk' hkk' hD
 
 end MinimalModel.Toric

@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import MinimalModel.Toric.Program
 import MinimalModel.Toric.ConeTheorem
 import MinimalModel.Toric.ConeClosed
+import MinimalModel.Statements.ToricFlip
 
 /-!
 # Toric flips, part 11: termination of the toric program
@@ -27,6 +28,7 @@ So the support functions of a sequence of steps strictly increase, and no two fa
 
 * `IsToricStep.supportFunction_le`, `IsToricStep.supportFunction_ne`: in a toric step the support function goes up, and it changes.
 * `not_exists_infinite_toricStep`: **termination.** No infinite sequence of toric steps starts at a complete fan.
+* `toricTermination`: the pinned statement `ToricTermination` of `MinimalModel/Statements/ToricFlip.lean`.
 * `toricMMP_not_exists_infinite`: the first part of `ToricMMP`, in its exact form.
 -/
 
@@ -385,5 +387,9 @@ theorem toricMMP_not_exists_infinite :
         ¬ ∃ model : ℕ → ToricModel n, model 0 = ⟨F, D⟩ ∧
           ∀ i, IsToricStep (model i) (model (i + 1)) :=
   fun _ _ _ hP D _ => not_exists_infinite_toricStep hP.1 D
+
+/-- **Termination of the toric program**, in the form of the pinned statement `ToricTermination` of `MinimalModel/Statements/ToricFlip.lean`. It is `not_exists_infinite_toricStep`. -/
+theorem toricTermination : ToricTermination :=
+  fun _ _ hF D => not_exists_infinite_toricStep hF D
 
 end MinimalModel.Toric
