@@ -152,6 +152,8 @@ import MinimalModel.Fidelity.GermComponents
 import MinimalModel.ForMathlib.GermDimension
 import MinimalModel.Kahler.ComplexSpaceComponents
 import MinimalModel.Fidelity.GermDimension
+import MinimalModel.Kahler.ComplexLineBundle
+import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial

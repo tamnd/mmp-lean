@@ -878,6 +878,26 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Kähler forms on reduced complex spaces of route R9. On an open set of C^n with n > 0, a potential is not constant on any nonempty open subset of its domain, so on the complex line a potential is never constant near a point (complexLineComplexSpace_potential_not_const). The proof uses KahlerPotentials.toManifold. The check at a regular point of a general reduced complex space is not done.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle
+      kind: def
+      status: proved
+      note: Route R9, layer 3 (the canonical class), in MinimalModel/Kahler/ComplexLineBundle.lean. A line bundle on an open set W of a reduced complex space, given by an open cover of W indexed by its points and transition units g x y of the structure sheaf (e y = g x y e x) with the cocycle condition. IsIso, pow and restrict give the isomorphisms, the tensor powers and the restrictions. Line bundles are used and not divisors, because K_X need not be a Weil divisor on a compact complex space that is not projective. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.IsCanonical
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexLineBundle.lean. A line bundle on an open set of regular points is the canonical bundle when its frames are dz_1 ∧ ... ∧ dz_n in regular charts, so the value of each transition unit at a point is the Jacobian determinant of the change of coordinates there (jacobianDet). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsQGorenstein
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexLineBundle.lean. Some reflexive power of the canonical sheaf with m > 0 is locally free (HasInvertibleCanonicalPower), that is some line bundle on X restricts on the regular locus to the m-th power of a canonical bundle, the condition on omega_X of the Q-factorial spaces of HP16 Section 2. That two canonical bundles are isomorphic and the comparison with the reflexive hull are not proved. Q-factoriality and S59 are not stated.
+    - name: MinimalModel.ComplexLocalModel.isQGorenstein_ofOpen
+      kind: theorem
+      status: proved
+      note: Check F2 for the canonical bundle of route R9. On an open set of C^n each point is regular, the trivial line bundle with the identity chart is a canonical bundle (the Jacobian determinant of the identity is 1), and the space is Q-Gorenstein of index one.
+    - name: MinimalModel.ReducedComplexSpace.hasInvertibleCanonicalPower_zero
+      kind: theorem
+      status: proved
+      note: Check F3 for the canonical bundle of route R9. The power 0 is no condition, since the trivial line bundle restricts to the 0-th power of each canonical bundle. So IsQGorenstein asks m > 0.
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
