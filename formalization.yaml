@@ -662,6 +662,26 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Rückert basis theorem of route R9. In C{z, w}, z w is not regular of any order in w or in z. So Weierstrass division by z w needs the shear first, as in the proof.
+    - name: MvPowerSeries.hasFPowerSeriesOnBall_sumAt
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentAnalytic.lean. When the weighted l1 norm of a power series f for the constant polyradius r is finite, the sum y -> sum a_m y^m is analytic on the ball of radius r in the sense of Mathlib, with the formal multilinear series whose k-th term is the homogeneous part of degree k of f (MvPowerSeries.toFormalMultilinearSeries). The sum is additive and multiplicative where the series converge absolutely (sumAt_add, sumAt_mul).
+    - name: HasFPowerSeriesOnBall.exists_sumAt_eq
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentAnalytic.lean. A function on 𝕜^σ with a formal multilinear series q on a ball around a is y -> sum a_m (y - a)^m near a, for the power series ofFormalMultilinearSeries q, which has a finite weighted norm for a small constant polyradius. Its coefficients are the sums of the values of q on the words of basis vectors with a given multi-index.
+    - name: ConvergentPowerSeries.exists_germHom_eq
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentAnalytic.lean. The map germHom from the convergent power series to the germs of functions at the origin is a ring homomorphism, and its image is the set of germs of analytic functions (ConvergentPowerSeries.analyticAt_sumAt and this theorem). So the germs of analytic functions at a point of C^n form a quotient of the noetherian ring C{z1, ..., zn}. That the local rings of a complex space are noetherian and S59 are not stated.
+    - name: MinimalModel.germHom_inv_one_sub_X
+      kind: theorem
+      status: proved
+      note: Check F2 for the convergent power series and analytic functions of route R9. In C{z}, the germ of the sum of the inverse of 1 - z is the germ of 1 / (1 - z), the germ of the sum of z is the germ of the coordinate (germHom_X_zero), and the germ of exp z is the germ of the sum of a convergent power series (exists_germHom_eq_exp).
+    - name: MinimalModel.germHom_ne_indicator_origin
+      kind: theorem
+      status: proved
+      note: Check F3 for the convergent power series and analytic functions of route R9. The germ at the origin of the function that is 1 at the origin and 0 elsewhere is not the germ of the sum of a convergent power series, because it is not continuous.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
