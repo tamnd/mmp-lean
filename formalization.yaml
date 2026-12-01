@@ -169,6 +169,22 @@ sources:
     relationship: background
     note: The source of statement S36 (Theorem 1.3, with Theorem 1.1 as a consequence) and of the Sarkisov links of types I to IV (Section 1) that it uses.
     author_endorsement: false
+  - title: On the strong Sarkisov program
+    authors: [Yang He]
+    id: "mmp:He26"
+    type: paper
+    location: Journal of Pure and Applied Algebra 230 (2026), arXiv:2311.08750 v2
+    relationship: background
+    note: The source of statement S38 (Conjecture 3.2, proved in dimension at most four in Corollary 1.9) and of the Sarkisov degree (Definition 2.9), the pairs with linear systems (Definition 2.4), the square isomorphisms (Definition 2.10), the maximal extractions (Definition 2.13) and the untwisting links (Construction 3.1) that it uses.
+    author_endorsement: false
+  - title: Full termination of MMP for klt pairs with big boundaries
+    authors: [Kenta Hashizume]
+    id: "mmp:Has26"
+    type: paper
+    location: arXiv:2609.33679 v2
+    relationship: background
+    note: Claims statement S38 in all dimensions (Corollary 1.7), from He Theorem 1.8. The claim is not refereed, and the paper has an AI disclosure.
+    author_endorsement: false
   - title: Existence of the minimal model program for log canonical generalized pairs
     authors: [Zhengyu Hu, Jihao Liu]
     id: "mmp:HuL26"
@@ -438,6 +454,10 @@ status:
       kind: statement
       status: known
       note: S36, Hacon-McKernan Theorem 1.3. Two Mori fibre spaces that are outcomes of runs of the minimal model program from one projective Q-factorial klt pair are joined by a sequence of Sarkisov links of types I, II, III, IVm and IVs, which induces the birational map between them.
+    - name: MinimalModel.StrongSarkisov
+      kind: statement
+      status: open
+      note: S38, the strong Sarkisov program in dimension n, He Conjecture 3.2. For terminal Q-factorial Mori fibre spaces and a very ample linear system |m(-K + f^*A)| on the target, each birational map that is not a square isomorphism has an untwisting (the link of He Construction 3.1 that the Sarkisov degree of Definition 2.9 chooses), and no infinite sequence of untwistings exists. Proved by He for n at most 4 (Corollary 1.9), claimed for all n by Hashizume Corollary 1.7, not refereed.
     - name: MinimalModel.FanoTypeMDS
       kind: statement
       status: known
@@ -462,6 +482,14 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for S36. Each Mori fibre space is related to itself by the empty sequence of links (sarkisov_refl gives the conclusion of S36 for the run with no step). A Mori fibre space of Sarkisov.lean satisfies IsMoriFibreSpace and has positive dimension, a sequence of links gives a birational map, the contraction of a flop contracts a curve, and a divisorial contraction has an exceptional prime divisor.
+    - name: MinimalModel.IsUntwisting.isSarkisovLink
+      kind: theorem
+      status: proved
+      note: Check F3 for S38. An untwisting is a Sarkisov link of S36, the links with the condition True are the links of S36 (isLinkI_iff_from to isLinkIVs_iff_from), and a finite sequence of untwistings that ends at a square isomorphism is a sequence of links of S36 (IsUntwisting.sarkisovChain, IsSquareIso.sarkisovChain). The order of the Sarkisov degrees is irreflexive and transitive (SarkisovDegree.lt_irrefl, SarkisovDegree.Lt.trans).
+    - name: MinimalModel.not_exists_untwisting_refl
+      kind: theorem
+      status: proved
+      note: Check F3 for S38. The identity is a square isomorphism (IsSquareIso.refl) and has no untwisting, so the existence part of S38 without the hypothesis that the map is not a square isomorphism is false.
     - name: MinimalModel.pointGenPair_isGenLc
       kind: theorem
       status: proved
