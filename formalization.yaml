@@ -682,6 +682,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the convergent power series and analytic functions of route R9. The germ at the origin of the function that is 1 at the origin and 0 elsewhere is not the germ of the sum of a convergent power series, because it is not continuous.
+    - name: analyticRestrictionSheafCommRing.ofConvergent_surjective
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/AnalyticStalkNoetherian.lean. For a set A in 𝕜^σ and a point x of A, the ring homomorphism ofConvergent from ConvergentPowerSeries σ 𝕜 to the stalk at x of the sheaf of locally analytic functions on A sends f to the germ of y -> sum a_m (y - x)^m. It is surjective, because each germ is the germ of the restriction of a function that is analytic at x (exists_germOfAnalytic_eq), and such a function is the sum of a convergent power series near x. So the stalks are noetherian (isNoetherianRing_stalk), by the Rückert basis theorem.
+    - name: MinimalModel.ReducedComplexSpace.isNoetherianRing_stalk
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/Kahler/ComplexSpaceNoetherian.lean. The local rings of a reduced complex space are noetherian. The local rings of a local model are quotients of C{z1, ..., zn} (ComplexLocalModel.isNoetherianRing_stalk), and a reduced complex space is locally isomorphic to local models. The map from Cartier divisors to Weil divisors and S59 are not stated.
+    - name: MinimalModel.ofConvergent_cusp_equation
+      kind: theorem
+      status: proved
+      note: Check F2 for the noetherian local rings of route R9. At the origin of the cusp z1^2 = z0^3, the variables go to the germs of the coordinates (ofConvergent_cusp_X) and the equation z1^2 - z0^3 goes to zero. The local rings of the cusp are noetherian (isNoetherianRing_cuspComplexSpace_stalk), and on the complex line the series z goes to the uniformizer at p (ofConvergent_line_X).
+    - name: MinimalModel.not_injective_ofConvergent_cusp
+      kind: theorem
+      status: proved
+      note: Check F3 for the noetherian local rings of route R9. The map from C{z0, z1} to the local ring of the cusp at the origin is not injective, because z1^2 - z0^3 is not zero (cusp_equation_ne_zero). The local ring is a proper quotient of the ring of convergent power series.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
