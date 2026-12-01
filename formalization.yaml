@@ -1342,6 +1342,14 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A3, in MinimalModel/Toric/DualMonoidAlgebra.lean. The ring k[S_sigma] of a rational polyhedral cone over a field is an integrally closed domain (CLS11 Theorem 1.3.5). The map m -> ((<m, u>)_u, m) embeds S_sigma into N^S x Z^n as the solutions of b_u = <m, u>, and AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed, the generalization of AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus to a monoid G with k[G] integrally closed, applies with G = N^S x Z^n.
+    - name: MinimalModel.Toric.isLocalization_away_of_eq_inf_ker
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A4, in MinimalModel/Toric/FaceLocalization.lean. For a rational polyhedral cone sigma, a lattice point m of S_sigma and the face tau = sigma cap m^perp, the ring k[S_tau] is the localization of k[S_sigma] at the monomial chi^m (CLS11 Proposition 1.3.16), along the map dualMonoidMap of the inclusion S_sigma in S_tau. Each element of S_tau is in S_sigma after adding a multiple of m (mem_dualMonoid_iff_of_eq_inf_ker of step A2), and -m is in S_tau, so AddMonoidAlgebra.isLocalization_away_of_mapDomain applies.
+    - name: MinimalModel.Toric.IsRationalPolyhedral.exists_isLocalization_away_of_isFaceOf
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A4, in MinimalModel/Toric/FaceLocalization.lean. For a face tau of a rational polyhedral cone sigma there is a lattice point m of S_sigma with tau = sigma cap m^perp and k[S_tau] the localization of k[S_sigma] at chi^m, so the affine toric variety U_tau is the principal open subset D(chi^m) of U_sigma.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
