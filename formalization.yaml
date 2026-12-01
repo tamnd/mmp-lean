@@ -2246,6 +2246,82 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S22. The blow-down is an isomorphism on sections, so the pushforward of the structure sheaf of F₁ is the structure sheaf of ℙ². The proof uses the Hartogs property of ℙ² at this point.
+    - name: MinimalModel.NormalVariety.exists_topologicalKrullDim_le
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28, in MinimalModel/Fidelity/PositiveNegative.lean. An affine open set of a variety has finite Krull dimension, since its ring of sections is a quotient of a polynomial ring over k in finitely many variables.
+    - name: MinimalModel.NormalVariety.topologicalKrullDim_ne_top
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The Krull dimension of a variety is finite. The variety is covered by finitely many affine open sets of finite dimension.
+    - name: MinimalModel.NormalVariety.height_le_topologicalKrullDim
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The height of a point is at most the Krull dimension of the space.
+    - name: MinimalModel.isEmpty_curve_of_dim_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. A variety of dimension zero has no curves.
+    - name: MinimalModel.termination_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. Termination k 0 holds, since a variety of dimension zero has no curves.
+    - name: MinimalModel.shokurovReduction_zero
+      kind: theorem
+      status: proved
+      note: Check F2 for S28 in dimension zero. ShokurovReduction k 0 holds with its conclusion Termination k 0. The cases of dimension one and two are not covered.
+    - name: MinimalModel.ShokurovReductionSomeProgram
+      kind: def
+      status: proved
+      note: S28 with some program is finite in place of each sequence of flips is finite in its conclusion, the wrong variant of check F3.
+    - name: MinimalModel.shokurovReductionSomeProgram
+      kind: theorem
+      status: proved
+      note: Check F3 for S28. The variant with some program holds in each dimension, with the program of length zero, so it is trivial.
+    - name: MinimalModel.projectiveLineLcPair_rLinEquiv_zero
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S40 and S41. For (P^1, [0] + [inf]), K + Delta = [0] - [inf] is the divisor of X_1 / X_0, so it is R-linearly equivalent to zero.
+    - name: MinimalModel.projectiveLineLcModel_abundance
+      kind: theorem
+      status: proved
+      note: Check F2 for S40. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is nef, and K + Delta is semiample.
+    - name: MinimalModel.projectiveLineLcModel_nonVanishing
+      kind: theorem
+      status: proved
+      note: Check F2 for S41. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is pseudo-effective, and K + Delta is R-effective.
+    - name: MinimalModel.AbundanceNoNef
+      kind: def
+      status: proved
+      note: S40 without the hypothesis that K + Delta is nef, the wrong variant of check F3.
+    - name: MinimalModel.not_abundanceNoNef
+      kind: theorem
+      status: proved
+      note: Check F3 for S40. Without the nef hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.NonVanishingNoPsef
+      kind: def
+      status: proved
+      note: S41 without the hypothesis that K + Delta is pseudo-effective, the wrong variant of check F3.
+    - name: MinimalModel.not_nonVanishingNoPsef
+      kind: theorem
+      status: proved
+      note: Check F3 for S41. Without the pseudo-effective hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.KltFlipsNoAmple
+      kind: def
+      status: proved
+      note: S30 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.kltFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S30. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.ThreefoldFlipsNoAmple
+      kind: def
+      status: proved
+      note: S15 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.threefoldFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S15. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
