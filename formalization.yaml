@@ -1330,6 +1330,18 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A1, in MinimalModel/Toric/DualMonoid.lean. The dual monoid S_sigma of a rational polyhedral cone sigma, the lattice points m of Z^n with <m, v> >= 0 on sigma (dualMonoid), is finitely generated (CLS11 Proposition 1.2.17). So k[S_sigma] is a finitely generated k-algebra (IsRationalPolyhedral.finiteType_dualMonoid), and Fan.fg_dualMonoid applies it to the cones of a fan. The scheme X_Sigma is not built yet.
+    - name: AddMonoidAlgebra.isIntegrallyClosed_pi_prod_pi
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3 (the toric variety of a fan), in MinimalModel/ForMathlib/MonoidAlgebraLaurent.lean. The ring k[N^i x Z^k] of Laurent polynomials, with i and k finite, is integrally closed. It is the localization of the polynomial ring k[N^i x N^k] at the product of the last k variables (AddMonoidAlgebra.isLocalization_away_of_mapDomain).
+    - name: MinimalModel.Toric.IsRationalPolyhedral.isFractionRing
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3, in MinimalModel/Toric/DualMonoidAlgebra.lean. For a strongly convex rational polyhedral cone sigma, the fraction field of k[Z^n] is a fraction field of k[S_sigma]. The proof finds an integral form m0 positive on the nonzero generators of sigma (IsStronglyConvex.exists_dotProduct_pos), so that k[Z^n] is the localization of k[S_sigma] at the monomial of m0 (IsRationalPolyhedral.isLocalization_away) and S_sigma generates Z^n as a group (IsRationalPolyhedral.closure_dualMonoid, CLS11 Proposition 1.2.12).
+    - name: MinimalModel.Toric.IsRationalPolyhedral.isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3, in MinimalModel/Toric/DualMonoidAlgebra.lean. The ring k[S_sigma] of a rational polyhedral cone over a field is an integrally closed domain (CLS11 Theorem 1.3.5). The map m -> ((<m, u>)_u, m) embeds S_sigma into N^S x Z^n as the solutions of b_u = <m, u>, and AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed, the generalization of AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus to a monoid G with k[G] integrally closed, applies with G = N^S x Z^n.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
