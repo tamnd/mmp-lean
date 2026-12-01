@@ -75,11 +75,11 @@ def TerminationBig [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :=
   ∀ A : PairModel k, A.X.dim = n → IsKlt A.P → (IsBig A.P.Δ ∨ IsBig A.P.KΔ) →
     ¬ HasInfiniteProgram A
 
-/-- S26, the existence of lc flips (Birkar 2012; Hacon and Xu 2013). Let `(X, Δ)` be a projective lc pair, and let `f : X → Z` be a flipping contraction: a small contraction of relative Picard number one with `-(K + Δ)` ample over `Z`. Then the flip `g : X⁺ → Z` exists. This is S30 for lc pairs. -/
+/-- S26, the existence of lc flips (Birkar 2012; Hacon and Xu 2013). Let `(X, Δ)` be a projective lc pair, and let `f : X → Z` be a flipping contraction to a projective variety `Z`: a small contraction of relative Picard number one with `-(K + Δ)` ample over `Z`. The base `Z` is projective, as the contraction of an extremal ray of a projective variety is. The flip `X⁺` is projective over `Z`, so this makes `X⁺` projective, as the model `B` must be. Then the flip `g : X⁺ → Z` exists. This is S30 for lc pairs. -/
 def LcFlips [IsAlgClosed k] [CharZero k] : Prop :=
   ∀ A : PairModel k, IsLc A.P → ∀ (Z : NormalVariety k) (f : A.X.toScheme ⟶ Z.toScheme),
-    f ≫ Z.str = A.X.str → IsContraction f → IsSmallHom f → IsExtremalContraction A.I f →
-    IsRAmpleOver (-A.P.KΔ) f →
+    f ≫ Z.str = A.X.str → IsProjective Z → IsContraction f → IsSmallHom f →
+    IsExtremalContraction A.I f → IsRAmpleOver (-A.P.KΔ) f →
     ∃ (B : PairModel k) (g : B.X.toScheme ⟶ Z.toScheme), g ≫ Z.str = B.X.str ∧
       IsContraction g ∧ IsSmallHom g ∧ IsRAmpleOver B.P.KΔ g ∧ IsStrictTransform A B f g
 

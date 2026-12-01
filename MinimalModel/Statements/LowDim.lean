@@ -22,7 +22,7 @@ variable (k : Type u) [Field k]
 def PairModel.IsSmoothSurface {k : Type u} [Field k] (A : PairModel k) : Prop :=
   A.X.IsSmooth ∧ A.X.dim = 2 ∧ A.P.Δ = 0
 
-/-- S10, Castelnuovo's contraction theorem (Hartshorne V.5.7). Let `E` be a curve on a smooth projective surface `X` with `E² = -1` and `K · E = -1`. By adjunction, `E` is a smooth rational curve. Then there is a morphism `f : X → Y` to a smooth projective surface that maps `E` to a closed point `p` and is an isomorphism over `Y \ {p}`. -/
+/-- S10, Castelnuovo's contraction theorem (Hartshorne V.5.7). Let `E` be a curve on a smooth projective surface `X` with `E² = -1` and `K · E = -1`. By adjunction, `E` is a smooth rational curve. Then there is a morphism `f : X → Y` to a smooth projective surface that maps `E` to a closed point `p`, whose fibre over `p` is `E` as a set, and that is an isomorphism over `Y \ {p}`. The condition on the fibre says that `f` contracts `E` and no other curve: without it, a morphism that also contracts a `(-2)`-curve `C` that meets `E` once satisfies the conclusion, because `C` becomes a `(-1)`-curve after `E` is contracted. -/
 def Castelnuovo [IsAlgClosed k] [CharZero k] : Prop :=
   ∀ A : PairModel k, A.IsSmoothSurface →
     ∀ (E : PrimeDivisor A.X) (hE : height E.1 = 1),
@@ -31,7 +31,7 @@ def Castelnuovo [IsAlgClosed k] [CharZero k] : Prop :=
       ∃ (Y : NormalVariety k) (f : A.X.toScheme ⟶ Y.toScheme), Y.IsSmooth ∧ Y.dim = 2 ∧
         IsProjective Y ∧ f ≫ Y.str = A.X.str ∧ IsProper f ∧
         ∃ (p : Y.toScheme) (hp : IsClosed ({p} : Set Y.toScheme)), f.base E.1 = p ∧
-          IsIso (f ∣_ ⟨{p}ᶜ, hp.isOpen_compl⟩)
+          f.base ⁻¹' {p} = closure {E.1} ∧ IsIso (f ∣_ ⟨{p}ᶜ, hp.isOpen_compl⟩)
 
 /-- S11, the cone theorem for smooth projective surfaces (Mori; KM98 Theorem 1.24 in dimension 2). This is the conclusion of S04 for a smooth projective surface with the boundary 0. -/
 def SurfaceConeTheorem [IsAlgClosed k] [CharZero k] : Prop :=
@@ -52,12 +52,12 @@ def LcSurfaceMMP [IsAlgClosed k] [CharZero k] : Prop :=
 def SurfaceAbundance [IsAlgClosed k] [CharZero k] : Prop :=
   ∀ A : PairModel k, A.X.dim = 2 → IsLc A.P → IsNef A.I A.P.KΔ → IsSemiample A.P.KΔ
 
-/-- S15, the existence of 3-fold klt flips (Mori 1988; Shokurov; KM98 Chapter 6). Let `(X, Δ)` be a projective `ℚ`-factorial klt pair of dimension 3, and let `f : X → Z` be a flipping contraction: a small contraction of relative Picard number one with `-(K + Δ)` ample over `Z`. Then the flip `g : X⁺ → Z` exists. This is S30 in dimension 3, with the hypothesis of `ℚ`-factoriality of the source. -/
+/-- S15, the existence of 3-fold klt flips (Mori 1988; Shokurov; KM98 Chapter 6). Let `(X, Δ)` be a projective `ℚ`-factorial klt pair of dimension 3, and let `f : X → Z` be a flipping contraction to a projective variety `Z`: a small contraction of relative Picard number one with `-(K + Δ)` ample over `Z`. The base `Z` is projective, as the contraction of an extremal ray of a projective variety is. The flip `X⁺` is projective over `Z`, so this makes `X⁺` projective, as the model `B` must be. Then the flip `g : X⁺ → Z` exists. This is S30 in dimension 3, with the hypothesis of `ℚ`-factoriality of the source. -/
 def ThreefoldFlips [IsAlgClosed k] [CharZero k] : Prop :=
   ∀ A : PairModel k, A.X.dim = 3 → IsQFactorial A.X → IsKlt A.P →
     ∀ (Z : NormalVariety k) (f : A.X.toScheme ⟶ Z.toScheme),
-    f ≫ Z.str = A.X.str → IsContraction f → IsSmallHom f → IsExtremalContraction A.I f →
-    IsRAmpleOver (-A.P.KΔ) f →
+    f ≫ Z.str = A.X.str → IsProjective Z → IsContraction f → IsSmallHom f →
+    IsExtremalContraction A.I f → IsRAmpleOver (-A.P.KΔ) f →
     ∃ (B : PairModel k) (g : B.X.toScheme ⟶ Z.toScheme), g ≫ Z.str = B.X.str ∧
       IsContraction g ∧ IsSmallHom g ∧ IsRAmpleOver B.P.KΔ g ∧ IsStrictTransform A B f g
 
