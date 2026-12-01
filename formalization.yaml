@@ -2686,6 +2686,34 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The threefold X has dimension three.
+    - name: MinimalModel.flopTorusPrime
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceTorus.lean. The five torus divisors of X, the facets of P, as coordinate planes of the vertex charts.
+    - name: MinimalModel.flopChartDivisor_coord_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each coordinate plane of each vertex chart of X is the torus divisor of the facet of its coordinate.
+    - name: MinimalModel.ordAt_fn_flopMono
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a vertex chart of X, the torus divisor T n is the divisor of the monomial with the exponents of n at the coordinates of the chart.
+    - name: MinimalModel.isDivOn_flopMono
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For an exponent vector m of degree one, T m - T s_c is the divisor of the rational function x^m / x^s_c of X.
+    - name: MinimalModel.mem_flopOpen_iff_forall
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point of X is in the open set of a lattice point exactly when no torus divisor with a positive exponent in the lattice point specializes to it.
+    - name: MinimalModel.isRelAmple_flopTorus
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor 2 D₃ + D₄ of the vertex (0, 0, 0) of P is ample on X.
+    - name: MinimalModel.isProjective_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The small resolution X of the projective cone xy = zw is projective.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
