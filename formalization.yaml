@@ -714,6 +714,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the local Weil divisor of route R9. On the complex line, the local Weil divisor at p of the negative of the divisor of z - p has coefficient -1, so the map sees the sign of a divisor.
+    - name: ConvergentPowerSeries.exists_isNoetherNormalization
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/NoetherNormalization.lean, the first step to the global map from Cartier divisors to Weil divisors. Noether normalization for convergent power series over an infinite normed field. For a proper ideal I of C{z1, ..., zn}, there are d linear forms such that the substitution of the linear forms makes C{y1, ..., yd} -> C{z} / I injective and finite. The proof is by induction on the number of variables, with the shear and Weierstrass division. The global map is not defined yet, and S59 is not stated.
+    - name: ConvergentPowerSeries.ringKrullDim_eq_card
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/NoetherNormalization.lean. The ring of convergent power series in n variables over an infinite normed field has Krull dimension n. The quotient by the last variable is the ring in the other variables, by Weierstrass division. So a Noether normalization of I by d linear forms has d equal to the Krull dimension of C{z} / I (IsNoetherNormalization.ringKrullDim_quotient), and the linear forms are linearly independent.
+    - name: MinimalModel.exists_isNoetherNormalization_w
+      kind: theorem
+      status: proved
+      note: Check F2 for the Noether normalization of route R9. In C{z, w}, the ring has Krull dimension two and the quotient by w has Krull dimension one, so the curve w = 0 has a Noether normalization by one linear form, and each of its Noether normalizations has one linear form (isNoetherNormalization_w_dim).
+    - name: MinimalModel.not_isNoetherNormalization_w
+      kind: theorem
+      status: proved
+      note: Check F3 for the Noether normalization of route R9. In C{z, w}, the projection to w is not a Noether normalization of the curve w = 0, because w goes to zero in the quotient. So the choice of the linear forms matters.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
