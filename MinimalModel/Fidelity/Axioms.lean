@@ -22,6 +22,8 @@ import MinimalModel.ForMathlib.RuckertBasis
 import MinimalModel.ForMathlib.ConvergentAnalytic
 import MinimalModel.ForMathlib.AnalyticStalkNoetherian
 import MinimalModel.Kahler.ComplexSpaceNoetherian
+import MinimalModel.Kahler.ComplexLocalWeil
+import MinimalModel.ForMathlib.HeightOneDVR
 import MinimalModel.ForMathlib.IntegerRelation
 import MinimalModel.Fidelity.ProjectiveSpace
 import MinimalModel.Fidelity.AffineSpaceDivisors
@@ -41,7 +43,7 @@ The command below fails the build when one of these conditions does not hold for
 
 * the statement is a definition whose value is a `Prop`, not an `axiom` or an `opaque`;
 * the axioms that the statement uses (the result of `#print axioms`) are among `propext`, `Classical.choice` and `Quot.sound`. The `sorry` of Lean is the axiom `sorryAx`, so this also shows that the statement has no `sorry`;
-* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `BasicRelative.lean`, `Foliations.lean` and `OtherSettings.lean` declare no `axiom` and no `opaque`. The files `MinimalModel/Kahler/Basic.lean`, `MinimalModel/Kahler/LocalModel.lean`, `MinimalModel/Kahler/ComplexSpace.lean`, `MinimalModel/Kahler/ComplexSpacePoints.lean`, `MinimalModel/Kahler/KahlerSpace.lean`, `MinimalModel/Kahler/KahlerSpaceCharts.lean`, `MinimalModel/Kahler/ComplexDivisor.lean` and `MinimalModel/Kahler/ComplexWeilDivisor.lean` of the Kähler vocabulary of route R9 also declare no `axiom` and no `opaque`. The files `MinimalModel/ForMathlib/IntegerRelation.lean`, `MinimalModel/Fidelity/ProjectiveSpace.lean`, `MinimalModel/Fidelity/AffineSpaceDivisors.lean`, `MinimalModel/Fidelity/SmoothLc.lean`, `MinimalModel/ForMathlib/MvPolynomialDehomogenize.lean`, `MinimalModel/Fidelity/ProjectiveSpaceDivisors.lean`, `MinimalModel/ForMathlib/TrdegKrullDim.lean`, `MinimalModel/Fidelity/ProjectiveSpacePlaces.lean` and `MinimalModel/Fidelity/ProjectiveSpaceIntersection.lean` of the check F2 of S22 also declare no `axiom` and no `opaque`. `MinimalModel/ForMathlib/ConvergentPowerSeries.lean`, `MinimalModel/ForMathlib/WeierstrassDivision.lean`, `MinimalModel/ForMathlib/ConvergentSubstitution.lean`, `MinimalModel/ForMathlib/RuckertBasis.lean`, `MinimalModel/ForMathlib/ConvergentAnalytic.lean`, `MinimalModel/ForMathlib/AnalyticStalkNoetherian.lean` and `MinimalModel/Kahler/ComplexSpaceNoetherian.lean`, the steps of the proof that the local rings of a complex space are noetherian, also declare no `axiom` and no `opaque`.
+* the files `Basic.lean`, `Foundations.lean`, `LowDim.lean`, `Termination.lean`, `Models.lean`, `BasicRelative.lean`, `Foliations.lean` and `OtherSettings.lean` declare no `axiom` and no `opaque`. The files `MinimalModel/Kahler/Basic.lean`, `MinimalModel/Kahler/LocalModel.lean`, `MinimalModel/Kahler/ComplexSpace.lean`, `MinimalModel/Kahler/ComplexSpacePoints.lean`, `MinimalModel/Kahler/KahlerSpace.lean`, `MinimalModel/Kahler/KahlerSpaceCharts.lean`, `MinimalModel/Kahler/ComplexDivisor.lean`, `MinimalModel/Kahler/ComplexWeilDivisor.lean` and `MinimalModel/Kahler/ComplexLocalWeil.lean` of the Kähler vocabulary of route R9, with `MinimalModel/ForMathlib/HeightOneDVR.lean`, also declare no `axiom` and no `opaque`. The files `MinimalModel/ForMathlib/IntegerRelation.lean`, `MinimalModel/Fidelity/ProjectiveSpace.lean`, `MinimalModel/Fidelity/AffineSpaceDivisors.lean`, `MinimalModel/Fidelity/SmoothLc.lean`, `MinimalModel/ForMathlib/MvPolynomialDehomogenize.lean`, `MinimalModel/Fidelity/ProjectiveSpaceDivisors.lean`, `MinimalModel/ForMathlib/TrdegKrullDim.lean`, `MinimalModel/Fidelity/ProjectiveSpacePlaces.lean` and `MinimalModel/Fidelity/ProjectiveSpaceIntersection.lean` of the check F2 of S22 also declare no `axiom` and no `opaque`. `MinimalModel/ForMathlib/ConvergentPowerSeries.lean`, `MinimalModel/ForMathlib/WeierstrassDivision.lean`, `MinimalModel/ForMathlib/ConvergentSubstitution.lean`, `MinimalModel/ForMathlib/RuckertBasis.lean`, `MinimalModel/ForMathlib/ConvergentAnalytic.lean`, `MinimalModel/ForMathlib/AnalyticStalkNoetherian.lean` and `MinimalModel/Kahler/ComplexSpaceNoetherian.lean`, the steps of the proof that the local rings of a complex space are noetherian, also declare no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
@@ -65,6 +67,7 @@ run_cmd do
     `MinimalModel.Kahler.ComplexSpace, `MinimalModel.Kahler.ComplexSpacePoints,
     `MinimalModel.Kahler.KahlerSpace, `MinimalModel.Kahler.KahlerSpaceCharts,
     `MinimalModel.Kahler.ComplexDivisor, `MinimalModel.Kahler.ComplexWeilDivisor,
+    `MinimalModel.Kahler.ComplexLocalWeil, `MinimalModel.ForMathlib.HeightOneDVR,
     `MinimalModel.ForMathlib.ConvergentPowerSeries, `MinimalModel.ForMathlib.WeierstrassDivision,
     `MinimalModel.ForMathlib.ConvergentSubstitution, `MinimalModel.ForMathlib.RuckertBasis,
     `MinimalModel.ForMathlib.ConvergentAnalytic, `MinimalModel.ForMathlib.AnalyticStalkNoetherian,
