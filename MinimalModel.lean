@@ -125,6 +125,8 @@ import MinimalModel.Fidelity.WeierstrassDivision
 import MinimalModel.ForMathlib.ConvergentSubstitution
 import MinimalModel.ForMathlib.RuckertBasis
 import MinimalModel.Fidelity.RuckertBasis
+import MinimalModel.ForMathlib.ConvergentAnalytic
+import MinimalModel.Fidelity.ConvergentAnalytic
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
