@@ -227,3 +227,5 @@ import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
+import MinimalModel.Statements.KahlerMMP
+import MinimalModel.Fidelity.KahlerMMP
