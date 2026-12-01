@@ -2266,6 +2266,38 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S22. The blow-down is an isomorphism on sections, so the pushforward of the structure sheaf of F₁ is the structure sheaf of ℙ². The proof uses the Hartogs property of ℙ² at this point.
+    - name: MinimalModel.IsRelAmple.of_str
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22, in MinimalModel/Fidelity/BlowDownStep.lean. A divisor that is ample relative to the structure map of a variety X is ample relative to each morphism from X to a variety, because the target is separated.
+    - name: MinimalModel.exists_primeDivisor_notMem
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. Each affine open set of ℙ² misses a prime divisor, since otherwise its sections are the constants and it has only one point.
+    - name: MinimalModel.isRelAmple_id_projectivePlane
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. Each divisor of ℙ² is ample relative to the identity of ℙ².
+    - name: MinimalModel.blowUpHalfPairModel
+      kind: def
+      status: proved
+      note: Part of the check F4 for S22. The model F₁ with the pair (F₁, ½ E), the canonical divisor -2 E - 3 F and the intersection numbers of F₁.
+    - name: MinimalModel.neg_blowUpHalfPair_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. For the pair (F₁, ½ E), -(K + Δ) is 3/2 times the ample divisor E + 2 F.
+    - name: MinimalModel.dot_blowUpHalfPair_KΔ_exceptional_neg
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The step is negative on the contracted curve, (K + ½ E) · E = -3/2 < 0 with the intersection numbers of F₁.
+    - name: MinimalModel.exists_blowDown_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. Each prime divisor of ℙ² is the image of a prime divisor of F₁ other than E, so the zero boundary of ℙ² is the strict transform of ½ E.
+    - name: MinimalModel.isMMPStep_blowUpHalfPairModel
+      kind: theorem
+      status: proved
+      note: The check F4 for S22, attack (2). The blow-down from (F₁, ½ E) to (ℙ², 0), with base ℙ² and the identity as the small map, is a step of a program, so IsMMPStep is not empty.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
