@@ -179,4 +179,6 @@ import MinimalModel.Fidelity.BlowDownStep
 import MinimalModel.Fidelity.PositiveNegative
 import MinimalModel.Fidelity.MldCurves
 import MinimalModel.Fidelity.CanonicalRing
+import MinimalModel.Fidelity.CanonicalRingForms
+import MinimalModel.Fidelity.LSCMldUpper
 import MinimalModel.Fidelity.FlopSpace
