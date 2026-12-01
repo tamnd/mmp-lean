@@ -36,10 +36,12 @@ theorem IsStronglyConvex.exists_dotProduct_pos {S : Finset (Fin n → ℤ)}
     (h : IsStronglyConvex (latticeCone S)) : ∃ m₀ : Fin n → ℤ, ∀ u ∈ S, u ≠ 0 → 0 < m₀ ⬝ᵥ u := by
   have hf : ∀ u ∈ S, u ≠ 0 → ∃ f : NR n →ₗ[ℝ] ℝ, (∀ v ∈ S, 0 ≤ f (toNR v)) ∧ 0 < f (toNR u) := by
     intro u hu hu0
-    have hx : -toNR u ∉ PointedCone.hull ℝ (toNR '' (S : Set (Fin n → ℤ))) := fun hmem =>
-      toNR_ne_zero hu0 (h _ (toNR_mem_latticeCone hu) hmem)
-    obtain ⟨f, hf, hfx⟩ := exists_linearMap_of_notMem_hull ((S : Set _).toFinite.image _) hx
-    refine ⟨f, fun v hv => hf _ ⟨v, hv, rfl⟩, ?_⟩
+    have hfin : (toNR '' (S : Set (Fin n → ℤ))).Finite := S.finite_toSet.image _
+    have hx : -toNR u ∉ PointedCone.hull ℝ (toNR '' (S : Set (Fin n → ℤ))) := by
+      rw [← latticeCone_eq_hull]
+      exact fun hmem => toNR_ne_zero hu0 (h _ (toNR_mem_latticeCone hu) hmem)
+    obtain ⟨f, hf, hfx⟩ := exists_linearMap_of_notMem_hull hfin hx
+    refine ⟨f, fun v hv => hf _ (Set.mem_image_of_mem _ (Finset.mem_coe.2 hv)), ?_⟩
     rw [map_neg] at hfx
     linarith
   choose! f hf0 hfpos using hf
@@ -168,8 +170,10 @@ theorem IsRationalPolyhedral.isFractionRing [CommRing k] [IsDomain k] {σ : Poin
     IsFractionRing (AddMonoidAlgebra k (dualMonoid σ))
       (FractionRing (AddMonoidAlgebra k (Fin n → ℤ))) := by
   obtain ⟨m₀, hloc⟩ := hσ.isLocalization_away k h
-  exact IsFractionRing.of_isLocalization_of_le (Submonoid.powers (single m₀ 1))
-    (powers_le_nonZeroDivisors_of_noZeroDivisors (single_ne_zero.mpr one_ne_zero))
+  have h0 : single m₀ (1 : k) ≠ 0 := single_ne_zero.mpr one_ne_zero
+  have hle := powers_le_nonZeroDivisors_of_noZeroDivisors h0
+  exact IsFractionRing.of_isLocalization_of_le (R := AddMonoidAlgebra k (dualMonoid σ))
+    (S := AddMonoidAlgebra k (Fin n → ℤ)) _ hle
 
 /-- For a cone `σ` of a fan, the fraction field of `k[M]` is a fraction field of `k[S_σ]`. -/
 theorem Fan.isFractionRing [CommRing k] [IsDomain k] (F : Fan n) {σ : PointedCone ℝ (NR n)}
@@ -209,7 +213,7 @@ theorem isIntegrallyClosed_dualMonoid_latticeCone (S : Finset (Fin n → ℤ)) :
     isIntegrallyClosed_pi_prod_pi k S (Fin n)
   refine isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed ι hι φ ψ (fun m => ?_) fun g hg => ?_
   · funext u
-    simp [φ, ψ, ι, pairingHom_apply, Int.toNat_of_nonneg (hnn m u), hnn m u]
+    simp [φ, ψ, ι, pairingHom_apply, Int.toNat_of_nonneg (hnn m u)]
   · obtain ⟨b, m⟩ := g
     have hb : ∀ u : S, (b u : ℤ) = m ⬝ᵥ u := fun u => congrFun hg u
     refine ⟨⟨m, mem_dualMonoid_latticeCone.2 fun u hu => ?_⟩, ?_⟩
