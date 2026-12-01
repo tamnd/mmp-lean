@@ -898,6 +898,26 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the canonical bundle of route R9. The power 0 is no condition, since the trivial line bundle restricts to the 0-th power of each canonical bundle. So IsQGorenstein asks m > 0.
+    - name: MinimalModel.ReducedComplexSpace.CartierDivisor.IsWeilDivisorOf
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexQFactorial.lean. The Weil divisor of a Cartier divisor C is D when at each normal point x and each prime ideal p of height one of the local ring, the order of C along p (localWeil) is the sum of the coefficients D Z over the prime divisors Z through x that have p as a minimal prime of their ideal at x (WeilDivisor.germCoeff). A relation, so the independence of the order from the point and the component is not needed. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor.IsQCartier
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexQFactorial.lean. Some multiple m D with m > 0 is the Weil divisor of a Cartier divisor (WeilDivisor.IsCartier). Closed under sums and negatives. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsQFactorial
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexQFactorial.lean. X is normal, every Weil divisor is Q-Cartier, and X is Q-Gorenstein (some reflexive power of omega_X is locally free), the definition of HP16 Section 2. Uniqueness of the Cartier divisor of a Weil divisor up to principal divisors is not proved. S59 is not stated.
+    - name: MinimalModel.isWeilDivisorOf_lineDivisor
+      kind: theorem
+      status: proved
+      note: Check F2 for the Weil divisor of a Cartier divisor of route R9. On the complex line the Weil divisor of the divisor of z - q is the point q, so each point is a Cartier Weil divisor (isCartier_linePointWeilDivisor).
+    - name: MinimalModel.not_isWeilDivisorOf_zero_linePointWeilDivisor
+      kind: theorem
+      status: proved
+      note: Check F3 for the Weil divisor of a Cartier divisor of route R9. A point of the complex line is not the Weil divisor of the zero Cartier divisor, so the relation sees the coefficients. The cusp is not Q-factorial because it is not normal (cuspComplexSpace_not_isQFactorial).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
