@@ -202,6 +202,7 @@ import MinimalModel.Fidelity.FlopSpace
 import MinimalModel.Fidelity.SpaceChart
 import MinimalModel.Fidelity.FlopSpaceChart
 import MinimalModel.Fidelity.FlopSpaceTorus
+import MinimalModel.Fidelity.FlopSpaceCurve
 import MinimalModel.Fidelity.LogLc
 import MinimalModel.Fidelity.BlowUpPlaneHartogs
 import MinimalModel.Fidelity.BlowUpPlaneLcPair
