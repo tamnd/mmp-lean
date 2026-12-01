@@ -61,8 +61,10 @@ theorem affineToricMap_refl (σ : PointedCone ℝ (NR n)) :
 
 theorem affineToricMap_comp {σ τ ρ : PointedCone ℝ (NR n)} (h₁ : ρ ≤ τ) (h₂ : τ ≤ σ) :
     affineToricMap k h₁ ≫ affineToricMap k h₂ = affineToricMap k (h₁.trans h₂) := by
-  rw [affineToricMap, affineToricMap, affineToricMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    dualMonoidMap_comp]
+  have e := Spec.map_comp (CommRingCat.ofHom (dualMonoidMap k h₂))
+    (CommRingCat.ofHom (dualMonoidMap k h₁))
+  rw [← CommRingCat.ofHom_comp, dualMonoidMap_comp] at e
+  exact e.symm
 
 /-- For `m ∈ S_σ` and `τ = σ ∩ m^⊥`, the image of `U_τ` in `U_σ` is the principal open subset
 `D(χ^m)`. -/
@@ -72,9 +74,9 @@ theorem opensRange_affineToricMap {σ τ : PointedCone ℝ (NR n)} (hσ : IsRati
     Set.range (affineToricMap k hle) =
       (PrimeSpectrum.basicOpen (single (⟨m, hm⟩ : dualMonoid σ) (1 : k)) :
         Set (PrimeSpectrum (AddMonoidAlgebra k (dualMonoid σ)))) := by
-  letI : Algebra (AddMonoidAlgebra k (dualMonoid σ)) (AddMonoidAlgebra k (dualMonoid τ)) :=
+  let _ : Algebra (AddMonoidAlgebra k (dualMonoid σ)) (AddMonoidAlgebra k (dualMonoid τ)) :=
     (dualMonoidMap k hle).toAlgebra
-  haveI := isLocalization_away_of_eq_inf_ker k hσ hm hτ hle rfl
+  have := isLocalization_away_of_eq_inf_ker k hσ hm hτ hle rfl
   exact PrimeSpectrum.localization_away_comap_range (AddMonoidAlgebra k (dualMonoid τ)) _
 
 /-- For `m ∈ S_σ` and `τ = σ ∩ m^⊥`, the morphism `U_τ ⟶ U_σ` is an open immersion. -/
@@ -82,9 +84,9 @@ theorem isOpenImmersion_affineToricMap_of_eq_inf_ker {σ τ : PointedCone ℝ (N
     (hσ : IsRationalPolyhedral σ) {m : Fin n → ℤ} (hm : m ∈ dualMonoid σ)
     (hτ : ∀ u, u ∈ τ ↔ u ∈ σ ∧ pairing m u = 0) (hle : τ ≤ σ) :
     IsOpenImmersion (affineToricMap k hle) := by
-  letI : Algebra (AddMonoidAlgebra k (dualMonoid σ)) (AddMonoidAlgebra k (dualMonoid τ)) :=
+  let _ : Algebra (AddMonoidAlgebra k (dualMonoid σ)) (AddMonoidAlgebra k (dualMonoid τ)) :=
     (dualMonoidMap k hle).toAlgebra
-  haveI := isLocalization_away_of_eq_inf_ker k hσ hm hτ hle rfl
+  have := isLocalization_away_of_eq_inf_ker k hσ hm hτ hle rfl
   exact IsOpenImmersion.of_isLocalization (single (⟨m, hm⟩ : dualMonoid σ) (1 : k))
 
 /-- **The charts of a face are open.** For a face `τ` of a rational polyhedral cone `σ`, the
@@ -98,7 +100,7 @@ theorem isOpenImmersion_affineToricMap {σ τ : PointedCone ℝ (NR n)}
 namespace Fan
 
 /-- A cone of a fan contained in another cone of the fan is a face of it. -/
-theorem isFaceOf_of_le (F : Fan n) {σ τ : PointedCone ℝ (NR n)} (hσ : σ ∈ F.cones)
+theorem isFaceOf_of_le_of_mem (F : Fan n) {σ τ : PointedCone ℝ (NR n)} (hσ : σ ∈ F.cones)
     (hτ : τ ∈ F.cones) (h : τ ≤ σ) : τ.IsFaceOf σ := by
   have := F.inter_face σ hσ τ hτ
   rwa [inf_eq_right.mpr h] at this
@@ -112,7 +114,7 @@ def chartFunctor (F : Fan n) : F.Cone ⥤ Scheme.{u} where
   obj σ := affineToric k σ.1
   map f := affineToricMap k (Subtype.coe_le_coe.mpr (leOfHom f))
   map_id σ := affineToricMap_refl k σ.1
-  map_comp f g := (affineToricMap_comp k _ _).symm
+  map_comp _ _ := (affineToricMap_comp k _ _).symm
 
 theorem chartFunctor_obj (F : Fan n) (σ : F.Cone) : (F.chartFunctor k).obj σ = affineToric k σ.1 :=
   rfl
@@ -124,7 +126,8 @@ theorem chartFunctor_map (F : Fan n) {σ τ : F.Cone} (f : τ ⟶ σ) :
 /-- The maps of the chart functor of a fan are open immersions. -/
 instance isOpenImmersion_chartFunctor_map (F : Fan n) {σ τ : F.Cone} (f : τ ⟶ σ) :
     IsOpenImmersion ((F.chartFunctor k).map f) :=
-  isOpenImmersion_affineToricMap k (F.rational σ.1 σ.2) (F.isFaceOf_of_le σ.2 τ.2 (leOfHom f)) _
+  isOpenImmersion_affineToricMap k (F.rational σ.1 σ.2)
+    (F.isFaceOf_of_le_of_mem σ.2 τ.2 (Subtype.coe_le_coe.mpr (leOfHom f))) _
 
 end Fan
 
