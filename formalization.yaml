@@ -806,6 +806,18 @@ status:
       kind: theorem
       status: proved
       note: Let rho be a map from a k-algebra A of finite type to a field K, such that each element of K is a quotient rho a / rho b. Then the transcendence degree of K over k is finite and it is the Krull dimension of A / ker rho. The proof uses Noether normalization and ringKrullDim_eq_of_isIntegral (going up and incomparability).
+    - name: MinimalModel.isIntersectionNumber_projectiveSpace
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. In characteristic zero, deg D times deg C is the intersection number of a divisor D and a curve C of the projective space. The proof moves D to deg D times a hyperplane X_i = 0 that does not contain C. Near the centre of a place in the chart j, the local equation of this divisor is a power of X_i / X_j.
+    - name: MinimalModel.spaceIntersectionData
+      kind: def
+      status: proved
+      note: Part of the check F2 for S22. In characteristic zero, D . C = deg D * deg C is an IntersectionData of the projective space. The class of each curve is deg C times the class D -> deg D, so the span of the curve classes has finite dimension.
+    - name: MinimalModel.spaceCurveDegree_nonneg
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The degree of a curve of the projective space is not negative. At each place, the order of X_i / X_j is not negative, because X_i / X_j is regular at the centre of the place.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved
