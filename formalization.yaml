@@ -2898,6 +2898,46 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The pair (X, 0) of the small resolution X is klt. It is also canonical and lc.
+    - name: MinimalModel.isPrincipal_flopTorus_mVec_sub
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceIntersection.lean. For each chart c of X, an effective torus divisor M_c with support off the chart c is linearly equivalent to D₃ + D₄. The same holds for a torus divisor A_c and D₃.
+    - name: MinimalModel.isIntersectionNumber_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Let k have characteristic zero and let D - a D₃ - b D₄ be principal. Then (a - b) A(C) + b M(C) is the intersection number D · C, where A(C) and M(C) are the degrees of C against A_i and M_i for a chart i of C.
+    - name: MinimalModel.flopIntersectionData
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The intersection data of the small resolution X in characteristic zero, with D · C = a A(C) + b (M(C) - A(C)) for D in the class a D₃ + b D₄.
+    - name: MinimalModel.flopCurveDegree_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree of a curve C of X against an exponent vector is zero when the monomial of the vector is 1 in each chart that contains C.
+    - name: MinimalModel.flopCurveDegree_eq_of_axis
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCurveDot.lean. Let C be an axis of the chart j₃ and lie in the charts j₁ and j₃ only. Let the monomial of n be 1 in the chart j₁ and Tₗ ^ m in the chart j₃, with Tₗ inverse to a coordinate of the chart j₁. Then the degree of C against n is m.
+    - name: MinimalModel.flopADeg_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree A(C) of the flopping curve C = D₂ ∩ D₄ is one.
+    - name: MinimalModel.flopMDeg_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree M(C) of the flopping curve C = D₂ ∩ D₄ is zero.
+    - name: MinimalModel.dot_flopThree_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, D₃ · C = 1 for the flopping curve C.
+    - name: MinimalModel.dot_flopFour_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, D₄ · C = -1 for the flopping curve C.
+    - name: MinimalModel.dot_flopSpaceCanonical_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. In characteristic zero, K · C = 0 for the pair (X, 0) and the flopping curve C, so K is trivial on C.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
