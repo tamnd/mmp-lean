@@ -17,7 +17,7 @@ Let `𝕜` be an infinite normed field, for example `ℂ`, and `σ` a finite typ
 2. `ConvergentPowerSeries.IsNoetherNormalization I c` says that `linSubst c` followed by the quotient map is injective and finite. If `I` contains a series `G` regular of order `d` in `w = X none`, then Weierstrass division by `G` shows that `𝕜{X} ⧸ I` is spanned over `ConvergentPowerSeries τ 𝕜` by `1, w, …, w ^ (d - 1)` (`ConvergentPowerSeries.finite_of_isRegularOfOrder`).
 3. The proof is the induction on the number of variables. If `I = 0`, take all the variables. Otherwise a shear makes a nonzero element of `I` regular in `w`, step 2 gives a finite map from the series in the other variables, and the induction hypothesis applies to the kernel of that map (`ConvergentPowerSeries.IsNoetherNormalization.comp`).
 
-The file also computes the Krull dimensions. The ring `ConvergentPowerSeries σ 𝕜` has Krull dimension `Fintype.card σ` (`ConvergentPowerSeries.ringKrullDim_eq_card`): the quotient by `X none` is the ring in the other variables (`ConvergentPowerSeries.ker_killCompl_some`), and `X none` is a nonzerodivisor in the maximal ideal. So a Noether normalization of `I` by `d` linear forms has `ringKrullDim (ConvergentPowerSeries σ 𝕜 ⧸ I) = d` (`ConvergentPowerSeries.IsNoetherNormalization.ringKrullDim_quotient`), and its linear forms are linearly independent (`ConvergentPowerSeries.IsNoetherNormalization.linearIndependent`).
+The file also computes the Krull dimensions. The ring `ConvergentPowerSeries σ 𝕜` has Krull dimension `Fintype.card σ` (`ConvergentPowerSeries.ringKrullDim_eq_card`): the quotient by `X none` is the ring in the other variables (`ConvergentPowerSeries.ker_killCompl_some`), and `X none` is a nonzerodivisor in the maximal ideal. So a Noether normalization of `I` by `d` linear forms has `ringKrullDim (ConvergentPowerSeries σ 𝕜 ⧸ I) = d` (`ConvergentPowerSeries.IsNoetherNormalization.ringKrullDim_quotient`), and its linear forms are linearly independent (`ConvergentPowerSeries.IsNoetherNormalization.linearIndependent`). Completing them to a basis gives the normal form: after an invertible linear change of coordinates, a Noether normalization is the inclusion of the first `d` variables (`ConvergentPowerSeries.exists_isNoetherNormalization_inl`).
 
 These general facts are not in Mathlib. They can go upstream with the convergent power series.
 -/
@@ -434,5 +434,77 @@ theorem IsNoetherNormalization.linearIndependent {I : Ideal (ConvergentPowerSeri
   simpa using this.symm
 
 end LinearIndependent
+
+section NormalForm
+
+theorem linSubst_one [DecidableEq σ] :
+    linSubst (1 : Matrix σ σ 𝕜) = AlgHom.id 𝕜 (ConvergentPowerSeries σ 𝕜) := by
+  have h : (1 : Matrix σ σ 𝕜) = renameMatrix id := by
+    ext k j
+    simp [renameMatrix, Matrix.one_apply, Pi.single_apply, eq_comm]
+  rw [h, linSubst_renameMatrix]
+  apply AlgHom.ext fun f => Subtype.ext ?_
+  rw [coe_rename, MvPowerSeries.rename_id]
+  rfl
+
+/-- **Normal form of Noether normalization**: after an invertible linear change of coordinates
+`A`, with inverse `B`, a Noether normalization of `I` is the inclusion of the first `d`
+variables, and `d` is the Krull dimension of the quotient by `I`. The rows of `A` are the linear
+forms of a Noether normalization of `I`, completed to a basis. -/
+theorem exists_isNoetherNormalization_inl [Infinite 𝕜] [DecidableEq σ]
+    (I : Ideal (ConvergentPowerSeries σ 𝕜)) (hI : I ≠ ⊤) :
+    ∃ (d m : ℕ) (A : Matrix (Fin d ⊕ Fin m) σ 𝕜) (B : Matrix σ (Fin d ⊕ Fin m) 𝕜),
+      A * B = 1 ∧ B * A = 1 ∧
+      IsNoetherNormalization (I.comap (linSubst A)) (renameMatrix (Sum.inl : Fin d → _)) ∧
+      ringKrullDim (ConvergentPowerSeries σ 𝕜 ⧸ I) = d := by
+  classical
+  obtain ⟨d, c, hc⟩ := exists_isNoetherNormalization I hI
+  have hli := hc.linearIndependent
+  let b₀ := Module.Basis.sumExtend hli
+  have hb₀ : ∀ k, b₀ (Sum.inl k) = c k := fun k => by
+    simp [b₀, Module.Basis.sumExtend, Equiv.Set.sumDiffSubset]
+    rfl
+  have : Finite (Fin d ⊕ Module.Basis.sumExtendIndex hli) := Module.Finite.finite_basis b₀
+  have : Finite (Module.Basis.sumExtendIndex hli) :=
+    Finite.of_injective (Sum.inr : _ → Fin d ⊕ _) Sum.inr_injective
+  let e := Finite.equivFin (Module.Basis.sumExtendIndex hli)
+  let b := b₀.reindex (Equiv.sumCongr (Equiv.refl _) e)
+  let A : Matrix (Fin d ⊕ Fin _) σ 𝕜 := Matrix.of fun i j => b i j
+  let B : Matrix σ (Fin d ⊕ Fin _) 𝕜 := Matrix.of fun j i => b.repr (Pi.single j 1) i
+  have hBA : B * A = 1 := by
+    ext j j'
+    have h := congrFun (b.sum_repr (Pi.single j (1 : 𝕜))) j'
+    rw [Finset.sum_apply] at h
+    simp only [Pi.smul_apply, smul_eq_mul] at h
+    rw [Matrix.mul_apply]
+    simp only [A, B, Matrix.of_apply]
+    rw [h, Pi.single_apply, Matrix.one_apply]
+    simp [eq_comm]
+  have hAB : A * B = 1 :=
+    (Matrix.mul_eq_one_comm_of_equiv (b.indexEquiv (Pi.basisFun 𝕜 σ))).mpr hBA
+  have hrow : renameMatrix (Sum.inl : Fin d → _) * A = c := by
+    ext k j
+    rw [Matrix.mul_apply]
+    simp only [renameMatrix, A, Matrix.of_apply, Pi.single_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, b, Module.Basis.reindex_apply]
+    exact congrFun (hb₀ k) j
+  set J := I.comap (linSubst A)
+  have hcomap : J.comap (linSubst B) = I := by
+    ext f
+    rw [Ideal.mem_comap, Ideal.mem_comap, linSubst_comp_apply, hBA, linSubst_one]
+    rfl
+  have hsurj : Function.Surjective ((Ideal.Quotient.mkₐ 𝕜 J).comp (linSubst B)) := fun x => by
+    obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective x
+    refine ⟨linSubst A f, ?_⟩
+    rw [AlgHom.comp_apply, linSubst_comp_apply, hAB, linSubst_one]
+    rfl
+  have hN := IsNoetherNormalization.comp (I := J) (a := B)
+    (RingHom.Finite.of_surjective _ hsurj) (c := c) (by rw [hcomap]; exact hc)
+  have hcB : c * B = renameMatrix Sum.inl := by
+    rw [← congrArg (· * B) hrow, Matrix.mul_assoc, hAB, Matrix.mul_one]
+  rw [hcB] at hN
+  exact ⟨d, _, A, B, hAB, hBA, hN, hc.ringKrullDim_quotient⟩
+
+end NormalForm
 
 end ConvergentPowerSeries

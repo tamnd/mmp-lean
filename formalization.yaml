@@ -730,6 +730,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Noether normalization of route R9. In C{z, w}, the projection to w is not a Noether normalization of the curve w = 0, because w goes to zero in the quotient. So the choice of the linear forms matters.
+    - name: ConvergentPowerSeries.uniqueFactorizationMonoid
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/ConvergentUFD.lean, the second step to the global map from Cartier divisors to Weil divisors. The ring of convergent power series in finitely many variables over an infinite normed field is a unique factorization domain, so it is integrally closed. The proof is by induction on the number of variables. A shear makes an irreducible series regular in the last variable, Weierstrass preparation writes it as a unit times a Weierstrass polynomial, and Gauss's lemma for the polynomials over the ring in the other variables shows that it is prime. The global map is not defined yet, and S59 is not stated.
+    - name: ConvergentPowerSeries.exists_isNoetherNormalization_inl
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/NoetherNormalization.lean. The normal form of Noether normalization. After an invertible linear change of coordinates, a Noether normalization of a proper ideal I is the inclusion of the first d variables, and d is the Krull dimension of C{z} / I. The linear forms of a Noether normalization are completed to a basis.
+    - name: MinimalModel.associated_of_irreducible_dvd_w_sq_sub_z_sq
+      kind: theorem
+      status: proved
+      note: Check F2 for the unique factorization of route R9. In C{z, w}, the series w^2 - z^2 is (w - z)(w + z), both factors are prime, and each irreducible factor of w^2 - z^2 is associated to w - z or to w + z.
+    - name: MinimalModel.not_associated_w_sub_z_w_add_z
+      kind: theorem
+      status: proved
+      note: Check F3 for the unique factorization of route R9. In C{z, w}, the factors w - z and w + z are not associated, so w^2 - z^2 has two different prime factors and is not irreducible (not_irreducible_w_sq_sub_z_sq).
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
