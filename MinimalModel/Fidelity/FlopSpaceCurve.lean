@@ -68,8 +68,9 @@ theorem spaceOrigin_lt_axisPoint (l : Fin 3) : spaceOrigin k < SpaceChart.axisPo
     rw [SpaceChart.toPrime_axisPoint, RingHom.mem_ker] at hf
     change f ∈ RingHom.ker MvPolynomial.constantCoeff
     rw [RingHom.mem_ker, ← eval_zero_axisMap l f, hf, Polynomial.eval_zero]
-  refine lt_of_le_of_ne ((PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _)
-    (AffSpace.toPrime _)).mp hle) fun h => ?_
+  have hle' : spaceOrigin k ≤ SpaceChart.axisPoint k 3 l :=
+    (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mp hle
+  refine lt_of_le_of_ne hle' fun h => ?_
   have hX : MvPolynomial.X l ∈ (AffSpace.toPrime (spaceOrigin k)).asIdeal := by
     change MvPolynomial.X l ∈ RingHom.ker MvPolynomial.constantCoeff
     rw [RingHom.mem_ker, MvPolynomial.constantCoeff_X]
@@ -84,8 +85,9 @@ theorem axisPoint_lt_coordDivisor {l m : Fin 3} (hlm : m ≠ l) :
     change Ideal.span {MvPolynomial.X m} ≤ _
     rw [Ideal.span_singleton_le_iff_mem, SpaceChart.toPrime_axisPoint, RingHom.mem_ker,
       SpaceChart.axisMap_X, if_neg hlm]
-  refine lt_of_le_of_ne ((PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _)
-    (AffSpace.toPrime _)).mp hle) fun h => ?_
+  have hle' : SpaceChart.axisPoint k 3 l ≤ (AffSpace.coordDivisor k 3 m).1 :=
+    (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mp hle
+  refine lt_of_le_of_ne hle' fun h => ?_
   obtain ⟨n, hnl, hnm⟩ : ∃ n : Fin 3, n ≠ l ∧ n ≠ m := by
     revert hlm
     fin_cases l <;> fin_cases m <;> decide
@@ -132,7 +134,7 @@ section Curve
 /-- The axis `T₁ = T₂ = 0` of the chart at the vertex `(0, 0, 1)` has height one. -/
 theorem height_flopCurve :
     height ((flopSpaceChart k 4).hom (SpaceChart.axisPoint k 3 0)) = 1 :=
-  (flopSpaceChart k 4).height_hom_axisPoint height_genericPoint_flopSpace 0
+  (flopSpaceChart k 4).height_hom_axisPoint (height_genericPoint_flopSpace k) 0
 
 variable (k) in
 /-- The curve `C = D₂ ∩ D₄` of `X`, the edge `y = 0, z = 1` of `P`. It is the axis `T₁ = T₂ = 0` of the chart at the vertex `(0, 0, 1)`. -/
