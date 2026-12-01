@@ -2898,6 +2898,22 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The pair (X, 0) of the small resolution X is klt. It is also canonical and lc.
+    - name: MinimalModel.isPrincipal_flopTorus_mVec_sub
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceIntersection.lean. For each chart c of X, an effective torus divisor M_c with support off the chart c is linearly equivalent to D₃ + D₄. The same holds for a torus divisor A_c and D₃.
+    - name: MinimalModel.isIntersectionNumber_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Let k have characteristic zero and let D - a D₃ - b D₄ be principal. Then (a - b) A(C) + b M(C) is the intersection number D · C, where A(C) and M(C) are the degrees of C against A_i and M_i for a chart i of C.
+    - name: MinimalModel.flopIntersectionData
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The intersection data of the small resolution X in characteristic zero, with D · C = a A(C) + b (M(C) - A(C)) for D in the class a D₃ + b D₄.
+    - name: MinimalModel.flopCurveDegree_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The degree of a curve C of X against an exponent vector is zero when the monomial of the vector is 1 in each chart that contains C.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
