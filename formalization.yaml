@@ -2386,6 +2386,50 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for S50. LSCMld k 1 holds. For t < 1 the closed points with mld at most t are finitely many points of the support of Delta, and for t >= 1 the open set is empty. The check F3 for S50 is open.
+    - name: MinimalModel.sections_projectiveSpaceCanonical_eq_bot
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 and F3 for S32, in MinimalModel/Fidelity/CanonicalRing.lean. For m ≥ 1 the divisor m K of ℙⁿ⁺¹ has no section, where K = -(n + 2) H, because a function with no pole is a constant.
+    - name: MinimalModel.exists_eq_algebraMap_of_mem_sections_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. Each section of the zero divisor of ℙⁿ⁺¹ is a constant.
+    - name: MinimalModel.canonicalRing_projectiveSpaceCanonical
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The canonical ring of ℙⁿ⁺¹ with the standard canonical divisor -(n + 2) H is k.
+    - name: MinimalModel.projectiveSpace_finiteGenerationCanonical_std
+      kind: theorem
+      status: proved
+      note: The check F2 for S32, for the standard canonical divisor only. ℙⁿ⁺¹ is smooth and projective and the canonical ring of -(n + 2) H is finitely generated. This is the degenerate case where the ring is k (attack (2) of the row S32 of F4.md), so it checks only that the hypotheses and the conclusion fit together.
+    - name: MinimalModel.canonicalRing_projectivePlaneCanonical
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The canonical ring of ℙ² with the canonical divisor -3 L is k.
+    - name: MinimalModel.projectivePlane_finiteGenerationCanonical_std
+      kind: theorem
+      status: proved
+      note: The check F2 for S32 on ℙ², for the standard canonical divisor -3 L only. The other canonical divisors of ℙ² are not covered, and the case of general type is out of reach.
+    - name: MinimalModel.canonicalRingNoSections
+      kind: def
+      status: proved
+      note: Part of the check F3 for S32. The canonical ring without the section condition, the k-subalgebra of k(X)[t] that all the monomials φ tᵐ generate. It is a mutation of the definition canonicalRing.
+    - name: MinimalModel.FiniteGenerationCanonicalNoSections
+      kind: def
+      status: proved
+      note: Part of the check F3 for S32. The statement S32 with canonicalRingNoSections in place of canonicalRing.
+    - name: MinimalModel.finiteType_of_fg_canonicalRingNoSections
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S32. If the canonical ring without the section condition is finitely generated, then the function field is a finitely generated k-algebra.
+    - name: MinimalModel.not_fg_canonicalRingNoSections
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S32. On ℙⁿ⁺¹ over an algebraically closed field the canonical ring without the section condition is not finitely generated, by Zariski's lemma, because X₁ / X₀ is not a constant.
+    - name: MinimalModel.not_finiteGenerationCanonicalNoSections
+      kind: theorem
+      status: proved
+      note: The check F3 for S32. The variant of S32 with the canonical ring without the section condition is false on ℙ¹, so the filter of the generators by the sections of m K is load-bearing.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
