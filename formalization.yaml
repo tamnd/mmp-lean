@@ -2874,6 +2874,30 @@ status:
       kind: def
       status: proved
       note: Part of the plan for the check F4 for S20. The pair (X, 0) with the canonical divisor -3 D₃ - 3 D₄. Each divisor of X is Cartier, so K is R-Cartier.
+    - name: AlternatingMap.map_vecCons_three_tri
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceKlt.lean. An alternating map f of three vectors has f (a x + p d y + q e z, d y, e z) = a d e f (x, y, z). It is a general fact that can go upstream.
+    - name: MinimalModel.flopForm_zero_eq_three
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and W of the chart at the vertex (2, 1, 0) of X, dT₀ ∧ dT₁ ∧ dT₂ = W₁⁻³ W₂⁻³ dW₀ ∧ dW₁ ∧ dW₂.
+    - name: MinimalModel.flopForm_zero_eq_four
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and V of the chart at the vertex (0, 0, 1) of X, dT₀ ∧ dT₁ ∧ dT₂ = -V₂⁻³ dV₀ ∧ dV₁ ∧ dV₂.
+    - name: MinimalModel.flopForm_zero_eq_five
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and U of the chart at the vertex (1, 0, 1) of X, dT₀ ∧ dT₁ ∧ dT₂ = -U₁⁻³ U₂⁻³ dU₀ ∧ dU₁ ∧ dU₂.
+    - name: MinimalModel.flopSpaceCanonical_isGeneratedAt
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. At each point of X, the form of the canonical divisor -3 D₃ - 3 D₄ is u times the form of a chart through the point, and the canonical divisor is the divisor of u near the point.
+    - name: MinimalModel.flopSpacePair_isKlt
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The pair (X, 0) of the small resolution X is klt. It is also canonical and lc.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
