@@ -70,12 +70,16 @@ theorem spaceOrigin_lt_axisPoint (l : Fin 3) : spaceOrigin k < SpaceChart.axisPo
     rw [RingHom.mem_ker, ← eval_zero_axisMap l f, hf, Polynomial.eval_zero]
   have hle' : spaceOrigin k ≤ SpaceChart.axisPoint k 3 l :=
     (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mp hle
-  refine lt_of_le_of_ne hle' fun h => ?_
+  refine lt_of_le_not_ge hle' fun h => ?_
+  have hge : (AffSpace.toPrime (spaceOrigin k)).asIdeal ≤
+      (AffSpace.toPrime (SpaceChart.axisPoint k 3 l)).asIdeal :=
+    (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mpr h
   have hX : MvPolynomial.X l ∈ (AffSpace.toPrime (spaceOrigin k)).asIdeal := by
     change MvPolynomial.X l ∈ RingHom.ker MvPolynomial.constantCoeff
     rw [RingHom.mem_ker, MvPolynomial.constantCoeff_X]
-  rw [h, SpaceChart.toPrime_axisPoint, RingHom.mem_ker, SpaceChart.axisMap_X, if_pos rfl] at hX
-  exact Polynomial.X_ne_zero hX
+  have hX' := hge hX
+  rw [SpaceChart.toPrime_axisPoint, RingHom.mem_ker, SpaceChart.axisMap_X, if_pos rfl] at hX'
+  exact Polynomial.X_ne_zero hX'
 
 /-- The axis `l` is below the coordinate plane `Tₘ = 0` for `m ≠ l`. -/
 theorem axisPoint_lt_coordDivisor {l m : Fin 3} (hlm : m ≠ l) :
@@ -87,13 +91,16 @@ theorem axisPoint_lt_coordDivisor {l m : Fin 3} (hlm : m ≠ l) :
       SpaceChart.axisMap_X, if_neg hlm]
   have hle' : SpaceChart.axisPoint k 3 l ≤ (AffSpace.coordDivisor k 3 m).1 :=
     (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mp hle
-  refine lt_of_le_of_ne hle' fun h => ?_
+  refine lt_of_le_not_ge hle' fun h => ?_
+  have hge : (AffSpace.toPrime (SpaceChart.axisPoint k 3 l)).asIdeal ≤
+      (AffSpace.toPrime (AffSpace.coordDivisor k 3 m).1).asIdeal :=
+    (PrimeSpectrum.le_iff_specializes (AffSpace.toPrime _) (AffSpace.toPrime _)).mpr h
   obtain ⟨n, hnl, hnm⟩ : ∃ n : Fin 3, n ≠ l ∧ n ≠ m := by
     revert hlm
     fin_cases l <;> fin_cases m <;> decide
   have hX : MvPolynomial.X n ∈ (AffSpace.toPrime (SpaceChart.axisPoint k 3 l)).asIdeal := by
     rw [SpaceChart.toPrime_axisPoint, RingHom.mem_ker, SpaceChart.axisMap_X, if_neg hnl]
-  rw [h] at hX
+  replace hX := hge hX
   change MvPolynomial.X n ∈ Ideal.span {MvPolynomial.X m} at hX
   rw [Ideal.mem_span_singleton, MvPolynomial.X_dvd_X] at hX
   exact hnm hX.symm
