@@ -52,6 +52,8 @@ import MinimalModel.Statements.ToricMMP
 import MinimalModel.Toric.MMP
 import MinimalModel.ForMathlib.Gordan
 import MinimalModel.Toric.DualMonoid
+import MinimalModel.ForMathlib.MonoidAlgebraLaurent
+import MinimalModel.Toric.DualMonoidAlgebra
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
