@@ -918,6 +918,30 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Weil divisor of a Cartier divisor of route R9. A point of the complex line is not the Weil divisor of the zero Cartier divisor, so the relation sees the coefficients. The cusp is not Q-factorial because it is not normal (cuspComplexSpace_not_isQFactorial).
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsResolution
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. A holomorphic map is a resolution when it is bimeromorphic (proper, and an isomorphism over the complement of a nowhere dense analytic subset whose preimage is nowhere dense) and each point of the source is regular. The existence of resolutions (Aroca-Hironaka-Vicente) is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsExceptional
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. A prime divisor E of Y is exceptional for f when it lies in the locus of the points near which f is not injective. That this is the same as the image of E having codimension at least two, for a resolution of a normal space, is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.CanonicalPowerFrame
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. The data that make omega_X^[m] locally free. A line bundle L on X, a canonical bundle K of the regular locus with the regular charts of its frames, and units h comparing the frames of L and of K^m. They give HasInvertibleCanonicalPower X m (CanonicalPowerFrame.hasInvertibleCanonicalPower). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsTerminal
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. X is normal, and for some m > 0 and data T making omega_X^[m] locally free, the discrepancy of each exceptional prime divisor of each resolution is positive (CanonicalPowerFrame.HasPositiveDiscrepancy). Near a point of E, the coefficient of the pull-back of a frame of omega_X^[m] in the frame (dw_1 ^ ... ^ dw_n)^m is holomorphic and vanishes on E (Kollar-Mori Def 2.34, HP16 Section 2). Independence of the data T and of the point of E is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.complexLineComplexSpace_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for terminal singularities of route R9. The complex line has terminal singularities. On an open set of C^n, the coefficient of the pull-back of dz_1 ^ ... ^ dz_n is the Jacobian determinant, which vanishes on each exceptional prime divisor of a resolution by the inverse function theorem (ComplexLocalModel.hasPositiveDiscrepancy). The identity of a regular space is a resolution (isResolution_id).
+    - name: MinimalModel.ReducedComplexSpace.cuspComplexSpace_not_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F3 for terminal singularities of route R9. The cusp w^2 = z^3 is not normal, so it does not have terminal singularities. No prime divisor is exceptional for the identity (not_isExceptional_id).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
