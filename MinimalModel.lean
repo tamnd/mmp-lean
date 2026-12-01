@@ -168,3 +168,5 @@ import MinimalModel.Fidelity.ProjectivePlaneLength
 import MinimalModel.ForMathlib.AffineOpenField
 import MinimalModel.Fidelity.KleimanVariants
 import MinimalModel.Fidelity.ProjectiveSpaceNonVanishing
+import MinimalModel.Fidelity.TrivialityAttacks
+import MinimalModel.Fidelity.TrivialityAttacksMld
