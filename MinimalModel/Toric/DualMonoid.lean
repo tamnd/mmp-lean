@@ -2,7 +2,7 @@
 Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import MinimalModel.Toric.Fan
+import MinimalModel.Toric.Wall
 import MinimalModel.ForMathlib.Gordan
 
 /-!
@@ -33,12 +33,6 @@ def pairingHom (u : Fin n → ℤ) : (Fin n → ℤ) →+ ℤ where
 
 @[simp]
 theorem pairingHom_apply (u m : Fin n → ℤ) : pairingHom u m = m ⬝ᵥ u := rfl
-
-/-- The vector of a sum of lattice points is the sum of their vectors. -/
-@[simp]
-theorem toNR_add (v w : Fin n → ℤ) : toNR (v + w) = toNR v + toNR w := by
-  funext i
-  simp
 
 /-- The vector of `k • v` is `k • toNR v`. -/
 @[simp]

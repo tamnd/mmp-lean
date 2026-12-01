@@ -38,6 +38,7 @@ import MinimalModel.Toric.FlipFan
 import MinimalModel.Toric.FlipRay
 import MinimalModel.Toric.FlipStar
 import MinimalModel.Toric.ConeClosed
+import MinimalModel.Toric.Separation
 import MinimalModel.Toric.FlipSupport
 import MinimalModel.Toric.FlipLink
 import MinimalModel.Toric.FlipContract
@@ -154,6 +155,8 @@ import MinimalModel.Kahler.ComplexSpaceComponents
 import MinimalModel.Fidelity.GermDimension
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
+import MinimalModel.Kahler.ComplexQFactorial
+import MinimalModel.Fidelity.ComplexQFactorial
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
@@ -209,3 +212,4 @@ import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
 import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
+import MinimalModel.Fidelity.FlopBaseTorus
