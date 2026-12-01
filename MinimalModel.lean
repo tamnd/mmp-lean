@@ -142,3 +142,5 @@ import MinimalModel.Fidelity.ProjectiveSpaceDivisors
 import MinimalModel.ForMathlib.TrdegKrullDim
 import MinimalModel.Fidelity.ProjectiveSpacePlaces
 import MinimalModel.Fidelity.ProjectiveSpaceIntersection
+import MinimalModel.ForMathlib.AlternatingMapShear
+import MinimalModel.Fidelity.ProjectiveSpaceCanonical
