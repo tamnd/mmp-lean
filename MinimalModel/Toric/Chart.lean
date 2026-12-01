@@ -69,12 +69,12 @@ theorem affineToricMap_comp {σ τ ρ : PointedCone ℝ (NR n)} (h₁ : ρ ≤ �
 theorem opensRange_affineToricMap {σ τ : PointedCone ℝ (NR n)} (hσ : IsRationalPolyhedral σ)
     {m : Fin n → ℤ} (hm : m ∈ dualMonoid σ) (hτ : ∀ u, u ∈ τ ↔ u ∈ σ ∧ pairing m u = 0)
     (hle : τ ≤ σ) :
-    (affineToricMap k hle).opensRange =
-      PrimeSpectrum.basicOpen (single (⟨m, hm⟩ : dualMonoid σ) (1 : k)) := by
+    Set.range (affineToricMap k hle) =
+      (PrimeSpectrum.basicOpen (single (⟨m, hm⟩ : dualMonoid σ) (1 : k)) :
+        Set (PrimeSpectrum (AddMonoidAlgebra k (dualMonoid σ)))) := by
   letI : Algebra (AddMonoidAlgebra k (dualMonoid σ)) (AddMonoidAlgebra k (dualMonoid τ)) :=
     (dualMonoidMap k hle).toAlgebra
   haveI := isLocalization_away_of_eq_inf_ker k hσ hm hτ hle rfl
-  rw [SetLike.ext'_iff]
   exact PrimeSpectrum.localization_away_comap_range (AddMonoidAlgebra k (dualMonoid τ)) _
 
 /-- For `m ∈ S_σ` and `τ = σ ∩ m^⊥`, the morphism `U_τ ⟶ U_σ` is an open immersion. -/
