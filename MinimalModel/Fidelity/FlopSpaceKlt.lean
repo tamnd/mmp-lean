@@ -448,49 +448,91 @@ theorem flopSpaceCanonical_isGeneratedAt_of_chart {c : Fin 6} {u : FF (flopSpace
     (hQ.mem_open (flopSpaceChart k c).hom.isOpenEmbedding.isOpen_range ⟨y, rfl⟩)
   exact hK Q'
 
+/-- The factor `Tₗ⁻³` of the chart `c` is not zero. -/
+theorem flopCoord_inv_pow_ne_zero (c : Fin 6) (l : Fin 3) :
+    (((flopSpaceChart k c).coord l)⁻¹ ^ 3 : FF (flopSpace k)) ≠ 0 :=
+  pow_ne_zero _ (inv_ne_zero (flopCoord_ne_zero c l))
+
+/-- On the chart `0` the factor is `u = 1`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_zero {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 0).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 0) (u := 1) one_ne_zero
+    (by rw [one_smul]) (fun Q => ?_) hx
+  rw [ordAt_one, flopSpaceCanonical_K_apply,
+    Finsupp.single_eq_of_ne' (flopTorusPrime_ne_divisor (Or.inl rfl) Q),
+    Finsupp.single_eq_of_ne' (flopTorusPrime_ne_divisor (Or.inr rfl) Q)]
+  all_goals ring
+
+/-- On the chart `1` the factor is `u = S₂⁻³`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_one {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 1).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 1) (flopCoord_inv_pow_ne_zero 1 2)
+    flopForm_zero_eq_one (fun Q => ?_) hx
+  rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 1 2 3 rfl Q,
+    single_flopTorusPrime_divisor_eq_zero 1 4 (by decide) Q, ordAt_flopCoord_inv_pow]
+  all_goals ring
+
+/-- On the chart `2` the factor is `u = -R₂⁻³`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_two {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 2).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  have hi := flopCoord_inv_pow_ne_zero (k := k) 2 2
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 2) (neg_ne_zero.mpr hi)
+    flopForm_zero_eq_two (fun Q => ?_) hx
+  rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor_eq_zero 2 3 (by decide) Q,
+    single_flopTorusPrime_divisor 2 2 4 rfl Q, ordAt_neg_flop hi, ordAt_flopCoord_inv_pow]
+  all_goals ring
+
+/-- On the chart `3` the factor is `u = W₁⁻³ W₂⁻³`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_three {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 3).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  have h1 := flopCoord_inv_pow_ne_zero (k := k) 3 1
+  have h2 := flopCoord_inv_pow_ne_zero (k := k) 3 2
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 3) (mul_ne_zero h1 h2)
+    flopForm_zero_eq_three (fun Q => ?_) hx
+  rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 3 1 3 rfl Q,
+    single_flopTorusPrime_divisor 3 2 4 rfl Q, ordAt_mul h1 h2, ordAt_flopCoord_inv_pow,
+    ordAt_flopCoord_inv_pow]
+  all_goals ring
+
+/-- On the chart `4` the factor is `u = -V₂⁻³`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_four {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 4).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  have hi := flopCoord_inv_pow_ne_zero (k := k) 4 2
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 4) (neg_ne_zero.mpr hi)
+    flopForm_zero_eq_four (fun Q => ?_) hx
+  rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor_eq_zero 4 3 (by decide) Q,
+    single_flopTorusPrime_divisor 4 2 4 rfl Q, ordAt_neg_flop hi, ordAt_flopCoord_inv_pow]
+  all_goals ring
+
+/-- On the chart `5` the factor is `u = -U₁⁻³ U₂⁻³`, and the canonical divisor is generated there. -/
+theorem flopSpaceCanonical_isGeneratedAt_five {x : (flopSpace k).toScheme}
+    (hx : x ∈ Set.range (flopSpaceChart k 5).hom) :
+    (flopSpaceCanonical k).IsGeneratedAt x := by
+  have h1 := flopCoord_inv_pow_ne_zero (k := k) 5 1
+  have h2 := flopCoord_inv_pow_ne_zero (k := k) 5 2
+  refine flopSpaceCanonical_isGeneratedAt_of_chart (c := 5) (neg_ne_zero.mpr (mul_ne_zero h1 h2))
+    flopForm_zero_eq_five (fun Q => ?_) hx
+  rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 5 1 3 rfl Q,
+    single_flopTorusPrime_divisor 5 2 4 rfl Q, ordAt_neg_flop (mul_ne_zero h1 h2),
+    ordAt_mul h1 h2, ordAt_flopCoord_inv_pow, ordAt_flopCoord_inv_pow]
+  all_goals ring
+
 /-- At each point `x` of `X`, the form `dT₀ ∧ dT₁ ∧ dT₂` of the canonical divisor is `u` times the form of a chart `c` through `x`, and the canonical divisor `K = -3 D₃ - 3 D₄` is the divisor of `u` near `x`. The factors are `u = 1`, `S₂⁻³`, `-R₂⁻³`, `W₁⁻³ W₂⁻³`, `-V₂⁻³` and `-U₁⁻³ U₂⁻³` on the charts `0` to `5`. -/
 theorem flopSpaceCanonical_isGeneratedAt (x : (flopSpace k).toScheme) :
     (flopSpaceCanonical k).IsGeneratedAt x := by
   obtain ⟨c, hc⟩ := exists_mem_range_flopSpaceChart k x
-  have hi : ∀ (c : Fin 6) (l : Fin 3),
-      (((flopSpaceChart k c).coord l)⁻¹ ^ 3 : FF (flopSpace k)) ≠ 0 :=
-    fun c l => pow_ne_zero _ (inv_ne_zero (flopCoord_ne_zero c l))
   fin_cases c
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart one_ne_zero (one_smul _ _).symm
-      (fun Q => ?_) hc
-    rw [ordAt_one, flopSpaceCanonical_K_apply,
-      Finsupp.single_eq_of_ne' (flopTorusPrime_ne_divisor (Or.inl rfl) Q),
-      Finsupp.single_eq_of_ne' (flopTorusPrime_ne_divisor (Or.inr rfl) Q)]
-    all_goals ring
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart (hi 1 2) flopForm_zero_eq_one
-      (fun Q => ?_) hc
-    rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 1 2 3 rfl Q,
-      single_flopTorusPrime_divisor_eq_zero 1 4 (by decide) Q, ordAt_flopCoord_inv_pow]
-    all_goals ring
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart (neg_ne_zero.mpr (hi 2 2))
-      flopForm_zero_eq_two (fun Q => ?_) hc
-    rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor_eq_zero 2 3 (by decide) Q,
-      single_flopTorusPrime_divisor 2 2 4 rfl Q, ordAt_neg_flop (hi 2 2),
-      ordAt_flopCoord_inv_pow]
-    all_goals ring
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart (mul_ne_zero (hi 3 1) (hi 3 2))
-      flopForm_zero_eq_three (fun Q => ?_) hc
-    rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 3 1 3 rfl Q,
-      single_flopTorusPrime_divisor 3 2 4 rfl Q, ordAt_mul (hi 3 1) (hi 3 2),
-      ordAt_flopCoord_inv_pow, ordAt_flopCoord_inv_pow]
-    all_goals ring
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart (neg_ne_zero.mpr (hi 4 2))
-      flopForm_zero_eq_four (fun Q => ?_) hc
-    rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor_eq_zero 4 3 (by decide) Q,
-      single_flopTorusPrime_divisor 4 2 4 rfl Q, ordAt_neg_flop (hi 4 2),
-      ordAt_flopCoord_inv_pow]
-    all_goals ring
-  · refine flopSpaceCanonical_isGeneratedAt_of_chart
-      (neg_ne_zero.mpr (mul_ne_zero (hi 5 1) (hi 5 2))) flopForm_zero_eq_five (fun Q => ?_) hc
-    rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 5 1 3 rfl Q,
-      single_flopTorusPrime_divisor 5 2 4 rfl Q, ordAt_neg_flop (mul_ne_zero (hi 5 1) (hi 5 2)),
-      ordAt_mul (hi 5 1) (hi 5 2), ordAt_flopCoord_inv_pow, ordAt_flopCoord_inv_pow]
-    all_goals ring
+  · exact flopSpaceCanonical_isGeneratedAt_zero hc
+  · exact flopSpaceCanonical_isGeneratedAt_one hc
+  · exact flopSpaceCanonical_isGeneratedAt_two hc
+  · exact flopSpaceCanonical_isGeneratedAt_three hc
+  · exact flopSpaceCanonical_isGeneratedAt_four hc
+  · exact flopSpaceCanonical_isGeneratedAt_five hc
 
 end Generated
 
