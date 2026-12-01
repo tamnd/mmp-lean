@@ -970,6 +970,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for positivity of route R9. No weight of a positive singular metric is the constant -oo. The function -|z|^2 is not plurisubharmonic in either sense (not_plurisubharmonicOnEReal_neg_norm_sq, not_plurisubharmonicOn_neg_norm_sq), and the weights of a metric on the trivial line bundle agree on overlaps (trivial_isMetricWeights_iff).
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsDivisorialContraction
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. A proper bimeromorphic map onto a normal Q-factorial space whose exceptional locus (the points near which it is not a local isomorphism) is a prime divisor, with -K of the source ample relative to the map (the dual of omega^[m] is IsRelAmple). The relative Picard number one of HP16 is omitted, since the Picard group of a complex space is not defined yet. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsFlip
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. f X -> Z is a small contraction (bimeromorphic onto a normal space, nonempty exceptional locus containing no prime divisor) with -K_X relatively ample, and f+ X+ -> Z is a bimeromorphic contraction from a Q-factorial space whose exceptional locus contains no prime divisor, with K_X+ relatively ample (HP16 Section 2). Relative Picard number one is omitted, so f need not be extremal, and the flips form a wider class than in HP16. The reviewers of F5 and F6 should check this deviation. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsKahlerMMPProgram
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. An inductive relation, a finite sequence of divisorial contractions and flips from X to X', in which each new space is Q-factorial, compact Kähler and terminal. Programs compose (IsKahlerMMPProgram.trans). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.not_isDivisorialContraction_id
+      kind: theorem
+      status: proved
+      note: Check F3 for the steps of route R9. The exceptional locus of the identity is empty (exceptionalLocus_id), so the identity is neither a divisorial contraction nor a small contraction, and no flip starts from it. Check F2 is weak, since no blow-up of a complex space is defined yet. The identity of a normal space is a bimeromorphic contraction (isBimeromorphicContraction_id), and a space with K nef has the program with no step (exists_isKahlerMMPProgram_of_isCanonicalNef).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
