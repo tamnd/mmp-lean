@@ -1434,6 +1434,34 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 5 (toric flips, part 5). Each face of a finitely generated cone is exposed. A linear form is nonnegative on the cone and vanishes on it exactly on the face."
+    - name: MinimalModel.Toric.exists_int_of_real
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2, in MinimalModel/Toric/Separation.lean. A real vector c with sum c_i z_i = 0 for z in a finite set Z of lattice points and sum c_i p_i > 0 for p in a finite set P of lattice points gives a lattice point m with the same equations and strict inequalities. The proof writes c in a basis over Q of the Q-span of its coordinates and uses the density of Q^k in R^k."
+    - name: MinimalModel.Toric.exists_separating_of_isFaceOf
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. The separation lemma, CLS11 Lemma 1.3.16 (a), for two rational polyhedral cones that meet in a face of each: a lattice point m with m in S_sigma, -m in S_sigma' and sigma cap sigma' = sigma cap m^perp = sigma' cap m^perp. The real form comes from Farkas' lemma for the cone sigma - sigma', and exists_int_of_real makes it integral."
+    - name: MinimalModel.Toric.Fan.exists_separating
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. The separation lemma, CLS11 Lemma 1.3.16 (a), for two cones of a fan, from the axiom inter_face."
+    - name: MinimalModel.Toric.exists_mem_dualMonoid_of_isFaceOf
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. CLS11 Proposition 1.2.13 (a): each face tau of a rational polyhedral cone sigma is sigma cap m^perp for a lattice point m of S_sigma = sigma^dual cap M (dualMonoid of step A1)."
+    - name: MinimalModel.Toric.isFace_iff_isFaceOf
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. For a rational polyhedral cone, the faces of Mathlib (PointedCone.IsFaceOf) are the exposed faces IsFace of MinimalModel/Toric/Fan.lean."
+    - name: MinimalModel.Toric.dualMonoid_eq_sup_multiples
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. CLS11 Proposition 1.3.16 (b): for m in S_sigma and tau = sigma cap m^perp, S_tau = S_sigma + N(-m). The elementwise form is mem_dualMonoid_iff_of_eq_inf_ker: m' is in S_tau when m' + k m is in S_sigma for some natural k."
+    - name: MinimalModel.Toric.Fan.dualMonoid_inf
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step A2. CLS11 Lemma 1.3.16 (c): for two cones sigma and sigma' of a fan, S_(sigma cap sigma') = S_sigma + S_sigma'. The general form for rational polyhedral cones that meet in a face of each is dualMonoid_inf_of_isFaceOf."
     - name: MinimalModel.Toric.Fan.WallData.curveClass_eq
       kind: theorem
       status: proved

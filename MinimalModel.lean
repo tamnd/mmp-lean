@@ -38,6 +38,7 @@ import MinimalModel.Toric.FlipFan
 import MinimalModel.Toric.FlipRay
 import MinimalModel.Toric.FlipStar
 import MinimalModel.Toric.ConeClosed
+import MinimalModel.Toric.Separation
 import MinimalModel.Toric.FlipSupport
 import MinimalModel.Toric.FlipLink
 import MinimalModel.Toric.FlipContract
