@@ -15,6 +15,7 @@ This file shows that the monoid algebra `k[N]` is integrally closed when `N` is 
 
 * Let `i : R → P` be an injective map of domains, with `P` integrally closed. Let each `y` in `P` with `i q * y = i p` for `q ≠ 0` be in the range of `i`. Then `R` is integrally closed (`isIntegrallyClosed_of_injective`). The proof sends an integral element `p / q` of the fraction field of `R` to the fraction field of `P`.
 * The polynomial ring `k[ℕ^σ]` is integrally closed. Let `q * y = p`, where `p` and `q ≠ 0` have their monomials in `N`. The two maps `g ↦ (φ g, g)` and `g ↦ (ψ g, g)` to `ℕ × ℕ^σ` agree on `N`. So their images `σ₁ y` and `σ₂ y` agree, and each monomial of `y` is in `N`.
+* The same proof works for any monoid `G` with `k[G]` an integrally closed domain in place of `ℕ^σ`, and any monoid `H` with `k[H × G]` without zero divisors in place of `ℕ` (`AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed`). The dual monoid of a rational polyhedral cone is such a monoid, with `G = ℕ^S × ℤⁿ` and `H = ℤ^S`.
 
 These are general facts that are not in Mathlib. They can go upstream.
 -/
@@ -51,17 +52,18 @@ theorem isIntegrallyClosed_of_injective {R : Type u} {P : Type v} [CommRing R] [
 namespace AddMonoidAlgebra
 
 variable {k : Type u} [Field k] {σ : Type v} {N : Type w} [AddCommMonoid N]
+variable {G H : Type*} [AddCommMonoid G] [AddCommMonoid H]
 
 /-- The map `g ↦ (φ g, g)`. -/
-def graphHom (φ : (σ →₀ ℕ) →+ ℕ) : (σ →₀ ℕ) →+ ℕ × (σ →₀ ℕ) :=
+def graphHom (φ : G →+ H) : G →+ H × G :=
   φ.prod (AddMonoidHom.id _)
 
-theorem graphHom_injective (φ : (σ →₀ ℕ) →+ ℕ) : Function.Injective (graphHom φ) :=
+theorem graphHom_injective (φ : G →+ H) : Function.Injective (graphHom φ) :=
   fun _ _ h => congrArg Prod.snd h
 
 /-- Let `y` have the same image under the maps `g ↦ (φ g, g)` and `g ↦ (ψ g, g)`. Then each monomial `g` of `y` has `φ g = ψ g`. -/
-theorem eq_of_mapDomain_graphHom_eq {φ ψ : (σ →₀ ℕ) →+ ℕ} {y : MvPolynomial σ k}
-    (h : mapDomain (graphHom φ) y = mapDomain (graphHom ψ) y) {g : σ →₀ ℕ}
+theorem eq_of_mapDomain_graphHom_eq {φ ψ : G →+ H} {y : k[G]}
+    (h : mapDomain (graphHom φ) y = mapDomain (graphHom ψ) y) {g : G}
     (hg : g ∈ y.coeff.support) : φ g = ψ g := by
   by_contra hne
   have h1 : (mapDomain (graphHom φ) y).coeff (graphHom φ g) = y.coeff g :=
@@ -80,15 +82,17 @@ variable (k) in
 theorem isDomain_of_injective (ι : N →+ (σ →₀ ℕ)) (hι : Function.Injective ι) : IsDomain k[N] :=
   Function.Injective.isDomain (mapDomainRingHom k ι) (mapDomain_injective hι)
 
-/-- Let `ι : N → ℕ^σ` be injective, with range the vectors `g` with `φ g = ψ g`. Then the monoid algebra `k[N]` is integrally closed. -/
-theorem isIntegrallyClosed_of_eqLocus (ι : N →+ (σ →₀ ℕ)) (hι : Function.Injective ι)
-    (φ ψ : (σ →₀ ℕ) →+ ℕ) (hN : ∀ n, φ (ι n) = ψ (ι n))
-    (hN' : ∀ g, φ g = ψ g → g ∈ Set.range ι) : IsIntegrallyClosed k[N] := by
-  have := isDomain_of_injective k ι hι
-  let i : k[N] →+* MvPolynomial σ k := mapDomainRingHom k ι
+/-- Let `k[G]` be an integrally closed domain, and let `k[H × G]` have no zero divisors. Let `ι : N → G` be injective, with range the elements `g` with `φ g = ψ g`, for two additive maps `φ, ψ : G → H`. Then the monoid algebra `k[N]` is integrally closed. -/
+theorem isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed [IsDomain k[G]]
+    [IsIntegrallyClosed k[G]] [NoZeroDivisors k[H × G]] (ι : N →+ G) (hι : Function.Injective ι)
+    (φ ψ : G →+ H) (hN : ∀ n, φ (ι n) = ψ (ι n)) (hN' : ∀ g, φ g = ψ g → g ∈ Set.range ι) :
+    IsIntegrallyClosed k[N] := by
+  have : IsDomain k[N] :=
+    Function.Injective.isDomain (mapDomainRingHom k ι) (mapDomain_injective hι)
+  let i : k[N] →+* k[G] := mapDomainRingHom k ι
   have hi : Function.Injective i := mapDomain_injective hι
-  let s₁ : MvPolynomial σ k →+* k[ℕ × (σ →₀ ℕ)] := mapDomainRingHom k (graphHom φ)
-  let s₂ : MvPolynomial σ k →+* k[ℕ × (σ →₀ ℕ)] := mapDomainRingHom k (graphHom ψ)
+  let s₁ : k[G] →+* k[H × G] := mapDomainRingHom k (graphHom φ)
+  let s₂ : k[G] →+* k[H × G] := mapDomainRingHom k (graphHom ψ)
   have hs₁ : Function.Injective s₁ := mapDomain_injective (graphHom_injective φ)
   have hcomp : ∀ x : k[N], s₁ (i x) = s₂ (i x) := by
     intro x
@@ -107,5 +111,13 @@ theorem isIntegrallyClosed_of_eqLocus (ι : N →+ (σ →₀ ℕ)) (hι : Funct
   have hsupp : ↑y.coeff.support ⊆ Set.range ι := fun g hg =>
     hN' g (eq_of_mapDomain_graphHom_eq hy hg)
   exact ⟨comapDomain ι hι y, mapDomain_comapDomain hsupp hι⟩
+
+/-- Let `ι : N → ℕ^σ` be injective, with range the vectors `g` with `φ g = ψ g`. Then the monoid algebra `k[N]` is integrally closed. -/
+theorem isIntegrallyClosed_of_eqLocus (ι : N →+ (σ →₀ ℕ)) (hι : Function.Injective ι)
+    (φ ψ : (σ →₀ ℕ) →+ ℕ) (hN : ∀ n, φ (ι n) = ψ (ι n))
+    (hN' : ∀ g, φ g = ψ g → g ∈ Set.range ι) : IsIntegrallyClosed k[N] :=
+  have : IsDomain k[σ →₀ ℕ] := inferInstanceAs (IsDomain (MvPolynomial σ k))
+  have : IsIntegrallyClosed k[σ →₀ ℕ] := inferInstanceAs (IsIntegrallyClosed (MvPolynomial σ k))
+  isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed ι hι φ ψ hN hN'
 
 end AddMonoidAlgebra
