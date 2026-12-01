@@ -2570,6 +2570,118 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S33. The blow-up F₁ of ℙ² at a point has the Hartogs property at each point, because its four charts cover it.
+    - name: MinimalModel.blowUpCurveDegree_eq_of_coord
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33, in MinimalModel/Fidelity/BlowUpPlaneIntersection.lean. Let C be the line T_l = 0 of a chart j3 and lie in the charts j1 and j3 only. When the monomial of n is 1 in the chart j1 and a power T_l' ^ m in the chart j3, the degree of C against n is m.
+    - name: MinimalModel.blowUpCoord_one_mul_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33, in MinimalModel/Fidelity/BlowUpPlaneLine.lean. With the coordinates T0, T1 of the chart 0 and P0 = b e / a, P1 = c / b of the chart 3 of F₁, T1 P1 = 1.
+    - name: MinimalModel.blowUpCoord_zero_mul_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. With the coordinates of the charts 0 and 3 of F₁, T0 P0 P1 = 1.
+    - name: MinimalModel.blowUpForm_zero_eq_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The form dT0 ∧ dT1 of the chart 0 of F₁ is P0⁻² P1⁻³ dP0 ∧ dP1 in the chart 3.
+    - name: MinimalModel.blowUpChartDivisor_three_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The exceptional curve E of F₁ is the line P0 = 0 of the chart 3.
+    - name: MinimalModel.blowUpChartDivisor_three_one
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The fibre F of F₁ is the line P1 = 0 of the chart 3.
+    - name: MinimalModel.eq_zero_of_isDivOn_blowUp
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. On F₁ the divisor m E + n F is principal only for m = n = 0, because a rational function without zero and pole on the chart 0 is a constant.
+    - name: MinimalModel.blowUpClass_eq_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. Let P - a E - b F be principal on F₁. Then the class of P is (a, b).
+    - name: MinimalModel.prime_X_zero_sub_X_one
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The polynomial T0 - T1 of k[T0, T1] is prime, by a linear change of the coordinates.
+    - name: MinimalModel.blowUpLine
+      kind: def
+      status: proved
+      note: Part of the check F4 for S33. The line C₂ of F₁, the closure of the line T0 = T1 of the chart 0. It is the strict transform of the line X0 = X1 of ℙ², which does not pass through the blown-up point.
+    - name: MinimalModel.isDivOn_blowUpLine
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The divisor of T0 - T1 on F₁ is C₂ - E - F.
+    - name: MinimalModel.blowUpClass_blowUpLine
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The class of the line C₂ of F₁ is (1, 1).
+    - name: MinimalModel.blowUpTorus_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The torus divisor T n of F₁ is n0 D_a + n1 D_b + n2 F + n3 E.
+    - name: MinimalModel.isDivOn_blowUpLine_one
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The local equation of C₂ in the chart 1 of F₁ is R0 - 1, with the divisor C₂ - E - D_b. The curves E and D_b do not meet the chart 1.
+    - name: MinimalModel.isDivOn_blowUpLine_two
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The local equation of C₂ in the chart 2 of F₁ is 1 - S0 S1, with the divisor C₂ - D_a. The curve D_a does not meet the chart 2.
+    - name: MinimalModel.isDivOn_blowUpLine_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The local equation of C₂ in the chart 3 of F₁ is 1 - P0, with the divisor C₂ - D_a. The curve D_a does not meet the chart 3.
+    - name: MinimalModel.blowUpClass_blowUpTorusPrime_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The class of the divisor D_a = {a = 0} of F₁ is (1, 1), since the divisor of T0 is D_a - E - F.
+    - name: MinimalModel.height_blowUpTorusPrime_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The divisor D_a of F₁ has height one.
+    - name: MinimalModel.blowUpACurve
+      kind: def
+      status: proved
+      note: Part of the check F4 for S33. The divisor D_a = {a = 0} of F₁ as a curve.
+    - name: MinimalModel.eq_of_mem_range_blowUpACurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The curve D_a of F₁ is in the charts 0 and 1 only.
+    - name: MinimalModel.blowUpFirstChart_blowUpACurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The first chart of the curve D_a of F₁ is the chart 0.
+    - name: MinimalModel.blowUpACurve_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The curve D_a of F₁ is the line R0 = 0 of the chart 1.
+    - name: MinimalModel.blowUpLDeg_blowUpACurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The intersection number of D_a with E + 2 F on F₁ is 2.
+    - name: MinimalModel.blowUpFDeg_blowUpACurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. The intersection number of D_a with F on F₁ is 1.
+    - name: MinimalModel.dot_blowUpLine
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. In characteristic zero, the intersection number of C₂ with a curve C of F₁ is L(C) - F(C).
+    - name: MinimalModel.dot_blowUpLine_exceptional
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. In characteristic zero, C₂ · E = 0 on F₁.
+    - name: MinimalModel.dot_blowUpLine_fibre
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. In characteristic zero, C₂ · F = 1 on F₁.
+    - name: MinimalModel.dot_blowUpLine_blowUpACurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S33. In characteristic zero, C₂ · D_a = 1 on F₁.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known

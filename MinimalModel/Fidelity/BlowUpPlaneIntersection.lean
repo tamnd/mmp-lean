@@ -295,21 +295,21 @@ theorem blowUpCurveDegree_eq_zero {n : Fin 4 → ℕ}
   rw [blowUpOrder, blowUpGerm, dite_eq_left hC, h _ hC, map_one, map_one, map_one, WithZero.log_one,
     neg_zero, zero_mul]
 
-/-- Let `C` be the line `Tₗ = 0` of the chart `3`, and let `C` be in the charts `j₁` and `3` only. Let the monomial of `n` be `1` in the chart `j₁` and the other coordinate `Tₗ'` in the chart `3`, and let `Tₗ'` of the chart `3` be the inverse of `Tₗ'` of the chart `j₁`. Then the degree of `C` against `n` is one. -/
-theorem blowUpCurveDegree_eq_one {n : Fin 4 → ℕ} {j₁ : Fin 4} {l l' : Fin 2} (hl : l' ≠ l)
-    (hC : C.1 = blowUpChart k 3 (coordDivisor k l).1)
-    (hj : ∀ j, C.1 ∈ Set.range (blowUpChart k j) → j = j₁ ∨ j = 3)
-    (h₁ : torusMono k j₁ n = 1) (h₃ : torusMono k 3 n = X l')
-    (hinv : (blowUpPlaneChart k 3).fn (X l') * (blowUpPlaneChart k j₁).fn (X l') = 1) :
-    blowUpCurveDegree C n = 1 := by
-  let φ := blowUpPlaneChart k 3
+/-- Let `C` be the line `Tₗ = 0` of the chart `j₃`, and let `C` be in the charts `j₁` and `j₃` only. Let the monomial of `n` be `1` in the chart `j₁` and the power `Tₗ' ^ m` of the other coordinate in the chart `j₃`, and let `Tₗ'` of the chart `j₃` be the inverse of `Tₗ'` of the chart `j₁`. Then the degree of `C` against `n` is `m`. -/
+theorem blowUpCurveDegree_eq_of_coord {n : Fin 4 → ℕ} {j₁ j₃ : Fin 4} {l l' : Fin 2} (m : ℕ)
+    (hl : l' ≠ l) (hC : C.1 = blowUpChart k j₃ (coordDivisor k l).1)
+    (hj : ∀ j, C.1 ∈ Set.range (blowUpChart k j) → j = j₁ ∨ j = j₃)
+    (h₁ : torusMono k j₁ n = 1) (h₃ : torusMono k j₃ n = X l' ^ m)
+    (hinv : (blowUpPlaneChart k j₃).fn (X l') * (blowUpPlaneChart k j₁).fn (X l') = 1) :
+    blowUpCurveDegree C n = m := by
+  let φ := blowUpPlaneChart k j₃
   obtain ⟨w₀, hw₀, hdeg, huniq⟩ := φ.exists_place_coord hl hC
   set u := (blowUpPlane k).toScheme.residue C.1 (φ.germ _ (specializes_of_eq hC) (X l'))
   have hexp : WithZero.exp (-1 : ℤ) < 1 := by
     rw [← WithZero.exp_zero, WithZero.exp_lt_exp]
     norm_num
-  have hg3 : (blowUpPlane k).toScheme.residue C.1 (blowUpGerm C.1 3 n) = u := by
-    rw [blowUpGerm_of_mem n hC.symm, h₃]
+  have hg3 : (blowUpPlane k).toScheme.residue C.1 (blowUpGerm C.1 j₃ n) = u ^ m := by
+    rw [blowUpGerm_of_mem n hC.symm, h₃, map_pow, map_pow]
   have hg1 : blowUpGerm C.1 j₁ n = 1 := by
     rw [blowUpGerm]
     split_ifs
@@ -318,10 +318,10 @@ theorem blowUpCurveDegree_eq_one {n : Fin 4 → ℕ} {j₁ : Fin 4} {l l' : Fin 
   have hord1 : ∀ w : Place C, blowUpFirstChart w.blowUpCentre = j₁ → blowUpOrder w n = 0 :=
     fun w h => by
       rw [blowUpOrder, h, hg1, map_one, map_one, WithZero.log_one, neg_zero]
-  have hord3 : ∀ w : Place C, blowUpFirstChart w.blowUpCentre = 3 →
-      blowUpOrder w n = -WithZero.log (w.1 u) := fun w h => by
-    rw [blowUpOrder, h, hg3]
-  have hle3 : ∀ w : Place C, blowUpFirstChart w.blowUpCentre = 3 → w.1 u ≤ 1 := fun w h3 => by
+  have hord3 : ∀ w : Place C, blowUpFirstChart w.blowUpCentre = j₃ →
+      blowUpOrder w n = m * -WithZero.log (w.1 u) := fun w h => by
+    rw [blowUpOrder, h, hg3, map_pow, WithZero.log_pow, nsmul_eq_mul, mul_neg]
+  have hle3 : ∀ w : Place C, blowUpFirstChart w.blowUpCentre = j₃ → w.1 u ≤ 1 := fun w h3 => by
     obtain ⟨h, hc⟩ := w.isPlaceCentre_blowUpCentre
     have hp := mem_range_blowUpFirstChart w.blowUpCentre
     rw [h3] at hp
@@ -329,7 +329,7 @@ theorem blowUpCurveDegree_eq_one {n : Fin 4 → ℕ} {j₁ : Fin 4} {l l' : Fin 
     change w.1 ((blowUpPlane k).toScheme.residue C.1 (φ.germ _ (specializes_of_eq hC) (X l'))) ≤ 1
     rw [φ.germ_eq (specializes_of_eq hC) (h.trans (specializes_of_eq hy'.symm))]
     exact φ.le_one_germ w hc hy' _ _
-  have hw₀3 : blowUpFirstChart w₀.blowUpCentre = 3 := by
+  have hw₀3 : blowUpFirstChart w₀.blowUpCentre = j₃ := by
     rcases hj _ (mem_range_of_blowUpCentre w₀) with h1 | h3
     · exfalso
       obtain ⟨h, hc⟩ := w₀.isPlaceCentre_blowUpCentre
@@ -358,7 +358,17 @@ theorem blowUpCurveDegree_eq_one {n : Fin 4 → ℕ} {j₁ : Fin 4} {l l' : Fin 
     · rw [hord1 w h1, zero_mul]
     · have hlt : ¬ w.1 u < 1 := fun hlt => hw (huniq w hlt)
       rw [hord3 w h3, le_antisymm (hle3 w h3) (not_lt.mp hlt), WithZero.log_one, neg_zero,
-        zero_mul]
+        mul_zero, zero_mul]
+
+/-- Let `C` be the line `Tₗ = 0` of the chart `3`, and let `C` be in the charts `j₁` and `3` only. Let the monomial of `n` be `1` in the chart `j₁` and the other coordinate `Tₗ'` in the chart `3`, and let `Tₗ'` of the chart `3` be the inverse of `Tₗ'` of the chart `j₁`. Then the degree of `C` against `n` is one. -/
+theorem blowUpCurveDegree_eq_one {n : Fin 4 → ℕ} {j₁ : Fin 4} {l l' : Fin 2} (hl : l' ≠ l)
+    (hC : C.1 = blowUpChart k 3 (coordDivisor k l).1)
+    (hj : ∀ j, C.1 ∈ Set.range (blowUpChart k j) → j = j₁ ∨ j = 3)
+    (h₁ : torusMono k j₁ n = 1) (h₃ : torusMono k 3 n = X l')
+    (hinv : (blowUpPlaneChart k 3).fn (X l') * (blowUpPlaneChart k j₁).fn (X l') = 1) :
+    blowUpCurveDegree C n = 1 := by
+  have h := blowUpCurveDegree_eq_of_coord 1 hl hC hj h₁ (by rw [h₃, pow_one]) hinv
+  rwa [Nat.cast_one] at h
 
 end Degree
 
