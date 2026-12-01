@@ -970,6 +970,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for positivity of route R9. No weight of a positive singular metric is the constant -oo. The function -|z|^2 is not plurisubharmonic in either sense (not_plurisubharmonicOnEReal_neg_norm_sq, not_plurisubharmonicOn_neg_norm_sq), and the weights of a metric on the trivial line bundle agree on overlaps (trivial_isMetricWeights_iff).
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsDivisorialContraction
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. A proper bimeromorphic map onto a normal Q-factorial space whose exceptional locus (the points near which it is not a local isomorphism) is a prime divisor, with -K of the source ample relative to the map (the dual of omega^[m] is IsRelAmple). The relative Picard number one of HP16 is omitted, since the Picard group of a complex space is not defined yet. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsFlip
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. f X -> Z is a small contraction (bimeromorphic onto a normal space, nonempty exceptional locus containing no prime divisor) with -K_X relatively ample, and f+ X+ -> Z is a bimeromorphic contraction from a Q-factorial space whose exceptional locus contains no prime divisor, with K_X+ relatively ample (HP16 Section 2). Relative Picard number one is omitted, so f need not be extremal, and the flips form a wider class than in HP16. The reviewers of F5 and F6 should check this deviation. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsKahlerMMPProgram
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexMMP.lean. An inductive relation, a finite sequence of divisorial contractions and flips from X to X', in which each new space is Q-factorial, compact Kähler and terminal. Programs compose (IsKahlerMMPProgram.trans). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.not_isDivisorialContraction_id
+      kind: theorem
+      status: proved
+      note: Check F3 for the steps of route R9. The exceptional locus of the identity is empty (exceptionalLocus_id), so the identity is neither a divisorial contraction nor a small contraction, and no flip starts from it. Check F2 is weak, since no blow-up of a complex space is defined yet. The identity of a normal space is a bimeromorphic contraction (isBimeromorphicContraction_id), and a space with K nef has the program with no step (exists_isKahlerMMPProgram_of_isCanonicalNef).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
@@ -1926,6 +1942,22 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 10 (toric flips, part 10). See `IsExtremalRay.exists_isToricStep` in MinimalModel/Toric/FlipExists.lean."
+    - name: MinimalModel.Toric.ToricFlipExists
+      kind: statement
+      status: known
+      note: "The pinned statement of the existence of toric flips (blueprint node MMF21K27F6, milestone S4), in MinimalModel/Statements/ToricFlip.lean (Rei83 Theorem 3.4, Mat02 Proposition 14-2-5, CLS11 Theorems 15.3.13 and 15.4.3): for a D-negative extremal ray of a complete simplicial fan whose wall curve is negative at two rays, there is a toric step from (F, D) to a model with the same rays. The statement writes out the class of a wall curve, the cone of curves and the extremal rays, since MinimalModel/Toric/FlipRay.lean imports the proof of the toric cone theorem. Row Q4 of spec 14 compares toricFlipExists with it."
+    - name: MinimalModel.Toric.Fan.WallData.curveClass_apply_eq_degree
+      kind: theorem
+      status: proved
+      note: "Route R3, milestone S4. The class of a wall curve at a ray is the degree of the prime divisor of the ray on the curve. See MinimalModel/Toric/FlipExists.lean."
+    - name: MinimalModel.Toric.Fan.WallData.curveClass_eq_degree
+      kind: theorem
+      status: proved
+      note: "Route R3, milestone S4. The class of a wall curve is the function of the degrees of the prime divisors on the curve, the form of the pinned statement ToricFlipExists. See MinimalModel/Toric/FlipExists.lean."
+    - name: MinimalModel.Toric.toricFlipExists
+      kind: theorem
+      status: proved
+      note: "Route R3, milestone S4. The existence of toric flips in the form of the pinned statement ToricFlipExists, from Fan.IsExtremalRay.exists_isToricStep and Fan.WallData.curveClass_eq_degree. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
     - name: MinimalModel.Toric.exists_nonempty_interior_of_biUnion
       kind: theorem
       status: proved
@@ -1982,6 +2014,14 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 11 (toric flips, part 11: termination of the toric program). See `not_exists_infinite_toricStep` in MinimalModel/Toric/Termination.lean."
+    - name: MinimalModel.Toric.ToricTermination
+      kind: statement
+      status: known
+      note: "The pinned statement of the termination of the toric program (blueprint node MMQE0PF3MJ, milestone S4), in MinimalModel/Statements/ToricFlip.lean (FS04, Mat02 14-2-7, CLS11 Section 15.4): no infinite sequence of toric steps starts at a complete fan with a real divisor. Row Q4 of spec 14 compares toricTermination with it."
+    - name: MinimalModel.Toric.toricTermination
+      kind: theorem
+      status: proved
+      note: "Route R3, milestone S4. The termination of the toric program in the form of the pinned statement ToricTermination, from not_exists_infinite_toricStep. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
     - name: MinimalModel.Toric.toricMMP_not_exists_infinite
       kind: theorem
       status: proved

@@ -44,6 +44,7 @@ import MinimalModel.Toric.FlipLink
 import MinimalModel.Toric.FlipContract
 import MinimalModel.Toric.FlipFlipped
 import MinimalModel.Toric.FlipStep
+import MinimalModel.Statements.ToricFlip
 import MinimalModel.Toric.FlipExists
 import MinimalModel.Toric.Termination
 import MinimalModel.Toric.Trichotomy
@@ -162,6 +163,8 @@ import MinimalModel.Fidelity.ComplexTerminal
 import MinimalModel.ForMathlib.Plurisubharmonic
 import MinimalModel.Kahler.ComplexPositivity
 import MinimalModel.Fidelity.ComplexPositivity
+import MinimalModel.Kahler.ComplexMMP
+import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
