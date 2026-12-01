@@ -226,3 +226,4 @@ import MinimalModel.Fidelity.FlopBase
 import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
 import MinimalModel.Fidelity.FlopBaseTorus
+import MinimalModel.Fidelity.ToricMMPInstances
