@@ -2138,6 +2138,54 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for S57, as an existence statement. Some pair of dimension 4 and some Cartier divisor satisfy the hypotheses of EffectiveNonVanishing k 4, and the divisor has a nonzero section. The witness E^4/<rho> of the source is not checked.
+    - name: MinimalModel.isMinimal_of_coneDecomposition_isEmpty
+      kind: theorem
+      status: proved
+      note: Check F4 for S04 and S11. A cone decomposition with an empty type of rays forces K + Delta to be nef.
+    - name: MinimalModel.projectivePlanePairModel_coneDecomposition_nonempty
+      kind: theorem
+      status: proved
+      note: Check F4 for S04 and S11. Each cone decomposition of (P^2, 0) has a ray, so the attack with no rays fails.
+    - name: MinimalModel.Curve.not_isClosed
+      kind: theorem
+      status: proved
+      note: Check F4 for S10. A curve is not a closed point.
+    - name: MinimalModel.castelnuovo_conclusion_not_id
+      kind: theorem
+      status: proved
+      note: Check F4 for S10. The identity of X does not meet the fibre clause of the conclusion of S10.
+    - name: MinimalModel.MMPStepData.not_isIso_f
+      kind: theorem
+      status: proved
+      note: Check F4 for S20 and S22. The contraction of a step of a program is not an isomorphism.
+    - name: MinimalModel.projectiveLinePair_not_isSemiample
+      kind: theorem
+      status: proved
+      note: Check F4 for S40. K of P^1 is not semiample, so the conclusion of S40 is not true for each divisor.
+    - name: MinimalModel.projectiveLinePair_not_isREffective
+      kind: theorem
+      status: proved
+      note: Check F4 for S41. K of P^1 is not R-effective, so the conclusion of S41 is not true for each divisor.
+    - name: MinimalModel.projectiveLinePair_not_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: Check F4 for S41 and S33. K of P^1 is not pseudo-effective.
+    - name: MinimalModel.projectiveLinePairModel_not_isMinimal
+      kind: theorem
+      status: proved
+      note: Check F4 for S33. (P^1, 0) is not minimal.
+    - name: MinimalModel.mld_eq_of_dim_eq_one
+      kind: theorem
+      status: proved
+      note: Check F4 for S49 and S50. The minimal log discrepancy at a closed point of a curve is 1 - Delta(x).
+    - name: MinimalModel.lscMld_conclusion_affineLine
+      kind: theorem
+      status: proved
+      note: Check F4 for S50. On (A^1, 1/2 [0]) with t = 3/4, the open set of the conclusion contains 1 and not 0, so the mld is not constant.
+    - name: MinimalModel.exists_strictMono_mld_dim_one
+      kind: theorem
+      status: proved
+      note: Check F4 for S49. Without the DCC hypothesis on the coefficients, the mlds in dimension one can increase strictly, so the hypothesis is needed.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
