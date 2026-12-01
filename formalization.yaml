@@ -2666,6 +2666,34 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The small resolution X of the projective cone xy = zw is projective.
+    - name: MinimalModel.height_add_coheight_le_height_genericPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCurve.lean. The height plus the coheight of a point of a normal variety is at most the height of the generic point.
+    - name: MinimalModel.SpaceChart.height_hom_axisPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a normal variety of dimension three, the axis of a chart from the affine space 𝔸³ is a curve.
+    - name: MinimalModel.flopCurve
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C = D₂ ∩ D₄ of the small resolution X, the edge y = 0, z = 1 of P, as the axis T₁ = T₂ = 0 of the chart at the vertex (0, 0, 1).
+    - name: MinimalModel.flopCurve_mem_flopOpen_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C is in the open set of a lattice point exactly when the lattice point is on the facets D₂ and D₄.
+    - name: MinimalModel.flopCurve_mem_range_flopChart_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C is in the charts at the vertices (0, 0, 1) and (1, 0, 1) only.
+    - name: MinimalModel.flopTorusPrime_two_specializes_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor D₂ contains the curve C.
+    - name: MinimalModel.flopTorusPrime_four_specializes_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor D₄ contains the curve C.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
