@@ -1358,6 +1358,14 @@ status:
       kind: def
       status: proved
       note: Milestone S6, step A5, in MinimalModel/Toric/Chart.lean. The charts sigma -> U_sigma = Spec k[S_sigma] of the toric variety of a fan, as a functor from the cones of the fan ordered by inclusion to schemes. Its maps are open immersions (Fan.isOpenImmersion_chartFunctor_map), since a cone of a fan inside another is a face of it (Fan.isFaceOf_of_le_of_mem). The toric variety X_Sigma is to be its colimit; the gluing is not done yet.
+    - name: MinimalModel.Toric.Fan.isLocallyDirected_chartFunctor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVariety.lean. The diagram of charts U_sigma = Spec k[S_sigma] of a fan is locally directed, so Mathlib's gluing of locally directed diagrams of open immersions applies. For faces tau1 = sigma cap m1^perp and tau2 = sigma cap m2^perp, the intersection is sigma cap (m1 + m2)^perp, and its chart in U_sigma is D(chi^(m1 + m2)) = D(chi^m1) cap D(chi^m2) (range_affineToricMap_inf).
+    - name: MinimalModel.Toric.Fan.toricVariety
+      kind: def
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVariety.lean. The toric variety X_Sigma of a fan as a Mathlib scheme, the colimit of the charts U_sigma = Spec k[S_sigma] (CLS11 Theorem 3.1.5). The charts U_sigma -> X_Sigma are open immersions (Fan.isOpenImmersion_toricChart) that cover X_Sigma (Fan.exists_toricChart_eq), two points of charts agree when they come from a common face (Fan.toricChart_eq_toricChart_iff), and X_Sigma is quasi-compact (Fan.compactSpace_toricVariety). Separatedness, normality and dimension are later steps.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
