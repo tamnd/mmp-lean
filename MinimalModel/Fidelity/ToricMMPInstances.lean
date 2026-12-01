@@ -139,7 +139,7 @@ theorem run0Flip_flip : run0Flip.fan.IsSimplicialFan ∧ run0Flip.neg.fan.IsSimp
   have h0 : (0 : Fin 4) ∈ run0Flip.neg.jPlus := by rw [Circuit.jPlus_neg, run0Flip_jMinus]; simp
   have h1 : (1 : Fin 4) ∈ run0Flip.neg.jPlus := by rw [Circuit.jPlus_neg, run0Flip_jMinus]; simp
   exact ⟨run0Flip.isSimplicialFan_fan, run0Flip.isSimplicialFan_neg_fan,
-    run0Flip.support_neg_fan h2 (by rw [run0Flip_jMinus]; simp),
+    run0Flip.support_neg_fan (k₀ := 0) h2 (by rw [run0Flip_jMinus]; simp),
     ⟨_, 2, h2, by simp, rfl⟩, ⟨_, 3, h3, by simp, rfl⟩,
     ⟨_, 0, h0, by simp, rfl⟩, ⟨_, 1, h1, by simp, rfl⟩⟩
 
