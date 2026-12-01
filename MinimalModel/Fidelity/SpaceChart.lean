@@ -358,14 +358,15 @@ theorem exists_place_axis {Γ : Curve X} {l : Fin n} (hΓ : Γ.1 = φ.hom (axisP
   let π : SpaceRing k n →ₐ[k] Polynomial k := axisMap k n l
   have hπl : π (MvPolynomial.X l) = Polynomial.X := by
     change axisMap k n l _ = _
-    rw [axisMap_X, if_pos rfl]
+    simp [axisMap_X]
   have hρ : ∀ f, ρ f = Polynomial.aeval u (π f) := fun f => by
     have h := MvPolynomial.ringHom_ext (f := ρ)
       (g := (Polynomial.aeval u).toRingHom.comp π.toRingHom) (fun c => ?_) (fun i => ?_)
     · exact congrArg (fun g : SpaceRing k n →+* κ => g f) h
     · change X.toScheme.residue Γ.1 (φ.germ y hs (MvPolynomial.C c)) =
         Polynomial.aeval u (π (MvPolynomial.C c))
-      rw [residue_germ_C, MvPolynomial.aeval_C, Polynomial.algebraMap_eq, Polynomial.aeval_C]
+      have hπC : π (MvPolynomial.C c) = algebraMap k (Polynomial k) c := MvPolynomial.aeval_C _ _
+      rw [residue_germ_C, hπC, Polynomial.algebraMap_eq, Polynomial.aeval_C]
       rfl
     · by_cases hi : i = l
       · rw [hi]
@@ -375,7 +376,7 @@ theorem exists_place_axis {Γ : Curve X} {l : Fin n} (hΓ : Γ.1 = φ.hom (axisP
           Polynomial.aeval u (π (MvPolynomial.X i))
         have h0 : π (MvPolynomial.X i) = 0 := by
           change axisMap k n l _ = _
-          rw [axisMap_X, if_neg hi]
+          simp [axisMap_X, hi]
         rw [h0, map_zero]
         exact (φ.residue_germ_eq_zero_iff y hΓ.symm (MvPolynomial.X i)).mpr
           (show MvPolynomial.X i ∈ RingHom.ker π from RingHom.mem_ker.mpr h0)

@@ -30,6 +30,7 @@ variable (k : Type u) [Field k]
 /-- The chart `𝔸³ ⟶ X` at the vertex `c` of the polytope, as a chart of the normal variety `X`. -/
 def flopSpaceChart (c : Fin 6) : SpaceChart 3 (flopSpace k) where
   hom := flopChart k c
+  isOpenImmersion := inferInstanceAs (IsOpenImmersion (flopChart k c))
   comp_str := flopChart_comp_FlopXStr k c
 
 theorem flopSpaceChart_hom (c : Fin 6) : (flopSpaceChart k c).hom = flopChart k c :=
