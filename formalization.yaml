@@ -2842,6 +2842,38 @@ status:
       kind: theorem
       status: proved
       note: Check F4 for S33, attack (1) B = A. In characteristic zero, the model (F₁, E + D_a + F + C₂) has dimension two, is lc with K + Δ pseudo-effective, and is not a minimal model of itself. So B = A does not prove MinimalModelConj in dimension two.
+    - name: MinimalModel.SpaceChart
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. A chart of a normal variety is an open immersion of the affine space over k.
+    - name: MinimalModel.SpaceChart.isHartogsAt_hom
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A normal variety has the Hartogs property at each point of a chart.
+    - name: MinimalModel.SpaceChart.essFiniteType_and_trdeg_residueField
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The residue field at a curve in a chart is essentially of finite type, of transcendence degree at most one.
+    - name: MinimalModel.SpaceChart.exists_place_axis
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The coordinate of the axis of a chart has a single zero on the curve of the axis, at a place of degree one.
+    - name: MinimalModel.SpaceChart.smul_form_mem_formLattice_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a chart, the form g dT is regular at a point exactly when g is regular there.
+    - name: MinimalModel.flopSpaceChart
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The six vertex charts of the threefold X are charts of the normal variety X.
+    - name: MinimalModel.isHartogsAt_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The threefold X has the Hartogs property at each point.
+    - name: MinimalModel.Place.finite_lt_one_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A nonzero function on a curve of X has finitely many zeros.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
