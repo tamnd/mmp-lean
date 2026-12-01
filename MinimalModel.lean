@@ -167,3 +167,4 @@ import MinimalModel.ForMathlib.AdjoinSimpleTop
 import MinimalModel.Fidelity.ProjectivePlaneLength
 import MinimalModel.ForMathlib.AffineOpenField
 import MinimalModel.Fidelity.KleimanVariants
+import MinimalModel.Fidelity.ProjectiveSpaceNonVanishing

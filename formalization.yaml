@@ -2110,6 +2110,34 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for S57. Each divisor on the point has a nonzero section, so the point is no counterexample to effective non-vanishing.
+    - name: MinimalModel.sections_ne_bot_of_nonneg
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S57. An effective divisor has a nonzero section, the constant 1.
+    - name: MinimalModel.isNef_single_hyperplane
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S57. The divisor a H of P^(n+1) is nef when a >= 0.
+    - name: MinimalModel.isAmple_single_hyperplane
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S57. The divisor a H of P^(n+1) is ample when a > 0.
+    - name: MinimalModel.isBig_single_hyperplane
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S57. The divisor a H of P^(n+1) is big when a > 0.
+    - name: MinimalModel.projectiveSpace_effectiveNonVanishing_instance
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S57. On (P^(n+1), 0) the divisor D = m H with m >= 0 satisfies the hypotheses of effective non-vanishing in dimension n + 1, and D has a nonzero section.
+    - name: MinimalModel.projectiveSpace4_effectiveNonVanishing_instance
+      kind: theorem
+      status: proved
+      note: Check F2 for S57. On (P^4, 0) the divisor D = m H with m >= 0 satisfies the hypotheses of EffectiveNonVanishing k 4, the conjecture whose negation is S57, and D has a nonzero section. So S57 is not true for a vacuous reason. The witness E^4/<rho> of the source is not checked.
+    - name: MinimalModel.exists_effectiveNonVanishing_instance_four
+      kind: theorem
+      status: proved
+      note: Check F2 for S57, as an existence statement. Some pair of dimension 4 and some Cartier divisor satisfy the hypotheses of EffectiveNonVanishing k 4, and the divisor has a nonzero section. The witness E^4/<rho> of the source is not checked.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
