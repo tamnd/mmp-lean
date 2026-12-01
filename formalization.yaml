@@ -2354,6 +2354,38 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for S15. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.coheight_eq_one_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50, in MinimalModel/Fidelity/MldCurves.lean. On a variety of dimension one, a closed point has coheight one, so it is a prime divisor.
+    - name: MinimalModel.closedPointDivisor
+      kind: def
+      status: proved
+      note: Part of the checks F2 for S49 and S50. A closed point of a variety of dimension one, as a prime divisor.
+    - name: MinimalModel.mld_eq_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50. On a variety of dimension one, the mld of an lc pair at a closed point x is 1 - Delta(x).
+    - name: MinimalModel.eq_of_isClosed_of_specializes
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S50. On a variety of dimension one, a closed point that is a specialization of a prime divisor Q is Q.
+    - name: MinimalModel.accMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S49. ACCMld k 1 holds. The mlds at closed points are 1 - c with c in I, and a strictly increasing sequence of them gives a strictly decreasing sequence in I.
+    - name: MinimalModel.ACCMldNoDCC
+      kind: def
+      status: proved
+      note: S49 without the hypothesis that I satisfies the DCC, the wrong variant of check F3.
+    - name: MinimalModel.not_accMldNoDCC
+      kind: theorem
+      status: proved
+      note: Check F3 for S49. Without the DCC hypothesis the statement is false in dimension one, by exists_strictMono_mld_dim_one.
+    - name: MinimalModel.lscMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S50. LSCMld k 1 holds. For t < 1 the closed points with mld at most t are finitely many points of the support of Delta, and for t >= 1 the open set is empty. The check F3 for S50 is open.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
