@@ -142,6 +142,8 @@ import MinimalModel.Fidelity.GermPrimitive
 import MinimalModel.ForMathlib.GermCover
 import MinimalModel.ForMathlib.GermSheets
 import MinimalModel.Fidelity.GermCover
+import MinimalModel.ForMathlib.GermNullstellensatz
+import MinimalModel.Fidelity.GermNullstellensatz
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
