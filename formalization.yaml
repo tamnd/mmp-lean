@@ -906,6 +906,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Kähler forms on reduced complex spaces of route R9. On an open set of C^n with n > 0, a potential is not constant on any nonempty open subset of its domain, so on the complex line a potential is never constant near a point (complexLineComplexSpace_potential_not_const). The proof uses KahlerPotentials.toManifold. The check at a regular point of a general reduced complex space is not done.
+    - name: MinimalModel.ComplexTorus.lattice
+      kind: def
+      status: proved
+      note: Route R9, step P2 of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/ComplexTorus.lean. The lattice Z[i]^n of the points of C^n whose coordinates are Gaussian integers (gaussianLattice). It is closed (isClosed_lattice), and its only point of norm less than 1 is 0 (eq_zero_of_mem_lattice).
+    - name: MinimalModel.ComplexTorus.compactSpace
+      kind: theorem
+      status: proved
+      note: Route R9, step P2, in MinimalModel/Kahler/ComplexTorus.lean. The complex torus Torus n = C^n / Z[i]^n is compact, since each point is the image of a point of norm less than 2 (exists_proj_eq_norm_lt). It is Hausdorff (t2Space), since the lattice is closed. Its structure of reduced complex space (step P3) is not built, so it is not yet an instance of the hypotheses of S59.
+    - name: MinimalModel.ComplexTorus.isLocalHomeomorph_proj
+      kind: theorem
+      status: proved
+      note: Route R9, step P2, in MinimalModel/Kahler/ComplexTorus.lean. The projection proj from C^n to the torus is a local homeomorphism. It is injective on each ball of radius 1/2 (injOn_proj_ball), so it is an open embedding on each ball of radius at most 1/2 (isOpenEmbedding_proj_ball). These balls are the charts of step P3.
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
