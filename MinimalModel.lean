@@ -159,6 +159,9 @@ import MinimalModel.Kahler.ComplexQFactorial
 import MinimalModel.Fidelity.ComplexQFactorial
 import MinimalModel.Kahler.ComplexTerminal
 import MinimalModel.Fidelity.ComplexTerminal
+import MinimalModel.ForMathlib.Plurisubharmonic
+import MinimalModel.Kahler.ComplexPositivity
+import MinimalModel.Fidelity.ComplexPositivity
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
