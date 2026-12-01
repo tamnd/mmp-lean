@@ -2658,6 +2658,50 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The cone Z has dimension three.
+    - name: AlgebraicGeometry.Proj.specMap_awayι_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/ForMathlib/ProjAwayCompat.lean. For f, g of degree one, the morphisms Spec R ⟶ Proj A through the charts D₊(f) and D₊(g) given by ring homs α from A_(f) and β from A_(g) to R agree when α (a / fⁿ) = β (a / gⁿ) α (g / f)ⁿ for each a of degree n.
+    - name: HomogeneousLocalization.Away.map_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/ForMathlib/ProjAwayCompat.lean. A graded map g commutes with the maps from the degree zero parts to the charts at f and g f.
+    - name: AddMonoidAlgebra.gradedMapDomain
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/ForMathlib/MonoidAlgebraAwayMonoid.lean. A map of monoids that keeps the degree gives a graded map of the graded monoid algebras.
+    - name: MinimalModel.flopContrPiece_compat
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopContraction.lean. The pieces of the contraction X ⟶ Z on the six charts of X agree on the overlaps, because ι₃ (w) + d ι₁ (v) = ι₁ (w) + d ι₃ (v) for w of degree d and v of degree one.
+    - name: MinimalModel.flopContraction
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction f from the small resolution X to the cone Z, glued from its pieces on the six charts of X. It is given by the line bundle of the pyramid Q, not by O_X(1), so Proj.map does not apply.
+    - name: MinimalModel.flopContraction_comp_FlopZStr
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction f from X to Z is a morphism over k.
+    - name: MinimalModel.isProper_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction f from X to Z is proper.
+    - name: MinimalModel.flopBaseSwap
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap τ of x and y on Z, the map of Proj of the graded automorphism (w₀, w₁, w₂, w₃, w₄) ↦ (w₀, w₂, w₁, w₄, w₃) of k[S_Z].
+    - name: MinimalModel.flopBaseSwap_comp_flopBaseSwap
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap τ is an involution.
+    - name: MinimalModel.flopBaseSwap_comp_FlopZStr
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap τ is a morphism over k.
+    - name: MinimalModel.flopContraction'
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction f ≫ τ from X to Z of the flop, a proper morphism over k.
     - name: AlternatingMap.map_smul_add_eq_add_sum
       kind: theorem
       status: proved
