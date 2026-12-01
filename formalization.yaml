@@ -2202,6 +2202,26 @@ status:
       kind: theorem
       status: proved
       note: Check F4 for S49. Without the DCC hypothesis on the coefficients, the mlds in dimension one can increase strictly, so the hypothesis is needed.
+    - name: MinimalModel.specMap_planeChart_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22, in MinimalModel/Fidelity/BlowDown.lean. Two points of P^2 with values in a ring, given in two charts, are equal when their coordinates are related by the transition of the charts.
+    - name: MinimalModel.blowDown
+      kind: def
+      status: proved
+      note: Part of the check F4 for S22. The blow-down F_1 -> P^2 of the exceptional curve E, (a, b, c, e) -> (a, b e, c e) in homogeneous Cox coordinates, glued from its pieces on the four charts of F_1.
+    - name: MinimalModel.blowDownPiece_compat
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The pieces of the blow-down on the charts of F_1 agree on the overlaps, because the homogeneous coordinates of two charts are proportional.
+    - name: MinimalModel.blowUpChart_comp_blowDown
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. On each chart of F_1 the blow-down is a polynomial map to a chart of P^2.
+    - name: MinimalModel.blowDown_comp_P2Str
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down is a morphism over k, and it is proper.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
