@@ -2278,6 +2278,114 @@ status:
       kind: theorem
       status: proved
       note: The check F4 for S22, attack (2). The blow-down from (F₁, ½ E) to (ℙ², 0), with base ℙ² and the identity as the small map, is a step of a program, so IsMMPStep is not empty.
+    - name: MinimalModel.NormalVariety.exists_topologicalKrullDim_le
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28, in MinimalModel/Fidelity/PositiveNegative.lean. An affine open set of a variety has finite Krull dimension, since its ring of sections is a quotient of a polynomial ring over k in finitely many variables.
+    - name: MinimalModel.NormalVariety.topologicalKrullDim_ne_top
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The Krull dimension of a variety is finite. The variety is covered by finitely many affine open sets of finite dimension.
+    - name: MinimalModel.NormalVariety.height_le_topologicalKrullDim
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The height of a point is at most the Krull dimension of the space.
+    - name: MinimalModel.isEmpty_curve_of_dim_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. A variety of dimension zero has no curves.
+    - name: MinimalModel.termination_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. Termination k 0 holds, since a variety of dimension zero has no curves.
+    - name: MinimalModel.shokurovReduction_zero
+      kind: theorem
+      status: proved
+      note: Check F2 for S28 in dimension zero. ShokurovReduction k 0 holds with its conclusion Termination k 0. The cases of dimension one and two are not covered.
+    - name: MinimalModel.ShokurovReductionSomeProgram
+      kind: def
+      status: proved
+      note: S28 with some program is finite in place of each sequence of flips is finite in its conclusion, the wrong variant of check F3.
+    - name: MinimalModel.shokurovReductionSomeProgram
+      kind: theorem
+      status: proved
+      note: Check F3 for S28. The variant with some program holds in each dimension, with the program of length zero, so it is trivial.
+    - name: MinimalModel.projectiveLineLcPair_rLinEquiv_zero
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S40 and S41. For (P^1, [0] + [inf]), K + Delta = [0] - [inf] is the divisor of X_1 / X_0, so it is R-linearly equivalent to zero.
+    - name: MinimalModel.projectiveLineLcModel_abundance
+      kind: theorem
+      status: proved
+      note: Check F2 for S40. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is nef, and K + Delta is semiample.
+    - name: MinimalModel.projectiveLineLcModel_nonVanishing
+      kind: theorem
+      status: proved
+      note: Check F2 for S41. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is pseudo-effective, and K + Delta is R-effective.
+    - name: MinimalModel.AbundanceNoNef
+      kind: def
+      status: proved
+      note: S40 without the hypothesis that K + Delta is nef, the wrong variant of check F3.
+    - name: MinimalModel.not_abundanceNoNef
+      kind: theorem
+      status: proved
+      note: Check F3 for S40. Without the nef hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.NonVanishingNoPsef
+      kind: def
+      status: proved
+      note: S41 without the hypothesis that K + Delta is pseudo-effective, the wrong variant of check F3.
+    - name: MinimalModel.not_nonVanishingNoPsef
+      kind: theorem
+      status: proved
+      note: Check F3 for S41. Without the pseudo-effective hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.KltFlipsNoAmple
+      kind: def
+      status: proved
+      note: S30 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.kltFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S30. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.ThreefoldFlipsNoAmple
+      kind: def
+      status: proved
+      note: S15 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.threefoldFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S15. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.coheight_eq_one_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50, in MinimalModel/Fidelity/MldCurves.lean. On a variety of dimension one, a closed point has coheight one, so it is a prime divisor.
+    - name: MinimalModel.closedPointDivisor
+      kind: def
+      status: proved
+      note: Part of the checks F2 for S49 and S50. A closed point of a variety of dimension one, as a prime divisor.
+    - name: MinimalModel.mld_eq_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50. On a variety of dimension one, the mld of an lc pair at a closed point x is 1 - Delta(x).
+    - name: MinimalModel.eq_of_isClosed_of_specializes
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S50. On a variety of dimension one, a closed point that is a specialization of a prime divisor Q is Q.
+    - name: MinimalModel.accMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S49. ACCMld k 1 holds. The mlds at closed points are 1 - c with c in I, and a strictly increasing sequence of them gives a strictly decreasing sequence in I.
+    - name: MinimalModel.ACCMldNoDCC
+      kind: def
+      status: proved
+      note: S49 without the hypothesis that I satisfies the DCC, the wrong variant of check F3.
+    - name: MinimalModel.not_accMldNoDCC
+      kind: theorem
+      status: proved
+      note: Check F3 for S49. Without the DCC hypothesis the statement is false in dimension one, by exists_strictMono_mld_dim_one.
+    - name: MinimalModel.lscMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S50. LSCMld k 1 holds. For t < 1 the closed points with mld at most t are finitely many points of the support of Delta, and for t >= 1 the open set is empty. The check F3 for S50 is open.
     - name: MinimalModel.sections_projectiveSpaceCanonical_eq_bot
       kind: theorem
       status: proved
