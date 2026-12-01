@@ -2,21 +2,24 @@
 Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import MinimalModel.ForMathlib.GermCover
+import MinimalModel.ForMathlib.GermSheets
 import MinimalModel.Fidelity.GermPrimitive
 
 /-!
 # Fidelity: the local covering of a prime germ
 
-Checks F2 and F3 of spec 06.3 for `MinimalModel/ForMathlib/GermCover.lean`, the steps B1 and B2
-of the local covering of a prime germ in normal position. It does not state S59
-`KahlerThreefoldMMP`.
+Checks F2 and F3 of spec 06.3 for `MinimalModel/ForMathlib/GermCover.lean` and
+`MinimalModel/ForMathlib/GermSheets.lean`, the steps B1–B4 of the local parametrization of a prime
+germ in normal position. It does not state S59 `KahlerThreefoldMMP`.
 
 * F2: for the cusp `w ^ 2 = z ^ 3` in `ℂ{z, w}`, the polynomial `Q` of the covering has degree
   two for every choice of the primitive element (`cusp_natDegree_eq_two`), so the covering of
   `exists_localCovering` has `b = 2` sheets: over each `y` near `0` with `δ(y) ≠ 0` the fibre has
   exactly two points (`cusp_localCovering`). The proof that `Q` is not linear uses that
   `δ ^ 2 z ^ 3` is never a square in `ℂ{z}` (`sq_ne_sq_mul_X_zero_pow_three`).
+  For the local parametrization of B1–B4 (`exists_localParametrization`), the representative
+  contains the singular point `0`, is near each point over `δ ≠ 0` the graph of an analytic map,
+  and its part over `δ ≠ 0` is dense, so `0` is a limit of such points (`cusp_regular_dense`).
 * F3: the germ `z₀ = 0` in `ℂ{z₀, w}`, projected to `z₀`, has an infinite fibre over `0` for every
   representative (`zAxis_fiber_infinite`). So the finiteness of the fibres in B1 needs normal
   position, and `exists_localCovering` shows that this germ is not in normal position
@@ -137,6 +140,29 @@ theorem cusp_localCovering :
   have h2 := cusp_natDegree_eq_two hQd hirr hQ hδ (hH 0)
   exact ⟨δ, U, W, V, hU, hU0, hUc, hW, hW0, hrep, hy, fun y hyU hδy =>
     (hfib y hyU hδy).2.trans h2⟩
+
+/-- F2, density: for the cusp, the representative `V` of the local parametrization of B1–B4
+contains the singular point `0`, has two sheets over the points `y` with `δ(y) ≠ 0`, and its part
+over `δ ≠ 0` is dense in `V`. So `0` is a limit of points of `V` over `δ ≠ 0`, where `V` is the
+graph of an analytic map (B3). -/
+theorem cusp_regular_dense :
+    ∃ (δ : ConvergentPowerSeries (Fin 1) ℂ) (U : Set (Fin 1 → ℂ)) (W : Set (Fin 1 → ℂ))
+      (V : Set (Fin 1 ⊕ Fin 1 → ℂ)),
+      IsGermRep cuspIdeal U W V ∧ (0 : Fin 1 ⊕ Fin 1 → ℂ) ∈ V ∧
+      (∀ y ∈ U, sumAt (δ : MvPowerSeries (Fin 1) ℂ) y ≠ 0 →
+        {w : Fin 1 → ℂ | Sum.elim y w ∈ V}.ncard = 2) ∧
+      (∀ y ∈ U, sumAt (δ : MvPowerSeries (Fin 1) ℂ) y ≠ 0 → ∀ w, Sum.elim y w ∈ V →
+        ∃ φ : (Fin 1 → ℂ) → Fin 1 → ℂ, AnalyticAt ℂ φ y ∧ φ y = w ∧
+          ∀ᶠ z in 𝓝 (Sum.elim y w), z ∈ V ↔ z ∘ Sum.inr = φ (z ∘ Sum.inl)) ∧
+      V ⊆ closure {z ∈ V | sumAt (δ : MvPowerSeries (Fin 1) ℂ) (z ∘ Sum.inl) ≠ 0} ∧
+      (0 : Fin 1 ⊕ Fin 1 → ℂ) ∈
+        closure {z ∈ V | sumAt (δ : MvPowerSeries (Fin 1) ℂ) (z ∘ Sum.inl) ≠ 0} := by
+  obtain ⟨c, Q, δ, H, U, W, V, hQd, hirr, hQ, hδ, hH, -, hU0, -, -, hW0, hrep, -, -, -, -,
+    hfib, hsheet, hdense⟩ := exists_localParametrization isNoetherNormalization_cuspIdeal
+  have h2 := cusp_natDegree_eq_two hQd hirr hQ hδ (hH 0)
+  have h0 : (0 : Fin 1 ⊕ Fin 1 → ℂ) ∈ V := hrep.zero_mem Ideal.IsPrime.ne_top' hU0 hW0
+  exact ⟨δ, U, W, V, hrep, h0, fun y hyU hδy => (hfib y hyU hδy).2.trans h2, hsheet, hdense,
+    hdense h0⟩
 
 /-! ## F3: without normal position a fibre can be infinite -/
 

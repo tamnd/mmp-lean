@@ -140,6 +140,7 @@ import MinimalModel.Fidelity.ConvergentUFD
 import MinimalModel.ForMathlib.GermPrimitive
 import MinimalModel.Fidelity.GermPrimitive
 import MinimalModel.ForMathlib.GermCover
+import MinimalModel.ForMathlib.GermSheets
 import MinimalModel.Fidelity.GermCover
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
@@ -175,4 +176,7 @@ import MinimalModel.Fidelity.TrivialityAttacksMld
 import MinimalModel.Fidelity.BlowDown
 import MinimalModel.Fidelity.BlowDownContraction
 import MinimalModel.Fidelity.BlowDownStep
+import MinimalModel.Fidelity.PositiveNegative
+import MinimalModel.Fidelity.MldCurves
+import MinimalModel.Fidelity.CanonicalRing
 import MinimalModel.Fidelity.FlopSpace

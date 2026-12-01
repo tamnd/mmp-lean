@@ -778,6 +778,26 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the local covering of route R9. The prime germ z_0 = 0 in C{z_0, w}, projected to z_0, has an infinite fibre over 0 for every representative (zAxis_fiber_infinite). So the finite fibres of B1 need normal position, and exists_localCovering shows that this germ is not in normal position.
+    - name: ConvergentPowerSeries.exists_localCovering_family
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermCover.lean. The covering of B1 and B2 for finitely many primitive elements at once, over one connected open neighbourhood U of 0 in C^d and one representative V of the germ of V(p). exists_localCovering is the case of one primitive element. B4 needs several primitive elements, because one of them need not separate every fibre.
+    - name: ConvergentPowerSeries.exists_analyticAt_sheet
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, step B3 of the local parametrization of a prime germ. Over a point y with delta(y) != 0, the representative V is near each of its points the graph of an analytic map, w_j = H_j(y', psi(y')) / delta(y'). The root psi of Q(y', psi) = 0 is analytic by the implicit function theorem for one equation in one unknown t in C (exists_analyticAt_eq_iff, from ContDiffAt.implicitFunction at smoothness omega), since Q(y, .) is separable.
+    - name: ConvergentPowerSeries.mem_closure_setOf_sumAt_ne_zero
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, step B4 at one point. A point z_0 of V whose fibre is separated by the primitive element is a limit of points of V over delta != 0. The roots of Q(y, .) depend continuously on y (Polynomial.exists_root_norm_sub_pow_le), and by properness the sheet point of a root near u(z_0) is near z_0.
+    - name: ConvergentPowerSeries.exists_localParametrization
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, the local parametrization B1 to B4 of a prime germ in normal position. Over a connected open neighbourhood U of 0 in C^d, a representative V of the germ of V(p) is proper over U with finite nonempty fibres (B1), has deg Q sheets over delta != 0 (B2), is near each point over delta != 0 the graph of an analytic map (B3), and its part over delta != 0 is dense in V (B4). The primitive elements come from a finite family on the moment curve that separates every set of at most prod_j deg Qs_j points (exists_finset_forall_injOn).
+    - name: MinimalModel.cusp_regular_dense
+      kind: theorem
+      status: proved
+      note: Check F2 for the local parametrization of route R9. For the cusp w^2 = z^3, the representative V of exists_localParametrization contains the singular point 0, has two sheets over delta != 0, is the graph of an analytic map near each point over delta != 0, and its part over delta != 0 is dense in V. So 0 is a limit of such points.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
@@ -2278,6 +2298,158 @@ status:
       kind: theorem
       status: proved
       note: The check F4 for S22, attack (2). The blow-down from (F₁, ½ E) to (ℙ², 0), with base ℙ² and the identity as the small map, is a step of a program, so IsMMPStep is not empty.
+    - name: MinimalModel.NormalVariety.exists_topologicalKrullDim_le
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28, in MinimalModel/Fidelity/PositiveNegative.lean. An affine open set of a variety has finite Krull dimension, since its ring of sections is a quotient of a polynomial ring over k in finitely many variables.
+    - name: MinimalModel.NormalVariety.topologicalKrullDim_ne_top
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The Krull dimension of a variety is finite. The variety is covered by finitely many affine open sets of finite dimension.
+    - name: MinimalModel.NormalVariety.height_le_topologicalKrullDim
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. The height of a point is at most the Krull dimension of the space.
+    - name: MinimalModel.isEmpty_curve_of_dim_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. A variety of dimension zero has no curves.
+    - name: MinimalModel.termination_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S28. Termination k 0 holds, since a variety of dimension zero has no curves.
+    - name: MinimalModel.shokurovReduction_zero
+      kind: theorem
+      status: proved
+      note: Check F2 for S28 in dimension zero. ShokurovReduction k 0 holds with its conclusion Termination k 0. The cases of dimension one and two are not covered.
+    - name: MinimalModel.ShokurovReductionSomeProgram
+      kind: def
+      status: proved
+      note: S28 with some program is finite in place of each sequence of flips is finite in its conclusion, the wrong variant of check F3.
+    - name: MinimalModel.shokurovReductionSomeProgram
+      kind: theorem
+      status: proved
+      note: Check F3 for S28. The variant with some program holds in each dimension, with the program of length zero, so it is trivial.
+    - name: MinimalModel.projectiveLineLcPair_rLinEquiv_zero
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S40 and S41. For (P^1, [0] + [inf]), K + Delta = [0] - [inf] is the divisor of X_1 / X_0, so it is R-linearly equivalent to zero.
+    - name: MinimalModel.projectiveLineLcModel_abundance
+      kind: theorem
+      status: proved
+      note: Check F2 for S40. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is nef, and K + Delta is semiample.
+    - name: MinimalModel.projectiveLineLcModel_nonVanishing
+      kind: theorem
+      status: proved
+      note: Check F2 for S41. (P^1, [0] + [inf]) is a projective lc pair of dimension one, K + Delta is pseudo-effective, and K + Delta is R-effective.
+    - name: MinimalModel.AbundanceNoNef
+      kind: def
+      status: proved
+      note: S40 without the hypothesis that K + Delta is nef, the wrong variant of check F3.
+    - name: MinimalModel.not_abundanceNoNef
+      kind: theorem
+      status: proved
+      note: Check F3 for S40. Without the nef hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.NonVanishingNoPsef
+      kind: def
+      status: proved
+      note: S41 without the hypothesis that K + Delta is pseudo-effective, the wrong variant of check F3.
+    - name: MinimalModel.not_nonVanishingNoPsef
+      kind: theorem
+      status: proved
+      note: Check F3 for S41. Without the pseudo-effective hypothesis the statement is false in dimension one, with (P^1, 0).
+    - name: MinimalModel.KltFlipsNoAmple
+      kind: def
+      status: proved
+      note: S30 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.kltFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S30. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.ThreefoldFlipsNoAmple
+      kind: def
+      status: proved
+      note: S15 without the condition that K_B + Delta_B is ample over Z, the wrong variant of check F3.
+    - name: MinimalModel.threefoldFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: Check F3 for S15. Without the ampleness of K_B + Delta_B the statement is trivial, with B = A and g = f.
+    - name: MinimalModel.coheight_eq_one_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50, in MinimalModel/Fidelity/MldCurves.lean. On a variety of dimension one, a closed point has coheight one, so it is a prime divisor.
+    - name: MinimalModel.closedPointDivisor
+      kind: def
+      status: proved
+      note: Part of the checks F2 for S49 and S50. A closed point of a variety of dimension one, as a prime divisor.
+    - name: MinimalModel.mld_eq_of_isClosed
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 for S49 and S50. On a variety of dimension one, the mld of an lc pair at a closed point x is 1 - Delta(x).
+    - name: MinimalModel.eq_of_isClosed_of_specializes
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S50. On a variety of dimension one, a closed point that is a specialization of a prime divisor Q is Q.
+    - name: MinimalModel.accMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S49. ACCMld k 1 holds. The mlds at closed points are 1 - c with c in I, and a strictly increasing sequence of them gives a strictly decreasing sequence in I.
+    - name: MinimalModel.ACCMldNoDCC
+      kind: def
+      status: proved
+      note: S49 without the hypothesis that I satisfies the DCC, the wrong variant of check F3.
+    - name: MinimalModel.not_accMldNoDCC
+      kind: theorem
+      status: proved
+      note: Check F3 for S49. Without the DCC hypothesis the statement is false in dimension one, by exists_strictMono_mld_dim_one.
+    - name: MinimalModel.lscMld_one
+      kind: theorem
+      status: proved
+      note: Check F2 for S50. LSCMld k 1 holds. For t < 1 the closed points with mld at most t are finitely many points of the support of Delta, and for t >= 1 the open set is empty. The check F3 for S50 is open.
+    - name: MinimalModel.sections_projectiveSpaceCanonical_eq_bot
+      kind: theorem
+      status: proved
+      note: Part of the checks F2 and F3 for S32, in MinimalModel/Fidelity/CanonicalRing.lean. For m ≥ 1 the divisor m K of ℙⁿ⁺¹ has no section, where K = -(n + 2) H, because a function with no pole is a constant.
+    - name: MinimalModel.exists_eq_algebraMap_of_mem_sections_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. Each section of the zero divisor of ℙⁿ⁺¹ is a constant.
+    - name: MinimalModel.canonicalRing_projectiveSpaceCanonical
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The canonical ring of ℙⁿ⁺¹ with the standard canonical divisor -(n + 2) H is k.
+    - name: MinimalModel.projectiveSpace_finiteGenerationCanonical_std
+      kind: theorem
+      status: proved
+      note: The check F2 for S32, for the standard canonical divisor only. ℙⁿ⁺¹ is smooth and projective and the canonical ring of -(n + 2) H is finitely generated. This is the degenerate case where the ring is k (attack (2) of the row S32 of F4.md), so it checks only that the hypotheses and the conclusion fit together.
+    - name: MinimalModel.canonicalRing_projectivePlaneCanonical
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S32. The canonical ring of ℙ² with the canonical divisor -3 L is k.
+    - name: MinimalModel.projectivePlane_finiteGenerationCanonical_std
+      kind: theorem
+      status: proved
+      note: The check F2 for S32 on ℙ², for the standard canonical divisor -3 L only. The other canonical divisors of ℙ² are not covered, and the case of general type is out of reach.
+    - name: MinimalModel.canonicalRingNoSections
+      kind: def
+      status: proved
+      note: Part of the check F3 for S32. The canonical ring without the section condition, the k-subalgebra of k(X)[t] that all the monomials φ tᵐ generate. It is a mutation of the definition canonicalRing.
+    - name: MinimalModel.FiniteGenerationCanonicalNoSections
+      kind: def
+      status: proved
+      note: Part of the check F3 for S32. The statement S32 with canonicalRingNoSections in place of canonicalRing.
+    - name: MinimalModel.finiteType_of_fg_canonicalRingNoSections
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S32. If the canonical ring without the section condition is finitely generated, then the function field is a finitely generated k-algebra.
+    - name: MinimalModel.not_fg_canonicalRingNoSections
+      kind: theorem
+      status: proved
+      note: Part of the check F3 for S32. On ℙⁿ⁺¹ over an algebraically closed field the canonical ring without the section condition is not finitely generated, by Zariski's lemma, because X₁ / X₀ is not a constant.
+    - name: MinimalModel.not_finiteGenerationCanonicalNoSections
+      kind: theorem
+      status: proved
+      note: The check F3 for S32. The variant of S32 with the canonical ring without the section condition is false on ℙ¹, so the filter of the generators by the sections of m K is load-bearing.
     - name: MinimalModel.flopMonoid
       kind: def
       status: proved
