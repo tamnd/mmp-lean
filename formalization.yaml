@@ -890,6 +890,26 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F2 for S22. The pair (P^(n + 1), 0) is lc. It is also klt and canonical. The proof uses the generators of the canonical divisor at each point and the Hartogs property.
+    - name: MvPolynomial.ringKrullDim_quotient_le_zero_of_pow_sub_C_mem
+      kind: theorem
+      status: proved
+      note: Let I be an ideal of k[X_i] that contains a polynomial X_i^d - c_i for each i, with d at least 1. Then k[X_i] / I is integral over k, and its Krull dimension is at most zero. It is a general fact that can go upstream.
+    - name: MinimalModel.exists_eq_algebraMap_of_ordAt_nonneg
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. A nonzero rational function on the projective space with no pole is a constant. On the chart 0 it is a polynomial f, by a reduced quotient, and its order along the hyperplane X_0 = 0 is -deg f.
+    - name: MinimalModel.isDivOn_spaceCoord
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The divisor of the coordinate X_(s l) / X_i of the chart i of the projective space is the hyperplane X_(s l) = 0 minus the hyperplane X_i = 0, where s = Fin.succAbove i.
+    - name: MinimalModel.mem_of_forall_sub_mem_vanishAt
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Let W be an open set of the projective space that contains a curve. Suppose that each function with no pole on W is a constant modulo the functions that vanish at the curve. Then each prime divisor meets W. Otherwise each coordinate T_l of a chart has a power T_l^d that is a constant modulo the prime of the curve, and the curve is a point.
+    - name: MinimalModel.exists_eq_algebraMap_of_sub_mem_vanishAt
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. Under the same condition, each function with no pole on W is a constant.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved

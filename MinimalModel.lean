@@ -154,3 +154,5 @@ import MinimalModel.Fidelity.ProjectiveSpacePlaces
 import MinimalModel.Fidelity.ProjectiveSpaceIntersection
 import MinimalModel.ForMathlib.AlternatingMapShear
 import MinimalModel.Fidelity.ProjectiveSpaceCanonical
+import MinimalModel.ForMathlib.MvPolynomialIntegral
+import MinimalModel.Fidelity.ProjectiveSpaceSections
