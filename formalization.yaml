@@ -2766,6 +2766,26 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The torus divisor D₄ contains the curve C.
+    - name: MinimalModel.SpaceChart.exists_isDivOn_single
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceDivisors.lean. Each prime divisor of a variety with a chart from the affine space is the divisor of a rational function on the range of the chart.
+    - name: MinimalModel.isCartier_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each divisor of the small resolution X is Cartier.
+    - name: MinimalModel.eq_flopTorusPrime_or_exists
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A prime divisor of X is one of the torus divisors D₃ and D₄, or comes from a prime divisor of the chart 𝔸³ at the vertex (0, 0, 0).
+    - name: MinimalModel.isDivOn_flopFun
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A generator p of the prime ideal of a prime divisor Q of the chart at the vertex (0, 0, 0) has the divisor Q + m D₃ + n D₄ on X.
+    - name: MinimalModel.exists_isPrincipal_sub_flop
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each divisor of X is linearly equivalent to a D₃ + b D₄ for some integers a and b.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
