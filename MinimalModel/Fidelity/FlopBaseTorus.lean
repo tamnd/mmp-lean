@@ -335,7 +335,7 @@ def conifoldFaceHom (j : Fin 4) : Multiplicative conifoldMonoid →* ConifoldRin
   toFun v := if (Multiplicative.toAdd v).1 j = 0 then single (Multiplicative.toAdd v) 1 else 0
   map_one' := by
     change (if (0 : conifoldMonoid).1 j = 0 then single (0 : conifoldMonoid) (1 : k) else 0) = 1
-    rw [if_pos (show (0 : conifoldMonoid).1 j = 0 from rfl), one_def]
+    rw [if_pos (show (0 : conifoldMonoid).1 j = 0 from rfl), AddMonoidAlgebra.one_def]
   map_mul' v w := by
     have h' : Multiplicative.toAdd (v * w) = Multiplicative.toAdd v + Multiplicative.toAdd w := rfl
     simp only [h']
@@ -704,17 +704,16 @@ theorem isRelAmple_flopBaseTorus :
     rw [Subsingleton.elim ((flopBase k).str y) ((flopBase k).str x)]
     exact hx
   obtain ⟨i, hi⟩ := exists_mem_flopBaseOpen x
-  have hN : nonvanishing (flopBaseTorus k (fun x => (flopBaseGenVec i x : ℤ)))
-      ((flopBase k).str ⁻¹ᵁ V) = (flopBaseOpen k i : Set (flopBase k).toScheme) := by
-    ext y
-    exact (and_iff_right (hW y)).trans (mem_flopBaseOpen_iff_forall i y).symm
+  have hN : ∀ y, y ∈ nonvanishing (flopBaseTorus k (fun x => (flopBaseGenVec i x : ℤ)))
+      ((flopBase k).str ⁻¹ᵁ V) ↔ y ∈ flopBaseOpen k i := fun y =>
+    (and_iff_right (hW y)).trans (mem_flopBaseOpen_iff_forall i y).symm
   refine ⟨1, one_pos, flopBaseRatio k i 4, flopBaseTorus k (fun x => (flopBaseGenVec i x : ℤ)),
-    ?_, fun P _ => flopBaseTorus_nonneg _ P, ?_, flopBaseOpen k i, isAffineOpen_flopBaseOpen i,
-    hN.symm⟩
+    ?_, fun P _ => flopBaseTorus_nonneg _ P, (hN x).mpr hi, flopBaseOpen k i,
+    isAffineOpen_flopBaseOpen i, ?_⟩
   · rw [Nat.cast_one, one_smul]
     exact (isDivOn_flopBaseRatio i 4).mono (Set.subset_univ _)
-  · rw [hN]
-    exact hi
+  · ext y
+    exact (hN y).symm
 
 /-- The projective cone `Z` is projective. -/
 theorem isProjective_flopBase : IsProjective (flopBase k) :=
