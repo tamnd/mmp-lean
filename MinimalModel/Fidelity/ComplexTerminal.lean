@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Fidelity.ComplexSpacePoints
+import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Kahler.ComplexTerminal
 import MinimalModel.Kahler.KahlerSpaceCharts
 
@@ -17,6 +18,7 @@ import MinimalModel.Kahler.KahlerSpaceCharts
 Checks F2 and F3 of spec 06.3 for `MinimalModel/Kahler/ComplexTerminal.lean`. It does not state S59 `KahlerThreefoldMMP`.
 
 * F2. The identity of a space whose points are regular is a resolution (`isResolution_id`), so the condition on resolutions in `IsTerminal` is not empty. The complex line has terminal singularities (`complexLineComplexSpace_isTerminal`). More generally, on an open set `V` of `ℂⁿ`, the discrepancy of each exceptional prime divisor of each resolution `f : Y → V` is positive (`ComplexLocalModel.hasPositiveDiscrepancy`). The proof is the classical one: in a regular chart of `Y`, the coefficient of the pull-back of `dz₁ ∧ ⋯ ∧ dzₙ` is the Jacobian determinant of `f`, which is holomorphic (`differentiableOn_jacobianDet`). Where it does not vanish, `f` is injective near the point by the inverse function theorem (`exists_injOn_of_jacobianDet_ne_zero`). So it vanishes on each exceptional prime divisor.
+* F2. An open set of `ℂⁿ` is normal (`ComplexLocalModel.ofOpen_isNormal` in `MinimalModel/Kahler/ComplexRegularStalk.lean`), so it has terminal singularities (`ComplexLocalModel.ofOpen_isTerminal`). So `ℂ³` has dimension three at each point and terminal singularities (`complexSpaceThree_dimAt`, `complexSpaceThree_isTerminal`). It is not compact, so it is not an instance of the hypotheses of S59 `KahlerThreefoldMMP`.
 * F3. A space with terminal singularities is normal, so the cusp `w ^ 2 = z ^ 3` does not have terminal singularities (`cuspComplexSpace_not_isTerminal`). No prime divisor is exceptional for the identity (`not_isExceptional_id`).
 -/
 
@@ -175,9 +177,27 @@ theorem hasPositiveDiscrepancy {Y : ReducedComplexSpace} (f : Y ⟶ (ofOpen hV).
     rintro _ ⟨w', hw'O, rfl⟩ _ _
     exact hcoord w' hw'O
 
+/-- **F2.** An open set of `ℂⁿ` has terminal singularities: it is normal, the trivial line bundle is `ω^{[1]}`, and the discrepancies of the exceptional prime divisors of its resolutions are positive. -/
+theorem ofOpen_isTerminal : (ofOpen hV).toReducedComplexSpace.IsTerminal :=
+  ⟨ofOpen_isNormal hV, 1, canonicalPowerFrame hV, one_pos,
+    fun _ f hf E hE => hasPositiveDiscrepancy hV f hf E hE⟩
+
 end ComplexLocalModel
 
 namespace ReducedComplexSpace
+
+/-- The complex space `ℂ³`. -/
+abbrev complexSpaceThree : ReducedComplexSpace :=
+  (ComplexLocalModel.ofOpen (isOpen_univ : IsOpen (Set.univ : Set (Fin 3 → ℂ)))).toReducedComplexSpace
+
+/-- **F2.** The complex space `ℂ³` has dimension three at each point. -/
+theorem complexSpaceThree_dimAt (x : complexSpaceThree.toLocallyRingedSpace) :
+    complexSpaceThree.dimAt x = 3 := by
+  exact_mod_cast ComplexLocalModel.ofOpen_dimAt isOpen_univ x
+
+/-- **F2.** The complex space `ℂ³` has terminal singularities. -/
+theorem complexSpaceThree_isTerminal : complexSpaceThree.IsTerminal :=
+  ComplexLocalModel.ofOpen_isTerminal isOpen_univ
 
 /-- **F2.** The complex line has terminal singularities. -/
 theorem complexLineComplexSpace_isTerminal : complexLineComplexSpace.IsTerminal :=
