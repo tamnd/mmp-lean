@@ -127,7 +127,7 @@ theorem mem_range_awayι_flopContrS (c : Fin 6) (x : FlopX k) :
       x ∈ flopOpen k (flopVertex c) := by
   change x ∈ ((Proj.awayι (flopGrading k) (flopContrS k c) (flopContrS_mem k c)
     one_pos).opensRange : Set (FlopX k)) ↔ _
-  rw [Proj.opensRange_awayι, flopContrS_eq] <;> rfl
+  rw [Proj.opensRange_awayι, flopContrS_eq]; rfl
 
 theorem flopContraction_awayι_apply (c : Fin 6)
     (y : Spec (CommRingCat.of (Away (flopGrading k) (flopContrS k c)))) :
@@ -151,7 +151,7 @@ theorem flopContraction_awayι_mem_iff (c : Fin 6) {t : FlopBaseRing k}
       Scheme.Hom.comp_preimage,
       Proj.awayι_preimage_basicOpen (flopBaseGrading k) (flopContrT_mem k c) one_pos ht one_pos,
       Proj.awayι_preimage_basicOpen (flopGrading k) (flopContrS_mem k c) one_pos
-        (map_mem (flopContrHom k (flopContrShift c)) ht) one_pos,
+        ((flopContrHom k (flopContrShift c)).map_mem ht) one_pos,
       SpecMap_preimage_basicOpen]
     congr 1
     apply val_injective
@@ -204,8 +204,12 @@ theorem flopContraction_preimage_flopBaseOpen (c : Fin 4) :
 
 theorem opensRange_flopContrPiece (c : Fin 4) :
     (flopContrPiece k (flopLift c)).opensRange = flopBaseOpen k c.castSucc := by
-  rw [flopContrPiece, Scheme.Hom.opensRange_comp_of_isIso, Proj.opensRange_awayι,
-    flopBaseOpen_eq_basicOpen_flopContrT]
+  have h := Scheme.Hom.opensRange_comp_of_isIso (Spec.map (CommRingCat.ofHom (Away.map
+    (flopContrHom k (flopContrShift (flopLift c))) (flopContrT k (flopLift c)))))
+    (Proj.awayι (flopBaseGrading k) (flopContrT k (flopLift c)) (flopContrT_mem k _) one_pos)
+  rw [Proj.opensRange_awayι] at h
+  rw [flopBaseOpen_eq_basicOpen_flopContrT, ← h]
+  rfl
 
 /-- The contraction is an isomorphism over the chart `U_c` of `Z` at a base vertex. -/
 theorem isIso_flopContraction_restrict (c : Fin 4) :
@@ -215,7 +219,7 @@ theorem isIso_flopContraction_restrict (c : Fin 4) :
     (awayι_comp_flopContraction k (flopLift c))
     (by
       rw [opensRange_flopContrPiece, flopContraction_preimage_flopBaseOpen, Proj.opensRange_awayι,
-        flopContrS_eq] <;> rfl)
+        flopContrS_eq]; rfl)
 
 /-- The contraction is birational: it is an isomorphism over the chart of `Z` at the base vertex `(0, 0, 0)`. -/
 theorem isBirationalHom_flopContraction : IsBirationalHom (flopContraction k) := by
@@ -306,7 +310,7 @@ theorem conifold_mem_iff_of_gens_mem {Q : Ideal (ConifoldRing k)} [Q.IsPrime] (f
       have := Q.sub_mem hf ha
       rwa [sub_sub_cancel] at this
     have hu : IsUnit (single 0 a : ConifoldRing k) :=
-      isUnit_of_mul_eq_one _ (single 0 a⁻¹) (by
+      IsUnit.of_mul_eq_one (single 0 a⁻¹) (by
         rw [single_mul_single, add_zero, mul_inv_cancel₀ ha0, ← AddMonoidAlgebra.one_def])
     exact Ideal.IsPrime.ne_top ‹_› (Ideal.eq_top_of_isUnit_mem _ h1 hu)
   · rintro rfl
@@ -412,7 +416,8 @@ theorem notMem_flopOpen_of_isContracted {C : Curve (flopSpace k)}
 theorem eq_of_specializes_of_height_eq {X : Scheme} {a b : X} (h : a ⤳ b) (ha : height a = 1)
     (hb : height b = 1) : a = b := by
   by_contra hne
-  have hlt : b < a := (Scheme.le_iff_specializes.mpr h).lt_of_ne (Ne.symm hne)
+  have hlt : b < a := (Scheme.le_iff_specializes.mpr h).lt_of_not_ge fun hge =>
+    hne (h.antisymm (Scheme.le_iff_specializes.mp hge))
   have := height_strictMono hlt (by rw [hb]; exact ENat.one_lt_top)
   rw [ha, hb] at this
   exact lt_irrefl _ this
@@ -527,7 +532,7 @@ theorem eq_flopCurve_of_isContracted {C : Curve (flopSpace k)}
   have hn := notMem_flopOpen_of_isContracted hC
   obtain ⟨c, hc⟩ := exists_mem_range_flopChart k C.1
   have h4 := flopChart_index_of_notMem hn hc
-  have hc' := (flopCurve_mem_range_flopChart_iff c).mpr h4
+  have hc' := (flopCurve_mem_range_flopChart_iff (k := k) c).mpr h4
   refine Subtype.ext ?_
   rw [eq_flopChart_axisPoint C.2 hn hc,
     eq_flopChart_axisPoint (flopCurve k).2 flopCurve_notMem_flopOpen hc']
