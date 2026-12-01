@@ -15,7 +15,7 @@ Checks F2 and F3 of spec 06.3 for S59 `KahlerThreefoldMMP` of `MinimalModel/Stat
 * F2. On each open set of `ℂⁿ` the canonical class is nef and pseudoeffective (`ofOpen_isCanonicalNef`, `ofOpen_isCanonicalPseudoeffective`), so the point is a compact Kähler space whose canonical class is nef (`pointComplexSpace_isCanonicalNef`). A space whose canonical class is nef satisfies the conclusion of S59, with the program with no step (`kahlerThreefoldMMP_of_isCanonicalNef`). A program from a `ℚ`-factorial compact Kähler space with terminal singularities ends with such a space (`IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial`). So the space that S59 gives is a minimal model in the sense of Höring and Peternell: it is `ℚ`-factorial and compact Kähler with terminal singularities, and its canonical class is nef (`KahlerThreefoldMMP.exists_minimalModel`).
 * F3. Each half of the conclusion is needed. Without the condition that the canonical class of the end is nef, the statement holds with the program with no step (`kahlerThreefoldMMP_without_nef`). Without the program, it holds with the point as the end (`kahlerThreefoldMMP_without_program`).
 
-No compact Kähler threefold is built here, so the hypotheses of S59 have no instance yet. The point meets all of them but the dimension (`pointComplexSpace_isCompactKahler`, `pointComplexSpace_isCanonicalNef`).
+No compact Kähler threefold is built here, so the hypotheses of S59 have no instance yet. The point meets all of them but the dimension (`pointComplexSpace_isCompactKahler`, `pointComplexSpace_isCanonicalNef`). The plan for an instance, the torus `ℂ³ / ℤ[i]³`, and the list of what is missing are in `docs/fidelity/S59-instance.md`.
 -/
 
 namespace MinimalModel
