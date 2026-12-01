@@ -127,4 +127,22 @@ theorem awayEquiv_symm_single (n : N) (a : k) : c.awayEquiv.symm (single n a) = 
 
 end AwayMonoidChart
 
+/-! ## Graded maps of monoid algebras -/
+
+/-- A map of monoids that keeps the degree gives a graded map of the monoid algebras. -/
+def gradedMapDomain {N : Type w} [AddCommMonoid N] {degN : M →+ ℕ} {degN' : N →+ ℕ} (f : M →+ N)
+    (hf : ∀ m, degN' (f m) = degN m) : gradeBy k degN →+*ᵍ gradeBy k degN' where
+  toRingHom := mapDomainRingHom k f
+  map_mem {i x} hx m hm := by
+    classical
+    obtain ⟨m', hm', rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hm)
+    rw [hf]
+    exact hx m' hm'
+
+theorem gradedMapDomain_single {N : Type w} [AddCommMonoid N] {degN : M →+ ℕ} {degN' : N →+ ℕ}
+    (f : M →+ N) (hf : ∀ m, degN' (f m) = degN m) (m : M) (a : k) :
+    gradedMapDomain f hf (single m a) = single (f m) a := by
+  change mapDomainRingHom k f (single m a) = _
+  simp [mapDomain_single]
+
 end AddMonoidAlgebra
