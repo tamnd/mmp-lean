@@ -144,6 +144,9 @@ import MinimalModel.ForMathlib.GermSheets
 import MinimalModel.Fidelity.GermCover
 import MinimalModel.ForMathlib.GermNullstellensatz
 import MinimalModel.Fidelity.GermNullstellensatz
+import MinimalModel.Kahler.ComplexSpaceNullstellensatz
+import MinimalModel.ForMathlib.GermComponents
+import MinimalModel.Fidelity.GermComponents
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
