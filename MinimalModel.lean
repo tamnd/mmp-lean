@@ -149,6 +149,9 @@ import MinimalModel.Fidelity.GermNullstellensatz
 import MinimalModel.Kahler.ComplexSpaceNullstellensatz
 import MinimalModel.ForMathlib.GermComponents
 import MinimalModel.Fidelity.GermComponents
+import MinimalModel.ForMathlib.GermDimension
+import MinimalModel.Kahler.ComplexSpaceComponents
+import MinimalModel.Fidelity.GermDimension
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
