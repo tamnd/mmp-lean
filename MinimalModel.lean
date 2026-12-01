@@ -161,3 +161,5 @@ import MinimalModel.Fidelity.ProjectiveSpaceSections
 import MinimalModel.ForMathlib.FunctionFieldSections
 import MinimalModel.ForMathlib.ClosedPointResidueField
 import MinimalModel.Fidelity.ProjectiveSpaceTermination
+import MinimalModel.ForMathlib.AdjoinSimpleTop
+import MinimalModel.Fidelity.ProjectivePlaneLength
