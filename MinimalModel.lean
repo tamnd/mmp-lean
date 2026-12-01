@@ -135,6 +135,8 @@ import MinimalModel.Kahler.ComplexLocalWeil
 import MinimalModel.Fidelity.ComplexLocalWeil
 import MinimalModel.ForMathlib.NoetherNormalization
 import MinimalModel.Fidelity.NoetherNormalization
+import MinimalModel.ForMathlib.ConvergentUFD
+import MinimalModel.Fidelity.ConvergentUFD
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
