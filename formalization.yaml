@@ -3318,6 +3318,34 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The projective quadric cone Z is projective in the sense of MinimalModel.IsProjective.
+    - name: MinimalModel.bijective_awayMap_of_awayChart
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSmall.lean. A graded map of monoid algebras that matches the coordinates of two affine charts is a bijection of the rings of the charts.
+    - name: MinimalModel.flopContraction_preimage_flopBaseOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage under the contraction of the chart of Z at a base vertex is the chart of X at the vertex over it.
+    - name: MinimalModel.isBirationalHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is birational, an isomorphism over the chart of Z at a base vertex.
+    - name: MinimalModel.isSmallHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is small, because each prime divisor of X is in one of the four charts over the base vertices of Z.
+    - name: MinimalModel.isContracted_flopContraction_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction maps the flopping curve C = D₂ ∩ D₄ to the vertex of the cone, a closed point.
+    - name: MinimalModel.eq_flopCurve_of_isContracted
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction contracts no curve other than C, because it is injective on the four charts over the base vertices.
+    - name: MinimalModel.isExtremalContraction_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is an extremal contraction, of the curve C only.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
