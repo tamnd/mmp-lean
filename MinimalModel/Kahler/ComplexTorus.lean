@@ -111,8 +111,8 @@ theorem exists_proj_eq_norm_lt (z : Fin n → ℂ) : ∃ w, proj n w = proj n z 
   refine ⟨z - l, ?_, (pi_norm_lt_iff two_pos).2 fun i => ?_⟩
   · rw [proj_eq_proj_iff]
     simpa using hl
-  · have hre : (z i - l i).re = Int.fract (z i).re := by simp [l, Int.fract]
-    have him : (z i - l i).im = Int.fract (z i).im := by simp [l, Int.fract]
+  · have hre : (z i - l i).re = Int.fract (z i).re := by simp [l]
+    have him : (z i - l i).im = Int.fract (z i).im := by simp [l]
     calc ‖z i - l i‖ ≤ |(z i - l i).re| + |(z i - l i).im| := Complex.norm_le_abs_re_add_abs_im _
       _ < 1 + 1 := by
         rw [hre, him, abs_of_nonneg (Int.fract_nonneg _), abs_of_nonneg (Int.fract_nonneg _)]
