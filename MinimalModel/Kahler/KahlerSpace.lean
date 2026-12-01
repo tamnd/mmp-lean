@@ -86,10 +86,10 @@ theorem continuous_coord : Continuous c.coord :=
 
 end Chart
 
-/-- Near each point of `W`, in some chart, the function `φ` is the restriction of a function `F` on an open set `V` of `ℂⁿ` with the property `P n F V`. More precisely, for each `x ∈ W` there is a chart `c` at `x`, a set `V` of `ℂⁿ` that contains the coordinates of `x`, and a function `F` on `ℂⁿ` with `P n F V`. For each point `y` of the chart in `W` with coordinates in `V`, the condition is `φ y = F (c.coord y)`. -/
-def IsLocalRestriction (P : (n : ℕ) → ((Fin n → ℂ) → ℝ) → Set (Fin n → ℂ) → Prop)
-    (φ : X.toLocallyRingedSpace → ℝ) (W : Set X.toLocallyRingedSpace) : Prop :=
-  ∀ x ∈ W, ∃ (c : X.Chart) (hx : x ∈ c.domain) (V : Set (Fin c.dim → ℂ)) (F : (Fin c.dim → ℂ) → ℝ),
+/-- Near each point of `W`, in some chart, the function `φ` is the restriction of a function `F` on an open set `V` of `ℂⁿ` with the property `P n F V`. The values are in a type `β`: `ℝ` for the potentials of a Kähler form, and `EReal` for the weights of a singular metric. More precisely, for each `x ∈ W` there is a chart `c` at `x`, a set `V` of `ℂⁿ` that contains the coordinates of `x`, and a function `F` on `ℂⁿ` with `P n F V`. For each point `y` of the chart in `W` with coordinates in `V`, the condition is `φ y = F (c.coord y)`. -/
+def IsLocalRestriction {β : Type*} (P : (n : ℕ) → ((Fin n → ℂ) → β) → Set (Fin n → ℂ) → Prop)
+    (φ : X.toLocallyRingedSpace → β) (W : Set X.toLocallyRingedSpace) : Prop :=
+  ∀ x ∈ W, ∃ (c : X.Chart) (hx : x ∈ c.domain) (V : Set (Fin c.dim → ℂ)) (F : (Fin c.dim → ℂ) → β),
     c.coord ⟨x, hx⟩ ∈ V ∧ P c.dim F V ∧ ∀ y : c.domain, y.1 ∈ W → c.coord y ∈ V → φ y = F (c.coord y)
 
 variable {X} in

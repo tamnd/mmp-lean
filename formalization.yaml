@@ -942,6 +942,34 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for terminal singularities of route R9. The cusp w^2 = z^3 is not normal, so it does not have terminal singularities. No prime divisor is exceptional for the identity (not_isExceptional_id).
+    - name: MinimalModel.PlurisubharmonicOnEReal
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/ForMathlib/Plurisubharmonic.lean. A function with values in [-oo, oo] is plurisubharmonic on an open set when it is upper semicontinuous, not oo, and has the sub-mean value property on each closed complex disc, asked through continuous majorants on the circle since Mathlib has no integral of EReal-valued functions (Demailly, Chapter I, Def 5.1). The equivalence with the integral form is not proved. PlurisubharmonicOn is the smooth class (Levi form positive semidefinite). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.IsPseudoeffective
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexPositivity.lean. A line bundle is pseudoeffective when it has a singular metric with positive curvature current (HP16 Def 3.6), with weights with values in [-oo, oo) that change by -log|g|^2 on overlaps, are plurisubharmonic in charts, and are -oo on no open set. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.IsNef
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexPositivity.lean. A line bundle on a Kähler space is nef when for a Kähler form omega and each epsilon > 0 there are smooth weights phi with phi + epsilon psi plurisubharmonic, psi the local potentials of omega (Demailly-Peternell-Schneider; HP16 Def 3.10, via the potentials of the Kähler space). Independence of omega is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.IsRelAmple
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexPositivity.lean. A line bundle on Y is ample relative to f Y -> X when over a neighbourhood V of each point of X there are a strictly plurisubharmonic psi on V and smooth weights phi with phi + psi o f strictly plurisubharmonic over V (relative form of the Grauert criterion). The equivalence with f-ampleness through relative embeddings is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsCanonicalNef
+      kind: def
+      status: proved
+      note: Route R9, layer 4, in MinimalModel/Kahler/ComplexPositivity.lean. K_X is nef when for some m > 0 the line bundle omega_X^[m] of some CanonicalPowerFrame is nef. IsCanonicalPseudoeffective is the same with pseudoeffective. Independence of the frame is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.trivial_isNef
+      kind: theorem
+      status: proved
+      note: Check F2 for positivity of route R9. On a Kähler space the trivial line bundle is nef, and ample relative to the identity (trivial_isRelAmple_id). On each reduced complex space it is pseudoeffective (trivial_isPseudoeffective).
+    - name: MinimalModel.ReducedComplexSpace.LineBundle.PositiveSingularMetric.weight_ne_bot
+      kind: theorem
+      status: proved
+      note: Check F3 for positivity of route R9. No weight of a positive singular metric is the constant -oo. The function -|z|^2 is not plurisubharmonic in either sense (not_plurisubharmonicOnEReal_neg_norm_sq, not_plurisubharmonicOn_neg_norm_sq), and the weights of a metric on the trivial line bundle agree on overlaps (trivial_isMetricWeights_iff).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
