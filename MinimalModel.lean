@@ -150,6 +150,7 @@ import MinimalModel.Fidelity.PlaneChart
 import MinimalModel.Fidelity.BlowUpPlaneTorus
 import MinimalModel.Fidelity.BlowUpPlaneIntersection
 import MinimalModel.Fidelity.BlowUpPlaneCanonical
+import MinimalModel.Fidelity.BlowUpPlaneLine
 import MinimalModel.Fidelity.ProjectiveSpace
 import MinimalModel.Fidelity.AffineSpaceDivisors
 import MinimalModel.ForMathlib.IntegerRelation
