@@ -698,6 +698,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the noetherian local rings of route R9. The map from C{z0, z1} to the local ring of the cusp at the origin is not injective, because z1^2 - z0^3 is not zero (cusp_equation_ne_zero). The local ring is a proper quotient of the ring of convergent power series.
+    - name: isDiscreteValuationRing_localization_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/HeightOneDVR.lean. The localization of a noetherian integrally closed domain at a prime ideal of height one is a discrete valuation ring. With Ideal.finite_setOf_height_eq_one_of_mem, an element that is not a zero divisor is in only finitely many prime ideals of height one.
+    - name: MinimalModel.ReducedComplexSpace.CartierDivisor.localWeil
+      kind: def
+      status: proved
+      note: Route R9, layer 2, in MinimalModel/Kahler/ComplexLocalWeil.lean. At a normal point x of a reduced complex space, the additive map from Cartier divisors to the finitely supported functions on the prime ideals of height one of the local ring, with the orders of the divisor as coefficients (finite_normalOrderAt_ne_zero). It is effective for an effective divisor and zero outside the support. The global map to Weil divisors needs the irreducible components of analytic germs and is not defined. S59 is not stated.
+    - name: MinimalModel.localWeil_lineDivisor_self
+      kind: theorem
+      status: proved
+      note: Check F2 for the local Weil divisor of route R9. On the complex line, the maximal ideal of the local ring at p is the only prime divisor through p (eq_linePrimeDivisorGerm), and the local Weil divisor at p of the divisor of z - p is this prime divisor with coefficient one. At another point it is zero (localWeil_lineDivisor_of_ne).
+    - name: MinimalModel.localWeil_neg_lineDivisor_self
+      kind: theorem
+      status: proved
+      note: Check F3 for the local Weil divisor of route R9. On the complex line, the local Weil divisor at p of the negative of the divisor of z - p has coefficient -1, so the map sees the sign of a divisor.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
