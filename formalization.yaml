@@ -3049,7 +3049,7 @@ status:
     - name: MinimalModel.exists_mem_range_flopBaseChart_primeDivisor
       kind: theorem
       status: proved
-      note: Part of the plan for the check F4 for S20. Each prime divisor of Z is in a chart 𝔸³: the facets x = 0 and x + z = 1 specialize to each point outside the charts 𝔸³, through the faces of the conifold at the apex.
+      note: Part of the plan for the check F4 for S20. Each prime divisor of Z is in a chart 𝔸³; the facets x = 0 and x + z = 1 specialize to each point outside the charts 𝔸³, through the faces of the conifold at the apex.
     - name: MinimalModel.isDivOn_flopBaseMono
       kind: theorem
       status: proved
