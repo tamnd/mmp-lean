@@ -157,6 +157,8 @@ import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
 import MinimalModel.Fidelity.ComplexQFactorial
+import MinimalModel.Kahler.ComplexTerminal
+import MinimalModel.Fidelity.ComplexTerminal
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
