@@ -192,3 +192,5 @@ import MinimalModel.ForMathlib.MonoidAlgebraAwayMonoid
 import MinimalModel.ForMathlib.MonoidAlgebraNormal
 import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
+import MinimalModel.ForMathlib.ProjAwayCompat
+import MinimalModel.Fidelity.FlopContraction
