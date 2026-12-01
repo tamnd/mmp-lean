@@ -794,6 +794,18 @@ status:
       kind: theorem
       status: proved
       note: A homogeneous polynomial over a domain that is zero when one variable is 1 is zero. AffSpace.ordAt_aeval_inv_coordDivisor uses it to find the order of a polynomial along the hyperplane at infinity.
+    - name: MinimalModel.essFiniteType_and_trdeg_residueField_projectiveSpace
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The residue field of the projective space at a curve is essentially of finite type over k, and its transcendence degree is one. A chart contains the curve and a point of its closure, and the curve has height one in the chart.
+    - name: MinimalModel.Place.finite_one_lt_projectiveSpace
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. In characteristic zero, a nonzero function on a curve of the projective space has finitely many poles. Place.finite_lt_one_projectiveSpace gives the zeros, and Place.exists_isPlaceCentre_projectiveSpace gives a centre for each place.
+    - name: Algebra.exists_trdeg_eq_and_ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: Let rho be a map from a k-algebra A of finite type to a field K, such that each element of K is a quotient rho a / rho b. Then the transcendence degree of K over k is finite and it is the Krull dimension of A / ker rho. The proof uses Noether normalization and ringKrullDim_eq_of_isIntegral (going up and incomparability).
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved

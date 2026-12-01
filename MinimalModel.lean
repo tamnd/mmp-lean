@@ -141,3 +141,5 @@ import MinimalModel.ForMathlib.IntegerRelation
 import MinimalModel.Fidelity.SmoothLc
 import MinimalModel.ForMathlib.MvPolynomialDehomogenize
 import MinimalModel.Fidelity.ProjectiveSpaceDivisors
+import MinimalModel.ForMathlib.TrdegKrullDim
+import MinimalModel.Fidelity.ProjectiveSpacePlaces
