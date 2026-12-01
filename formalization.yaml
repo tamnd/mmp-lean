@@ -613,7 +613,7 @@ status:
     - name: ConvergentPowerSeries.isUnit_iff
       kind: theorem
       status: proved
-      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentPowerSeries.lean. A convergent power series is a unit exactly when its constant coefficient is not zero. So the ring of convergent power series, for example C{z1, ..., zn}, is a local ring (ConvergentPowerSeries.instIsLocalRing), and its maximal ideal is the ideal of the series without constant term. That the ring is noetherian is not shown yet.
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentPowerSeries.lean. A convergent power series is a unit exactly when its constant coefficient is not zero. So the ring of convergent power series, for example C{z1, ..., zn}, is a local ring (ConvergentPowerSeries.instIsLocalRing), and its maximal ideal is the ideal of the series without constant term. The ring is noetherian over an infinite field (ConvergentPowerSeries.isNoetherianRing).
     - name: MinimalModel.isUnit_one_sub_X
       kind: theorem
       status: proved
@@ -629,7 +629,7 @@ status:
     - name: MvPowerSeries.IsRegularOfOrder.exists_weierstrass
       kind: theorem
       status: proved
-      note: Route R9, route A, in MinimalModel/ForMathlib/WeierstrassDivision.lean. Weierstrass preparation for convergent power series. A convergent g that is regular of order d in w is v (w^d - r) with v a convergent unit and r convergent, of degree less than d in w and zero for z = 0, so w^d - r is a Weierstrass polynomial. The unit and r are unique (IsRegularOfOrder.weierstrass_unique). That the ring of convergent power series is noetherian is not shown yet.
+      note: Route R9, route A, in MinimalModel/ForMathlib/WeierstrassDivision.lean. Weierstrass preparation for convergent power series. A convergent g that is regular of order d in w is v (w^d - r) with v a convergent unit and r convergent, of degree less than d in w and zero for z = 0, so w^d - r is a Weierstrass polynomial. The unit and r are unique (IsRegularOfOrder.weierstrass_unique). The Rückert basis theorem uses Weierstrass division (ConvergentPowerSeries.isNoetherianRing).
     - name: MinimalModel.div_w_by_w_sub_z
       kind: theorem
       status: proved
@@ -638,6 +638,30 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for Weierstrass division of route R9. In C{z, w}, z is not regular of any order in w (not_isRegularOfOrder_z), and w is not q z + r with r of degree zero in w. So the hypothesis of regularity is needed.
+    - name: MvPowerSeries.IsConvergent.subst
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/ConvergentSubstitution.lean. The substitution of convergent series without constant term into a convergent series is convergent. The proof bounds the weighted l1 norm of f(y) by the norm of f when the norms of the y j are small enough. So rename and killCompl preserve convergence, and the ring of convergent power series has the maps ConvergentPowerSeries.subst, rename, renameEquiv and killCompl.
+    - name: MvPowerSeries.exists_isRegularOfOrder_subst_shear
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/RuckertBasis.lean. Over an infinite field, a power series g that is not zero becomes regular of some order in the variable X i after a shear X j -> X j + b j X i (j not i). The order is the order of g, and b is a point where the lowest homogeneous part of g does not vanish, scaled so that b i = 1. The shear is an automorphism of the ring of convergent power series (ConvergentPowerSeries.shearEquiv).
+    - name: ConvergentPowerSeries.exists_evalOption_eq
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/RuckertBasis.lean. The bridge to polynomials in w. The ring map evalOption from polynomials in w over C{z} to C{z, w} sends w to X none. Each convergent series of degree less than d in w is the image of a polynomial. With Weierstrass division, an ideal that contains a regular series is the ideal it generates plus the image of an ideal of polynomials (ConvergentPowerSeries.fg_of_isRegularOfOrder).
+    - name: ConvergentPowerSeries.isNoetherianRing
+      kind: theorem
+      status: proved
+      note: Route R9, route A, in MinimalModel/ForMathlib/RuckertBasis.lean. The Rückert basis theorem. The ring of convergent power series in finitely many variables over an infinite normed field, for example C{z1, ..., zn}, is noetherian. The proof is by induction on the number of variables, with the shear, Weierstrass division and the Hilbert basis theorem. That the local rings of a complex space are noetherian and S59 are not stated.
+    - name: MinimalModel.isRegularOfOrder_shear_z_mul_w
+      kind: theorem
+      status: proved
+      note: Check F2 for the Rückert basis theorem of route R9. C{z, w} is noetherian (isNoetherianRing_convergent_two), and the shear z -> z + w turns z w into z w + w^2, which is regular of order two in w.
+    - name: MinimalModel.not_isRegularOfOrder_z_mul_w
+      kind: theorem
+      status: proved
+      note: Check F3 for the Rückert basis theorem of route R9. In C{z, w}, z w is not regular of any order in w or in z. So Weierstrass division by z w needs the shear first, as in the proof.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
