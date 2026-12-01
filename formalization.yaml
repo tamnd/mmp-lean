@@ -834,6 +834,30 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F2 for S22. The degree of a curve of the projective space is not negative. At each place, the order of X_i / X_j is not negative, because X_i / X_j is regular at the centre of the place.
+    - name: AlternatingMap.map_smul_add_smul_self
+      kind: theorem
+      status: proved
+      note: Let f be an alternating map, and let c p = 0. Then f (b_i w_i + c_i b_p w_p) = (prod b_i) f (w). This is the rule for a top form under a change of coordinates with a triangular Jacobian matrix. It is a general fact that can go upstream.
+    - name: MinimalModel.isHartogsAt_projectiveSpace
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The projective space has the Hartogs property at each point, because the affine space has it and each point is in a chart.
+    - name: MinimalModel.projectiveSpaceCanonical
+      kind: def
+      status: proved
+      note: Part of the check F2 for S22. The canonical divisor -(n + 2) H of the projective space of dimension n + 1, as the divisor of dT_0 ^ ... ^ dT_n on the chart 0. Here H is the hyperplane X_0 = 0. The Jacobian determinant of the partial derivatives of a chart sends g dT_0 ^ ... ^ dT_n to g, and on the chart 1 the form is -T_0^(n + 2) times a regular generator.
+    - name: MinimalModel.projectiveSpaceCanonical_isGeneratedAt
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. At each point of the projective space, the form of the canonical divisor is a unit times a top form of regular functions, and the canonical divisor is the divisor of the unit near the point. On the chart p + 1, the functions are 1 / T_p and T_l / T_p, and the unit is -T_p^(n + 2).
+    - name: MinimalModel.projectiveSpacePairModel
+      kind: def
+      status: proved
+      note: Part of the check F2 for S22. In characteristic zero, the pair (P^(n + 1), 0) with its canonical divisor, the intersection numbers of the projective space and its projectivity is a PairModel.
+    - name: MinimalModel.projectiveSpacePair_isLc
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S22. The pair (P^(n + 1), 0) is lc. It is also klt and canonical. The proof uses the generators of the canonical divisor at each point and the Hartogs property.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved
