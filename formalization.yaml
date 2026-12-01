@@ -2762,6 +2762,26 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. Each divisor of X is linearly equivalent to a D₃ + b D₄ for some integers a and b.
+    - name: AlternatingMap.map_vecCons_three_shear
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCanonical.lean. An alternating map f of three vectors has f (a x + b d z, y, d z) = a d f (x, y, z). It is a general fact that can go upstream.
+    - name: MinimalModel.flopForm_zero_eq_one
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and S of the chart at the vertex (2, 0, 0) of the small resolution X, dT₀ ∧ dT₁ ∧ dT₂ = S₂⁻³ dS₀ ∧ dS₁ ∧ dS₂.
+    - name: MinimalModel.flopForm_zero_eq_two
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and R of the chart at the vertex (0, 1, 0) of X, dT₀ ∧ dT₁ ∧ dT₂ = -R₂⁻³ dR₀ ∧ dR₁ ∧ dR₂.
+    - name: MinimalModel.flopSpaceCanonical
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The canonical divisor -3 D₃ - 3 D₄ of X, as the divisor of the form dT₀ ∧ dT₁ ∧ dT₂ of the chart at the vertex (0, 0, 0).
+    - name: MinimalModel.flopSpacePair
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The pair (X, 0) with the canonical divisor -3 D₃ - 3 D₄. Each divisor of X is Cartier, so K is R-Cartier.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
