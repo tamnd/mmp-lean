@@ -746,6 +746,22 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the unique factorization of route R9. In C{z, w}, the factors w - z and w + z are not associated, so w^2 - z^2 has two different prime factors and is not irreducible (not_irreducible_w_sq_sub_z_sq).
+    - name: ConvergentPowerSeries.exists_isDistinguishedAt_dvd_iff
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermPrimitive.lean, the third step to the global map from Cartier divisors to Weil divisors. For a prime p of C{z, w} in normal position (C{z} injects into the quotient, which is finite over it), the minimal polynomial over C{z} of a linear form u in w modulo p is an irreducible Weierstrass polynomial Q, and Q generates the polynomials that vanish at u modulo p. The proof is Weierstrass preparation of the minimal polynomial, which is integral over the integrally closed ring C{z}. The global map is not defined yet, and S59 is not stated.
+    - name: ConvergentPowerSeries.exists_primitive_discr
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermPrimitive.lean. Primitive element over a complete field of characteristic zero. For a generic linear form u in w, there is delta in C{z}, nonzero, such that delta times each coordinate w_j is a polynomial in u modulo p, and near the origin, at each point y with delta(y) nonzero, the fibre polynomial Q(y, .) is separable, so it has no repeated root. delta is Q.discr times the discriminant of the power basis of u over the fraction field, not Q.discr itself, because Mathlib has no lemma relating Polynomial.discr to Algebra.discr. The separability comes from the Sylvester relation Q a + Q' b = delta, which holds as germs and so pointwise near the origin.
+    - name: ConvergentPowerSeries.exists_primitive_separating
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermPrimitive.lean. The primitive element of exists_primitive_discr can also separate finitely many given points, because the bad linear forms are a finite union of proper subspaces. Used later for the density of the regular part of the germ.
+    - name: MinimalModel.cusp_minpoly
+      kind: theorem
+      status: proved
+      note: Check F2 for the primitive element of route R9. In C{z, w}, the cusp ideal (w^2 - z^3) is prime and in normal position for the projection to z, with d = 1 (isPrime_cuspIdeal, isNoetherNormalization_cuspIdeal). The minimal polynomial of w modulo the cusp is X^2 - z^3, of degree two, and its discriminant is 4 z^3, a nonzero multiple of z^3.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
