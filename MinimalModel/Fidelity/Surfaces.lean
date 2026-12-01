@@ -10,7 +10,7 @@ import MinimalModel.Statements.LowDim
 
 Checks F2 and F3 of spec 06.3 for the statements of milestone S0 on surfaces and on minimal models.
 
-* F3 for S10: without the condition that `f` maps `E` to the point `p`, Castelnuovo's theorem is trivial. The identity of `X` and any closed point of `X` satisfy the conclusion.
+* F3 for S10: without the conditions that `f` maps `E` to the point `p` and that the fibre over `p` is `E`, Castelnuovo's theorem is trivial. The identity of `X` and any closed point of `X` satisfy the conclusion.
 * F3 for S11 and S04: without the condition `(K + Δ) · y ≥ 0` on the first summand, the conclusion of the cone theorem holds on each model, with no rays. So that condition carries the content of the theorem.
 * F3 for S12: without the condition that the output is minimal or a Mori fibre space, the program for surfaces is trivial, with the identity of `X`. Without the map from `X`, it is trivial too, with the point as the output.
 * F3 for S33: without the condition that `K_Y + Δ_Y` is nef, each lc pair is a minimal model of itself, so the existence of minimal models is trivial in each dimension.
@@ -45,7 +45,7 @@ theorem NormalVariety.exists_isClosed_singleton (X : NormalVariety k) :
 
 end General
 
-/-- S10 without the condition `f.base E.1 = p`: the morphism need not contract `E`. -/
+/-- S10 without the conditions `f.base E.1 = p` and `f.base ⁻¹' {p} = closure {E.1}`: the morphism need not contract `E`. The second condition gives the first, so both go. -/
 def CastelnuovoNoPoint : Prop :=
   ∀ A : PairModel k, A.IsSmoothSurface →
     ∀ (E : PrimeDivisor A.X) (hE : height E.1 = 1),
@@ -56,7 +56,7 @@ def CastelnuovoNoPoint : Prop :=
         ∃ (p : Y.toScheme) (hp : IsClosed ({p} : Set Y.toScheme)),
           IsIso (f ∣_ ⟨{p}ᶜ, hp.isOpen_compl⟩)
 
-/-- F3 for S10: the variant without `f.base E.1 = p` holds, with the identity of `X`. -/
+/-- F3 for S10: the variant without the conditions on the point `p` holds, with the identity of `X`. -/
 theorem castelnuovoNoPoint : CastelnuovoNoPoint k := by
   intro A hA _ _ _ _
   obtain ⟨p, hp⟩ := A.X.exists_isClosed_singleton
