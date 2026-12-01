@@ -61,6 +61,7 @@ theorem range_affineToricMap_inf {σ τ₁ τ₂ : PointedCone ℝ (NR n)} (hσ 
   rw [opensRange_affineToricMap k hσ (add_mem hm₁ hm₂) (mem_inf_iff_of_eq_inf_ker hm₁ hm₂ e₁ e₂),
     opensRange_affineToricMap k hσ hm₁ e₁, opensRange_affineToricMap k hσ hm₂ e₂, hmul,
     PrimeSpectrum.basicOpen_mul, TopologicalSpace.Opens.coe_inf]
+  rfl
 
 namespace Fan
 
