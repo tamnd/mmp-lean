@@ -158,6 +158,8 @@ import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
 import MinimalModel.Fidelity.ComplexQFactorial
+import MinimalModel.Kahler.ComplexTerminal
+import MinimalModel.Fidelity.ComplexTerminal
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
@@ -203,6 +205,9 @@ import MinimalModel.Fidelity.FlopSpace
 import MinimalModel.Fidelity.SpaceChart
 import MinimalModel.Fidelity.FlopSpaceChart
 import MinimalModel.Fidelity.FlopSpaceTorus
+import MinimalModel.Fidelity.FlopSpaceCurve
+import MinimalModel.Fidelity.FlopSpaceDivisors
+import MinimalModel.Fidelity.FlopSpaceCanonical
 import MinimalModel.Fidelity.LogLc
 import MinimalModel.Fidelity.BlowUpPlaneHartogs
 import MinimalModel.Fidelity.BlowUpPlaneLcPair

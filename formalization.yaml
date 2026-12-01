@@ -918,6 +918,30 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Weil divisor of a Cartier divisor of route R9. A point of the complex line is not the Weil divisor of the zero Cartier divisor, so the relation sees the coefficients. The cusp is not Q-factorial because it is not normal (cuspComplexSpace_not_isQFactorial).
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsResolution
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. A holomorphic map is a resolution when it is bimeromorphic (proper, and an isomorphism over the complement of a nowhere dense analytic subset whose preimage is nowhere dense) and each point of the source is regular. The existence of resolutions (Aroca-Hironaka-Vicente) is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.Hom.IsExceptional
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. A prime divisor E of Y is exceptional for f when it lies in the locus of the points near which f is not injective. That this is the same as the image of E having codimension at least two, for a resolution of a normal space, is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.CanonicalPowerFrame
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. The data that make omega_X^[m] locally free. A line bundle L on X, a canonical bundle K of the regular locus with the regular charts of its frames, and units h comparing the frames of L and of K^m. They give HasInvertibleCanonicalPower X m (CanonicalPowerFrame.hasInvertibleCanonicalPower). S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.IsTerminal
+      kind: def
+      status: proved
+      note: Route R9, layer 3, in MinimalModel/Kahler/ComplexTerminal.lean. X is normal, and for some m > 0 and data T making omega_X^[m] locally free, the discrepancy of each exceptional prime divisor of each resolution is positive (CanonicalPowerFrame.HasPositiveDiscrepancy). Near a point of E, the coefficient of the pull-back of a frame of omega_X^[m] in the frame (dw_1 ^ ... ^ dw_n)^m is holomorphic and vanishes on E (Kollar-Mori Def 2.34, HP16 Section 2). Independence of the data T and of the point of E is not proved. S59 is not stated.
+    - name: MinimalModel.ReducedComplexSpace.complexLineComplexSpace_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for terminal singularities of route R9. The complex line has terminal singularities. On an open set of C^n, the coefficient of the pull-back of dz_1 ^ ... ^ dz_n is the Jacobian determinant, which vanishes on each exceptional prime divisor of a resolution by the inverse function theorem (ComplexLocalModel.hasPositiveDiscrepancy). The identity of a regular space is a resolution (isResolution_id).
+    - name: MinimalModel.ReducedComplexSpace.cuspComplexSpace_not_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F3 for terminal singularities of route R9. The cusp w^2 = z^3 is not normal, so it does not have terminal singularities. No prime divisor is exceptional for the identity (not_isExceptional_id).
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
@@ -2738,6 +2762,74 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The small resolution X of the projective cone xy = zw is projective.
+    - name: MinimalModel.height_add_coheight_le_height_genericPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCurve.lean. The height plus the coheight of a point of a normal variety is at most the height of the generic point.
+    - name: MinimalModel.SpaceChart.height_hom_axisPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a normal variety of dimension three, the axis of a chart from the affine space 𝔸³ is a curve.
+    - name: MinimalModel.flopCurve
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C = D₂ ∩ D₄ of the small resolution X, the edge y = 0, z = 1 of P, as the axis T₁ = T₂ = 0 of the chart at the vertex (0, 0, 1).
+    - name: MinimalModel.flopCurve_mem_flopOpen_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C is in the open set of a lattice point exactly when the lattice point is on the facets D₂ and D₄.
+    - name: MinimalModel.flopCurve_mem_range_flopChart_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The curve C is in the charts at the vertices (0, 0, 1) and (1, 0, 1) only.
+    - name: MinimalModel.flopTorusPrime_two_specializes_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor D₂ contains the curve C.
+    - name: MinimalModel.flopTorusPrime_four_specializes_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor D₄ contains the curve C.
+    - name: MinimalModel.SpaceChart.exists_isDivOn_single
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceDivisors.lean. Each prime divisor of a variety with a chart from the affine space is the divisor of a rational function on the range of the chart.
+    - name: MinimalModel.isCartier_flopSpace
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each divisor of the small resolution X is Cartier.
+    - name: MinimalModel.eq_flopTorusPrime_or_exists
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A prime divisor of X is one of the torus divisors D₃ and D₄, or comes from a prime divisor of the chart 𝔸³ at the vertex (0, 0, 0).
+    - name: MinimalModel.isDivOn_flopFun
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A generator p of the prime ideal of a prime divisor Q of the chart at the vertex (0, 0, 0) has the divisor Q + m D₃ + n D₄ on X.
+    - name: MinimalModel.exists_isPrincipal_sub_flop
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each divisor of X is linearly equivalent to a D₃ + b D₄ for some integers a and b.
+    - name: AlternatingMap.map_vecCons_three_shear
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSpaceCanonical.lean. An alternating map f of three vectors has f (a x + b d z, y, d z) = a d f (x, y, z). It is a general fact that can go upstream.
+    - name: MinimalModel.flopForm_zero_eq_one
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and S of the chart at the vertex (2, 0, 0) of the small resolution X, dT₀ ∧ dT₁ ∧ dT₂ = S₂⁻³ dS₀ ∧ dS₁ ∧ dS₂.
+    - name: MinimalModel.flopForm_zero_eq_two
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. With the coordinates T of the chart at the vertex (0, 0, 0) and R of the chart at the vertex (0, 1, 0) of X, dT₀ ∧ dT₁ ∧ dT₂ = -R₂⁻³ dR₀ ∧ dR₁ ∧ dR₂.
+    - name: MinimalModel.flopSpaceCanonical
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The canonical divisor -3 D₃ - 3 D₄ of X, as the divisor of the form dT₀ ∧ dT₁ ∧ dT₂ of the chart at the vertex (0, 0, 0).
+    - name: MinimalModel.flopSpacePair
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The pair (X, 0) with the canonical divisor -3 D₃ - 3 D₄. Each divisor of X is Cartier, so K is R-Cartier.
     - name: AddMonoidAlgebra.AwayMonoidChart.awayEquiv
       kind: def
       status: proved
