@@ -3038,6 +3038,34 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. A nonzero function on a curve of X has finitely many zeros.
+    - name: MinimalModel.flopBaseSpaceChart
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopBaseTorus.lean. The four charts 𝔸³ at the base vertices of the pyramid Q are charts of the normal variety Z.
+    - name: MinimalModel.flopBaseTorusPrime
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The five torus divisors of Z, the facets of the pyramid Q, as coordinate planes of the charts 𝔸³.
+    - name: MinimalModel.exists_mem_range_flopBaseChart_primeDivisor
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Each prime divisor of Z is in a chart 𝔸³; the facets x = 0 and x + z = 1 specialize to each point outside the charts 𝔸³, through the faces of the conifold at the apex.
+    - name: MinimalModel.isDivOn_flopBaseMono
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For an exponent vector m of degree one, T m - T s is the divisor of the rational function xᵐ / xˢ, for the vertex s of a chart.
+    - name: MinimalModel.mem_flopBaseOpen_iff_forall
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point is in the open set Uᵢ of the vertex i exactly when no torus divisor through it has a positive coefficient in T sᵢ.
+    - name: MinimalModel.isRelAmple_flopBaseTorus
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor D₀ of the apex, the base z = 0 of the pyramid, is ample relative to Z → Spec k.
+    - name: MinimalModel.isProjective_flopBase
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The projective quadric cone Z is projective in the sense of MinimalModel.IsProjective.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known

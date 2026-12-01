@@ -210,3 +210,4 @@ import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
 import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
+import MinimalModel.Fidelity.FlopBaseTorus
