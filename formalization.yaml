@@ -934,6 +934,42 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for S22. Over an algebraically closed field of characteristic zero, the model (P^4, 0) has dimension 4, it is lc, its boundary is rational, and it has no infinite program. So it satisfies the hypotheses and the conclusion of S22.
+    - name: Transcendental.of_forall_aeval_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09, in MinimalModel/ForMathlib/AdjoinSimpleTop.lean. An element is transcendental when no nonzero polynomial has it as a root. It can go upstream.
+    - name: IntermediateField.adjoin_simple_eq_top_of_forall
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09, in MinimalModel/ForMathlib/AdjoinSimpleTop.lean. The field K is k(u) when each element of K is a quotient p(u) / q(u) of two polynomials over k. It can go upstream.
+    - name: MinimalModel.isHartogsAt_projectivePlane
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09. The projective plane is the projective space P^(n+1) with n = 1, so it has the Hartogs property at each point.
+    - name: MinimalModel.projectivePlaneCanonical_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09. The canonical divisor -3 L of P^2 is the canonical divisor of P^(n+1) with n = 1.
+    - name: MinimalModel.projectivePlanePair_isKlt
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09. The pair (P^2, 0) is klt. The proof transports the canonical form of P^(n+1) with n = 1 to P^2.
+    - name: MinimalModel.lineCurve_isRational
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09. The line X_1 = 0 in P^2 is a rational curve. The function X_0 / X_2 on it is transcendental over k and generates its function field.
+    - name: MinimalModel.ray_generator_eq_projectivePlane
+      kind: theorem
+      status: proved
+      note: Part of the check F2 for S09. Each extremal ray of P^2 is the ray of the class of the line.
+    - name: MinimalModel.lineExtremalRay
+      kind: def
+      status: proved
+      note: Part of the check F2 for S09. The ray of the class of the line is an extremal ray of P^2, and K . L = -3 < 0 on it.
+    - name: MinimalModel.projectivePlanePairModel_lengthOfExtremalRays
+      kind: theorem
+      status: proved
+      note: Check F2 for S09. The pair (P^2, 0) is klt and has a K-negative extremal ray, the ray of the line L. The conclusion of S09 holds for each K-negative extremal ray with the rational curve L, and the length is -K . L = 3 <= 4 = 2 dim P^2.
     - name: MinimalModel.Toric.isPrimitive_primitivePart
       kind: theorem
       status: proved
