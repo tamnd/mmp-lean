@@ -468,17 +468,16 @@ theorem isRelAmple_flopTorus :
     rw [Subsingleton.elim ((flopSpace k).str y) ((flopSpace k).str x)]
     exact hx
   obtain ⟨c, hc⟩ := exists_mem_flopOpen x
-  have hN : nonvanishing (flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)))
-      ((flopSpace k).str ⁻¹ᵁ V) = (flopOpen k (flopVertex c) : Set (flopSpace k).toScheme) := by
-    ext y
-    exact (and_iff_right (hW y)).trans (mem_flopOpen_iff_forall (flopVertex c) y).symm
+  have hN : ∀ y, y ∈ nonvanishing (flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)))
+      ((flopSpace k).str ⁻¹ᵁ V) ↔ y ∈ flopOpen k (flopVertex c) := fun y =>
+    (and_iff_right (hW y)).trans (mem_flopOpen_iff_forall (flopVertex c) y).symm
   refine ⟨1, one_pos, flopRatio k (flopVertex c) 0,
     flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)), ?_, fun P _ => flopTorus_nonneg _ P,
-    ?_, flopOpen k (flopVertex c), isAffineOpen_flopOpen c, hN.symm⟩
+    (hN x).mpr hc, flopOpen k (flopVertex c), isAffineOpen_flopOpen c, ?_⟩
   · rw [Nat.cast_one, one_smul]
     exact (isDivOn_flopRatio (flopVertex c) 0).mono (Set.subset_univ _)
-  · rw [hN]
-    exact hc
+  · ext y
+    exact (hN y).symm
 
 /-- The small resolution `X` of the projective quadric cone is projective. -/
 theorem isProjective_flopSpace : IsProjective (flopSpace k) :=
