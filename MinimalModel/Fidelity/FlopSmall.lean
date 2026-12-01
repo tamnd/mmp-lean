@@ -151,7 +151,8 @@ theorem flopContraction_awayι_mem_iff (c : Fin 6) {t : FlopBaseRing k}
       Scheme.Hom.comp_preimage,
       Proj.awayι_preimage_basicOpen (flopBaseGrading k) (flopContrT_mem k c) one_pos ht one_pos,
       Proj.awayι_preimage_basicOpen (flopGrading k) (flopContrS_mem k c) one_pos
-        ((flopContrHom k (flopContrShift c)).map_mem ht) one_pos,
+        (show flopContrHom k (flopContrShift c) t ∈ flopGrading k 1 from
+          (flopContrHom k (flopContrShift c)).map_mem ht) one_pos,
       SpecMap_preimage_basicOpen]
     congr 1
     apply val_injective
@@ -417,7 +418,7 @@ theorem eq_of_specializes_of_height_eq {X : Scheme} {a b : X} (h : a ⤳ b) (ha 
     (hb : height b = 1) : a = b := by
   by_contra hne
   have hlt : b < a := (Scheme.le_iff_specializes.mpr h).lt_of_not_ge fun hge =>
-    hne (h.antisymm (Scheme.le_iff_specializes.mp hge))
+    hne (h.antisymm (Scheme.le_iff_specializes.mp hge)).eq
   have := height_strictMono hlt (by rw [hb]; exact ENat.one_lt_top)
   rw [ha, hb] at this
   exact lt_irrefl _ this
