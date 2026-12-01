@@ -1014,6 +1014,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the steps of route R9. The exceptional locus of the identity is empty (exceptionalLocus_id), so the identity is neither a divisorial contraction nor a small contraction, and no flip starts from it. Check F2 is weak, since no blow-up of a complex space is defined yet. The identity of a normal space is a bimeromorphic contraction (isBimeromorphicContraction_id), and a space with K nef has the program with no step (exists_isKahlerMMPProgram_of_isCanonicalNef).
+    - name: MinimalModel.KahlerThreefoldMMP
+      kind: statement
+      status: known
+      note: "S59, HP16 Theorem 1.1, in MinimalModel/Statements/KahlerMMP.lean. Let X be a Q-factorial compact Kähler space of pure dimension three with terminal singularities and K_X pseudoeffective. Then some program of divisorial contractions and flips from X ends with a space X' with K_X' nef, and X' is again Q-factorial and compact Kähler with terminal singularities. The case where K_X is not pseudoeffective (Mori fibre spaces) is not stated, and the flips are not required to be extremal (relative Picard number one), so the statement is weaker than HP16's. The reviewers of F5 and F6 should check this deviation."
+    - name: MinimalModel.KahlerThreefoldMMP.exists_minimalModel
+      kind: theorem
+      status: proved
+      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). No compact Kähler threefold is built yet, so the hypotheses of S59 have no instance."
+    - name: MinimalModel.kahlerThreefoldMMP_without_nef
+      kind: theorem
+      status: proved
+      note: "Check F3 for S59. Without the condition that K of the end is nef, the statement is trivial, with the program with no step. kahlerThreefoldMMP_without_program shows that without the program it is trivial too, with the point as the end."
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
@@ -3346,6 +3358,174 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The projective quadric cone Z is projective in the sense of MinimalModel.IsProjective.
+    - name: MinimalModel.Toric.E9.isCircuit_of_relation
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricMMPInstances.lean. A relation with a nonzero coefficient at k is a circuit when every relation vanishing at k is zero."
+    - name: MinimalModel.Toric.E9.mem_indexCone_univ
+      kind: theorem
+      status: proved
+      note: "A vector in the span of rays with a positive relation lies in the cone of all of them."
+    - name: MinimalModel.Toric.E9.sum_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: "A coordinate of a linear relation among integer rays, as a real sum."
+    - name: MinimalModel.Toric.E9.not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "A cone holding a nonzero vector and its negative is not strongly convex."
+    - name: MinimalModel.Toric.E9.run0Flip
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the wall circuit of the (2,2) flip."
+    - name: MinimalModel.Toric.E9.run0FlipHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0: the heights h of the four rays of the flip circuit."
+    - name: MinimalModel.Toric.E9.run0Flip_jMinus
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the negative part of the wall relation is {0,1}."
+    - name: MinimalModel.Toric.E9.run0Flip_jPlus
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the positive part of the wall relation is {2,3}."
+    - name: MinimalModel.Toric.E9.run0Flip_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the flip has type (2,2)."
+    - name: MinimalModel.Toric.E9.run0Flip_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the sums of the relation and of its heights, and the threshold t = 4/1383."
+    - name: MinimalModel.Toric.E9.run0Flip_flip
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: both sides of the flip are simplicial fans with the same support, with the recorded cones."
+    - name: MinimalModel.Toric.E9.run0Div1
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the wall circuit of the first divisorial contraction."
+    - name: MinimalModel.Toric.E9.run0Div1Heights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0Div1_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run0Div1_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the step is divisorial, of type (1,3)."
+    - name: MinimalModel.Toric.E9.run0Div1_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the sums of the relation and of its heights, and t = 14/5345."
+    - name: MinimalModel.Toric.E9.run0Div1_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the contracted ray lies in the cone of the other three."
+    - name: MinimalModel.Toric.E9.run0Div2
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the wall circuit of the second divisorial contraction."
+    - name: MinimalModel.Toric.E9.run0Div2Heights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0Div2_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run0Div2_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the step is divisorial, of type (1,3)."
+    - name: MinimalModel.Toric.E9.run0Div2_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the sums of the relation and of its heights, and t = 20/8309."
+    - name: MinimalModel.Toric.E9.run0Div2_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the contracted ray lies in the cone of the other three."
+    - name: MinimalModel.Toric.E9.run0End
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the circuit of its four rays, a positive relation."
+    - name: MinimalModel.Toric.E9.run0EndHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0End_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the relation is positive, so the step is a Mori fibre space with fibre 3 and base a point."
+    - name: MinimalModel.Toric.E9.run0End_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the sums of the relation and of its heights, and t = 50/20819."
+    - name: MinimalModel.Toric.E9.run0End_mem_cone
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: every vector lies in the cone of the four rays."
+    - name: MinimalModel.Toric.E9.run0End_fan
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the circuit fan is complete and simplicial."
+    - name: MinimalModel.Toric.E9.run0End_not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the cone of all four rays is not strongly convex."
+    - name: MinimalModel.Toric.E9.run9Div
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the wall circuit of a divisorial contraction, in coordinates e0 and e2."
+    - name: MinimalModel.Toric.E9.run9DivHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the heights of the three rays."
+    - name: MinimalModel.Toric.E9.run9Div_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run9Div_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the step is divisorial, of type (1,2)."
+    - name: MinimalModel.Toric.E9.run9Div_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the sums of the relation and of its heights, and t = 2/577."
+    - name: MinimalModel.Toric.E9.run9Div_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the contracted ray lies in the cone of the other two."
+    - name: MinimalModel.Toric.E9.run19End
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the circuit of the final Mori fibre space with fibre 2 and base 1, a positive relation on three rays."
+    - name: MinimalModel.Toric.E9.run19EndHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the heights of the three rays."
+    - name: MinimalModel.Toric.E9.run19End_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the relation is positive, so the step is a Mori fibre space."
+    - name: MinimalModel.Toric.E9.run19End_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the positive part has three elements, so the fibre has dimension 2."
+    - name: MinimalModel.Toric.E9.run19End_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the sums of the relation and of its heights, and t = 1/316."
+    - name: MinimalModel.Toric.E9.run19End_not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the cone of the three rays is not strongly convex."
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
