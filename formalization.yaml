@@ -762,6 +762,22 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for the primitive element of route R9. In C{z, w}, the cusp ideal (w^2 - z^3) is prime and in normal position for the projection to z, with d = 1 (isPrime_cuspIdeal, isNoetherNormalization_cuspIdeal). The minimal polynomial of w modulo the cusp is X^2 - z^3, of degree two, and its discriminant is 4 z^3, a nonzero multiple of z^3.
+    - name: ConvergentPowerSeries.exists_sub_evalMv_mem
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermCover.lean, the fourth step to the global map from Cartier divisors to Weil divisors. Weierstrass division by Weierstrass polynomials Qs_j in each coordinate w_j, one variable at a time, reduces every series in C{z, w} to a polynomial in w modulo the Qs_j(w_j).
+    - name: ConvergentPowerSeries.exists_localCovering
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermCover.lean, steps B1 and B2 of the local parametrization of a prime germ. For a prime p of C{z, w} in normal position, there are a connected open neighbourhood U of 0 in C^d, an open neighbourhood W of 0 and a representative V of the germ of V(p) in U x W such that the projection V -> U is proper with finite fibres, nonempty exactly over U (B1). Over y in U with delta(y) nonzero, the fibre is given by the sheet formula w_j = H_j(y, t) / delta(y) for the roots t of Q(y, .), so it has b = deg Q points (B2). Nonemptiness over delta(y) = 0 is a limit of points over nearby y with delta nonzero, by the identity theorem and the compactness of the projection. The key step is that a power of delta times each element of p lies in (Q(u), delta w_j - H_j(u), Qs_j(w_j)), by Weierstrass division (exists_pow_mul_mem_vanishingIdeal). B3 (analytic sheets) and B4 (density of the regular part) are not done yet.
+    - name: MinimalModel.cusp_localCovering
+      kind: theorem
+      status: proved
+      note: Check F2 for the local covering of route R9. For the cusp w^2 = z^3, the polynomial Q of exists_localCovering has degree two whatever the primitive element (cusp_natDegree_eq_two), because delta^2 z^3 is not a square in C{z}. So the covering has b = 2 sheets, and over y in U with delta(y) nonzero the fibre has exactly two points.
+    - name: MinimalModel.not_isNoetherNormalization_zAxisIdeal
+      kind: theorem
+      status: proved
+      note: Check F3 for the local covering of route R9. The prime germ z_0 = 0 in C{z_0, w}, projected to z_0, has an infinite fibre over 0 for every representative (zAxis_fiber_infinite). So the finite fibres of B1 need normal position, and exists_localCovering shows that this germ is not in normal position.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved
