@@ -778,6 +778,26 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the local covering of route R9. The prime germ z_0 = 0 in C{z_0, w}, projected to z_0, has an infinite fibre over 0 for every representative (zAxis_fiber_infinite). So the finite fibres of B1 need normal position, and exists_localCovering shows that this germ is not in normal position.
+    - name: ConvergentPowerSeries.exists_localCovering_family
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermCover.lean. The covering of B1 and B2 for finitely many primitive elements at once, over one connected open neighbourhood U of 0 in C^d and one representative V of the germ of V(p). exists_localCovering is the case of one primitive element. B4 needs several primitive elements, because one of them need not separate every fibre.
+    - name: ConvergentPowerSeries.exists_analyticAt_sheet
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, step B3 of the local parametrization of a prime germ. Over a point y with delta(y) != 0, the representative V is near each of its points the graph of an analytic map, w_j = H_j(y', psi(y')) / delta(y'). The root psi of Q(y', psi) = 0 is analytic by the implicit function theorem for one equation in one unknown t in C (exists_analyticAt_eq_iff, from ContDiffAt.implicitFunction at smoothness omega), since Q(y, .) is separable.
+    - name: ConvergentPowerSeries.mem_closure_setOf_sumAt_ne_zero
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, step B4 at one point. A point z_0 of V whose fibre is separated by the primitive element is a limit of points of V over delta != 0. The roots of Q(y, .) depend continuously on y (Polynomial.exists_root_norm_sub_pow_le), and by properness the sheet point of a root near u(z_0) is near z_0.
+    - name: ConvergentPowerSeries.exists_localParametrization
+      kind: theorem
+      status: proved
+      note: Route R9, in MinimalModel/ForMathlib/GermSheets.lean, the local parametrization B1 to B4 of a prime germ in normal position. Over a connected open neighbourhood U of 0 in C^d, a representative V of the germ of V(p) is proper over U with finite nonempty fibres (B1), has deg Q sheets over delta != 0 (B2), is near each point over delta != 0 the graph of an analytic map (B3), and its part over delta != 0 is dense in V (B4). The primitive elements come from a finite family on the moment curve that separates every set of at most prod_j deg Qs_j points (exists_finset_forall_injOn).
+    - name: MinimalModel.cusp_regular_dense
+      kind: theorem
+      status: proved
+      note: Check F2 for the local parametrization of route R9. For the cusp w^2 = z^3, the representative V of exists_localParametrization contains the singular point 0, has two sheets over delta != 0, is the graph of an analytic map near each point over delta != 0, and its part over delta != 0 is dense in V. So 0 is a limit of such points.
     - name: MinimalModel.ReducedComplexSpace.KahlerPotentials
       kind: def
       status: proved

@@ -34,8 +34,9 @@ a nonempty fibre by the sheet formula, and a point with `δ(y) = 0` is a limit o
 the identity theorem; the projection of `V` over a closed ball is compact, so the limit lies over a
 point of `V`.
 
-B3 (the sheets are analytic graphs over `δ ≠ 0`, through an analytic root of `Q(y, ·)` from
-Weierstrass preparation of order one) and B4 (the regular part is dense) come in a later file.
+B3 (the sheets are analytic graphs over `δ ≠ 0`) and B4 (the regular part is dense) are in
+`MinimalModel/ForMathlib/GermSheets.lean`, which uses the covering of several primitive elements
+at once (`exists_localCovering_family`).
 -/
 
 open Polynomial Filter Topology
@@ -596,6 +597,27 @@ theorem eventually_norm_lt_of_isDistinguishedAt {P : (ConvergentPowerSeries σ �
   rw [coeff_fiberPoly]
   exact (hy k (Finset.mem_range.mpr hk)).le
 
+/-- The sum of a convergent power series is analytic near the origin. -/
+theorem eventually_analyticAt_sumAt (f : ConvergentPowerSeries σ 𝕜) :
+    ∀ᶠ y in 𝓝 (0 : σ → 𝕜), AnalyticAt 𝕜 (sumAt (f : MvPowerSeries σ 𝕜)) y := by
+  obtain ⟨r, hr, h⟩ := analyticAt_sumAt f
+  exact Filter.mem_of_superset (Metric.ball_mem_nhds 0 (by exact_mod_cast hr)) h
+
+/-- The sums of the coefficients of a polynomial over the convergent power series are analytic
+near the origin. -/
+theorem eventually_analyticAt_coeff (P : (ConvergentPowerSeries σ 𝕜)[X]) :
+    ∀ᶠ y in 𝓝 (0 : σ → 𝕜), ∀ n, AnalyticAt 𝕜 (sumAt (P.coeff n : MvPowerSeries σ 𝕜)) y := by
+  filter_upwards [(Finset.range (P.natDegree + 1)).eventually_all.mpr
+    fun n _ => eventually_analyticAt_sumAt (P.coeff n)] with y hy n
+  by_cases hn : n ≤ P.natDegree
+  · exact hy n (Finset.mem_range.mpr (Nat.lt_succ_of_le hn))
+  · have h0 : sumAt (P.coeff n : MvPowerSeries σ 𝕜) = 0 := by
+      rw [coeff_eq_zero_of_natDegree_lt (not_le.mp hn)]
+      funext y
+      simp [sumAt, sumTerm]
+    rw [h0]
+    exact analyticAt_const
+
 /-- **Germ injectivity.** A convergent power series whose sum vanishes near the origin is zero. -/
 theorem eq_zero_of_eventually_sumAt_eq_zero {f : ConvergentPowerSeries σ 𝕜}
     (h : ∀ᶠ y in 𝓝 0, sumAt (f : MvPowerSeries σ 𝕜) y = 0) : f = 0 := by
@@ -936,94 +958,115 @@ open MvPowerSeries (sumAt)
 variable {d : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
   {p : Ideal (ConvergentPowerSeries (Fin d ⊕ ι) ℂ)} [p.IsPrime]
 
-/-- **Local covering (B1–B2).** Let `p` be a prime of the convergent power series in `Fin d ⊕ ι`
-in normal position. Take the primitive element `u = ∑ j, c j * X (inr j)` of `p`, its Weierstrass
-minimal polynomial `Q` and the discriminant multiple `δ`, with `δ * X (inr j) = H j (u)` modulo
-`p`. Then there are a connected open neighbourhood `U` of `0` in `ℂ^d`, an open neighbourhood `W`
-of `0` in `ℂ^ι` and a representative `V` of the germ of `V(p)` in `U × W` such that:
+omit [DecidableEq ι] [p.IsPrime] in
+/-- **Local covering for finitely many primitive elements.** Let `p` be a prime in normal position,
+`g` a finite family of generators of `p`, `Qs j` Weierstrass polynomials of the coordinates
+modulo `p`, and `(c a, Q a, δ a, H a)` finitely many primitive elements with their A4 data. Then
+there are a connected open neighbourhood `U` of `0` in `ℂ^d`, an open neighbourhood `W` of `0` in
+`ℂ^ι` and the representative `V` of the germ of `V(p)` in `U × W` cut out by `g`, such that the
+projection `V → U` is proper with finite nonempty fibres (B1), and for each `a`:
 
-* the sum of `δ` is analytic on `U` and not identically zero there;
-* B1: the projection `V → U` is proper and its fibres over `U` are finite and nonempty;
-* B2: over a point `y ∈ U` with `δ(y) ≠ 0`, the fibre consists of the `deg Q` points
-  `w j = H j (y, t) / δ(y)`, for the roots `t` of `Q(y, ·)`, so it has exactly `deg Q` points.
+* the sums of `δ a` and of the coefficients of `Q a` and `H a j` are analytic on `U`, and `δ a`
+  does not vanish near any point of `U`;
+* `V` lies in the model set of `a`, and `Q a (y, ·)` is separable where `δ a (y) ≠ 0`;
+* B2: over `y ∈ U` with `δ a (y) ≠ 0`, the fibre is given by the sheet formula
+  `w j = H a j (y, t) / δ a (y)` for the roots `t` of `Q a (y, ·)`, whose value at `c a` is `t`.
 
-The fibres are nonempty only over `U`: they are empty outside `U` by definition of `V`. Over `U`,
-nonemptiness at a point with `δ(y) ≠ 0` comes from the sheet formula and a root of `Q(y, ·)`. At a
-point with `δ(y) = 0` it is the limit of points over nearby `y'` with `δ(y') ≠ 0`: these exist by
-the identity theorem, and the projection of `V` over a closed ball is compact, so closed. -/
-theorem exists_localCovering
-    (hN : IsNoetherNormalization p (renameMatrix (Sum.inl : Fin d → Fin d ⊕ ι))) :
-    ∃ (c : ι → ℂ) (Q : (ConvergentPowerSeries (Fin d) ℂ)[X]) (δ : ConvergentPowerSeries (Fin d) ℂ)
-      (H : ι → (ConvergentPowerSeries (Fin d) ℂ)[X]) (U : Set (Fin d → ℂ)) (W : Set (ι → ℂ))
-      (V : Set (Fin d ⊕ ι → ℂ)),
-      Q.IsDistinguishedAt (IsLocalRing.maximalIdeal _) ∧ Irreducible Q ∧
-      (∀ G, evalInl (linearForm (Sum.elim 0 c)) G ∈ p ↔ Q ∣ G) ∧ δ ≠ 0 ∧
-      (∀ j, rename Sum.inl δ * X (Sum.inr j) - evalInl (linearForm (Sum.elim 0 c)) (H j) ∈ p) ∧
+So the fibre has `deg (Q a)` points. One `U` for all the `a` is what the density of the regular
+part (B4) needs: it compares the coverings of several primitive elements. -/
+theorem exists_localCovering_family {A : Type*} [Finite A] [Nonempty A] {k : ℕ}
+    {g : Fin k → ConvergentPowerSeries (Fin d ⊕ ι) ℂ} (hg : Ideal.span (Set.range g) = p)
+    {Qs : ι → (ConvergentPowerSeries (Fin d) ℂ)[X]}
+    (hQs : ∀ j, (Qs j).IsDistinguishedAt (IsLocalRing.maximalIdeal _))
+    (hQsp : ∀ j, evalInl (X (Sum.inr j)) (Qs j) ∈ p) {c : A → ι → ℂ}
+    {Q : A → (ConvergentPowerSeries (Fin d) ℂ)[X]} {δ : A → ConvergentPowerSeries (Fin d) ℂ}
+    {H : A → ι → (ConvergentPowerSeries (Fin d) ℂ)[X]}
+    (hQd : ∀ a, (Q a).IsDistinguishedAt (IsLocalRing.maximalIdeal _))
+    (hirr : ∀ a, Irreducible (Q a))
+    (hQ : ∀ a G, evalInl (linearForm (Sum.elim 0 (c a))) G ∈ p ↔ Q a ∣ G) (hδ0 : ∀ a, δ a ≠ 0)
+    (hsep : ∀ a, ∀ᶠ y in 𝓝 0, sumAt (δ a : MvPowerSeries (Fin d) ℂ) y ≠ 0 →
+      (fiberPoly (Q a) y).Separable)
+    (hH : ∀ a j, rename Sum.inl (δ a) * X (Sum.inr j) -
+      evalInl (linearForm (Sum.elim 0 (c a))) (H a j) ∈ p) :
+    ∃ (U : Set (Fin d → ℂ)) (W : Set (ι → ℂ)) (V : Set (Fin d ⊕ ι → ℂ)),
       IsOpen U ∧ 0 ∈ U ∧ IsConnected U ∧ IsOpen W ∧ 0 ∈ W ∧ IsGermRep p U W V ∧
-      AnalyticOnNhd ℂ (sumAt (δ : MvPowerSeries (Fin d) ℂ)) U ∧
-      (∃ y ∈ U, sumAt (δ : MvPowerSeries (Fin d) ℂ) y ≠ 0) ∧
       (∀ K ⊆ U, IsCompact K → IsCompact {z ∈ V | z ∘ Sum.inl ∈ K}) ∧
       (∀ y ∈ U, {w : ι → ℂ | Sum.elim y w ∈ V}.Finite ∧
         {w : ι → ℂ | Sum.elim y w ∈ V}.Nonempty) ∧
-      ∀ y ∈ U, sumAt (δ : MvPowerSeries (Fin d) ℂ) y ≠ 0 →
-        {w : ι → ℂ | Sum.elim y w ∈ V} =
-          (fun t j => (fiberPoly (H j) y).eval t / sumAt (δ : MvPowerSeries (Fin d) ℂ) y) ''
-            {t | (fiberPoly Q y).eval t = 0} ∧
-        {w : ι → ℂ | Sum.elim y w ∈ V}.ncard = Q.natDegree := by
+      ∀ a, AnalyticOnNhd ℂ (sumAt (δ a : MvPowerSeries (Fin d) ℂ)) U ∧
+        (∀ y ∈ U, ¬ ∀ᶠ y' in 𝓝 y, sumAt (δ a : MvPowerSeries (Fin d) ℂ) y' = 0) ∧
+        (∀ y ∈ U, ∀ n, AnalyticAt ℂ (sumAt ((Q a).coeff n : MvPowerSeries (Fin d) ℂ)) y) ∧
+        (∀ y ∈ U, ∀ j n, AnalyticAt ℂ (sumAt ((H a j).coeff n : MvPowerSeries (Fin d) ℂ)) y) ∧
+        (∀ y ∈ U, sumAt (δ a : MvPowerSeries (Fin d) ℂ) y ≠ 0 →
+          (fiberPoly (Q a) y).Separable) ∧
+        V ⊆ modelSet (c a) (δ a) (Q a) (H a) Qs ∧
+        (∀ y ∈ U, sumAt (δ a : MvPowerSeries (Fin d) ℂ) y ≠ 0 → ∀ t,
+          (fiberPoly (Q a) y).eval t = 0 →
+          Sum.elim y (fun j => (fiberPoly (H a j) y).eval t /
+            sumAt (δ a : MvPowerSeries (Fin d) ℂ) y) ∈ V ∧
+          uval (c a) (fun j => (fiberPoly (H a j) y).eval t /
+            sumAt (δ a : MvPowerSeries (Fin d) ℂ) y) = t) ∧
+        ∀ y ∈ U, sumAt (δ a : MvPowerSeries (Fin d) ℂ) y ≠ 0 →
+          {w : ι → ℂ | Sum.elim y w ∈ V} =
+            (fun t j => (fiberPoly (H a j) y).eval t / sumAt (δ a : MvPowerSeries (Fin d) ℂ) y) ''
+              {t | (fiberPoly (Q a) y).eval t = 0} ∧
+          {w : ι → ℂ | Sum.elim y w ∈ V}.ncard = (Q a).natDegree := by
   classical
-  obtain ⟨c, Q, δ, hQd, hirr, hQ, hδ0, -, hsep, hH'⟩ := exists_primitive_discr hN
-  choose H hH using hH'
-  choose Qs hQs _ hQsp using fun j => exists_isDistinguishedAt_mem hN j
-  set M := modelSet c δ Q H Qs with hMdef
-  set δf := sumAt (δ : MvPowerSeries (Fin d) ℂ) with hδf
-  have hQpos : 0 < Q.natDegree :=
-    natDegree_pos_iff_degree_pos.mpr (hQd.monic.degree_pos_of_not_isUnit hirr.not_isUnit)
-  -- a finite family of generators of `p`
-  have : IsNoetherianRing (ConvergentPowerSeries (Fin d ⊕ ι) ℂ) := isNoetherianRing _
-  obtain ⟨k, g, hg⟩ :=
-    Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian p)
+  set M := fun a => modelSet (c a) (δ a) (Q a) (H a) Qs with hMdef
+  set δf := fun a => sumAt (δ a : MvPowerSeries (Fin d) ℂ) with hδf
   have hgp : ∀ i, g i ∈ p := fun i => hg ▸ Submodule.subset_span ⟨i, rfl⟩
-  choose N hNg using fun i =>
-    exists_pow_mul_mem_vanishingIdeal (fun G => (hQ G).mp) hH hQs hQsp (hgp i)
+  choose N hNg using fun a i =>
+    exists_pow_mul_mem_vanishingIdeal (fun G => (hQ a G).mp) (hH a) hQs hQsp (hgp i)
   set Vg : Set (Fin d ⊕ ι → ℂ) := {z | ∀ i, sumAt (g i : MvPowerSeries _ ℂ) z = 0}
   have hpV : p ≤ vanishingIdeal Vg := by
     rw [← hg]
     exact Submodule.span_le.mpr (Set.range_subset_iff.mpr fun i =>
       Eventually.of_forall fun z hz => hz i)
-  have hVM := eventually_mem_modelSet (c := c) (δ := δ) (Q := Q) (H := H) (Qs := Qs)
-    (hpV ((hQ Q).mpr dvd_rfl)) (fun j => hpV (hH j)) (fun j => hpV (hQsp j))
+  have hVM : ∀ a, ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ), z ∈ Vg → z ∈ M a := fun a =>
+    eventually_mem_modelSet (hpV ((hQ a (Q a)).mpr dvd_rfl)) (fun j => hpV (hH a j))
+      (fun j => hpV (hQsp j))
   -- the facts near the origin of `ℂ^d × ℂ^ι`
-  have hz : ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ), (z ∈ Vg → z ∈ M) ∧
-      (∀ i, z ∈ M → δf (z ∘ Sum.inl) ^ N i * sumAt (g i : MvPowerSeries _ ℂ) z = 0) ∧
+  have hz : ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ), (∀ a, z ∈ Vg → z ∈ M a) ∧
+      (∀ a i, z ∈ M a → δf a (z ∘ Sum.inl) ^ N a i * sumAt (g i : MvPowerSeries _ ℂ) z = 0) ∧
       ∀ i, AnalyticAt ℂ (sumAt (g i : MvPowerSeries _ ℂ)) z := by
-    have han : ∀ i, ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ),
-        AnalyticAt ℂ (sumAt (g i : MvPowerSeries _ ℂ)) z := fun i => by
-      obtain ⟨r, hr, h⟩ := analyticAt_sumAt (g i)
-      exact Filter.mem_of_superset (Metric.ball_mem_nhds 0 (by exact_mod_cast hr)) h
-    have hδg : ∀ i, ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ),
-        z ∈ M → δf (z ∘ Sum.inl) ^ N i * sumAt (g i : MvPowerSeries _ ℂ) z = 0 := fun i => by
-      filter_upwards [hNg i, eventually_sumAt_mul (rename Sum.inl δ ^ N i) (g i),
-        eventually_sumAt_pow (rename Sum.inl δ) (N i)] with z h1 h2 h3 hzM
+    have hδg : ∀ a i, ∀ᶠ z in 𝓝 (0 : Fin d ⊕ ι → ℂ), z ∈ M a →
+        δf a (z ∘ Sum.inl) ^ N a i * sumAt (g i : MvPowerSeries _ ℂ) z = 0 := fun a i => by
+      filter_upwards [hNg a i, eventually_sumAt_mul (rename Sum.inl (δ a) ^ N a i) (g i),
+        eventually_sumAt_pow (rename Sum.inl (δ a)) (N a i)] with z h1 h2 h3 hzM
       rw [← h1 hzM, h2, h3, sumAt_rename_inl]
-    filter_upwards [hVM, eventually_all.mpr hδg, eventually_all.mpr han] with z h1 h2 h3
+    filter_upwards [eventually_all.mpr hVM, eventually_all.mpr fun a => eventually_all.mpr (hδg a),
+      eventually_all.mpr fun i => eventually_analyticAt_sumAt (g i)] with z h1 h2 h3
     exact ⟨h1, h2, h3⟩
   obtain ⟨ρ, hρ, hρz⟩ := Metric.eventually_nhds_iff_ball.mp hz
   -- the facts near the origin of `ℂ^d`
-  have hy : ∀ᶠ y in 𝓝 (0 : Fin d → ℂ), (δf y ≠ 0 → (fiberPoly Q y).Separable) ∧
-      (∀ t, (fiberPoly Q y).eval t = 0 → ∑ j, c j * (fiberPoly (H j) y).eval t = δf y * t) ∧
-      (∀ j t, (fiberPoly Q y).eval t = 0 → δf y ≠ 0 →
-        (fiberPoly (Qs j) y).eval ((fiberPoly (H j) y).eval t / δf y) = 0) ∧
-      (∀ j t, (fiberPoly (Qs j) y).eval t = 0 → ‖t‖ < ρ / 2) ∧
-      AnalyticAt ℂ δf y := by
-    have hδan : ∀ᶠ y in 𝓝 (0 : Fin d → ℂ), AnalyticAt ℂ δf y := by
-      obtain ⟨r, hr, h⟩ := analyticAt_sumAt δ
-      exact Filter.mem_of_superset (Metric.ball_mem_nhds 0 (by exact_mod_cast hr)) h
-    filter_upwards [hsep, eventually_sum_eval_fiberPoly (fun G => (hQ G).mp) hH,
-      eventually_all.mpr fun j =>
-        eventually_eval_div_fiberPoly (fun G => (hQ G).mp) hH j (hQsp j),
-      eventually_all.mpr fun j => eventually_norm_lt_of_isDistinguishedAt (hQs j) (half_pos hρ),
-      hδan] with y h1 h2 h3 h4 h5
-    exact ⟨h1, h2, h3, h4, h5⟩
+  have hy : ∀ᶠ y in 𝓝 (0 : Fin d → ℂ), (∀ j t, (fiberPoly (Qs j) y).eval t = 0 → ‖t‖ < ρ / 2) ∧
+      ∀ a, (δf a y ≠ 0 → (fiberPoly (Q a) y).Separable) ∧
+      (∀ t, (fiberPoly (Q a) y).eval t = 0 →
+        ∑ j, c a j * (fiberPoly (H a j) y).eval t = δf a y * t) ∧
+      (∀ j t, (fiberPoly (Q a) y).eval t = 0 → δf a y ≠ 0 →
+        (fiberPoly (Qs j) y).eval ((fiberPoly (H a j) y).eval t / δf a y) = 0) ∧
+      AnalyticAt ℂ (δf a) y ∧
+      (∀ n, AnalyticAt ℂ (sumAt ((Q a).coeff n : MvPowerSeries (Fin d) ℂ)) y) ∧
+      ∀ j n, AnalyticAt ℂ (sumAt ((H a j).coeff n : MvPowerSeries (Fin d) ℂ)) y := by
+    have ha : ∀ a, ∀ᶠ y in 𝓝 (0 : Fin d → ℂ), (δf a y ≠ 0 → (fiberPoly (Q a) y).Separable) ∧
+        (∀ t, (fiberPoly (Q a) y).eval t = 0 →
+          ∑ j, c a j * (fiberPoly (H a j) y).eval t = δf a y * t) ∧
+        (∀ j t, (fiberPoly (Q a) y).eval t = 0 → δf a y ≠ 0 →
+          (fiberPoly (Qs j) y).eval ((fiberPoly (H a j) y).eval t / δf a y) = 0) ∧
+        AnalyticAt ℂ (δf a) y ∧
+        (∀ n, AnalyticAt ℂ (sumAt ((Q a).coeff n : MvPowerSeries (Fin d) ℂ)) y) ∧
+        ∀ j n, AnalyticAt ℂ (sumAt ((H a j).coeff n : MvPowerSeries (Fin d) ℂ)) y := fun a => by
+      filter_upwards [hsep a, eventually_sum_eval_fiberPoly (fun G => (hQ a G).mp) (hH a),
+        eventually_all.mpr fun j =>
+          eventually_eval_div_fiberPoly (fun G => (hQ a G).mp) (hH a) j (hQsp j),
+        eventually_analyticAt_sumAt (δ a), eventually_analyticAt_coeff (Q a),
+        eventually_all.mpr fun j => eventually_analyticAt_coeff (H a j)]
+        with y h1 h2 h3 h4 h5 h6
+      exact ⟨h1, h2, h3, h4, h5, h6⟩
+    filter_upwards [eventually_all.mpr fun j =>
+      eventually_norm_lt_of_isDistinguishedAt (hQs j) (half_pos hρ), eventually_all.mpr ha]
+      with y h1 h2
+    exact ⟨h1, h2⟩
   obtain ⟨s, hs, hsy⟩ := Metric.eventually_nhds_iff_ball.mp hy
   have hs' : 0 < min s ρ := lt_min hs hρ
   set U := Metric.ball (0 : Fin d → ℂ) (min s ρ) with hUdef
@@ -1037,49 +1080,53 @@ theorem exists_localCovering
     intro z h1 h2
     rw [mem_ball_zero_iff] at h1 h2 ⊢
     exact norm_lt_of_comp_inl_inr hρ (h1.trans_le (min_le_right _ _)) h2
-  -- the points of `V` lie in the model set, with small coordinates
-  have keyA : ∀ z ∈ V, z ∈ M ∧ ∀ j, ‖z (Sum.inr j)‖ < ρ / 2 := by
+  -- the points of `V` lie in the model sets, with small coordinates
+  have keyA : ∀ z ∈ V, (∀ a, z ∈ M a) ∧ ∀ j, ‖z (Sum.inr j)‖ < ρ / 2 := by
     rintro z ⟨h1, h2, h3⟩
-    have hzM := (hρz z (hUW z h1 h2)).1 h3
-    exact ⟨hzM, fun j => (hsy _ (hUy _ h1)).2.2.2.1 j _ (hzM.2.2 j)⟩
+    have hzM := fun a => (hρz z (hUW z h1 h2)).1 a h3
+    have a₀ : A := Classical.arbitrary A
+    exact ⟨hzM, fun j => (hsy _ (hUy _ h1)).1 j _ ((hzM a₀).2.2 j)⟩
   -- the sheets over `δ ≠ 0`
-  have keyB : ∀ y ∈ U, δf y ≠ 0 → ∀ t, (fiberPoly Q y).eval t = 0 →
-      Sum.elim y (fun j => (fiberPoly (H j) y).eval t / δf y) ∈ V ∧
-        uval c (fun j => (fiberPoly (H j) y).eval t / δf y) = t := by
-    intro y hyU hδ t ht
-    obtain ⟨-, h2, h3, h4, -⟩ := hsy y (hUy y hyU)
-    set w : ι → ℂ := fun j => (fiberPoly (H j) y).eval t / δf y with hwdef
-    have hwu : uval c w = t := by
+  have keyB : ∀ a, ∀ y ∈ U, δf a y ≠ 0 → ∀ t, (fiberPoly (Q a) y).eval t = 0 →
+      Sum.elim y (fun j => (fiberPoly (H a j) y).eval t / δf a y) ∈ V ∧
+        uval (c a) (fun j => (fiberPoly (H a j) y).eval t / δf a y) = t := by
+    intro a y hyU hδ t ht
+    have h4 := (hsy y (hUy y hyU)).1
+    obtain ⟨-, h2, h3, -⟩ := (hsy y (hUy y hyU)).2 a
+    set w : ι → ℂ := fun j => (fiberPoly (H a j) y).eval t / δf a y with hwdef
+    have hwu : uval (c a) w = t := by
       simp only [uval, w, mul_div_assoc', ← Finset.sum_div, h2 t ht]
       field_simp
     have hW : w ∈ W := by
       rw [mem_ball_zero_iff]
       exact (pi_norm_lt_iff hρ).mpr fun j => (h4 j _ (h3 j t ht hδ)).trans (half_lt_self hρ)
-    have hM : Sum.elim y w ∈ M := by
+    have hM : Sum.elim y w ∈ M a := by
       refine ⟨?_, fun j => ?_, fun j => h3 j t ht hδ⟩
-      · change (fiberPoly Q y).eval (uval c w) = 0
+      · change (fiberPoly (Q a) y).eval (uval (c a) w) = 0
         rw [hwu]
         exact ht
-      · change δf y * w j = (fiberPoly (H j) y).eval (uval c w)
+      · change δf a y * w j = (fiberPoly (H a j) y).eval (uval (c a) w)
         rw [hwu, hwdef]
         field_simp
     have hz' := hρz (Sum.elim y w) (hUW (Sum.elim y w) hyU hW)
     refine ⟨⟨hyU, hW, fun i => ?_⟩, hwu⟩
-    have h0 : δf y ^ N i * sumAt (g i : MvPowerSeries _ ℂ) (Sum.elim y w) = 0 := hz'.2.1 i hM
+    have h0 : δf a y ^ N a i * sumAt (g i : MvPowerSeries _ ℂ) (Sum.elim y w) = 0 :=
+      hz'.2.1 a i hM
     exact (mul_eq_zero.mp h0).resolve_left (pow_ne_zero _ hδ)
   -- B2: the fibre over `δ ≠ 0` is the set of sheets
-  have hfib : ∀ y ∈ U, δf y ≠ 0 →
+  have hfib : ∀ a, ∀ y ∈ U, δf a y ≠ 0 →
       {w : ι → ℂ | Sum.elim y w ∈ V} =
-        (fun t j => (fiberPoly (H j) y).eval t / δf y) '' {t | (fiberPoly Q y).eval t = 0} := by
-    intro y hyU hδ
+        (fun t j => (fiberPoly (H a j) y).eval t / δf a y) ''
+          {t | (fiberPoly (Q a) y).eval t = 0} := by
+    intro a y hyU hδ
     ext w
     constructor
     · intro hw
-      obtain ⟨⟨h1, h2, -⟩, -⟩ := keyA _ hw
-      refine ⟨uval c w, h1, funext fun j => ?_⟩
+      obtain ⟨h1, h2, -⟩ := (keyA _ hw).1 a
+      refine ⟨uval (c a) w, h1, funext fun j => ?_⟩
       exact (eq_div_of_mul_eq hδ (by rw [mul_comm]; exact h2 j)).symm
     · rintro ⟨t, ht, rfl⟩
-      exact (keyB y hyU hδ t ht).1
+      exact (keyB a y hyU hδ t ht).1
   -- B1: properness
   have hproper : ∀ K ⊆ U, IsCompact K → IsCompact {z ∈ V | z ∘ Sum.inl ∈ K} := by
     intro K hKU hK
@@ -1109,18 +1156,19 @@ theorem exists_localCovering
     refine (Set.Finite.pi (t := fun j => {t | IsRoot (fiberPoly (Qs j) y) t})
       fun j => finite_setOfPred_isRoot (monic_fiberPoly (hQs j).monic y).ne_zero).subset ?_
     intro w hw
-    exact Set.mem_univ_pi.mpr fun j => (keyA _ hw).1.2.2 j
-  -- the identity theorem: `δ` does not vanish near any point of `U`
-  have hδU : AnalyticOnNhd ℂ δf U := fun y hy => (hsy y (hUy y hy)).2.2.2.2
-  have hfreq : ∀ y ∈ U, ¬ ∀ᶠ y' in 𝓝 y, δf y' = 0 := by
-    intro y hyU h
-    have hEq := hδU.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+    exact Set.mem_univ_pi.mpr fun j => ((keyA _ hw).1 (Classical.arbitrary A)).2.2 j
+  -- the identity theorem: `δ a` does not vanish near any point of `U`
+  have hδU : ∀ a, AnalyticOnNhd ℂ (δf a) U := fun a y hy => ((hsy y (hUy y hy)).2 a).2.2.2.1
+  have hfreq : ∀ a, ∀ y ∈ U, ¬ ∀ᶠ y' in 𝓝 y, δf a y' = 0 := by
+    intro a y hyU h
+    have hEq := (hδU a).eqOn_zero_of_preconnected_of_eventuallyEq_zero
       (Metric.isConnected_ball hs').isPreconnected hyU h
-    exact hδ0 (eq_zero_of_eventually_sumAt_eq_zero
+    exact hδ0 a (eq_zero_of_eventually_sumAt_eq_zero
       (Filter.mem_of_superset (Metric.ball_mem_nhds 0 hs') fun y' hy' => hEq hy'))
   -- B1: nonemptiness, as a limit of points over `δ ≠ 0`
   have hne : ∀ y ∈ U, {w : ι → ℂ | Sum.elim y w ∈ V}.Nonempty := by
     intro y hyU
+    have a₀ : A := Classical.arbitrary A
     obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.mp Metric.isOpen_ball y hyU
     have hKU : Metric.closedBall y (ε / 2) ⊆ U :=
       (Metric.closedBall_subset_ball (half_lt_self hε)).trans hεU
@@ -1134,28 +1182,87 @@ theorem exists_localCovering
       refine hempty ⟨z ∘ Sum.inr, ?_⟩
       change Sum.elim (z ∘ Sum.inl) (z ∘ Sum.inr) ∈ V
       rwa [Sum.elim_comp_inl_inr]
-    refine hfreq y hyU ?_
+    refine hfreq a₀ y hyU ?_
     filter_upwards [hT.isClosed.isOpen_compl.mem_nhds hyT,
       Metric.ball_mem_nhds y (half_pos hε)] with y' hy'T hy'K
     by_contra hδ
     have hy'U : y' ∈ U := hKU (Metric.ball_subset_closedBall hy'K)
-    have hdeg : (fiberPoly Q y').degree ≠ 0 := by
-      have : 0 < (fiberPoly Q y').natDegree := by rwa [natDegree_fiberPoly hQd.monic]
+    have hdeg : (fiberPoly (Q a₀) y').degree ≠ 0 := by
+      have : 0 < (fiberPoly (Q a₀) y').natDegree := by
+        rw [natDegree_fiberPoly (hQd a₀).monic]
+        exact natDegree_pos_iff_degree_pos.mpr
+          ((hQd a₀).monic.degree_pos_of_not_isUnit (hirr a₀).not_isUnit)
       exact (natDegree_pos_iff_degree_pos.mp this).ne'
     obtain ⟨t, ht⟩ := IsAlgClosed.exists_root _ hdeg
-    exact hy'T ⟨_, ⟨(keyB y' hy'U hδ t ht).1, Metric.ball_subset_closedBall hy'K⟩, rfl⟩
-  refine ⟨c, Q, δ, H, U, W, V, hQd, hirr, hQ, hδ0, hH, Metric.isOpen_ball,
-    Metric.mem_ball_self hs', Metric.isConnected_ball hs', Metric.isOpen_ball,
-    Metric.mem_ball_self hρ, ⟨k, g, hg, fun i z hz => (hρz z (hUW z hz.1 hz.2)).2.2 i, rfl⟩,
-    hδU, exists_sumAt_ne_zero hδ0 (Metric.ball_mem_nhds 0 hs'), hproper,
-    fun y hy => ⟨hfin y hy, hne y hy⟩, fun y hyU hδ => ⟨hfib y hyU hδ, ?_⟩⟩
-  have hinj : Set.InjOn (fun t j => (fiberPoly (H j) y).eval t / δf y)
-      {t | (fiberPoly Q y).eval t = 0} := by
+    exact hy'T ⟨_, ⟨(keyB a₀ y' hy'U hδ t ht).1, Metric.ball_subset_closedBall hy'K⟩, rfl⟩
+  refine ⟨U, W, V, Metric.isOpen_ball, Metric.mem_ball_self hs', Metric.isConnected_ball hs',
+    Metric.isOpen_ball, Metric.mem_ball_self hρ,
+    ⟨k, g, hg, fun i z hz => (hρz z (hUW z hz.1 hz.2)).2.2 i, rfl⟩, hproper,
+    fun y hy => ⟨hfin y hy, hne y hy⟩, fun a => ⟨hδU a, hfreq a,
+    fun y hy => ((hsy y (hUy y hy)).2 a).2.2.2.2.1,
+    fun y hy => ((hsy y (hUy y hy)).2 a).2.2.2.2.2,
+    fun y hy => ((hsy y (hUy y hy)).2 a).1, fun z hz => (keyA z hz).1 a, keyB a,
+    fun y hyU hδ => ⟨hfib a y hyU hδ, ?_⟩⟩⟩
+  have hinj : Set.InjOn (fun t j => (fiberPoly (H a j) y).eval t / δf a y)
+      {t | (fiberPoly (Q a) y).eval t = 0} := by
     intro t ht t' ht' htt'
-    rw [← (keyB y hyU hδ t ht).2, ← (keyB y hyU hδ t' ht').2]
-    exact congrArg (uval c) htt'
-  rw [hfib y hyU hδ, hinj.ncard_image, ncard_setOf_eval_eq_zero ((hsy y (hUy y hyU)).1 hδ),
-    natDegree_fiberPoly hQd.monic]
+    rw [← (keyB a y hyU hδ t ht).2, ← (keyB a y hyU hδ t' ht').2]
+    exact congrArg (uval (c a)) htt'
+  rw [hfib a y hyU hδ, hinj.ncard_image,
+    ncard_setOf_eval_eq_zero (((hsy y (hUy y hyU)).2 a).1 hδ), natDegree_fiberPoly (hQd a).monic]
+
+/-- **Local covering (B1–B2).** Let `p` be a prime of the convergent power series in `Fin d ⊕ ι`
+in normal position. Take the primitive element `u = ∑ j, c j * X (inr j)` of `p`, its Weierstrass
+minimal polynomial `Q` and the discriminant multiple `δ`, with `δ * X (inr j) = H j (u)` modulo
+`p`. Then there are a connected open neighbourhood `U` of `0` in `ℂ^d`, an open neighbourhood `W`
+of `0` in `ℂ^ι` and a representative `V` of the germ of `V(p)` in `U × W` such that:
+
+* the sum of `δ` is analytic on `U` and not identically zero there;
+* B1: the projection `V → U` is proper and its fibres over `U` are finite and nonempty;
+* B2: over a point `y ∈ U` with `δ(y) ≠ 0`, the fibre consists of the `deg Q` points
+  `w j = H j (y, t) / δ(y)`, for the roots `t` of `Q(y, ·)`, so it has exactly `deg Q` points.
+
+The fibres are nonempty only over `U`: they are empty outside `U` by definition of `V`. Over `U`,
+nonemptiness at a point with `δ(y) ≠ 0` comes from the sheet formula and a root of `Q(y, ·)`. At a
+point with `δ(y) = 0` it is the limit of points over nearby `y'` with `δ(y') ≠ 0`: these exist by
+the identity theorem, and the projection of `V` over a closed ball is compact, so closed. This is
+`exists_localCovering_family` for one primitive element. -/
+theorem exists_localCovering
+    (hN : IsNoetherNormalization p (renameMatrix (Sum.inl : Fin d → Fin d ⊕ ι))) :
+    ∃ (c : ι → ℂ) (Q : (ConvergentPowerSeries (Fin d) ℂ)[X]) (δ : ConvergentPowerSeries (Fin d) ℂ)
+      (H : ι → (ConvergentPowerSeries (Fin d) ℂ)[X]) (U : Set (Fin d → ℂ)) (W : Set (ι → ℂ))
+      (V : Set (Fin d ⊕ ι → ℂ)),
+      Q.IsDistinguishedAt (IsLocalRing.maximalIdeal _) ∧ Irreducible Q ∧
+      (∀ G, evalInl (linearForm (Sum.elim 0 c)) G ∈ p ↔ Q ∣ G) ∧ δ ≠ 0 ∧
+      (∀ j, rename Sum.inl δ * X (Sum.inr j) - evalInl (linearForm (Sum.elim 0 c)) (H j) ∈ p) ∧
+      IsOpen U ∧ 0 ∈ U ∧ IsConnected U ∧ IsOpen W ∧ 0 ∈ W ∧ IsGermRep p U W V ∧
+      AnalyticOnNhd ℂ (sumAt (δ : MvPowerSeries (Fin d) ℂ)) U ∧
+      (∃ y ∈ U, sumAt (δ : MvPowerSeries (Fin d) ℂ) y ≠ 0) ∧
+      (∀ K ⊆ U, IsCompact K → IsCompact {z ∈ V | z ∘ Sum.inl ∈ K}) ∧
+      (∀ y ∈ U, {w : ι → ℂ | Sum.elim y w ∈ V}.Finite ∧
+        {w : ι → ℂ | Sum.elim y w ∈ V}.Nonempty) ∧
+      ∀ y ∈ U, sumAt (δ : MvPowerSeries (Fin d) ℂ) y ≠ 0 →
+        {w : ι → ℂ | Sum.elim y w ∈ V} =
+          (fun t j => (fiberPoly (H j) y).eval t / sumAt (δ : MvPowerSeries (Fin d) ℂ) y) ''
+            {t | (fiberPoly Q y).eval t = 0} ∧
+        {w : ι → ℂ | Sum.elim y w ∈ V}.ncard = Q.natDegree := by
+  classical
+  obtain ⟨c, Q, δ, hQd, hirr, hQ, hδ0, -, hsep, hH'⟩ := exists_primitive_discr hN
+  choose H hH using hH'
+  choose Qs hQs _ hQsp using fun j => exists_isDistinguishedAt_mem hN j
+  have : IsNoetherianRing (ConvergentPowerSeries (Fin d ⊕ ι) ℂ) := isNoetherianRing _
+  obtain ⟨k, g, hg⟩ :=
+    Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian p)
+  obtain ⟨U, W, V, hU, hU0, hUc, hW, hW0, hrep, hproper, hfin, hA⟩ :=
+    exists_localCovering_family (A := Unit) hg hQs hQsp (c := fun _ => c) (Q := fun _ => Q)
+      (δ := fun _ => δ) (H := fun _ => H) (fun _ => hQd) (fun _ => hirr) (fun _ => hQ)
+      (fun _ => hδ0) (fun _ => hsep) (fun _ => hH)
+  obtain ⟨hδU, hfreq, -, -, -, -, -, hfib⟩ := hA ()
+  refine ⟨c, Q, δ, H, U, W, V, hQd, hirr, hQ, hδ0, hH, hU, hU0, hUc, hW, hW0, hrep, hδU, ?_,
+    hproper, hfin, hfib⟩
+  by_contra h
+  exact hfreq 0 hU0 (Filter.mem_of_superset (hU.mem_nhds hU0) fun y hy =>
+    not_not.mp fun h' => h ⟨y, hy, h'⟩)
 
 end Covering
 

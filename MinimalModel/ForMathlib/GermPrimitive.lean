@@ -509,10 +509,8 @@ theorem exists_finite_submodule_mem :
   rw [← mk_linearForm p c] at hj
   exact exists_sub_evalInl_mem_of_mem_adjoin p c δ₀ _ hj
 
-/-- **A5.** The primitive element of a prime `p` in normal position, chosen to separate finitely
-many given points. For a linear form `u = ∑ j, c j • X (inr j)` with `c` off finitely many proper
-subspaces, which can also avoid the hyperplanes on which two given points of `F` have the same
-value:
+/-- **A4** for every good linear form. Outside finitely many proper subspaces, every linear form
+`u = ∑ j, c j • X (inr j)` is a primitive element:
 
 * `Q` is the minimal polynomial of `u` modulo `p` (A3): a Weierstrass polynomial, irreducible,
   and the generator of the relations of `u` modulo `p`;
@@ -524,6 +522,43 @@ Here `δ = Q.discr * δ₀`, with `δ₀` the discriminant of the power basis of
 fields (Mathlib's `Algebra.discr_mul_isIntegral_mem_adjoin`). It is not `Q.discr` itself because
 Mathlib has no lemma relating `Polynomial.discr` to `Algebra.discr`; `Q.discr ∣ δ` is what gives
 the separability of the fibres, through the Sylvester relation `Q * a + Q' * b = δ`. -/
+theorem exists_finite_submodule_primitive_discr :
+    ∃ V : Set (Submodule 𝕜 (ι → 𝕜)), V.Finite ∧ (∀ W ∈ V, W ≠ ⊤) ∧
+      ∀ c : ι → 𝕜, (∀ W ∈ V, c ∉ W) →
+        ∃ (Q : (ConvergentPowerSeries (Fin d) 𝕜)[X]) (δ : ConvergentPowerSeries (Fin d) 𝕜),
+          Q.IsDistinguishedAt (IsLocalRing.maximalIdeal _) ∧ Irreducible Q ∧
+          (∀ G, evalInl (linearForm (Sum.elim 0 c)) G ∈ p ↔ Q ∣ G) ∧
+          δ ≠ 0 ∧ Q.discr ∣ δ ∧
+          (∀ᶠ y in 𝓝 0, sumAt (δ : MvPowerSeries (Fin d) 𝕜) y ≠ 0 →
+            (fiberPoly Q y).Separable) ∧
+          ∀ j, ∃ H : (ConvergentPowerSeries (Fin d) 𝕜)[X],
+            rename Sum.inl δ * X (Sum.inr j) - evalInl (linearForm (Sum.elim 0 c)) H ∈ p := by
+  classical
+  have : Infinite 𝕜 := Infinite.of_injective ((↑) : ℕ → 𝕜) Nat.cast_injective
+  have : CharZero (ConvergentPowerSeries (Fin d) 𝕜) :=
+    charZero_of_injective_algebraMap (algebraMap 𝕜 _).injective
+  obtain ⟨V, hVfin, hVtop, hV⟩ := exists_finite_submodule_mem hN
+  refine ⟨V, hVfin, hVtop, fun c hc => ?_⟩
+  obtain ⟨Q, hQd, hirr, key⟩ := exists_isDistinguishedAt_dvd_iff hN c
+  obtain ⟨δ₀, hδ₀, hmem⟩ := hV c hc
+  have hQ : Q.Monic := hQd.monic
+  have hdeg : 0 < Q.degree := hQ.degree_pos_of_not_isUnit hirr.not_isUnit
+  obtain ⟨a, b, hab⟩ := exists_mul_add_derivative_mul_eq_C hQ hdeg (dvd_mul_right Q.discr δ₀)
+  refine ⟨Q, Q.discr * δ₀, hQd, hirr, key,
+    mul_ne_zero (discr_ne_zero_of_irreducible hQ hirr) hδ₀, dvd_mul_right _ _,
+    eventually_separable_fiberPoly hab, fun j => ?_⟩
+  obtain ⟨H, hH⟩ := hmem j
+  refine ⟨C Q.discr * H, ?_⟩
+  have h2 := p.mul_mem_left (rename Sum.inl Q.discr) hH
+  convert h2 using 1
+  rw [map_mul, map_mul,
+    show evalInl (linearForm (Sum.elim 0 c)) (C Q.discr) = rename Sum.inl Q.discr from
+      eval₂_C _ _]
+  ring
+
+/-- **A5.** The primitive element of a prime `p` in normal position, chosen to separate finitely
+many given points: the linear form `c` of `exists_finite_submodule_primitive_discr` can also avoid
+the hyperplanes on which two given points of `F` have the same value. -/
 theorem exists_primitive_separating (F : Finset (ι → 𝕜)) :
     ∃ (c : ι → 𝕜) (Q : (ConvergentPowerSeries (Fin d) 𝕜)[X]) (δ : ConvergentPowerSeries (Fin d) 𝕜),
       Set.InjOn (fun w : ι → 𝕜 => ∑ j, c j * w j) F ∧
@@ -534,10 +569,7 @@ theorem exists_primitive_separating (F : Finset (ι → 𝕜)) :
       ∀ j, ∃ H : (ConvergentPowerSeries (Fin d) 𝕜)[X],
         rename Sum.inl δ * X (Sum.inr j) - evalInl (linearForm (Sum.elim 0 c)) H ∈ p := by
   classical
-  have : Infinite 𝕜 := Infinite.of_injective ((↑) : ℕ → 𝕜) Nat.cast_injective
-  have : CharZero (ConvergentPowerSeries (Fin d) 𝕜) :=
-    charZero_of_injective_algebraMap (algebraMap 𝕜 _).injective
-  obtain ⟨V, hVfin, hVtop, hV⟩ := exists_finite_submodule_mem hN
+  obtain ⟨V, hVfin, hVtop, hV⟩ := exists_finite_submodule_primitive_discr hN
   -- the hyperplanes of the linear forms that do not separate two points of `F`
   let J := {ww : F × F // ww.1 ≠ ww.2}
   let W : V ⊕ J → Submodule 𝕜 (ι → 𝕜) := Sum.elim (fun W => W.1)
@@ -547,28 +579,13 @@ theorem exists_primitive_separating (F : Finset (ι → 𝕜)) :
     rintro (⟨W, hW⟩ | ⟨⟨w, w'⟩, hne⟩)
     · exact hVtop W hW
     · exact Submodule.kerSum_ne_top _ (sub_ne_zero.mpr fun h => hne (Subtype.ext h)))
-  obtain ⟨Q, hQd, hirr, key⟩ := exists_isDistinguishedAt_dvd_iff hN c
-  obtain ⟨δ₀, hδ₀, hmem⟩ := hV c fun W hW => hc (Sum.inl ⟨W, hW⟩)
-  have hQ : Q.Monic := hQd.monic
-  have hdeg : 0 < Q.degree := hQ.degree_pos_of_not_isUnit hirr.not_isUnit
-  obtain ⟨a, b, hab⟩ := exists_mul_add_derivative_mul_eq_C hQ hdeg (dvd_mul_right Q.discr δ₀)
-  refine ⟨c, Q, Q.discr * δ₀, ?_, hQd, hirr, key,
-    mul_ne_zero (discr_ne_zero_of_irreducible hQ hirr) hδ₀, dvd_mul_right _ _,
-    eventually_separable_fiberPoly hab, fun j => ?_⟩
-  · intro w hw w' hw' h
-    by_contra hne
-    refine hc (Sum.inr ⟨(⟨w, hw⟩, ⟨w', hw'⟩), fun h' => hne (congrArg Subtype.val h')⟩) ?_
-    change ∑ j, (RingHom.id 𝕜) (c j) * ((w : ι → 𝕜) - w') j = 0
-    simp only [RingHom.id_apply, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
-    exact sub_eq_zero.mpr h
-  · obtain ⟨H, hH⟩ := hmem j
-    refine ⟨C Q.discr * H, ?_⟩
-    have h2 := p.mul_mem_left (rename Sum.inl Q.discr) hH
-    convert h2 using 1
-    rw [map_mul, map_mul,
-      show evalInl (linearForm (Sum.elim 0 c)) (C Q.discr) = rename Sum.inl Q.discr from
-        eval₂_C _ _]
-    ring
+  obtain ⟨Q, δ, h⟩ := hV c fun W hW => hc (Sum.inl ⟨W, hW⟩)
+  refine ⟨c, Q, δ, fun w hw w' hw' hww => ?_, h⟩
+  by_contra hne
+  refine hc (Sum.inr ⟨(⟨w, hw⟩, ⟨w', hw'⟩), fun h' => hne (congrArg Subtype.val h')⟩) ?_
+  change ∑ j, (RingHom.id 𝕜) (c j) * ((w : ι → 𝕜) - w') j = 0
+  simp only [RingHom.id_apply, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
+  exact sub_eq_zero.mpr hww
 
 /-- **A4.** Primitive element and discriminant. A generic linear form `u` in the last variables
 has an irreducible Weierstrass minimal polynomial `Q` modulo `p`, which generates the relations of
