@@ -44,6 +44,7 @@ import MinimalModel.Toric.FlipLink
 import MinimalModel.Toric.FlipContract
 import MinimalModel.Toric.FlipFlipped
 import MinimalModel.Toric.FlipStep
+import MinimalModel.Statements.ToricFlip
 import MinimalModel.Toric.FlipExists
 import MinimalModel.Toric.Termination
 import MinimalModel.Toric.Trichotomy
