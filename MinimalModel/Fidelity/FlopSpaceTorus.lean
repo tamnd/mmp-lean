@@ -156,7 +156,7 @@ theorem flopChartDivisor_coord_eq (c : Fin 6) (l : Fin 3) :
     (flopSpaceChart k c).divisor (AffSpace.coordDivisor k 3 l) = flopTorusPrime k (flopIdx c l) := by
   have hc : ((flopSpaceChart k c).divisor (AffSpace.coordDivisor k 3 l)).1 ∈
       Set.range (flopChart k (flopHome (flopIdx c l))) := by
-    rw [mem_range_flopChart_iff, flopChartDivisor_coord_mem_iff]
+    refine (mem_range_flopChart_iff _ _).mpr ((flopChartDivisor_coord_mem_iff _ _ _).mpr ?_)
     fin_cases c <;> fin_cases l <;> decide
   have hP : ((flopSpaceChart k c).divisor (AffSpace.coordDivisor k 3 l)).1 ∉
       flopOpen k (flopOther (flopIdx c l)) := by
@@ -188,8 +188,8 @@ theorem single_flopTorusPrime_apply (c : Fin 6) (Q : PrimeDivisor (affineSpace k
   by_cases h : flopTorusPrime k x = (flopSpaceChart k c).divisor Q
   · obtain ⟨l, rfl⟩ : ∃ l, flopIdx c l = x := by
       have hm := (flopTorusPrime_mem_iff (flopVertex c) x).mp (by
-        rw [h, ← mem_range_flopChart_iff]
-        exact ⟨Q.1, rfl⟩)
+        rw [h]
+        exact (mem_range_flopChart_iff c _).mp ⟨Q.1, rfl⟩)
       revert hm
       fin_cases c <;> fin_cases x <;> decide
     have hQ : Q = AffSpace.coordDivisor k 3 l :=
@@ -406,8 +406,11 @@ theorem isDivOn_flopMono (j : Fin 6) {m : flopMonoid} (hm : flopDeg m = 1) :
   have h := fn_flopMono_mul (k := k) j c hm
   have h1 := (flopSpaceChart k j).fn_ne_zero (flopMono_ne_zero j m.1)
   have h2 := (flopSpaceChart k c).fn_ne_zero (flopMono_ne_zero c (flopGenVec (flopVertex j)))
-  have h3 := congrArg (fun φ => ordAt φ ((flopSpaceChart k c).divisor Q)) h
-  simp only at h3
+  have h3 : ordAt ((flopSpaceChart k j).fn (flopMono k j m.1) *
+      (flopSpaceChart k c).fn (flopMono k c (flopGenVec (flopVertex j))))
+      ((flopSpaceChart k c).divisor Q) =
+      ordAt ((flopSpaceChart k c).fn (flopMono k c m.1)) ((flopSpaceChart k c).divisor Q) := by
+    rw [h]
   rw [ordAt_mul h1 h2, ordAt_fn_flopMono, ordAt_fn_flopMono] at h3
   rw [Finsupp.sub_apply, ← h3]
   ring
@@ -466,7 +469,7 @@ theorem isRelAmple_flopTorus :
     exact hx
   obtain ⟨c, hc⟩ := exists_mem_flopOpen x
   have hN : nonvanishing (flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)))
-      ((flopSpace k).str ⁻¹ᵁ V) = flopOpen k (flopVertex c) := by
+      ((flopSpace k).str ⁻¹ᵁ V) = (flopOpen k (flopVertex c) : Set (flopSpace k).toScheme) := by
     ext y
     exact (and_iff_right (hW y)).trans (mem_flopOpen_iff_forall (flopVertex c) y).symm
   refine ⟨1, one_pos, flopRatio k (flopVertex c) 0,
