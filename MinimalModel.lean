@@ -18,6 +18,7 @@ import MinimalModel.Statements.BasicRelative
 import MinimalModel.Statements.LinearSystems
 import MinimalModel.Statements.Cones
 import MinimalModel.Statements.Sarkisov
+import MinimalModel.Statements.SarkisovDegree
 import MinimalModel.Statements.GeneralizedPairs
 import MinimalModel.Statements.Foliations
 import MinimalModel.Statements.OtherSettings
@@ -65,6 +66,7 @@ import MinimalModel.Reductions.Shokurov
 import MinimalModel.Fidelity.Cohomology
 import MinimalModel.Fidelity.Cones
 import MinimalModel.Fidelity.Sarkisov
+import MinimalModel.Fidelity.SarkisovDegree
 import MinimalModel.Fidelity.GeneralizedPairs
 import MinimalModel.Fidelity.OtherSettings
 import MinimalModel.Fidelity.LcTrivial
