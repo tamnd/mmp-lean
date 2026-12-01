@@ -193,7 +193,8 @@ theorem flopBaseChartDivisor_coord_eq (c : Fin 4) (l : Fin 3) :
       flopBaseTorusPrime k (flopBaseIdx c l) := by
   have hc : ((flopBaseSpaceChart k c).divisor (AffSpace.coordDivisor k 3 l)).1 ∈
       Set.range (flopBaseChart k (flopBaseHome (flopBaseIdx c l))) := by
-    rw [mem_range_flopBaseChart_iff, flopBaseChartDivisor_coord_mem_iff]
+    refine (mem_range_flopBaseChart_iff _ _).mpr
+      ((flopBaseChartDivisor_coord_mem_iff _ _ _).mpr ?_)
     fin_cases c <;> fin_cases l <;> decide
   have hP : ((flopBaseSpaceChart k c).divisor (AffSpace.coordDivisor k 3 l)).1 ∉
       flopBaseOpen k (flopBaseOther (flopBaseIdx c l)) := by
@@ -227,8 +228,8 @@ theorem single_flopBaseTorusPrime_apply (c : Fin 4) (Q : PrimeDivisor (affineSpa
   by_cases h : flopBaseTorusPrime k x = (flopBaseSpaceChart k c).divisor Q
   · obtain ⟨l, rfl⟩ : ∃ l, flopBaseIdx c l = x := by
       have hm := (flopBaseTorusPrime_mem_iff c.castSucc x).mp (by
-        rw [h, ← mem_range_flopBaseChart_iff]
-        exact ⟨Q.1, rfl⟩)
+        rw [h]
+        exact (mem_range_flopBaseChart_iff c _).mp ⟨Q.1, rfl⟩)
       revert hm
       fin_cases c <;> fin_cases x <;> decide
     have hQ : Q = AffSpace.coordDivisor k 3 l :=
@@ -334,7 +335,7 @@ def conifoldFaceHom (j : Fin 4) : Multiplicative conifoldMonoid →* ConifoldRin
   toFun v := if (Multiplicative.toAdd v).1 j = 0 then single (Multiplicative.toAdd v) 1 else 0
   map_one' := by
     change (if (0 : conifoldMonoid).1 j = 0 then single (0 : conifoldMonoid) (1 : k) else 0) = 1
-    rw [if_pos rfl, one_def]
+    rw [if_pos (show (0 : conifoldMonoid).1 j = 0 from rfl), one_def]
   map_mul' v w := by
     have h' : Multiplicative.toAdd (v * w) = Multiplicative.toAdd v + Multiplicative.toAdd w := rfl
     simp only [h']
@@ -345,11 +346,11 @@ def conifoldFaceHom (j : Fin 4) : Multiplicative conifoldMonoid →* ConifoldRin
 variable (k) in
 /-- The ring map `k[N] → k[N]` that keeps the monomials with `vⱼ = 0` and kills the others. Its kernel is the prime ideal of the face `vⱼ = 0` of the conifold. -/
 def conifoldFace (j : Fin 4) : ConifoldRing k →+* ConifoldRing k :=
-  (lift k conifoldMonoid (ConifoldRing k) (conifoldFaceHom j)).toRingHom
+  (lift k (ConifoldRing k) conifoldMonoid (conifoldFaceHom j)).toRingHom
 
 theorem conifoldFace_single (j : Fin 4) (v : conifoldMonoid) (a : k) :
     conifoldFace k j (single v a) = if v.1 j = 0 then single v a else 0 := by
-  change lift k conifoldMonoid (ConifoldRing k) (conifoldFaceHom j) (single v a) = _
+  change lift k (ConifoldRing k) conifoldMonoid (conifoldFaceHom j) (single v a) = _
   rw [lift_single]
   change a • (if v.1 j = 0 then single v (1 : k) else 0) = _
   split_ifs
@@ -460,11 +461,11 @@ theorem specializes_flopBaseTorusPrime_of_forall {y : FlopZ k}
 theorem exists_mem_range_flopBaseChart_primeDivisor (P : PrimeDivisor (flopBase k)) :
     ∃ c, P.1 ∈ Set.range (flopBaseChart k c) := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hP := PrimeDivisor.eq_of_specializes (specializes_flopBaseTorusPrime_of_forall h (Or.inl rfl))
   apply h 0
-  rw [← hP, mem_range_flopBaseChart_iff, flopBaseTorusPrime_mem_iff]
-  decide
+  rw [← hP]
+  exact (mem_range_flopBaseChart_iff _ _).mpr ((flopBaseTorusPrime_mem_iff _ _).mpr (by decide))
 
 end Apex
 
@@ -628,8 +629,12 @@ theorem isDivOn_flopBaseMono (j : Fin 4) {m : flopBaseMonoid} (hm : flopBaseDeg 
   have h := fn_flopBaseMono_mul (k := k) j c hm
   have h1 := (flopBaseSpaceChart k j).fn_ne_zero (flopBaseMono_ne_zero j m.1)
   have h2 := (flopBaseSpaceChart k c).fn_ne_zero (flopBaseMono_ne_zero c (flopBaseGenVec j.castSucc))
-  have h3 := congrArg (fun φ => ordAt φ ((flopBaseSpaceChart k c).divisor Q)) h
-  simp only at h3
+  have h3 : ordAt ((flopBaseSpaceChart k j).fn (flopBaseMono k j m.1) *
+      (flopBaseSpaceChart k c).fn (flopBaseMono k c (flopBaseGenVec j.castSucc)))
+      ((flopBaseSpaceChart k c).divisor Q) =
+      ordAt ((flopBaseSpaceChart k c).fn (flopBaseMono k c m.1))
+        ((flopBaseSpaceChart k c).divisor Q) := by
+    rw [h]
   rw [ordAt_mul h1 h2, ordAt_fn_flopBaseMono, ordAt_fn_flopBaseMono] at h3
   rw [Finsupp.sub_apply, ← h3]
   ring
@@ -671,7 +676,7 @@ theorem mem_flopBaseOpen_iff_forall (i : Fin 5) (y : (flopBase k).toScheme) :
   · obtain ⟨c, hc⟩ := hc
     obtain ⟨l, hl, hsp⟩ := exists_specializes_flopBaseTorusPrime hc hy
     exact hl (hne _ hsp)
-  · push_neg at hc
+  · push Not at hc
     have hi : i ≠ 4 := by
       rintro rfl
       rcases exists_mem_range_flopBaseChart k y with ⟨c, hc'⟩ | h4
@@ -700,7 +705,7 @@ theorem isRelAmple_flopBaseTorus :
     exact hx
   obtain ⟨i, hi⟩ := exists_mem_flopBaseOpen x
   have hN : nonvanishing (flopBaseTorus k (fun x => (flopBaseGenVec i x : ℤ)))
-      ((flopBase k).str ⁻¹ᵁ V) = flopBaseOpen k i := by
+      ((flopBase k).str ⁻¹ᵁ V) = (flopBaseOpen k i : Set (flopBase k).toScheme) := by
     ext y
     exact (and_iff_right (hW y)).trans (mem_flopBaseOpen_iff_forall i y).symm
   refine ⟨1, one_pos, flopBaseRatio k i 4, flopBaseTorus k (fun x => (flopBaseGenVec i x : ℤ)),
