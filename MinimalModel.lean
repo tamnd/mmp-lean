@@ -170,6 +170,7 @@ import MinimalModel.ForMathlib.Plurisubharmonic
 import MinimalModel.Kahler.ComplexPositivity
 import MinimalModel.Fidelity.ComplexPositivity
 import MinimalModel.Kahler.ComplexMMP
+import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
