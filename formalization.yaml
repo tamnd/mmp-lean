@@ -2222,6 +2222,30 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S22. The blow-down is a morphism over k, and it is proper.
+    - name: MinimalModel.isIso_blowDown_restrict
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down is an isomorphism over the open sets D₊(X₁) and D₊(X₂) of ℙ², whose preimages are the charts 0 and 1 of F₁.
+    - name: MinimalModel.isBirationalHom_blowDown
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down is birational.
+    - name: MinimalModel.isContracted_blowDown_blowUpECurve
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down maps the exceptional curve E to the closed point where X₁ and X₂ vanish.
+    - name: MinimalModel.eq_blowUpECurve_of_isContracted
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The exceptional curve E is the only curve that the blow-down contracts.
+    - name: MinimalModel.isExtremalContraction_blowDown
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down is an extremal contraction, of the curve E.
+    - name: MinimalModel.isIso_blowDown_app
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S22. The blow-down is an isomorphism on sections, so the pushforward of the structure sheaf of F₁ is the structure sheaf of ℙ². The proof uses the Hartogs property of ℙ² at this point.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known

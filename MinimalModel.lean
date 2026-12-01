@@ -173,3 +173,4 @@ import MinimalModel.Fidelity.ProjectiveSpaceNonVanishing
 import MinimalModel.Fidelity.TrivialityAttacks
 import MinimalModel.Fidelity.TrivialityAttacksMld
 import MinimalModel.Fidelity.BlowDown
+import MinimalModel.Fidelity.BlowDownContraction
