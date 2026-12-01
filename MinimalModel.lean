@@ -144,6 +144,12 @@ import MinimalModel.ForMathlib.GermSheets
 import MinimalModel.Fidelity.GermCover
 import MinimalModel.ForMathlib.GermNullstellensatz
 import MinimalModel.Fidelity.GermNullstellensatz
+import MinimalModel.Kahler.ComplexSpaceNullstellensatz
+import MinimalModel.ForMathlib.GermComponents
+import MinimalModel.Fidelity.GermComponents
+import MinimalModel.ForMathlib.GermDimension
+import MinimalModel.Kahler.ComplexSpaceComponents
+import MinimalModel.Fidelity.GermDimension
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
 import MinimalModel.ForMathlib.MvPolynomialMonomial
@@ -174,6 +180,7 @@ import MinimalModel.Fidelity.ProjectivePlaneLength
 import MinimalModel.ForMathlib.AffineOpenField
 import MinimalModel.Fidelity.KleimanVariants
 import MinimalModel.Fidelity.ProjectiveSpaceNonVanishing
+import MinimalModel.Fidelity.Ajit
 import MinimalModel.Fidelity.TrivialityAttacks
 import MinimalModel.Fidelity.TrivialityAttacksMld
 import MinimalModel.Fidelity.BlowDown
