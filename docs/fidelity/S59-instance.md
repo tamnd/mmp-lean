@@ -53,3 +53,7 @@ No shortcut skips P7, since `IsQFactorial` is a hypothesis of S59. A generic tor
 ## Recommendation
 
 Build P1 first. It is cheap, it gives the first spaces of dimension above one with a known `dimAt`, normality and terminal singularities (`ℂ³` among them), and P5 and P7 need it. Then build P2 to P6 and P8, the compact space without `ℚ`-factoriality, and leave P7 as a milestone of its own. Until P7 is done, the F2 docstring of `MinimalModel/Fidelity/KahlerMMP.lean` should say that the hypotheses of S59 have no instance in dimension three.
+
+## Status
+
+All the steps P1 to P8 are done. The torus `ℂ³ / ℤ[i]³` meets all the hypotheses of S59 (`complexTorus_kahlerThreefoldMMP_hypotheses` in `MinimalModel/Fidelity/KahlerMMP.lean`), and the program with no step gives the conclusion (`complexTorus_kahlerThreefoldMMP`). Step P7 is in the files `MinimalModel/ForMathlib/HeightOnePrincipal.lean`, `MinimalModel/ForMathlib/GermGraph.lean`, `MinimalModel/Kahler/ComplexGraphDimension.lean`, `MinimalModel/Kahler/ComplexPurity.lean`, `MinimalModel/ForMathlib/SquarefreeWeierstrass.lean`, `MinimalModel/ForMathlib/SquarefreeNearby.lean`, `MinimalModel/Kahler/ComplexLocalEquation.lean`, `MinimalModel/Kahler/ComplexPrimeCartier.lean` and `MinimalModel/Fidelity/ComplexTorusQFactorial.lean`.
