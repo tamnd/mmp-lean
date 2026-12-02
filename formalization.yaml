@@ -3770,6 +3770,86 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The contraction of X to Z is an isomorphism on sections, so f_* O_X = O_Z.
+    - name: MinimalModel.PrimeDivisor.eq_of_specializes_of_ne
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopAmple.lean. A point that specializes to a prime divisor is the prime divisor or the generic point.
+    - name: MinimalModel.finite_primeDivisor_notMem
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Only finitely many prime divisors lie off an open set that contains the generic point.
+    - name: MinimalModel.ordAt_algebraMap_eq_zero_of_isUnit
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The image of a unit of the stalk at a prime divisor has order zero there.
+    - name: MinimalModel.isAmpleOn_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A divisor that is principal on an affine open set is ample on it.
+    - name: MinimalModel.IsRelAmple.of_cover
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a variety with the Hartogs property, a divisor that is ample on the preimages of an open cover of the base is ample relative to the morphism.
+    - name: MinimalModel.IsRelAmple.comp_isIso
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Relative ampleness is kept by composition with an isomorphism of the base.
+    - name: MinimalModel.mem_flopContraction_preimage_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage of the apex chart of Z under the contraction is the union of the charts 4 and 5 of X.
+    - name: MinimalModel.flopAmple
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor G = T(-3, 0, 0, 2, 1) of X, ample relative to both contractions.
+    - name: MinimalModel.flopAmple_apply_zero
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 D0.
+    - name: MinimalModel.flopAmple_apply_four
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 T g4 plus 3 D3.
+    - name: MinimalModel.flopAmple_apply_five
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 T g5 plus 3 D1.
+    - name: MinimalModel.isDivOn_neg_flopAmple_of
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor -G is principal on each chart of X that a suitable torus divisor does not meet.
+    - name: MinimalModel.isAmpleOn_flopAmple_base
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample over each base vertex chart of Z.
+    - name: MinimalModel.isAmpleOn_flopAmple_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample over the apex chart of Z.
+    - name: MinimalModel.isRelAmple_flopAmple
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample relative to the contraction f of X to Z.
+    - name: MinimalModel.isRelAmple_flopAmple'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample relative to the other contraction g.
+    - name: MinimalModel.isRelAmple_flopTorus_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The ample divisor T s0 is ample relative to the contraction f.
+    - name: MinimalModel.isRelAmple_flopTorus_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The ample divisor T s0 is ample relative to the contraction g.
+    - name: MinimalModel.isProjectiveHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction f of X to Z is a projective morphism.
+    - name: MinimalModel.isProjectiveHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g of X to Z is a projective morphism.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
