@@ -108,7 +108,7 @@ theorem contMDiff_iff_analyticRestrictionLocal (W : Opens (TopCat.of V)) (g : W 
       (contMDiffAt_subtype_iff (U := V) (f := G)).1
         ((contMDiffAt_subtype_iff (U := W) (f := fun z : V => G z.1)).1 h1)
     have h3 : AnalyticAt ℂ G x.1.1 := (contMDiffAt_iff_contDiffAt.1 h2).analyticAt
-    exact ⟨{y | AnalyticAt ℂ G y}, isOpen_analyticAt, h3, G, fun y hy => hy,
+    exact ⟨{y | AnalyticAt ℂ G y}, isOpen_analyticAt ℂ G, h3, G, fun y hy => hy,
       fun y _ => hg y⟩
   · intro h x
     obtain ⟨V', hV', hxV', f, hf, hgf⟩ := h x
@@ -153,47 +153,51 @@ theorem openIso_hom_comp_structureMap :
 
 end Open
 
-section Manifold
+section Chart
 
-variable {m : ℕ} (M : Type) [TopologicalSpace M] [ChartedSpace (Fin m → ℂ) M]
-  [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M]
+variable (M : Type) [TopologicalSpace M] {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [ChartedSpace E M]
 
 /-- The source of the chart at `x`, as an open set. -/
 def chartSource (x : M) : Opens M :=
-  ⟨(chartAt (Fin m → ℂ) x).source, (chartAt (Fin m → ℂ) x).open_source⟩
+  ⟨(chartAt E x).source, (chartAt E x).open_source⟩
 
-/-- The target of the chart at `x`, as an open set of `ℂᵐ`. -/
-def chartTarget (x : M) : Opens (Fin m → ℂ) :=
-  ⟨(chartAt (Fin m → ℂ) x).target, (chartAt (Fin m → ℂ) x).open_target⟩
+/-- The target of the chart at `x`, as an open set of the model space. -/
+def chartTarget (x : M) : Opens E :=
+  ⟨(chartAt E x).target, (chartAt E x).open_target⟩
 
-variable {M}
+variable {M} [IsManifold 𝓘(ℂ, E) ω M]
 
 /-- The chart at `x` is a `C^ω` diffeomorphism from its source to its target. -/
 def chartDiffeomorph (x : M) :
-    Diffeomorph 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, Fin m → ℂ) (chartSource M x) (chartTarget M x) ω where
-  toEquiv := (chartAt (Fin m → ℂ) x).toHomeomorphSourceTarget.toEquiv
+    Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) (chartSource M x) (chartTarget M x) ω where
+  toEquiv := (chartAt E x).toHomeomorphSourceTarget.toEquiv
   contMDiff_toFun := by
     refine (contMDiff_subtypeVal_comp_iff _ _).1 fun y => ?_
-    have h : ContMDiffAt 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, Fin m → ℂ) ω (chartAt (Fin m → ℂ) x) y.1 :=
-      (contMDiffOn_chart (x := x)).contMDiffAt
-        ((chartAt (Fin m → ℂ) x).open_source.mem_nhds y.2)
-    exact (contMDiffAt_subtype_iff (U := chartSource M x) (f := chartAt (Fin m → ℂ) x)).2 h
+    have h : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (chartAt E x) y.1 :=
+      (contMDiffOn_chart (I := 𝓘(ℂ, E)) (n := ω) (x := x)).contMDiffAt
+        ((chartAt E x).open_source.mem_nhds y.2)
+    exact (contMDiffAt_subtype_iff (U := chartSource M x) (f := chartAt E x)).2 h
   contMDiff_invFun := by
     refine (contMDiff_subtypeVal_comp_iff _ _).1 fun y => ?_
-    have h : ContMDiffAt 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, Fin m → ℂ) ω (chartAt (Fin m → ℂ) x).symm y.1 :=
-      (contMDiffOn_chart_symm (x := x)).contMDiffAt
-        ((chartAt (Fin m → ℂ) x).open_target.mem_nhds y.2)
-    exact (contMDiffAt_subtype_iff (U := chartTarget M x)
-      (f := (chartAt (Fin m → ℂ) x).symm)).2 h
+    have h : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (chartAt E x).symm y.1 :=
+      (contMDiffOn_chart_symm (I := 𝓘(ℂ, E)) (n := ω) (x := x)).contMDiffAt
+        ((chartAt E x).open_target.mem_nhds y.2)
+    exact (contMDiffAt_subtype_iff (U := chartTarget M x) (f := (chartAt E x).symm)).2 h
 
-variable (M) [T2Space M]
+end Chart
 
-/-- A complex manifold, with its sheaf of holomorphic functions, is a reduced complex space. Near each point `x` it is isomorphic over `ℂ` to the local model given by the target of the chart at `x`. -/
+section Manifold
+
+variable {m : ℕ} (M : Type) [TopologicalSpace M] [ChartedSpace (Fin m → ℂ) M]
+  [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M] [T2Space M]
+
+/-- A complex manifold, with its sheaf of holomorphic functions, is a reduced complex space. Near each point `x` it is isomorphic over `ℂ` to the local model given by the target of the chart at `x`. Since `m` is not determined by `M` during elaboration, write `ComplexManifold.toReducedComplexSpace (m := m) M`. -/
 def ComplexManifold.toReducedComplexSpace : ReducedComplexSpace where
   toLocallyRingedSpace := contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M
   structureMap := contMDiffStructureMap 𝓘(ℂ, Fin m → ℂ) ω M
   t2Space := inferInstanceAs (T2Space M)
-  isLocallyModel x := by
+  isLocallyModel (x : M) := by
     refine ⟨chartSource M x, mem_chart_source (Fin m → ℂ) x, m,
       ComplexLocalModel.ofOpen (chartTarget M x).isOpen,
       contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource M x) ≪≫
@@ -204,7 +208,7 @@ def ComplexManifold.toReducedComplexSpace : ReducedComplexSpace where
 
 /-- The underlying locally ringed space of `ComplexManifold.toReducedComplexSpace M` is `M` with its sheaf of holomorphic functions. -/
 theorem ComplexManifold.toReducedComplexSpace_toLocallyRingedSpace :
-    (ComplexManifold.toReducedComplexSpace M).toLocallyRingedSpace =
+    (ComplexManifold.toReducedComplexSpace (m := m) M).toLocallyRingedSpace =
       contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M :=
   rfl
 
