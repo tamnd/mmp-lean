@@ -5918,3 +5918,23 @@ status:
       kind: theorem
       status: proved
       note: "Part 1 of H6 on F1 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On F1, a divisor and a curve have at most one intersection number."
+    - name: MinimalModel.isContracted_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5, in MinimalModel/Fidelity/SurfaceHypotheses.lean. The structure morphism of a variety contracts each curve, because Spec k is a point."
+    - name: MinimalModel.freeContractionAt_projectivePlane_line
+      kind: theorem
+      status: proved
+      note: "Check F2 for H4 of S5 with a nonzero L, step B2b. The line L of ℙ² is free, and the identity of ℙ² is its contraction. The identity contracts no curve, and L · C = deg C is not zero, because the intersection numbers are unique."
+    - name: MinimalModel.isIso_app_blowUpPlane_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5. The structure morphism F₁ → Spec k gives isomorphisms of the sections. It is the blow-down followed by ℙ² → Spec k."
+    - name: MinimalModel.isContraction_blowUpPlane_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5. The structure morphism F₁ → Spec k is a contraction."
+    - name: MinimalModel.freeContractionAt_blowUpPlane_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for H4 of S5 on F₁, step B2b. The divisor 0 of F₁ is free, and the structure morphism F₁ → Spec k is its contraction: it contracts each curve C, and 0 · C = 0."
