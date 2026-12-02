@@ -258,6 +258,7 @@ import MinimalModel.Fidelity.FlopAttacks
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
+import MinimalModel.Statements.Hypotheses
 import MinimalModel.Fidelity.KahlerMMP
 import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
