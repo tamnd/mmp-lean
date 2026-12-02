@@ -60,6 +60,7 @@ theorem isSmoothAt_affineLine (x : (affineLine k).toScheme) : (affineLine k).IsS
     have := smooth_affineLine_str k
     infer_instance⟩
 
+attribute [local instance] MvPolynomial.gradedAlgebra in
 variable (k) in
 /-- The ranges of the two charts cover `ℙ¹`. -/
 theorem iSup_opensRange_chart : ⨆ i, (chart k i).opensRange = ⊤ := by
