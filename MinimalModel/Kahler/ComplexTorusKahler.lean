@@ -85,7 +85,8 @@ variable {m : ℕ} (M : Type) [TopologicalSpace M] [ChartedSpace (Fin m → ℂ)
 /-- The isomorphism `contMDiffRestrictIso` sends a point of the open set to itself. -/
 theorem contMDiffRestrictIso_hom_base_val (U : Opens M) (y : U) :
     ((contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω U).hom.base y).1 = y.1 := by
-  have h := congrArg (fun f => f.base y) (contMDiffRestrictIso_hom_comp 𝓘(ℂ, Fin m → ℂ) ω U)
+  have h := congrArg (fun f => f.base y)
+    (contMDiffRestrictIso_hom_comp (IM := 𝓘(ℂ, Fin m → ℂ)) (n := ω) U)
   exact h
 
 /-- The chart at `x` of the complex manifold `M`, as a chart of the reduced complex space `M`. -/
@@ -99,7 +100,7 @@ def complexSpaceChart (x : M) : (toReducedComplexSpace (m := m) M).Chart where
 /-- The coordinates of a point in the chart `complexSpaceChart M x` are the values of the chart at `x`. -/
 theorem complexSpaceChart_coord (x : M) (y : (complexSpaceChart M x).domain) :
     (complexSpaceChart M x).coord y = chartAt (Fin m → ℂ) x y.1 := by
-  have h := contMDiffRestrictIso_hom_base_val M (chartSource (E := Fin m → ℂ) M x) y
+  have h := contMDiffRestrictIso_hom_base_val (m := m) M (chartSource (E := Fin m → ℂ) M x) y
   change chartAt (Fin m → ℂ) x
     ((contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource (E := Fin m → ℂ) M x)).hom.base y).1 = _
   rw [h]
@@ -127,7 +128,7 @@ theorem isLocalRestriction_of_chart
 theorem isLocalRestriction_flatPotential (p : M) :
     (toReducedComplexSpace (m := m) M).IsLocalRestriction (fun _ => StrictPlurisubharmonicOn)
       (fun y => flatPotential m (chartAt (Fin m → ℂ) p y)) (chartAt (Fin m → ℂ) p).source :=
-  isLocalRestriction_of_chart p subset_rfl fun x hx =>
+  isLocalRestriction_of_chart p subset_rfl fun _ hx =>
     ⟨(chartAt (Fin m → ℂ) p).target, flatPotential m, (chartAt (Fin m → ℂ) p).map_source hx,
       strictPlurisubharmonicOn_flatPotential m (chartAt (Fin m → ℂ) p).open_target,
       fun _ _ _ => rfl⟩
@@ -171,10 +172,10 @@ theorem isLocalRestriction_pluriharmonic (p q : Torus n) :
 
 /-- The flat Kähler form of the torus. The potential at `p` is `‖φ_p‖²` on the source of the chart `φ_p` at `p`. -/
 def kahlerPotentials : (complexSpace n).KahlerPotentials where
-  domain p := (chartAt (Fin n → ℂ) (p : Torus n)).source
-  isOpen_domain p := (chartAt (Fin n → ℂ) (p : Torus n)).open_source
+  domain p := (chartAt (Fin n → ℂ) (M := Torus n) p).source
+  isOpen_domain p := (chartAt (Fin n → ℂ) (M := Torus n) p).open_source
   mem_domain p := mem_chart_source (Fin n → ℂ) (p : Torus n)
-  potential p y := flatPotential n (chartAt (Fin n → ℂ) (p : Torus n) (y : Torus n))
+  potential p y := flatPotential n (chartAt (Fin n → ℂ) (M := Torus n) p y)
   strictPlurisubharmonic p := ComplexManifold.isLocalRestriction_flatPotential (m := n) (Torus n) p
   pluriharmonic p q := isLocalRestriction_pluriharmonic n p q
 
