@@ -1018,6 +1018,18 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P4, in MinimalModel/Kahler/ComplexTorusKahler.lean. The torus ℂⁿ / ℤ[i]ⁿ is compact Kähler, from compactSpace_complexSpace and kahlerPotentials. For n = 3 this is the hypothesis IsCompactKahler of S59.
+    - name: MinimalModel.ReducedComplexSpace.RegularChart.exists_analyticOnNhd_map
+      kind: theorem
+      status: proved
+      note: Route R9, step P6, in MinimalModel/Fidelity/ComplexTorusTerminal.lean. A map of reduced complex spaces is holomorphic in regular charts. Near a point of a regular chart b of the source whose image lies in a regular chart d of the target, the coordinates in d of the map are a holomorphic map of the coordinates in b.
+    - name: MinimalModel.ComplexManifold.isTerminal_of_translation
+      kind: theorem
+      status: proved
+      note: Route R9, step P6, in MinimalModel/Fidelity/ComplexTorusTerminal.lean. A complex manifold whose changes of charts are translations near each point has terminal singularities. The frame translationFrame has L and K trivial, the charts of the manifold and the units h = 1, since a translation has Jacobian determinant 1. The discrepancies are positive by the proof of ComplexLocalModel.hasPositiveDiscrepancy, chart by chart (translationFrame_hasPositiveDiscrepancy).
+    - name: MinimalModel.ComplexTorus.complexSpace_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P6, in MinimalModel/Fidelity/ComplexTorusTerminal.lean. The torus ℂⁿ / ℤ[i]ⁿ has terminal singularities, since near each point its changes of charts are translations (hasTranslationCharts). For n = 3 this is the hypothesis IsTerminal of S59 (complexSpace_three_isTerminal).
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
