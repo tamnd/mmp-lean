@@ -5409,7 +5409,7 @@ status:
     - name: MinimalModel.finite_ordAt_ne_zero
       kind: theorem
       status: proved
-      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A rational function on a normal variety has order zero along all but finitely many prime divisors. It is a unit on a nonempty open set W (Mathlib's Scheme.exists_isUnit_germ_eq), the complement of W is a finite union of irreducible closed sets, and a prime divisor outside W is the generic point of one of them, because its coheight is one."
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A rational function on a normal variety has order zero along all but finitely many prime divisors. It is a unit on a nonempty open set W (Mathlib's AlgebraicGeometry.exists_isUnit_germ_eq), the complement of W is a finite union of irreducible closed sets, and a prime divisor outside W is the generic point of one of them, because its coheight is one."
     - name: MinimalModel.divisorOf
       kind: def
       status: proved
