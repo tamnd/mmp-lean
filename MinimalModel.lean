@@ -173,6 +173,7 @@ import MinimalModel.Kahler.ComplexSpaceComponents
 import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Fidelity.GermDimension
 import MinimalModel.ForMathlib.SquarefreeWeierstrass
+import MinimalModel.ForMathlib.HeightOnePrincipal
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
@@ -266,3 +267,4 @@ import MinimalModel.Fidelity.LcTrivialIdentity
 import MinimalModel.Fidelity.FoundationsF2
 import MinimalModel.Fidelity.BasepointLowDim
 import MinimalModel.Fidelity.TerminationLowDim
+import MinimalModel.Fidelity.TerminationBig

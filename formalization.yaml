@@ -586,6 +586,86 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S19. A pair with a coefficient of Δ above 1 is not lc, so it is not dlt."
+    - name: MinimalModel.IsScalingStep.isMMPStep
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationBig.lean. A step with scaling is a step of the program."
+    - name: MinimalModel.not_isKlt_of_one_lt
+      kind: theorem
+      status: proved
+      note: "Check F3 for S23 and S24. A pair with a coefficient of Δ above 1 is not klt."
+    - name: MinimalModel.not_isMMPStep_of_forall_eq_genericPoint
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationBig.lean. No step starts at a model whose only curve is its generic point: the contraction is an isomorphism over a nonempty open set, which contains the image of the generic point, and it sends the generic point and a closed point to the same point."
+    - name: MinimalModel.threePointPair_isKlt
+      kind: theorem
+      status: proved
+      note: "The pair (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is klt, since its coefficients are ⅘ < 1."
+    - name: MinimalModel.threePointPair_isBig_Δ
+      kind: theorem
+      status: proved
+      note: "The boundary ⅘ [∞] + ⅘ [0] + ⅘ [1] of ℙ¹ is big: it is ℝ-linearly equivalent to the ample divisor 12/5 [∞], since [r] - [∞] is the divisor of t - r."
+    - name: MinimalModel.threePointPair_isBig_KΔ
+      kind: theorem
+      status: proved
+      note: "K + Δ is big on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]): it is ℝ-linearly equivalent to the ample divisor 2/5 [∞]."
+    - name: MinimalModel.threePointPair_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "K + Δ is pseudo-effective on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]): K + Δ + ε [∞] is ℝ-linearly equivalent to the ample divisor (2/5 + ε) [∞]."
+    - name: MinimalModel.threePointModel_isNef_KΔ
+      kind: theorem
+      status: proved
+      note: "K + Δ is nef on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), since it is big and a big divisor of ℙ¹ has a degree at least zero."
+    - name: MinimalModel.not_isMMPStep_threePointModel
+      kind: theorem
+      status: proved
+      note: "No step of a program starts at (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), since the only curve of ℙ¹ is its generic point."
+    - name: MinimalModel.termination_four_terminationPseffLc4
+      kind: theorem
+      status: proved
+      note: "Check F3 for S21. S20 in dimension 4 implies S21, which adds the hypothesis that K + Δ is pseudo-effective."
+    - name: MinimalModel.TerminationPseffLc4SomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S21. The variant of TerminationPseffLc4 with some finite program in place of each sequence of flips."
+    - name: MinimalModel.terminationPseffLc4SomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S21. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.threePointModel_pseffLc
+      kind: theorem
+      status: proved
+      note: "Check F2 for S21, partial. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is lc, K + Δ is pseudo-effective, and it has no infinite sequence of flips, but it has dimension 1, not 4."
+    - name: MinimalModel.projectiveSpacePairModel_lc4_noFlips
+      kind: theorem
+      status: proved
+      note: "Check F2 for S21, partial. (ℙ⁴, 0) has dimension 4, it is lc, and it has no infinite sequence of flips, but K = -5 H is not pseudo-effective, so it is not an instance of S21."
+    - name: MinimalModel.threePointModel_terminationScalingBig
+      kind: theorem
+      status: proved
+      note: "Check F2 for S23. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) with C = 0 meets the hypotheses of TerminationScalingBig: ℙ¹ is Q-factorial, the pair is klt, Δ is big, (ℙ¹, Δ + C) is klt and K + Δ + C is nef. No sequence of steps with scaling starts at it."
+    - name: MinimalModel.terminationScalingBig_of_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F3 for S23. S25 in each dimension implies S23, since a sequence of steps with scaling is a program."
+    - name: MinimalModel.threePointModel_terminationBigLe5
+      kind: theorem
+      status: proved
+      note: "Check F2 for S24. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) has dimension 1 ≤ 5, it is klt, K + Δ is big, K + Δ is pseudo-effective with Δ big, and it has no infinite program."
+    - name: MinimalModel.terminationBigLe5_of_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F3 for S24. S25 in each dimension at most 5 implies S24, since each case of S24 has Δ big or K + Δ big."
+    - name: MinimalModel.TerminationBigLe5SomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S24. The variant of TerminationBigLe5 with some finite program in place of each sequence of steps."
+    - name: MinimalModel.terminationBigLe5SomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S24. The variant with some program holds, with the program of length zero."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -1146,6 +1226,38 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A Weierstrass polynomial P with P A + P' B = delta for a nonzero delta in the other variables is squarefree as a series.
+    - name: Ideal.height_add_ringKrullDim_quotient_le
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a of docs/fidelity/S59-instance.md, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. For a prime ideal p of a commutative ring, ht p + dim R/p <= dim R. The dimension of R/p is the coheight of p in the prime spectrum (ringKrullDim_quotient_eq_coheight), and the height plus the coheight of a point is at most the Krull dimension.
+    - name: Ideal.height_eq_one_of_ringKrullDim_quotient_add_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local domain, a prime ideal p with dim R/p + 1 = dim R has height one. The dimension is finite, so ht p <= 1 by height_add_ringKrullDim_quotient_le, and p is not zero since R/0 has the dimension of R.
+    - name: Ideal.exists_prime_eq_span_of_ringKrullDim_quotient_add_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local factorial ring, a prime ideal p with dim R/p + 1 = dim R is (g) for a prime element g, since it has height one and contains a prime element (Ideal.eq_span_singleton_of_height_eq_one).
+    - name: Ideal.mem_minimalPrimes_span_singleton_iff
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian domain, a prime ideal p of height one is minimal over (f), for f nonzero, exactly when f is in p. A prime strictly between (f) and p would have height zero, so be zero.
+    - name: squarefree_of_isRadical_span_singleton
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. A nonzero element f of a domain that generates a radical ideal is squarefree. If f = a a b then (a b)^2 = f b, so f divides a b and a is a unit.
+    - name: Ideal.exists_squarefree_of_isRadical
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian domain, a radical ideal whose minimal primes are generated by prime elements is generated by the product f of these elements, which is nonzero and squarefree. The radical ideal is the intersection of its finitely many minimal primes, and a product of pairwise non associated primes divides each element that each of them divides (Finset.prod_dvd_of_prime_of_forall_dvd).
+    - name: Ideal.exists_squarefree_of_isRadical_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local factorial ring, a radical ideal whose minimal primes p all have dim R/p + 1 = dim R is generated by a nonzero squarefree element. This is the local equation of a hypersurface, used in step P7c.
+    - name: intValuation_algebraMap_eq_exp_neg_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. If p = (g) for a prime element g, R_p is a discrete valuation ring and f in p is squarefree, then f has valuation exp (-1) at the maximal ideal of R_p. The element f is in p R_p but not in p^2 R_p, since g^2 would divide f s for some s outside p, so g^2 would divide f.
     - name: MinimalModel.ComplexTorus.kahlerPotentials
       kind: def
       status: proved
