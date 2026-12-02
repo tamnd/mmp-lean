@@ -1458,6 +1458,22 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A8 (first part), in MinimalModel/Toric/ToricVarietyNormal.lean. Over a field k, the toric variety X_Sigma of a fan is a normal scheme. Each stalk of a chart U_sigma = Spec k[S_sigma] is a localization of the integrally closed domain k[S_sigma] (step A3, CLS11 Theorem 1.3.5), and the charts are open immersions covering X_Sigma (CLS11 Theorem 3.1.5). It is also locally noetherian (Fan.isLocallyNoetherian_toricVariety).
+    - name: MinimalModel.Toric.Fan.toNormalVariety_dim
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (last part), in MinimalModel/Toric/ToricNormalVariety.lean. Over a field k, the toric variety X_Sigma of a fan with a cone is a normal variety over k (Fan.toNormalVariety, an integral separated normal scheme of finite type over k, steps A6 to A8), and it has dimension n (CLS11 Theorem 3.1.5 and Section 3.1).
+    - name: MinimalModel.Toric.Fan.topologicalKrullDim_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (second part), in MinimalModel/Toric/ToricVarietyDimension.lean. Over a field k, the toric variety X_Sigma of a fan with a cone has dimension n. The ring k[M] of the torus is the localization of the polynomial ring k[N^n] at the product of the variables, so the transcendence degree of k(M) over k is n. For a strongly convex rational polyhedral cone sigma, k[M] is a localization of k[S_sigma] (step A4), so k[S_sigma] has Krull dimension n (ringKrullDim_dualMonoid, via Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization). The charts U_sigma are open and cover X_Sigma (CLS11 Section 3.1).
+    - name: MinimalModel.Toric.isPrime_orbitIdeal
+      kind: instance
+      status: proved
+      note: Milestone S6, step C1 (first part), in MinimalModel/Toric/OrbitIdeal.lean. For cones tau <= sigma and a domain k, the orbit ideal I_tau of k[S_sigma], spanned by the monomials chi^m with m not in tau^perp, is prime. It is the kernel of the k-algebra map orbitProj that keeps the monomials of tau^perp and kills the others, which is multiplicative because the pairings of points of S_sigma with tau are >= 0 (isPerp_add_iff, CLS11 Lemma 3.2.5). An element lies in I_tau exactly when its coefficients on tau^perp vanish (mem_orbitIdeal_iff).
+    - name: MinimalModel.Toric.height_orbitIdeal_ray
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (second part), in MinimalModel/Toric/OrbitIdealRay.lean. For a rational polyhedral cone sigma, a ray cone(u) of sigma with u primitive, and a field k, the orbit ideal I_rho of k[S_sigma] has height one, so it is the ideal of the prime divisor D_rho in the chart U_sigma. By Bezout and the face point m_rho there is m_0 in S_sigma with <m_0, u> = 1, and I_rho is minimal over (chi^m_0) (orbitIdeal_le_of_le), so Krull's principal ideal theorem gives height at most one.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -2122,10 +2138,14 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 10 (toric flips, part 10). See `IsExtremalRay.exists_isToricStep` in MinimalModel/Toric/FlipExists.lean."
+    - name: MinimalModel.Toric.Fan.IsExtremalRay.exists_le_contractionFan_iff
+      kind: theorem
+      status: proved
+      note: "Route R3, step 10 (toric flips, part 10). The contraction fan of R contracts exactly the curves of R: a cone of it contains the two cones of a wall exactly when the class of the wall curve is in R. See `IsExtremalRay.exists_le_contractionFan_iff` in MinimalModel/Toric/FlipExists.lean."
     - name: MinimalModel.Toric.ToricFlipExists
       kind: statement
       status: known
-      note: "The pinned statement of the existence of toric flips (blueprint node MMF21K27F6, milestone S4), in MinimalModel/Statements/ToricFlip.lean (Rei83 Theorem 3.4, Mat02 Proposition 14-2-5, CLS11 Theorems 15.3.13 and 15.4.3): for a D-negative extremal ray of a complete simplicial fan whose wall curve is negative at two rays, there is a toric step from (F, D) to a model with the same rays. The statement writes out the class of a wall curve, the cone of curves and the extremal rays, since MinimalModel/Toric/FlipRay.lean imports the proof of the toric cone theorem. Row Q4 of spec 14 compares toricFlipExists with it."
+      note: "The pinned statement of the existence of toric flips (blueprint node MMF21K27F6, milestone S4), in MinimalModel/Statements/ToricFlip.lean (Rei83 Theorem 3.4, Mat02 Proposition 14-2-5, CLS11 Theorems 15.3.13 and 15.4.3): for a D-negative extremal ray R of a complete simplicial fan whose wall curve is negative at two rays, there is a toric step from (F, D) to a model with the same rays, over a base G that contracts exactly the curves of R. The step is written out so that its base G has a name. The statement writes out the class of a wall curve, the cone of curves and the extremal rays, since MinimalModel/Toric/FlipRay.lean imports the proof of the toric cone theorem. Row Q4 of spec 14 compares toricFlipExists with it."
     - name: MinimalModel.Toric.Fan.WallData.curveClass_apply_eq_degree
       kind: theorem
       status: proved
@@ -2137,7 +2157,7 @@ status:
     - name: MinimalModel.Toric.toricFlipExists
       kind: theorem
       status: proved
-      note: "Route R3, milestone S4. The existence of toric flips in the form of the pinned statement ToricFlipExists, from Fan.IsExtremalRay.exists_isToricStep and Fan.WallData.curveClass_eq_degree. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
+      note: "Route R3, milestone S4. The existence of toric flips in the form of the pinned statement ToricFlipExists, from the proof of Fan.IsExtremalRay.flipExists, Fan.IsExtremalRay.exists_le_contractionFan_iff and Fan.WallData.curveClass_eq_degree. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
     - name: MinimalModel.Toric.exists_nonempty_interior_of_biUnion
       kind: theorem
       status: proved
@@ -3666,6 +3686,306 @@ status:
       kind: theorem
       status: proved
       note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the cone of the three rays is not strongly convex."
+    - name: MinimalModel.bijective_awayMap_of_awayChart
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSmall.lean. A graded map of monoid algebras that matches the coordinates of two affine charts is a bijection of the rings of the charts.
+    - name: MinimalModel.flopContraction_preimage_flopBaseOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage under the contraction of the chart of Z at a base vertex is the chart of X at the vertex over it.
+    - name: MinimalModel.isBirationalHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is birational, an isomorphism over the chart of Z at a base vertex.
+    - name: MinimalModel.isSmallHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is small, because each prime divisor of X is in one of the four charts over the base vertices of Z.
+    - name: MinimalModel.isContracted_flopContraction_flopCurve
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction maps the flopping curve C = D₂ ∩ D₄ to the vertex of the cone, a closed point.
+    - name: MinimalModel.eq_flopCurve_of_isContracted
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction contracts no curve other than C, because it is injective on the four charts over the base vertices.
+    - name: MinimalModel.isExtremalContraction_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is an extremal contraction, of the curve C only.
+    - name: MinimalModel.Toric.BlowUpP2.fan
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricBlowUpPlane.lean. The fan of F₁, the blow-up of ℙ² at a torus-fixed point, with the rays e₁, e₂, e₀ = -e₁ - e₂ and e₃ = e₁ + e₂."
+    - name: MinimalModel.Toric.BlowUpP2.isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "The fan of F₁ is complete, simplicial (isComplete, isSimplicialFan) and projective: the anticanonical divisor is ample (isAmple_neg_canonical), with the support function min(-x₀, -x₁, 2x₀ - x₁, -x₀ + 2x₁), strictly convex at each maximal cone."
+    - name: MinimalModel.Toric.BlowUpP2.degree_single_ray3
+      kind: theorem
+      status: proved
+      note: "The two maximal cones of F₁ that contain the ray of e₃ are a wall pair (isWallPair_c13_c32), and the prime divisor of the exceptional curve E has degree -1 on its wall."
+    - name: MinimalModel.Toric.Fan.exists_isToricStep_single
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricStep.lean. On a complete simplicial fan with an ample divisor, a prime divisor with negative degree on a wall has a toric step."
+    - name: MinimalModel.Toric.IsToricStep.not_self
+      kind: theorem
+      status: proved
+      note: "Check F4 for ToricFlipExists. No toric step goes from a complete model to itself."
+    - name: MinimalModel.Toric.BlowUpP2.exists_isToricStep
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. A toric step starts at (F₁, D_E), where E is the exceptional curve of the blow-up of ℙ² at a point."
+    - name: MinimalModel.Toric.BlowUpP2.not_isNef_modelE
+      kind: theorem
+      status: proved
+      note: "The prime divisor D_E of F₁ is not nef."
+    - name: MinimalModel.Toric.BlowUpP2.exists_steps_one
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. A sequence of one toric step starts at (F₁, D_E)."
+    - name: MinimalModel.Toric.BlowUpP2.toricMMP_hypotheses
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. F₁ is simplicial and projective, and D_E is rational."
+    - name: MinimalModel.Toric.BlowUpP2.instances
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. The proved statements applied to (F₁, D_E)."
+    - name: MinimalModel.Toric.toricTerminationSome
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant with the quantifiers moved holds by the constant sequence."
+    - name: MinimalModel.Toric.not_toricNoStep
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant in which no toric step starts at a complete model is false."
+    - name: MinimalModel.Toric.not_toricMMPNef
+      kind: theorem
+      status: proved
+      note: "Check F3 for S39. The variant in which the divisor is nef at each last model is false."
+    - name: MinimalModel.functionFieldMap_comp
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSections.lean. The map of function fields of a composition of morphisms of integral schemes is the composition of the maps.
+    - name: MinimalModel.functionFieldMap_germ_genericPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The map of function fields sends the germ of a section at the generic point to the germ of its pull back.
+    - name: MinimalModel.specGerm_injective
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For a domain R the map of R to the function field of Spec R is injective.
+    - name: MinimalModel.exists_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A section on an open set of Spec R that holds D(g) times a power of g comes from R.
+    - name: MinimalModel.exists_flopHA_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. An element of the ring of the chart 4 of X whose image on the overlap with the chart 5 comes from the chart 5 comes from the ring of the apex chart of Z.
+    - name: MinimalModel.exists_algebraMap_eq_of_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The rational function of a section on the preimage of U is regular at the points of U in the apex chart of Z.
+    - name: MinimalModel.surjective_flopContraction_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is surjective on sections.
+    - name: MinimalModel.isIso_flopContraction_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is an isomorphism on sections, so f_* O_X = O_Z.
+    - name: MinimalModel.PrimeDivisor.eq_of_specializes_of_ne
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopAmple.lean. A point that specializes to a prime divisor is the prime divisor or the generic point.
+    - name: MinimalModel.finite_primeDivisor_notMem
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Only finitely many prime divisors lie off an open set that contains the generic point.
+    - name: MinimalModel.ordAt_algebraMap_eq_zero_of_isUnit
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The image of a unit of the stalk at a prime divisor has order zero there.
+    - name: MinimalModel.isAmpleOn_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A divisor that is principal on an affine open set is ample on it.
+    - name: MinimalModel.IsRelAmple.of_cover
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. On a variety with the Hartogs property, a divisor that is ample on the preimages of an open cover of the base is ample relative to the morphism.
+    - name: MinimalModel.IsRelAmple.comp_isIso
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. Relative ampleness is kept by composition with an isomorphism of the base.
+    - name: MinimalModel.mem_flopContraction_preimage_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage of the apex chart of Z under the contraction is the union of the charts 4 and 5 of X.
+    - name: MinimalModel.flopAmple
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The torus divisor G = T(-3, 0, 0, 2, 1) of X, ample relative to both contractions.
+    - name: MinimalModel.flopAmple_apply_zero
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 D0.
+    - name: MinimalModel.flopAmple_apply_four
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 T g4 plus 3 D3.
+    - name: MinimalModel.flopAmple_apply_five
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is T s0 minus 3 T g5 plus 3 D1.
+    - name: MinimalModel.isDivOn_neg_flopAmple_of
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor -G is principal on each chart of X that a suitable torus divisor does not meet.
+    - name: MinimalModel.isAmpleOn_flopAmple_base
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample over each base vertex chart of Z.
+    - name: MinimalModel.isAmpleOn_flopAmple_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample over the apex chart of Z.
+    - name: MinimalModel.isRelAmple_flopAmple
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample relative to the contraction f of X to Z.
+    - name: MinimalModel.isRelAmple_flopAmple'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor G is ample relative to the other contraction g.
+    - name: MinimalModel.isRelAmple_flopTorus_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The ample divisor T s0 is ample relative to the contraction f.
+    - name: MinimalModel.isRelAmple_flopTorus_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The ample divisor T s0 is ample relative to the contraction g.
+    - name: MinimalModel.isProjectiveHom_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction f of X to Z is a projective morphism.
+    - name: MinimalModel.isProjectiveHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g of X to Z is a projective morphism.
+    - name: MinimalModel.flopBaseSwapC
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap tau of Z exchanges the base charts 1 and 2 and keeps the charts 0 and 3.
+    - name: MinimalModel.flopBaseSwapC_swapC
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap of the base charts is an involution.
+    - name: MinimalModel.flopBaseSwapMon_flopBaseGen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap of the monoid of Z sends the generator of the base chart c to the generator of the base chart tau c.
+    - name: MinimalModel.flopBaseSwap_preimage_flopBaseOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage under the swap tau of the base chart c is the base chart tau c.
+    - name: MinimalModel.flopBaseSwap_mem_flopBaseOpen_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point z is in the base chart tau c exactly when tau z is in the base chart c.
+    - name: MinimalModel.flopBaseSwap_flopBaseSwap_apply
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap tau is an involution on points.
+    - name: MinimalModel.mem_flopOpen_iff_flopContraction_mem
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point of X is in the chart flopLift c exactly when its image under f is in the base chart c.
+    - name: MinimalModel.mem_flopOpen_iff_of_eq_swap
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f x = tau (f x') then x is in the chart flopLift c exactly when x' is in the chart flopLift (tau c).
+    - name: MinimalModel.eq_flopTorusPrime_of_mem_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A prime divisor that is in the four charts flopLift c exactly when D_x is, and that misses one of them, is D_x.
+    - name: MinimalModel.flopTorusPrime_eq_iff_of_mem_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For prime divisors P and Q in the charts exchanged by tau, D_y = Q exactly when D_x = P, if D_x and D_y are in the same positions.
+    - name: MinimalModel.exists_flopContraction_eq_swap
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For each prime divisor Q of X there is a prime divisor P of X with f P = tau (f Q).
+    - name: MinimalModel.isRCartier_flopSpaceCanonical_add
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor K + 3/4 D_a + 3/4 D_b of X is R-Cartier.
+    - name: MinimalModel.flopPairA
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The source of the flip, the pair (X, 3/4 D2 + 3/4 D4) with the canonical divisor -3 D3 - 3 D4.
+    - name: MinimalModel.flopPairB
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The target of the flip, the pair (X, 3/4 D1 + 3/4 D3) with the canonical divisor -3 D3 - 3 D4.
+    - name: MinimalModel.flopPairModelA
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The source of the flip as a PairModel, over a field of characteristic zero.
+    - name: MinimalModel.flopPairModelB
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The target of the flip as a PairModel, over a field of characteristic zero.
+    - name: MinimalModel.isRAmpleOver_neg_flopPairA_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor -(K + 3/4 D2 + 3/4 D4) is R-ample over the contraction f, since it is R-linearly equivalent to 3/2 T s0.
+    - name: MinimalModel.isRAmpleOver_flopPairB_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor K + 3/4 D1 + 3/4 D3 is R-ample over the other contraction g, since it is R-linearly equivalent to 3/2 G.
+    - name: MinimalModel.isIso_flopContraction'_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g = f then tau is an isomorphism on sections.
+    - name: MinimalModel.isIso_flopContraction'_restrict
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f is an isomorphism over W then g = f then tau is an isomorphism over the preimage of W under tau.
+    - name: MinimalModel.isBirationalHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g is birational.
+    - name: MinimalModel.flopContraction'_mem_preimage
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f x is in W then g x is in the preimage of W under tau.
+    - name: MinimalModel.isSmallHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g is small.
+    - name: MinimalModel.single_add_single_apply_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A coefficient identity for sums of two single divisors, used for the strict transform.
+    - name: MinimalModel.isStrictTransform_flop
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The boundary 3/4 D1 + 3/4 D3 of the target is the strict transform of the boundary 3/4 D2 + 3/4 D4 of the source.
+    - name: MinimalModel.flopStepData
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The flop as a step of a program from (X, 3/4 D2 + 3/4 D4) to (X, 3/4 D1 + 3/4 D3) over the cone Z.
+    - name: MinimalModel.isFlip_flopPairModelA
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. F4 for S20, attack (2). The flop is a flip, since its contraction f is small, so the predicate IsFlip has an instance.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known

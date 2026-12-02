@@ -9,6 +9,7 @@ import Mathlib.RingTheory.Ideal.HasGoingUp
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.NoetherNormalization
 
 /-!
@@ -21,6 +22,8 @@ The proof has these steps.
 * Going up and incomparability: let `S` be integral over `R`, with `R → S` injective. Then `R` and `S` have the same Krull dimension (`ringKrullDim_eq_of_isIntegral`).
 * Noether normalization: `A ⧸ ker ρ` is integral over a polynomial ring `k[X₀, ..., Xₛ₋₁]` in it. The Krull dimension of this polynomial ring is `s`, so the Krull dimension of `A ⧸ ker ρ` is `s`.
 * The images of `X₀, ..., Xₛ₋₁` in `K` are algebraically independent over `k`, and `K` is algebraic over them. So the transcendence degree of `K` is `s`.
+
+A consequence: let `B` be a localization of a domain `A` of finite type over `k`, and let `K` be a fraction field of `B`. Then the Krull dimension of `A` is the transcendence degree of `K` over `k` (`Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization`).
 
 The file also gives a criterion for a field to be essentially of finite type (`Algebra.essFiniteType_of_forall_eq_div`), and it shows that the Krull dimension of `R ⧸ P` is the coheight of the prime `P` in the prime spectrum of `R` (`ringKrullDim_quotient_eq_coheight`).
 
@@ -134,5 +137,41 @@ theorem essFiniteType_of_forall_eq_div {σ : Type*} [Finite σ] (ρ : MvPolynomi
   obtain ⟨a, b, hb, hz⟩ := hsurj z
   rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
   exact ⟨ρ b, hρ b, hb.isUnit, hz ▸ hρ a⟩
+
+
+open scoped nonZeroDivisors in
+/-- Let `A` be a domain of finite type over `k`, let `B` be a localization of `A` at a submonoid of nonzero divisors, let `K` be a fraction field of `B`, and let `ρ : A → K` be the composite map. Then the transcendence degree of `K` over `k` is finite, and it is the Krull dimension of `A`. -/
+theorem exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization {A B : Type*} [CommRing A]
+    [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] [CommRing B] [IsDomain B] [Algebra A B]
+    (M : Submonoid A) (hM : M ≤ A⁰) [IsLocalization M B] [Algebra B K] [IsFractionRing B K]
+    (ρ : A →ₐ[k] K) (hρ : ∀ a, ρ a = algebraMap B K (algebraMap A B a)) :
+    ∃ s : ℕ, Algebra.trdeg k K = s ∧ ringKrullDim A = s := by
+  have hB : Function.Injective (algebraMap A B) := IsLocalization.injective B hM
+  have hK : Function.Injective (algebraMap B K) := IsFractionRing.injective B K
+  have hK0 : ∀ b : B, b ≠ 0 → algebraMap B K b ≠ 0 := fun b hb h =>
+    hb (hK (by rw [h, map_zero]))
+  have hM0 : ∀ t : M, algebraMap A B t ≠ 0 := fun t h =>
+    nonZeroDivisors.ne_zero (hM t.2) (hB (by rw [h, map_zero]))
+  have hsurj : ∀ z : K, ∃ a b, ρ b ≠ 0 ∧ z * ρ b = ρ a := by
+    intro z
+    obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective B z
+    obtain ⟨⟨a, s⟩, hx⟩ := IsLocalization.surj M x
+    obtain ⟨⟨b, t⟩, hyt⟩ := IsLocalization.surj M y
+    dsimp only at hx hyt
+    have hy0 := hK0 y (nonZeroDivisors.ne_zero hy)
+    refine ⟨a * t, b * s, ?_, ?_⟩
+    · rw [hρ, map_mul (algebraMap A B), ← hyt]
+      exact hK0 _ (mul_ne_zero (mul_ne_zero (nonZeroDivisors.ne_zero hy) (hM0 t)) (hM0 s))
+    · rw [hρ, hρ, map_mul (algebraMap A B) b, map_mul (algebraMap A B) a, ← hx, ← hyt]
+      simp only [map_mul]
+      rw [div_mul_eq_mul_div, div_eq_iff hy0]
+      ring
+  obtain ⟨s, hs, hd⟩ := exists_trdeg_eq_and_ringKrullDim_eq ρ hsurj
+  refine ⟨s, hs, ?_⟩
+  have hker : RingHom.ker ρ = ⊥ :=
+    (RingHom.injective_iff_ker_eq_bot _).mp fun a b h => hB (hK (by rw [← hρ, ← hρ, h]))
+  rw [← hd]
+  exact (ringKrullDim_eq_of_ringEquiv
+    ((Ideal.quotEquivOfEq hker).trans (RingEquiv.quotientBot A))).symm
 
 end Algebra

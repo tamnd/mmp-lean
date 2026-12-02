@@ -63,6 +63,10 @@ import MinimalModel.Toric.ToricVarietyIntegral
 import MinimalModel.Toric.ToricVarietyNormal
 import MinimalModel.Toric.InterTensor
 import MinimalModel.Toric.ToricVarietySeparated
+import MinimalModel.Toric.ToricVarietyDimension
+import MinimalModel.Toric.ToricNormalVariety
+import MinimalModel.Toric.OrbitIdeal
+import MinimalModel.Toric.OrbitIdealRay
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -242,7 +246,13 @@ import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
 import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
+import MinimalModel.Fidelity.FlopSmall
+import MinimalModel.Fidelity.FlopSections
+import MinimalModel.Fidelity.FlopAmple
+import MinimalModel.Fidelity.FlopStep
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
 import MinimalModel.Fidelity.KahlerMMP
+import MinimalModel.Fidelity.ToricBlowUpPlane
+import MinimalModel.Fidelity.ToricStep
