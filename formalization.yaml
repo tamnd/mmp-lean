@@ -586,6 +586,86 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S19. A pair with a coefficient of Δ above 1 is not lc, so it is not dlt."
+    - name: MinimalModel.IsScalingStep.isMMPStep
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationBig.lean. A step with scaling is a step of the program."
+    - name: MinimalModel.not_isKlt_of_one_lt
+      kind: theorem
+      status: proved
+      note: "Check F3 for S23 and S24. A pair with a coefficient of Δ above 1 is not klt."
+    - name: MinimalModel.not_isMMPStep_of_forall_eq_genericPoint
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationBig.lean. No step starts at a model whose only curve is its generic point: the contraction is an isomorphism over a nonempty open set, which contains the image of the generic point, and it sends the generic point and a closed point to the same point."
+    - name: MinimalModel.threePointPair_isKlt
+      kind: theorem
+      status: proved
+      note: "The pair (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is klt, since its coefficients are ⅘ < 1."
+    - name: MinimalModel.threePointPair_isBig_Δ
+      kind: theorem
+      status: proved
+      note: "The boundary ⅘ [∞] + ⅘ [0] + ⅘ [1] of ℙ¹ is big: it is ℝ-linearly equivalent to the ample divisor 12/5 [∞], since [r] - [∞] is the divisor of t - r."
+    - name: MinimalModel.threePointPair_isBig_KΔ
+      kind: theorem
+      status: proved
+      note: "K + Δ is big on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]): it is ℝ-linearly equivalent to the ample divisor 2/5 [∞]."
+    - name: MinimalModel.threePointPair_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "K + Δ is pseudo-effective on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]): K + Δ + ε [∞] is ℝ-linearly equivalent to the ample divisor (2/5 + ε) [∞]."
+    - name: MinimalModel.threePointModel_isNef_KΔ
+      kind: theorem
+      status: proved
+      note: "K + Δ is nef on (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), since it is big and a big divisor of ℙ¹ has a degree at least zero."
+    - name: MinimalModel.not_isMMPStep_threePointModel
+      kind: theorem
+      status: proved
+      note: "No step of a program starts at (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), since the only curve of ℙ¹ is its generic point."
+    - name: MinimalModel.termination_four_terminationPseffLc4
+      kind: theorem
+      status: proved
+      note: "Check F3 for S21. S20 in dimension 4 implies S21, which adds the hypothesis that K + Δ is pseudo-effective."
+    - name: MinimalModel.TerminationPseffLc4SomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S21. The variant of TerminationPseffLc4 with some finite program in place of each sequence of flips."
+    - name: MinimalModel.terminationPseffLc4SomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S21. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.threePointModel_pseffLc
+      kind: theorem
+      status: proved
+      note: "Check F2 for S21, partial. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is lc, K + Δ is pseudo-effective, and it has no infinite sequence of flips, but it has dimension 1, not 4."
+    - name: MinimalModel.projectiveSpacePairModel_lc4_noFlips
+      kind: theorem
+      status: proved
+      note: "Check F2 for S21, partial. (ℙ⁴, 0) has dimension 4, it is lc, and it has no infinite sequence of flips, but K = -5 H is not pseudo-effective, so it is not an instance of S21."
+    - name: MinimalModel.threePointModel_terminationScalingBig
+      kind: theorem
+      status: proved
+      note: "Check F2 for S23. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) with C = 0 meets the hypotheses of TerminationScalingBig: ℙ¹ is Q-factorial, the pair is klt, Δ is big, (ℙ¹, Δ + C) is klt and K + Δ + C is nef. No sequence of steps with scaling starts at it."
+    - name: MinimalModel.terminationScalingBig_of_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F3 for S23. S25 in each dimension implies S23, since a sequence of steps with scaling is a program."
+    - name: MinimalModel.threePointModel_terminationBigLe5
+      kind: theorem
+      status: proved
+      note: "Check F2 for S24. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) has dimension 1 ≤ 5, it is klt, K + Δ is big, K + Δ is pseudo-effective with Δ big, and it has no infinite program."
+    - name: MinimalModel.terminationBigLe5_of_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F3 for S24. S25 in each dimension at most 5 implies S24, since each case of S24 has Δ big or K + Δ big."
+    - name: MinimalModel.TerminationBigLe5SomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S24. The variant of TerminationBigLe5 with some finite program in place of each sequence of steps."
+    - name: MinimalModel.terminationBigLe5SomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S24. The variant with some program holds, with the program of length zero."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
