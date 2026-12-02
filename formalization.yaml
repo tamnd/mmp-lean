@@ -4282,6 +4282,218 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S30. F4 for S30. The flop satisfies the conclusion of KltFlips, with the klt pair (X, 3/4 D1 + 3/4 D3) and the contraction g = f followed by tau.
+    - name: MinimalModel.eq_zero_of_eval₂_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Let t s = 1 with t transcendental. If Q(s) = P(t) t^m with m ≥ 1, then P = 0.
+    - name: MinimalModel.eq_zero_of_algebraMap_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Let t be transcendental. If c' = c t^m with m ≥ 1 for two constants c and c', then c = 0.
+    - name: MinimalModel.SpaceChart.residue_germ_axisPoint
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The residue at the axis l of a chart of a polynomial f is the restriction of f to the axis, evaluated at the residue of the coordinate T l.
+    - name: MinimalModel.SpaceChart.eq_zero_of_eval₂_residue_axis
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The residue at the axis l of a chart of the coordinate T l is transcendental.
+    - name: MinimalModel.SpaceChart.notMem_of_ordAt_eq_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A nonzero polynomial of a chart with order zero along each prime divisor through a point y of the chart is a unit at y.
+    - name: MinimalModel.SpaceChart.axisMap_ne_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A nonzero polynomial of a chart with order zero along each prime divisor through the axis l restricts to a nonzero polynomial on the axis.
+    - name: MinimalModel.SpaceChart.isUnit_axisMap
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A nonzero polynomial of a chart with order zero along each prime divisor through each point of the axis l restricts to a nonzero constant on the axis.
+    - name: MinimalModel.SpaceChart.residue_germ_mul_pow
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A relation f1 = f2 f3^m of rational functions from three charts gives the same relation of the residues of the germs.
+    - name: MinimalModel.SpaceChart.exists_fn_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A nonzero rational function with no pole on a chart is a polynomial of the chart.
+    - name: MinimalModel.ordAt_flopFn_X
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The coordinate T l of the chart c of X has the divisor D x on the chart, with x = flopIdx c l.
+    - name: MinimalModel.single_flopTorusPrime_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A torus divisor of X that is no coordinate plane of the chart c has coefficient zero on the chart.
+    - name: MinimalModel.mem_range_flopChart_of_specializes
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The range of a chart of X contains each point that specializes into it.
+    - name: MinimalModel.flopCurve_eq_four
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The curve C is the axis V0 of the chart 4 of X.
+    - name: MinimalModel.flopCurve_eq_five
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The curve C is the axis U1 of the chart 5 of X.
+    - name: MinimalModel.exists_flopFn_of_isDivOn
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Let χ have divisor E - a D3 - b D4 on the charts 4 and 5, with E ≥ 0 there. Then χ V2^b and χ U1^a U2^b are polynomials p4 and p5 of the two charts with divisor E, and p5 = p4 V0^(b - a).
+    - name: MinimalModel.exists_flop_residue
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The residues t of V0 and s of U1 at the curve C, with t s = 1 and t transcendental, and the relations of the restrictions of p4 and p5 to C.
+    - name: MinimalModel.le_of_isDivOn_flop
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Let χ have divisor E - a D3 - b D4 on the charts 4 and 5, with E ≥ 0 there and E zero along each prime divisor through C. Then b ≤ a.
+    - name: MinimalModel.eq_of_isDivOn_flop
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Let χ have divisor E - a D3 - b D4 on the charts 4 and 5, with E ≥ 0 there and E zero along each prime divisor through each point of C. Then a = b.
+    - name: MinimalModel.exists_isDivOn_flop
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. If E - m D is the divisor of a rational function on W, then so is E - m a D3 - m b D4, with the class a D3 + b D4 of D.
+    - name: MinimalModel.flopDegInt
+      kind: def
+      status: proved
+      note: Part of the check F4 for S30. The degree a - b of the class a D3 + b D4 of a divisor of X, its intersection number with the curve C.
+    - name: MinimalModel.flopDegR
+      kind: def
+      status: proved
+      note: Part of the check F4 for S30. The degree of the class of an R-divisor of X.
+    - name: MinimalModel.flopDegInt_apply
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The degree of a divisor is a - b.
+    - name: MinimalModel.flopDegR_apply
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The degree of an R-divisor is a - b.
+    - name: MinimalModel.flopDegR_toReal
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The degree of an integral divisor is the same as an R-divisor.
+    - name: MinimalModel.flopDegInt_eq_zero_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A principal divisor of X has degree zero.
+    - name: MinimalModel.flopDegInt_single_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. D3 has degree 1.
+    - name: MinimalModel.flopDegInt_single_four
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. D4 has degree -1.
+    - name: MinimalModel.isPrincipal_flop_two_sub_four
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. D2 - D4 is principal.
+    - name: MinimalModel.flopDegInt_single_two
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. D2 has degree -1.
+    - name: MinimalModel.flopDegR_flopPairA_Δ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The boundary 3/4 D2 + 3/4 D4 has degree -3/2.
+    - name: MinimalModel.flopDegInt_flopSpaceCanonical
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The canonical divisor -3 D3 - 3 D4 of X has degree zero.
+    - name: MinimalModel.flopDegR_flopPairA_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. K + 3/4 D2 + 3/4 D4 has degree -3/2.
+    - name: MinimalModel.flopDegR_eq_zero_of_mem_span
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. An R-combination of principal divisors of X has degree zero.
+    - name: MinimalModel.flopDegInt_nonneg_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A divisor of X that is ample over the contraction f has nonnegative degree.
+    - name: MinimalModel.not_isRAmpleOver_flopPairA_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Attack (2) on KltFlips fails. With B = A and g = f, K + 3/4 D2 + 3/4 D4 is not ample over f, since it has degree -3/2.
+    - name: MinimalModel.not_isRAmpleOver_flopPairModelA_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Attack (2) on KltFlips fails, for the pair model of the flop over a field of characteristic zero.
+    - name: MinimalModel.isOpenImmersion_awayι_comp_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the charts 0, 1, 2 and 3 of X as charts of the Proj, the contraction f is an open immersion.
+    - name: MinimalModel.isOpenImmersion_flopChart_comp_flopContraction
+      kind: instance
+      status: proved
+      note: Part of the check F4 for S30. On the charts 0, 1, 2 and 3 of X, the contraction f is an open immersion.
+    - name: MinimalModel.coheight_flopContraction
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The image under f of a prime divisor of X has coheight one in Z.
+    - name: MinimalModel.flopPrimeMap
+      kind: def
+      status: proved
+      note: Part of the check F4 for S30. The image under f of a prime divisor of X, a prime divisor of Z.
+    - name: MinimalModel.flopPrimeMap_injective
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The map flopPrimeMap is injective.
+    - name: MinimalModel.ordAt_flopΦ
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The order of the pullback of g along a prime divisor P of X is the order of g along f P.
+    - name: MinimalModel.flopPullInt
+      kind: def
+      status: proved
+      note: Part of the check F4 for S30. The pullback of divisors along f, with the coefficient of f P at P.
+    - name: MinimalModel.flopPullR
+      kind: def
+      status: proved
+      note: Part of the check F4 for S30. The pullback of R-divisors along f.
+    - name: MinimalModel.flopPullInt_apply
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The coefficient of the pullback of D at P is the coefficient of D at f P.
+    - name: MinimalModel.flopPullR_apply
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The coefficient of the pullback of an R-divisor D at P is the coefficient of D at f P.
+    - name: MinimalModel.flopPullR_toReal
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The pullback commutes with the map from integral divisors to R-divisors.
+    - name: MinimalModel.IsDivOn.flopPull
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. If D is the divisor of g on U, then the pullback of D is the divisor of the pullback of g on the preimage of U.
+    - name: MinimalModel.IsPrincipal.flopPull
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The pullback along f of a principal divisor of Z is principal.
+    - name: MinimalModel.flopDegInt_flopPullInt_eq_zero_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The pullback along f of a divisor of Z that is ample over the identity of Z has degree zero.
+    - name: MinimalModel.flopDegR_flopPullR_eq_zero_of_mem_span
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. An R-combination of principal divisors of Z pulls back to a divisor of degree zero.
+    - name: MinimalModel.not_isRAmpleOver_id_of_flopPairA
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. If the boundary of a pair on Z pulls back to 3/4 D2 + 3/4 D4, then K_Z + Delta_Z is not ample over the identity of Z, since its pullback has degree n - 3/2 for an integer n.
+    - name: MinimalModel.not_isRAmpleOver_id_of_isStrictTransform
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Attack (3) on KltFlips fails. With B = (Z, Delta_Z), g the identity of Z and Delta_Z the strict transform of 3/4 D2 + 3/4 D4, K_Z + Delta_Z is not ample over g.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
