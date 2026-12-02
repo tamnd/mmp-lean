@@ -120,10 +120,11 @@ theorem isClosed_singleton_iff_coheight_eq_two (hX : X.dim = 2) {x : X.toScheme}
 theorem isClosed_singleton_of_specializes {c p : X.toScheme} (hc : height c = 1) (h : c ⤳ p)
     (hp : p ≠ c) : IsClosed ({p} : Set X.toScheme) := by
   rw [Scheme.isClosed_singleton_iff_height_eq_zero]
-  have hlt : p < c := lt_of_le_not_ge h fun h' => hp (h'.antisymm h).eq
+  have hlt : p < c := lt_of_le_not_ge h fun h' => hp ((show p ⤳ c from h').antisymm h).eq
   have := height_add_one_le hlt
   rw [hc] at this
-  simpa using this
+  rw [← nonpos_iff_eq_zero, ← ENat.add_le_add_iff_right ENat.one_ne_top, zero_add]
+  exact this
 
 end NormalVariety
 
