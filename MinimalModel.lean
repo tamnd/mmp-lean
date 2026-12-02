@@ -76,6 +76,7 @@ import MinimalModel.Toric.CharacterDivisor
 import MinimalModel.Toric.CartierDivisor
 import MinimalModel.Toric.SimplicialQCartier
 import MinimalModel.Toric.ClassGroup
+import MinimalModel.Toric.QFactorial
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -207,6 +208,7 @@ import MinimalModel.Kahler.ComplexManifold
 import MinimalModel.Kahler.ComplexTorusManifold
 import MinimalModel.Kahler.ComplexTorusKahler
 import MinimalModel.Fidelity.ComplexTorusTerminal
+import MinimalModel.Fidelity.ComplexTorusQFactorial
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
@@ -308,5 +310,10 @@ import MinimalModel.Surface.DotPrincipal
 import MinimalModel.Surface.IntersectionForm
 import MinimalModel.Fidelity.ProjectivePlaneLineDVR
 import MinimalModel.Surface.FreeMultiple
+import MinimalModel.ForMathlib.RiemannInequality
+import MinimalModel.Surface.RationalCurve
 import MinimalModel.Fidelity.KleimanLine
 import MinimalModel.Fidelity.IitakaStrict
+import MinimalModel.Fidelity.KawamataViehwegDegreeZero
+import MinimalModel.ForMathlib.ProductFormula
+import MinimalModel.Fidelity.IntersectionNumberUnique
