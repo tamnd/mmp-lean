@@ -1470,6 +1470,10 @@ status:
       kind: def
       status: proved
       note: Milestone S6, step C1 (third part), in MinimalModel/Toric/RayDivisor.lean. The torus-invariant prime divisor D_rho of a ray rho of a fan, as a prime divisor of the normal variety X_Sigma. It is the image under the chart U_rho -> X_Sigma of the point with the orbit ideal I_rho, which has height one (height_orbitIdeal_ray), so coheight one in U_rho and in X_Sigma since the chart is an open immersion (CLS11 Sections 3.2 and 4.1).
+    - name: MinimalModel.Toric.Fan.ordAt_rayChar
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (fourth part), in MinimalModel/Toric/RayOrder.lean. For a ray rho of a fan with primitive generator u_rho and m in S_rho, the character chi^m of the chart U_rho, as a rational function on X_Sigma, has order <m, u_rho> along the prime divisor D_rho (Cox, Little and Schenck, Proposition 4.1.1). In k[S_rho] the orbit ideal I_rho is principal, spanned by chi^m0 with <m0, u_rho> = 1, the stalk of X_Sigma at D_rho is the localization of k[S_rho] at I_rho, and chi^m is (chi^m0)^d times a unit.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
