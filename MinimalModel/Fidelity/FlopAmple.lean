@@ -335,7 +335,7 @@ theorem isDivOn_neg_flopAmple_of {v a : Fin 8} {b : Fin 5}
   rw [← h.2 P trivial]
   have h0 := flopTorus_gen_eq_zero v hP
   have hbP : Finsupp.single (flopTorusPrime k b) (1 : ℤ) P = 0 := by
-    refine Finsupp.single_eq_of_ne' fun h' => hb ((flopTorusPrime_mem_iff v b).mp ?_)
+    refine Finsupp.single_eq_of_ne' fun h' => hb ((flopTorusPrime_mem_iff (k := k) v b).mp ?_)
     rw [h']
     exact hP
   simp only [Finsupp.neg_apply, Finsupp.add_apply, Finsupp.smul_apply, Finsupp.sub_apply,
