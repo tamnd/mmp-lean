@@ -379,6 +379,16 @@ theorem threePointPair_numEquiv [IsAlgClosed k] :
     curveDegree_single_projectiveLine]
   norm_num
 
+/-- `5 · ⅖ [∞] = 2 [∞]` as `ℝ`-divisors of `ℙ¹`. -/
+theorem threePoint_free_multiple :
+    ((5 : ℕ) : ℝ) • Divisor.ratToReal (Finsupp.single (infinity k) (2 / 5 : ℚ)) =
+      Divisor.toReal (((2 : ℕ) : ℤ) • Finsupp.single (infinity k) (1 : ℤ) :
+        Divisor ℤ (projectiveLine k)) := by
+  classical
+  ext Q
+  by_cases h : infinity k = Q <;>
+    simp [Divisor.ratToReal, Divisor.toReal, Finsupp.single_apply, h] <;> norm_num
+
 /-- F2 for S45: the model `(ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1])` with `L = 0` meets the hypotheses of S45, and the conclusion holds with `M = ⅖ [∞]` and `m = 5`, since `5 M = 2 [∞]` is free. -/
 theorem threePointModel_generalizedAbundance [IsAlgClosed k] :
     (threePointModel k).X.dim = 1 ∧ IsKlt (threePointModel k).P ∧
@@ -401,10 +411,7 @@ theorem threePointModel_generalizedAbundance [IsAlgClosed k] :
       ((threePointPair k).KΔ + Divisor.toReal (0 : Divisor ℤ (projectiveLine k)))
     rw [toReal_zero_divisor, add_zero]
     exact threePointModel_isNef_KΔ k
-  · ext Q
-    simp only [Divisor.ratToReal, Divisor.toReal, Finsupp.smul_apply, Finsupp.mapRange_apply,
-      Finsupp.single_apply, smul_eq_mul]
-    split_ifs <;> norm_num
+  · exact threePoint_free_multiple k
 
 /-- S45 with an integral free divisor `E` numerically equivalent to `K + Δ + L`, in place of a `ℚ`-divisor `M` with a free multiple. -/
 def GeneralizedAbundanceIntegral [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :=

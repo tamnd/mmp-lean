@@ -1118,6 +1118,10 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/AbundanceLowDim.lean. On (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), K + Δ is numerically equivalent to 2/5 [∞]."
+    - name: MinimalModel.threePoint_free_multiple
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/AbundanceLowDim.lean. 5 times 2/5 [∞] is the free divisor 2 [∞] of ℙ¹."
     - name: MinimalModel.threePointModel_generalizedAbundance
       kind: theorem
       status: proved
