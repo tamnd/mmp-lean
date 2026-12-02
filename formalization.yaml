@@ -4850,3 +4850,15 @@ status:
       kind: theorem
       status: proved
       note: An invariant with values in an ACC set that strictly increases at each step gives termination. The lemmas not_exists_chain_of_lsc and shokurovLemma_pi reduce to it.
+    - name: Ideal.height_add_ringKrullDim_quotient_of_finiteType
+      kind: theorem
+      status: proved
+      note: "Step A1a of milestone S5, in MinimalModel/ForMathlib/HeightCoheight.lean. For a domain A of finite type over a field and a prime P of A, the height of P plus the Krull dimension of A / P is the Krull dimension of A. The proof is by induction on the dimension of A: a nonzero P contains a prime Q of height one (Krull's principal ideal theorem), and the dimension of A / Q is the dimension of A minus one."
+    - name: PrimeSpectrum.height_add_coheight_of_finiteType
+      kind: theorem
+      status: proved
+      note: "Step A1a of milestone S5, in MinimalModel/ForMathlib/HeightCoheight.lean. In the prime spectrum of a domain of finite type over a field, the height of a point plus its coheight is the Krull dimension. So on a variety a curve, a point of height one, is a point of coheight dim X - 1."
+    - name: ringKrullDim_quotient_add_one_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: "Step A1a of milestone S5, in MinimalModel/ForMathlib/HeightCoheight.lean. For a domain A of finite type over a field and a prime Q of height one, the Krull dimension of A / Q plus one is the Krull dimension of A. Noether normalization makes A integral over a polynomial ring R, going down makes Q ∩ R a prime of height one of R, so Q ∩ R = (f) for a prime element f of the unique factorization domain R, and the dimension of R / (f) is the number of variables minus one (MvPolynomial.ringKrullDim_quotient_span_singleton_add_one)."
