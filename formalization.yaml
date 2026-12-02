@@ -946,6 +946,14 @@ status:
       kind: def
       status: proved
       note: Route R9, step P3c, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ as a reduced complex space, by ComplexManifold.toReducedComplexSpace. Its underlying space is the torus (complexSpace_carrier), so it is compact (compactSpace_complexSpace). For n = 3 this is the space of the instance of S59 in the plan docs/fidelity/S59-instance.md.
+    - name: MinimalModel.ComplexManifold.dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P5, in MinimalModel/Kahler/ComplexManifold.lean. Each point x of a complex manifold of dimension m is regular (ComplexManifold.isRegularAt), through the chart at x as an isomorphism over ℂ to an open set of ℂᵐ (ComplexManifold.chartIso). So the dimension at x is m (dimAt_eq_of_iso), the local ring is a UFD, and the manifold is normal (ComplexManifold.isNormal).
+    - name: MinimalModel.ComplexTorus.complexSpace_dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P5, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ has dimension n at each point and is normal (complexSpace_isNormal), from ComplexManifold.dimAt and ComplexManifold.isNormal. For n = 3 this gives the hypothesis dimAt x = 3 of S59 (complexSpace_three_dimAt).
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
