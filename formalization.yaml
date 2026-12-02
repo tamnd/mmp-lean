@@ -2674,6 +2674,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C2 (second part), in MinimalModel/Toric/TorusOrder.lean. The character chi^m of m in M is a unit of k[M], the ring of the torus chart of X_Sigma, so its germ at a point of the torus is a unit of the stalk of X_Sigma, and the order of chi^m along a prime divisor of X_Sigma that meets the torus is zero (Cox, Little and Schenck, Section 4.1). The general fact is Scheme.ord_algebraMap_of_isUnit.
+    - name: MinimalModel.Toric.Fan.isDivOn_character
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (third part), in MinimalModel/Toric/CharacterDivisor.lean. Each prime divisor of X_Sigma meets the torus or is a D_rho; in a chart U_sigma its prime has height one, and if it contains a monomial it is the orbit ideal of a ray of sigma. So div chi^m = sum over the rays of <m, u_rho> D_rho (Cox, Little and Schenck, Proposition 4.1.2), and this divisor is principal (MinimalModel.Toric.Fan.isPrincipal_charDivisor).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved

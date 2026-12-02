@@ -72,6 +72,7 @@ import MinimalModel.Toric.RayDivisor
 import MinimalModel.Toric.RayOrder
 import MinimalModel.Toric.Character
 import MinimalModel.Toric.TorusOrder
+import MinimalModel.Toric.CharacterDivisor
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
