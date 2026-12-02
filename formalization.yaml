@@ -438,6 +438,18 @@ status:
       kind: theorem
       status: proved
       note: A check for the vocabulary of S47. A semiample Q-divisor is semiample in the sense of Basic.lean, and QLinEquivR.rLinEquiv shows that a Q-linear equivalence is an R-linear equivalence.
+    - name: MinimalModel.LcTrivialFibration.ofId
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/LcTrivialIdentity.lean. The identity of a variety with a Cartier canonical divisor K, whose identity is a contraction, with the sub-pair (X, 0) and L = K, is an lc-trivial fibration."
+    - name: MinimalModel.bSemiampleness_hypotheses
+      kind: theorem
+      status: proved
+      note: "Check F2 for S47. The hypotheses of BSemiampleness have an instance over each field: the identity of ℙ² with its canonical divisor (projectivePlaneLcTrivial), whose boundary is effective over the generic point."
+    - name: MinimalModel.projectiveLinePair_not_isQSemiample
+      kind: theorem
+      status: proved
+      note: "Check F4 for S47. K of ℙ¹ is not a semiample Q-divisor, so IsQSemiample does not hold for each divisor."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
