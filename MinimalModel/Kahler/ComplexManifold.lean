@@ -170,20 +170,21 @@ variable {M} [IsManifold 𝓘(ℂ, E) ω M]
 
 /-- The chart at `x` is a `C^ω` diffeomorphism from its source to its target. -/
 def chartDiffeomorph (x : M) :
-    Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) (chartSource M x) (chartTarget M x) ω where
+    Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ↥(chartSource (E := E) M x) ↥(chartTarget (E := E) M x)
+      ω where
   toEquiv := (chartAt E x).toHomeomorphSourceTarget.toEquiv
   contMDiff_toFun := by
     refine (contMDiff_subtypeVal_comp_iff _ _).1 fun y => ?_
     have h : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (chartAt E x) y.1 :=
       (contMDiffOn_chart (I := 𝓘(ℂ, E)) (n := ω) (x := x)).contMDiffAt
         ((chartAt E x).open_source.mem_nhds y.2)
-    exact (contMDiffAt_subtype_iff (U := chartSource M x) (f := chartAt E x)).2 h
+    exact (contMDiffAt_subtype_iff (U := chartSource (E := E) M x) (f := chartAt E x)).2 h
   contMDiff_invFun := by
     refine (contMDiff_subtypeVal_comp_iff _ _).1 fun y => ?_
     have h : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (chartAt E x).symm y.1 :=
       (contMDiffOn_chart_symm (I := 𝓘(ℂ, E)) (n := ω) (x := x)).contMDiffAt
         ((chartAt E x).open_target.mem_nhds y.2)
-    exact (contMDiffAt_subtype_iff (U := chartTarget M x) (f := (chartAt E x).symm)).2 h
+    exact (contMDiffAt_subtype_iff (U := chartTarget (E := E) M x) (f := (chartAt E x).symm)).2 h
 
 end Chart
 
@@ -198,10 +199,11 @@ def ComplexManifold.toReducedComplexSpace : ReducedComplexSpace where
   structureMap := contMDiffStructureMap 𝓘(ℂ, Fin m → ℂ) ω M
   t2Space := inferInstanceAs (T2Space M)
   isLocallyModel (x : M) := by
-    refine ⟨chartSource M x, mem_chart_source (Fin m → ℂ) x, m,
-      ComplexLocalModel.ofOpen (chartTarget M x).isOpen,
-      contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource M x) ≪≫
-        (chartDiffeomorph x).contMDiffLocallyRingedSpaceIso ≪≫ openIso (chartTarget M x), ?_⟩
+    refine ⟨chartSource (E := Fin m → ℂ) M x, mem_chart_source (Fin m → ℂ) x, m,
+      ComplexLocalModel.ofOpen (chartTarget (E := Fin m → ℂ) M x).isOpen,
+      contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource (E := Fin m → ℂ) M x) ≪≫
+        (chartDiffeomorph (E := Fin m → ℂ) x).contMDiffLocallyRingedSpaceIso ≪≫
+          openIso (chartTarget (E := Fin m → ℂ) M x), ?_⟩
     simp only [Iso.trans_hom, Category.assoc, openIso_hom_comp_structureMap,
       Diffeomorph.contMDiffLocallyRingedSpaceIso_hom_comp_structureMap,
       contMDiffRestrictIso_hom_comp_structureMap]
