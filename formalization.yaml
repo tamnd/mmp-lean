@@ -3262,6 +3262,26 @@ status:
       kind: theorem
       status: proved
       note: Part of the check F4 for S33. A pair is lc when the coefficients of Δ are at most one and IsLogGeneratedAt and the Hartogs property hold at each point. This covers boundaries with several components and coefficient one.
+    - name: MinimalModel.Pair.exists_logDiscrepancy_eq
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. At the centre of a divisorial valuation, a log discrepancy is 1 + c - Σ δ i n i, with n i ≥ 0, c ≥ 0 and c ≥ Σ n i - 1, when the form is u times dlog of coordinates and K + Δ is div u + Σ δ i div(a i) near the centre.
+    - name: MinimalModel.Pair.IsKltGeneratedAt
+      kind: "def"
+      status: proved
+      note: Part of the check F4 for S30. The condition IsLogGeneratedAt with all coefficients δ i < 1.
+    - name: MinimalModel.Pair.pos_of_logDiscrepancyIs
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Each log discrepancy of a pair is positive when IsKltGeneratedAt and the Hartogs property hold at each point.
+    - name: MinimalModel.Pair.IsKltGeneratedAt.isLogGeneratedAt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. IsKltGeneratedAt implies IsLogGeneratedAt.
+    - name: MinimalModel.Pair.isKlt_of_kltGeneratedAt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A pair is klt when the coefficients of Δ are less than one and IsKltGeneratedAt and the Hartogs property hold at each point.
     - name: MinimalModel.isHartogsAt_affinePlane
       kind: theorem
       status: proved
@@ -3990,6 +4010,74 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. F4 for S20, attack (2). The flop is a flip, since its contraction f is small, so the predicate IsFlip has an instance.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_zero
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 0 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_one
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 1 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_two
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 2 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_three
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 3 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_four
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 4 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.flopSpaceCanonical_K_divisor_five
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On the chart 5 of the small resolution X, the canonical divisor K = -3 D3 - 3 D4 is the divisor of the factor u of the forms.
+    - name: MinimalModel.exists_flopSpaceCanonical_factor
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On each chart of X, the form of the chart 0 is u times the form of the chart, and K is the divisor of u on the chart.
+    - name: MinimalModel.single_real_flopTorusPrime_divisor
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A real multiple of a torus divisor of X, on a chart, is a sum over the coordinate planes of the chart.
+    - name: MinimalModel.flopBoundary_apply_divisor
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. On a chart of X, the boundary 3/4 Da + 3/4 Db is Σ δ l div(T l), with δ l = 3/4 when the plane T l = 0 is Da or Db and 0 otherwise.
+    - name: MinimalModel.flopBoundary_lt_one
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The coefficients of the boundary 3/4 Da + 3/4 Db are less than one.
+    - name: MinimalModel.flopPair_isKltGeneratedAt_of_chart
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. A pair on X with the canonical divisor of X and the boundary 3/4 Da + 3/4 Db satisfies IsKltGeneratedAt at each point of a chart.
+    - name: MinimalModel.flopPair_isKltGeneratedAt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Such a pair satisfies IsKltGeneratedAt at each point of X.
+    - name: MinimalModel.flopPair_isKlt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. Such a pair is klt.
+    - name: MinimalModel.flopPairA_isKlt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The source pair (X, 3/4 D2 + 3/4 D4) of the flop is klt.
+    - name: MinimalModel.flopPairB_isKlt
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. The target pair (X, 3/4 D1 + 3/4 D3) of the flop is klt.
+    - name: MinimalModel.flopPairModelA_kltFlips_hyp
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. F4 for S30. The flop satisfies the hypotheses of KltFlips, with the klt pair (X, 3/4 D2 + 3/4 D4), the projective cone Z and the small extremal contraction f.
+    - name: MinimalModel.flopPairModelA_kltFlips_concl
+      kind: theorem
+      status: proved
+      note: Part of the check F4 for S30. F4 for S30. The flop satisfies the conclusion of KltFlips, with the klt pair (X, 3/4 D1 + 3/4 D3) and the contraction g = f followed by tau.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
