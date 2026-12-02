@@ -538,6 +538,54 @@ status:
       kind: theorem
       status: proved
       note: "Check F2 for S15. The flop (X, ¾ D₂ + ¾ D₄) has dimension 3, X is Q-factorial since each divisor is Cartier, and the flop meets the hypotheses and the conclusion of ThreefoldFlips."
+    - name: MinimalModel.MMPStepData.not_isIsoNear_of_isContracted
+      kind: theorem
+      status: proved
+      note: "Check F4 for S19. In MinimalModel/Fidelity/TerminationLowDim.lean. The step data of a program is not an isomorphism near a set that contains a curve contracted by the contraction. not_isIsoNear_univ: so IsIsoNear does not hold for each set."
+    - name: MinimalModel.pointModel_not_isMoriFibreSpace
+      kind: theorem
+      status: proved
+      note: "Check F4 for S18. The point Spec k is not a Mori fibre space, so IsMoriFibreSpace does not hold for each model."
+    - name: MinimalModel.exists_isFlip_dim_three
+      kind: theorem
+      status: proved
+      note: "Check F4 for S16. The flop (X, ¾ D₂ + ¾ D₄) is an lc pair of dimension 3 with a flip, so the sequences of flips in dimension 3 are not empty for trivial reasons. exists_isMMPStep_dim_three does the same for the steps of S18."
+    - name: MinimalModel.flopPairModelA_specialTermination_step
+      kind: theorem
+      status: proved
+      note: "Check F4 for S19. The flop (X, ¾ D₂ + ¾ D₄) has dimension 3, X is Q-factorial, the pair is dlt, and a step starts at it."
+    - name: MinimalModel.threefoldTermination_iff
+      kind: theorem
+      status: proved
+      note: "ThreefoldTermination (S16) is Termination 3 (S20 in dimension 3), by definition."
+    - name: MinimalModel.projectiveSpacePairModel_threefoldTermination
+      kind: theorem
+      status: proved
+      note: "Check F2 for S16. (ℙ³, 0) has dimension 3, it is lc, and it has no infinite sequence of flips, because no step starts at it."
+    - name: MinimalModel.threefoldLcMMP_threefoldTermination
+      kind: theorem
+      status: proved
+      note: "Check F3 for S16 and S18. ThreefoldLcMMP implies ThreefoldTermination, since a sequence of flips is a sequence of steps. The variant with some program in place of each sequence is terminationSomeProgram 3, which holds with the program of length zero."
+    - name: MinimalModel.projectiveSpacePairModel_everyProgramEnds_iff
+      kind: theorem
+      status: proved
+      note: "Check F2 for S18, partial. Each program from (ℙⁿ⁺¹, 0) ends if and only if (ℙⁿ⁺¹, 0) is minimal or a Mori fibre space, since no step starts at it. The Mori fibre space structure of ℙ³ is not in Lean, so F2 for S18 is not done."
+    - name: MinimalModel.specialTermination_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for S19, partial. SpecialTermination holds in dimension zero, since a model of dimension zero has no step. termination_lt_one: the hypothesis T(m) for each m < 1 holds. An instance of all the hypotheses needs an infinite sequence of steps, so F2 for S19 is not done."
+    - name: MinimalModel.SpecialTerminationSomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S19. The variant of SpecialTermination with some finite program in place of T(m) in the hypothesis."
+    - name: MinimalModel.specialTerminationSomeProgram_iff
+      kind: theorem
+      status: proved
+      note: "Check F3 for S19. The hypothesis of the variant holds with the programs of length zero, so the variant is special termination with no hypothesis on the lower dimensions."
+    - name: MinimalModel.not_isDlt_of_one_lt
+      kind: theorem
+      status: proved
+      note: "Check F3 for S19. A pair with a coefficient of Δ above 1 is not lc, so it is not dlt."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
