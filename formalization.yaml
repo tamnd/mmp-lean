@@ -918,6 +918,18 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P2, in MinimalModel/Kahler/ComplexTorus.lean. The projection proj from C^n to the torus is a local homeomorphism. It is injective on each ball of radius 1/2 (injOn_proj_ball), so it is an open embedding on each ball of radius at most 1/2 (isOpenEmbedding_proj_ball). These balls are the charts of step P3.
+    - name: MinimalModel.contMDiffLocallyRingedSpace
+      kind: def
+      status: proved
+      note: Route R9, step P3a of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/HolomorphicSheaf.lean. A manifold with its sheaf of C^n functions to the scalar field, as a locally ringed space, for any smoothness n. It generalizes the smooth case of Mathlib (ChartedSpace.locallyRingedSpace, n = infinity). For n = omega over C it is a complex manifold with its sheaf of holomorphic functions. The stalks are local rings because a germ is a unit exactly when its value is not zero (contMDiffSheafCommRing.isUnit_stalk_iff).
+    - name: MinimalModel.contMDiffLocallyRingedSpaceMap
+      kind: def
+      status: proved
+      note: Route R9, step P3a, in MinimalModel/Kahler/HolomorphicSheaf.lean. A C^n map of manifolds gives a map of locally ringed spaces, compatible with identities and compositions, and a C^n diffeomorphism gives an isomorphism (Diffeomorph.contMDiffLocallyRingedSpaceIso).
+    - name: MinimalModel.contMDiffRestrictIso
+      kind: def
+      status: proved
+      note: Route R9, step P3a, in MinimalModel/Kahler/HolomorphicSheaf.lean. The restriction of the locally ringed space of a manifold to an open set U is the locally ringed space of the manifold U. With the chart diffeomorphisms this gives the local isomorphisms to the local models in step P3b.
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
