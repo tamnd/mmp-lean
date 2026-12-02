@@ -1450,6 +1450,22 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A8 (first part), in MinimalModel/Toric/ToricVarietyNormal.lean. Over a field k, the toric variety X_Sigma of a fan is a normal scheme. Each stalk of a chart U_sigma = Spec k[S_sigma] is a localization of the integrally closed domain k[S_sigma] (step A3, CLS11 Theorem 1.3.5), and the charts are open immersions covering X_Sigma (CLS11 Theorem 3.1.5). It is also locally noetherian (Fan.isLocallyNoetherian_toricVariety).
+    - name: MinimalModel.Toric.Fan.toNormalVariety_dim
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (last part), in MinimalModel/Toric/ToricNormalVariety.lean. Over a field k, the toric variety X_Sigma of a fan with a cone is a normal variety over k (Fan.toNormalVariety, an integral separated normal scheme of finite type over k, steps A6 to A8), and it has dimension n (CLS11 Theorem 3.1.5 and Section 3.1).
+    - name: MinimalModel.Toric.Fan.topologicalKrullDim_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (second part), in MinimalModel/Toric/ToricVarietyDimension.lean. Over a field k, the toric variety X_Sigma of a fan with a cone has dimension n. The ring k[M] of the torus is the localization of the polynomial ring k[N^n] at the product of the variables, so the transcendence degree of k(M) over k is n. For a strongly convex rational polyhedral cone sigma, k[M] is a localization of k[S_sigma] (step A4), so k[S_sigma] has Krull dimension n (ringKrullDim_dualMonoid, via Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization). The charts U_sigma are open and cover X_Sigma (CLS11 Section 3.1).
+    - name: MinimalModel.Toric.isPrime_orbitIdeal
+      kind: instance
+      status: proved
+      note: Milestone S6, step C1 (first part), in MinimalModel/Toric/OrbitIdeal.lean. For cones tau <= sigma and a domain k, the orbit ideal I_tau of k[S_sigma], spanned by the monomials chi^m with m not in tau^perp, is prime. It is the kernel of the k-algebra map orbitProj that keeps the monomials of tau^perp and kills the others, which is multiplicative because the pairings of points of S_sigma with tau are >= 0 (isPerp_add_iff, CLS11 Lemma 3.2.5). An element lies in I_tau exactly when its coefficients on tau^perp vanish (mem_orbitIdeal_iff).
+    - name: MinimalModel.Toric.height_orbitIdeal_ray
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (second part), in MinimalModel/Toric/OrbitIdealRay.lean. For a rational polyhedral cone sigma, a ray cone(u) of sigma with u primitive, and a field k, the orbit ideal I_rho of k[S_sigma] has height one, so it is the ideal of the prime divisor D_rho in the chart U_sigma. By Bezout and the face point m_rho there is m_0 in S_sigma with <m_0, u> = 1, and I_rho is minimal over (chi^m_0) (orbitIdeal_le_of_le), so Krull's principal ideal theorem gives height at most one.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -2114,10 +2130,14 @@ status:
       kind: theorem
       status: proved
       note: "Route R3, step 10 (toric flips, part 10). See `IsExtremalRay.exists_isToricStep` in MinimalModel/Toric/FlipExists.lean."
+    - name: MinimalModel.Toric.Fan.IsExtremalRay.exists_le_contractionFan_iff
+      kind: theorem
+      status: proved
+      note: "Route R3, step 10 (toric flips, part 10). The contraction fan of R contracts exactly the curves of R: a cone of it contains the two cones of a wall exactly when the class of the wall curve is in R. See `IsExtremalRay.exists_le_contractionFan_iff` in MinimalModel/Toric/FlipExists.lean."
     - name: MinimalModel.Toric.ToricFlipExists
       kind: statement
       status: known
-      note: "The pinned statement of the existence of toric flips (blueprint node MMF21K27F6, milestone S4), in MinimalModel/Statements/ToricFlip.lean (Rei83 Theorem 3.4, Mat02 Proposition 14-2-5, CLS11 Theorems 15.3.13 and 15.4.3): for a D-negative extremal ray of a complete simplicial fan whose wall curve is negative at two rays, there is a toric step from (F, D) to a model with the same rays. The statement writes out the class of a wall curve, the cone of curves and the extremal rays, since MinimalModel/Toric/FlipRay.lean imports the proof of the toric cone theorem. Row Q4 of spec 14 compares toricFlipExists with it."
+      note: "The pinned statement of the existence of toric flips (blueprint node MMF21K27F6, milestone S4), in MinimalModel/Statements/ToricFlip.lean (Rei83 Theorem 3.4, Mat02 Proposition 14-2-5, CLS11 Theorems 15.3.13 and 15.4.3): for a D-negative extremal ray R of a complete simplicial fan whose wall curve is negative at two rays, there is a toric step from (F, D) to a model with the same rays, over a base G that contracts exactly the curves of R. The step is written out so that its base G has a name. The statement writes out the class of a wall curve, the cone of curves and the extremal rays, since MinimalModel/Toric/FlipRay.lean imports the proof of the toric cone theorem. Row Q4 of spec 14 compares toricFlipExists with it."
     - name: MinimalModel.Toric.Fan.WallData.curveClass_apply_eq_degree
       kind: theorem
       status: proved
@@ -2129,7 +2149,7 @@ status:
     - name: MinimalModel.Toric.toricFlipExists
       kind: theorem
       status: proved
-      note: "Route R3, milestone S4. The existence of toric flips in the form of the pinned statement ToricFlipExists, from Fan.IsExtremalRay.exists_isToricStep and Fan.WallData.curveClass_eq_degree. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
+      note: "Route R3, milestone S4. The existence of toric flips in the form of the pinned statement ToricFlipExists, from the proof of Fan.IsExtremalRay.flipExists, Fan.IsExtremalRay.exists_le_contractionFan_iff and Fan.WallData.curveClass_eq_degree. The job comparator of the workflow trust checks it against Comparator/Challenge.lean."
     - name: MinimalModel.Toric.exists_nonempty_interior_of_biUnion
       kind: theorem
       status: proved
