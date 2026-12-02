@@ -59,7 +59,6 @@ abbrev rayCone (F : Fan n) (ρ : F.Ray) : F.Cone :=
 theorem isFaceOf_latticeCone_generator (F : Fan n) (ρ : F.Ray) :
     (latticeCone {F.generator ρ}).IsFaceOf ρ.1 := by
   rw [F.latticeCone_generator ρ]
-  exact PointedCone.IsFaceOf.refl _
 
 /-- The point of `X_Σ` of a ray `ρ`: the image of the point of `U_ρ` with the prime `I_ρ`. -/
 def rayPoint (F : Fan n) (ρ : F.Ray) : F.toricVariety k :=
