@@ -82,6 +82,7 @@ namespace ComplexManifold
 variable {m : ℕ} (M : Type) [TopologicalSpace M] [ChartedSpace (Fin m → ℂ) M]
   [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M] [T2Space M]
 
+omit [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M] [T2Space M] in
 /-- The isomorphism `contMDiffRestrictIso` sends a point of the open set to itself. -/
 theorem contMDiffRestrictIso_hom_base_val (U : Opens M) (y : U) :
     ((contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω U).hom.base y).1 = y.1 := by
@@ -174,7 +175,7 @@ theorem isLocalRestriction_pluriharmonic (p q : Torus n) :
 def kahlerPotentials : (complexSpace n).KahlerPotentials where
   domain p := (chartAt (Fin n → ℂ) (M := Torus n) p).source
   isOpen_domain p := (chartAt (Fin n → ℂ) (M := Torus n) p).open_source
-  mem_domain p := mem_chart_source (Fin n → ℂ) (p : Torus n)
+  mem_domain p := mem_chart_source (M := Torus n) (Fin n → ℂ) p
   potential p y := flatPotential n (chartAt (Fin n → ℂ) (M := Torus n) p y)
   strictPlurisubharmonic p := ComplexManifold.isLocalRestriction_flatPotential (m := n) (Torus n) p
   pluriharmonic p q := isLocalRestriction_pluriharmonic n p q
