@@ -178,6 +178,7 @@ import MinimalModel.ForMathlib.HeightOnePrincipal
 import MinimalModel.ForMathlib.GermGraph
 import MinimalModel.Kahler.ComplexGraphDimension
 import MinimalModel.Kahler.ComplexPurity
+import MinimalModel.ForMathlib.SquarefreeNearby
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
