@@ -1402,6 +1402,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A6, in MinimalModel/Toric/ToricVarietyIntegral.lean. Over a domain k, the toric variety X_Sigma of a fan with a cone is an integral scheme. The torus T_N, the chart of the zero cone, is a nonempty open subset of each irreducible chart, so it is dense in X_Sigma (Fan.dense_range_toricChart_torusCone, CLS11 Theorem 3.1.5), and X_Sigma is irreducible; it is reduced since each chart is.
+    - name: MinimalModel.Toric.Fan.interTensorMap_surjective
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A7 (first part), in MinimalModel/Toric/InterTensor.lean. For two cones sigma, sigma' of a fan, the map k[S_sigma] tensor_k k[S_sigma'] -> k[S_(sigma cap sigma')], a tensor b -> a b (interTensorMap), is surjective, since S_(sigma cap sigma') = S_sigma + S_sigma' by the separation lemma (Fan.dualMonoid_inf, CLS11 Lemma 1.3.16). So U_(sigma cap sigma') -> U_sigma x_k U_sigma' is a closed immersion, the input to the separatedness of X_Sigma (CLS11 Theorem 3.1.5).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
