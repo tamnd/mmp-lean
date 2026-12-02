@@ -2506,6 +2506,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fifth part), in MinimalModel/Toric/Character.lean. For each lattice point m of M, the character chi^m of the torus, as a rational function on X_Sigma through the torus chart (Fan.character), has order <m, u_rho> along the prime divisor D_rho of each ray rho (Cox, Little and Schenck, Proposition 4.1.1). For m in S_rho the character is the character of the chart U_rho (Fan.rayChar_eq_character), and the characters are multiplicative, so the general case follows from m = (m + N m0) - N m0.
+    - name: MinimalModel.Toric.Fan.ordAt_character_of_mem_torus
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (second part), in MinimalModel/Toric/TorusOrder.lean. The character chi^m of m in M is a unit of k[M], the ring of the torus chart of X_Sigma, so its germ at a point of the torus is a unit of the stalk of X_Sigma, and the order of chi^m along a prime divisor of X_Sigma that meets the torus is zero (Cox, Little and Schenck, Section 4.1). The general fact is Scheme.ord_algebraMap_of_isUnit.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
