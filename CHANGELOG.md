@@ -6,6 +6,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- A prime divisor of a complex manifold is Cartier. This is step P7f of the plan `docs/fidelity/S59-instance.md` for the check F2 of S59 (`KahlerThreefoldMMP`), route R9 (milestone S6). The new file `MinimalModel/Kahler/ComplexPrimeCartier.lean` glues the local equations of a prime divisor into a Cartier divisor (`MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierDivisor`). At each point, the germ of this Cartier divisor is the class of a generator of the ideal of the divisor. Two generators differ by a unit, so this class does not depend on the generator. The Weil divisor of this Cartier divisor is the prime divisor (`MinimalModel.ReducedComplexSpace.PrimeDivisor.isCartier`).
+
+## v0.0.21 - 2026-12-02
+
+### Added
+
 - The checks F2 and F3 of part 1 of the hypothesis H3 (`SurfaceIntersectionForm`) of S5 on `ℙ²` (milestone S5). The new file `MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean` shows that each prime divisor of `ℙ²` is a curve (`MinimalModel.height_primeDivisor_projectivePlane`), that `P · Q = deg P · deg Q` for prime divisors `P` and `Q` (`MinimalModel.inter_single_projectivePlane`), so that the intersection form of `(ℙ², 0)` is symmetric (`MinimalModel.surfaceIntersectionForm_symm_projectivePlane`), and that the variant asking `P · Q = 0` for distinct prime divisors is false, by two lines (`MinimalModel.not_surfaceInterDisjoint`).
 - Torus-invariant Cartier divisors, the first part of step C3 of the construction of the toric variety `X_Σ` (milestone S6). The new file `MinimalModel/Toric/CartierDivisor.lean` shows that the point of `D_ρ` lies in the chart `U_σ` exactly when `ρ` is a ray of `σ` (`MinimalModel.Toric.Fan.rayPoint_mem_range_toricChart_iff`), that on `U_σ` a torus-invariant divisor is the divisor of a character (`MinimalModel.Toric.Fan.isDivOn_toDivisor_of_dotProduct_eq`), and so that a torus-invariant divisor that is Cartier or `ℚ`-Cartier on the fan is Cartier or `ℚ`-Cartier on `X_Σ` (`MinimalModel.Toric.Fan.isCartier_toDivisor`, `MinimalModel.Toric.Fan.isQCartier_toDivisor`).
 - Torus-invariant divisors on a simplicial fan are `ℚ`-Cartier, the second part of step C3 of the construction of the toric variety `X_Σ` (milestone S6). The new file `MinimalModel/Toric/SimplicialQCartier.lean` shows that the primitive generators of the rays of a simplicial cone of a fan are linearly independent, and that on a simplicial fan every torus-invariant divisor is `ℚ`-Cartier (Cox, Little and Schenck, Proposition 4.2.7).
