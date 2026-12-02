@@ -65,12 +65,13 @@ def TerminationScalingBig [IsAlgClosed k] [CharZero k] : Prop :=
     IsNef (model 0).I ((model 0).P.KΔ + C 0) →
     ¬ ∀ i, IsScalingStep (model i) (model (i + 1)) (C i) (C (i + 1))
 
-/-- S24, a fresh claim (Han, Liu and Zhuang, arXiv:2509.01501; spec 01.3). For each projective klt pair of dimension at most 5 such that `Δ` is big or `K + Δ` is big, each sequence of steps of the minimal model program is finite. The class is `claimed`: this statement is never a hypothesis of another proof (spec 06.6). -/
+/-- S24, a fresh claim (Han, Liu and Zhuang, arXiv:2509.01501 v1, Corollary 3.2 in the absolute case, and Theorem 1.1 in dimension 5; spec 01.3). Let `(X, Δ)` be a projective klt pair of dimension at most 5 such that `K + Δ` is big, or `K + Δ` is pseudo-effective and `Δ` is big, or `X` has dimension 4 and `Δ` is big. Then each sequence of steps of the minimal model program is finite. The statement asked before that `Δ` is big or `K + Δ` is big in each dimension at most 5. That was more than the source: Han, Liu and Zhuang do not treat dimension 5 with `Δ` big and `K + Δ` not pseudo-effective, and that case is Hashizume's claim S25. The case of dimension at most 3 with `Δ` big and `K + Δ` not pseudo-effective is not in Corollary 3.2, so it is not here either, though the termination of 3-fold programs is known. The class is `claimed`: this statement is never a hypothesis of another proof (spec 06.6). -/
 def TerminationBigLe5 [IsAlgClosed k] [CharZero k] : Prop :=
-  ∀ A : PairModel k, A.X.dim ≤ 5 → IsKlt A.P → (IsBig A.P.Δ ∨ IsBig A.P.KΔ) →
+  ∀ A : PairModel k, A.X.dim ≤ 5 → IsKlt A.P →
+    (IsBig A.P.KΔ ∨ (IsPseudoEffective A.P.KΔ ∧ IsBig A.P.Δ) ∨ (A.X.dim = 4 ∧ IsBig A.P.Δ)) →
     ¬ HasInfiniteProgram A
 
-/-- S25, a fresh claim (Hashizume, arXiv:2609.33679; claim C2 of spec 01.3). The statement of S24 in dimension `n`, with no bound on `n`: for each projective klt pair of dimension `n` such that `Δ` is big or `K + Δ` is big, each sequence of steps of the minimal model program is finite. The class is `claimed`: this statement is never a hypothesis of another proof (spec 06.6). -/
+/-- S25, a fresh claim (Hashizume, arXiv:2609.33679; claim C2 of spec 01.3). Hashizume's Theorem 1.1, in dimension `n` with no bound on `n`: for each projective klt pair of dimension `n` such that `Δ` is big or `K + Δ` is big, each sequence of steps of the minimal model program is finite. The class is `claimed`: this statement is never a hypothesis of another proof (spec 06.6). -/
 def TerminationBig [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :=
   ∀ A : PairModel k, A.X.dim = n → IsKlt A.P → (IsBig A.P.Δ ∨ IsBig A.P.KΔ) →
     ¬ HasInfiniteProgram A
