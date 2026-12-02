@@ -898,6 +898,102 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S48. The variant without the DCC on I is false in dimension one: the thresholds 1 - 1 / (i + 2) of [∞] with respect to (ℙ¹, 1 / (i + 2) [∞]) increase strictly."
+    - name: MinimalModel.smooth_affineLine_str
+      kind: instance
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The structure morphism of 𝔸¹ is smooth, because k[X] is a smooth k-algebra."
+    - name: MinimalModel.isSmooth_affineLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The affine line is smooth over k."
+    - name: MinimalModel.isSmoothAt_affineLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The affine line is smooth over k at each point."
+    - name: MinimalModel.iSup_opensRange_chart
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The ranges of the two charts 𝔸¹ ⟶ ℙ¹ cover ℙ¹."
+    - name: MinimalModel.isSmooth_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The projective line is smooth over k: the charts are open immersions from 𝔸¹ and cover ℙ¹."
+    - name: MinimalModel.pointAt_one_notMem_supp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The closed point 1 of 𝔸¹ is not in the support of c [0]."
+    - name: MinimalModel.zeroPoint_mem_supp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The closed point 0 of 𝔸¹ is in the support of c [0] when c > 0."
+    - name: MinimalModel.affineLinePair_mldBound_one
+      kind: theorem
+      status: proved
+      note: "Check F2 for S51. On (𝔸¹, c [0]) the mld at the closed point 1 is the dimension 1, 𝔸¹ is smooth at 1, and 1 is not in the support of c [0]: the equality case of S51 is attained and its conclusion holds."
+    - name: MinimalModel.affineLinePair_mldBound_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for S51. On (𝔸¹, c [0]) with 0 < c ≤ 1 the mld at the closed point 0 is 1 - c < 1, so the conclusion of S51 holds at 0."
+    - name: MinimalModel.MldBoundStrict
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S51 with the strict bound mld < dim X."
+    - name: MinimalModel.not_mldBoundStrict
+      kind: theorem
+      status: proved
+      note: "Check F3 for S51. The variant with a strict bound is false at the point 1 of (𝔸¹, 0)."
+    - name: MinimalModel.MldBoundGlobalBoundary
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S51 in which the equality case forces Δ = 0, in place of x ∉ Supp Δ."
+    - name: MinimalModel.not_mldBoundGlobalBoundary
+      kind: theorem
+      status: proved
+      note: "Check F3 for S51. The variant in which the equality case forces Δ = 0 is false at the point 1 of (𝔸¹, ½ [0])."
+    - name: MinimalModel.encMldACC_one
+      kind: theorem
+      status: proved
+      note: "Checks F3 and F4 for S52. The statement in dimension one is vacuous, since no pair of dimension one is enc."
+    - name: MinimalModel.isFree_zero_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The divisor 0 of ℙ¹ is free."
+    - name: MinimalModel.IsFree.add_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The sum of two free divisors of ℙ¹ is free."
+    - name: MinimalModel.isFree_nsmul_infinity
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The divisor n [∞] of ℙ¹ is free for each n ≥ 0."
+    - name: MinimalModel.not_isFree_single_infinity_neg
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. A divisor a [∞] of ℙ¹ with a < 0 is not free, since a free divisor of ℙ¹ has a degree at least zero."
+    - name: MinimalModel.projectiveLine_fujitaFreeness_instance
+      kind: theorem
+      status: proved
+      note: "Check F2 for S56. ℙ¹ is smooth and projective, [∞] is ample, and K + m [∞] = (m - 2) [∞] is free for each m ≥ dim ℙ¹ + 1 = 2."
+    - name: MinimalModel.FujitaFreenessWeak
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S56 with the bound m ≥ dim X."
+    - name: MinimalModel.not_fujitaFreenessWeak
+      kind: theorem
+      status: proved
+      note: "Check F3 for S56. The variant with m ≥ dim X is false on ℙ¹ with L = [∞] and m = 1, since K + L = -[∞] is not free."
+    - name: MinimalModel.FujitaFreenessNoAmple
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S56 without the hypothesis that L is ample."
+    - name: MinimalModel.not_fujitaFreenessNoAmple
+      kind: theorem
+      status: proved
+      note: "Check F3 for S56. The variant without ampleness is false on ℙ¹ with L = 0, since K = -2 [∞] is not free."
+    - name: MinimalModel.projectiveSpace4_sections_canonical_eq_bot
+      kind: theorem
+      status: proved
+      note: "Check F4 for S57. The canonical divisor -5 H of ℙ⁴ has no nonzero section, so sections is not ≠ ⊥ for each divisor."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -4946,3 +5042,23 @@ status:
       kind: theorem
       status: proved
       note: "Step A1a of milestone S5, in MinimalModel/ForMathlib/HeightCoheight.lean. For a domain A of finite type over a field and a prime Q of height one, the Krull dimension of A / Q plus one is the Krull dimension of A. Noether normalization makes A integral over a polynomial ring R, going down makes Q ∩ R a prime of height one of R, so Q ∩ R = (f) for a prime element f of the unique factorization domain R, and the dimension of R / (f) is the number of variables minus one (MvPolynomial.ringKrullDim_quotient_span_singleton_add_one)."
+    - name: IsDedekindDomain.valuation_eq_of_ltOneIdeal_eq
+      kind: theorem
+      status: proved
+      note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FinitePoles.lean. Two normalized discrete valuations of the fraction field of a Dedekind domain B that are at most one on B and have the same nonzero centre {b | w b < 1} are equal. Both are the valuation of the localization of B at the centre."
+    - name: IsDedekindDomain.HeightOneSpectrum.exists_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/PlaceOfTranscendental.lean. Let k be algebraically closed, let B be a Dedekind domain integral over k[X], and let X lie in the prime v of B. Each x of the fraction field with v-adic valuation at most one is congruent to a constant c of k: v (x - c) < 1."
+    - name: finsum_eq_finrank
+      kind: theorem
+      status: proved
+      note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FundamentalIdentity.lean. Let B be a Dedekind domain with fraction field K, finite over k[X] with k algebraically closed. The zeros of X at the places of K, counted with their orders, add up to [K : k(X)]. This is Ideal.sum_ramification_inertia_eq_finrank of Mathlib for the primes over (X), where each place with w X < 1 is the valuation of a prime over (X) and each inertia degree is one."
+    - name: Valuation.exists_sub_algebraMap_lt_one_of_trdeg_le_one
+      kind: theorem
+      status: proved
+      note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FundamentalIdentity.lean. Let k be algebraically closed of characteristic zero and let K have transcendence degree at most one over k, essentially of finite type. Each place w of K has residue field k: each x with w x ≤ 1 has w (x - c) < 1 for some c in k."
+    - name: Valuation.finsum_pole_eq_finrank
+      kind: theorem
+      status: proved
+      note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FundamentalIdentity.lean. The fundamental identity: for K as above and s in K transcendental over k, the poles of s at the places of K, counted with their orders, add up to the degree [K : k(s)]."
