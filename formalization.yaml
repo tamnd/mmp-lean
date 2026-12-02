@@ -294,6 +294,10 @@ status:
       kind: statement
       status: known
       note: "H4, a named hypothesis of S5, discharged later. A free Cartier divisor L on a projective normal variety X gives a contraction f : X → Y onto a projective normal variety that contracts a curve exactly when L·C = 0, with L principal on the inverse image of a neighbourhood of each point of Y (Hartshorne II.7.1 and III.11.5; EGA III 4.3.1; Lazarsfeld, Positivity I, Theorem 2.1.27)."
+    - name: MinimalModel.IntersectionNumberBasics
+      kind: statement
+      status: known
+      note: "H6, a named hypothesis of S5, discharged later. On a smooth projective surface over an algebraically closed field: (1) the intersection number of a Cartier divisor D and a curve C given by IsIntersectionNumber does not depend on the rational function and the local equations that compute it, since a principal divisor on the normalization of C has degree zero (Hartshorne II.6.10, V.1.1 and its proof; Beauville, Complex Algebraic Surfaces, Chapter I); (2) if D is effective and C is not in the support of D, then D·C ≥ 0, and D·C ≥ 1 when the closure of C meets the support of D (Hartshorne V.1.4 and its proof; Beauville, Chapter I)."
     - name: MinimalModel.RegularSurfacePointsAt
       kind: def
       status: proved
@@ -5306,3 +5310,19 @@ status:
       kind: theorem
       status: proved
       note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. Each point p other than a curve C in the closure of C has height zero, so it is a closed point. This is the reading of the closed points of a curve in the hypothesis H3 of S5."
+    - name: MinimalModel.IntersectionNumberBasicsAt
+      kind: def
+      status: proved
+      note: "Check F2 for H6 of S5. The conclusion of IntersectionNumberBasics for one surface X."
+    - name: MinimalModel.projectivePlane_isSmoothProjectiveSurface
+      kind: theorem
+      status: proved
+      note: "Check F2 for H6 of S5. The projective plane is a smooth projective surface, so H6 applies to it; the same for its blow-up F₁ at a point (MinimalModel.blowUpPlane_isSmoothProjectiveSurface)."
+    - name: MinimalModel.dot_projectivePlane_of_intersectionNumberBasics
+      kind: theorem
+      status: proved
+      note: "Check F2 for H6 of S5. With H6, each IntersectionData of ℙ² takes the value deg D · deg C on a divisor D and a curve C, the value of the instance planeIntersectionData, so H6 agrees with it."
+    - name: MinimalModel.not_intersectionNumberBasicsAnySupport
+      kind: theorem
+      status: proved
+      note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
