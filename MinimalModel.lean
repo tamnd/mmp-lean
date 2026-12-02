@@ -310,3 +310,5 @@ import MinimalModel.Fidelity.ProjectivePlaneLineDVR
 import MinimalModel.Surface.FreeMultiple
 import MinimalModel.ForMathlib.RiemannInequality
 import MinimalModel.Surface.RationalCurve
+import MinimalModel.Fidelity.KleimanLine
+import MinimalModel.Fidelity.IitakaStrict
