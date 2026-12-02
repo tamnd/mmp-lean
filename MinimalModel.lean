@@ -176,6 +176,7 @@ import MinimalModel.Kahler.ComplexMMP
 import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Kahler.HolomorphicSheaf
 import MinimalModel.Kahler.ComplexManifold
+import MinimalModel.Kahler.ComplexTorusManifold
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane

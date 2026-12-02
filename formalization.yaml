@@ -938,6 +938,14 @@ status:
       kind: def
       status: proved
       note: Route R9, step P3b, in MinimalModel/Kahler/ComplexManifold.lean. A Hausdorff complex manifold of dimension m (ChartedSpace (Fin m → ℂ) M and IsManifold 𝓘(ℂ, Fin m → ℂ) ω M) with its sheaf of holomorphic functions is a reduced complex space. Near each point it is isomorphic over ℂ to the target of the chart there, through the restriction (contMDiffRestrictIso), the chart diffeomorphism (chartDiffeomorph) and openIso. The same construction gives the torus in step P3c and projective space later.
+    - name: MinimalModel.ComplexTorus.isManifold
+      kind: def
+      status: proved
+      note: Route R9, step P3c, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ is a complex manifold. Its charts are the inverses of local inverses of proj (localChart), and near each point a transition map is a translation by a lattice vector, because the lattice is discrete (eventually_transition_eq_add). So the transition maps are holomorphic.
+    - name: MinimalModel.ComplexTorus.complexSpace
+      kind: def
+      status: proved
+      note: Route R9, step P3c, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ as a reduced complex space, by ComplexManifold.toReducedComplexSpace. Its underlying space is the torus (complexSpace_carrier), so it is compact (compactSpace_complexSpace). For n = 3 this is the space of the instance of S59 in the plan docs/fidelity/S59-instance.md.
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
