@@ -3850,6 +3850,114 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The other contraction g of X to Z is a projective morphism.
+    - name: MinimalModel.flopBaseSwapC
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap tau of Z exchanges the base charts 1 and 2 and keeps the charts 0 and 3.
+    - name: MinimalModel.flopBaseSwapC_swapC
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap of the base charts is an involution.
+    - name: MinimalModel.flopBaseSwapMon_flopBaseGen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap of the monoid of Z sends the generator of the base chart c to the generator of the base chart tau c.
+    - name: MinimalModel.flopBaseSwap_preimage_flopBaseOpen
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The preimage under the swap tau of the base chart c is the base chart tau c.
+    - name: MinimalModel.flopBaseSwap_mem_flopBaseOpen_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point z is in the base chart tau c exactly when tau z is in the base chart c.
+    - name: MinimalModel.flopBaseSwap_flopBaseSwap_apply
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The swap tau is an involution on points.
+    - name: MinimalModel.mem_flopOpen_iff_flopContraction_mem
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A point of X is in the chart flopLift c exactly when its image under f is in the base chart c.
+    - name: MinimalModel.mem_flopOpen_iff_of_eq_swap
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f x = tau (f x') then x is in the chart flopLift c exactly when x' is in the chart flopLift (tau c).
+    - name: MinimalModel.eq_flopTorusPrime_of_mem_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A prime divisor that is in the four charts flopLift c exactly when D_x is, and that misses one of them, is D_x.
+    - name: MinimalModel.flopTorusPrime_eq_iff_of_mem_iff
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For prime divisors P and Q in the charts exchanged by tau, D_y = Q exactly when D_x = P, if D_x and D_y are in the same positions.
+    - name: MinimalModel.exists_flopContraction_eq_swap
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For each prime divisor Q of X there is a prime divisor P of X with f P = tau (f Q).
+    - name: MinimalModel.isRCartier_flopSpaceCanonical_add
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor K + 3/4 D_a + 3/4 D_b of X is R-Cartier.
+    - name: MinimalModel.flopPairA
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The source of the flip, the pair (X, 3/4 D2 + 3/4 D4) with the canonical divisor -3 D3 - 3 D4.
+    - name: MinimalModel.flopPairB
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The target of the flip, the pair (X, 3/4 D1 + 3/4 D3) with the canonical divisor -3 D3 - 3 D4.
+    - name: MinimalModel.flopPairModelA
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The source of the flip as a PairModel, over a field of characteristic zero.
+    - name: MinimalModel.flopPairModelB
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The target of the flip as a PairModel, over a field of characteristic zero.
+    - name: MinimalModel.isRAmpleOver_neg_flopPairA_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor -(K + 3/4 D2 + 3/4 D4) is R-ample over the contraction f, since it is R-linearly equivalent to 3/2 T s0.
+    - name: MinimalModel.isRAmpleOver_flopPairB_KΔ
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The divisor K + 3/4 D1 + 3/4 D3 is R-ample over the other contraction g, since it is R-linearly equivalent to 3/2 G.
+    - name: MinimalModel.isIso_flopContraction'_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g = f then tau is an isomorphism on sections.
+    - name: MinimalModel.isIso_flopContraction'_restrict
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f is an isomorphism over W then g = f then tau is an isomorphism over the preimage of W under tau.
+    - name: MinimalModel.isBirationalHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g is birational.
+    - name: MinimalModel.flopContraction'_mem_preimage
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f x is in W then g x is in the preimage of W under tau.
+    - name: MinimalModel.isSmallHom_flopContraction'
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The other contraction g is small.
+    - name: MinimalModel.single_add_single_apply_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A coefficient identity for sums of two single divisors, used for the strict transform.
+    - name: MinimalModel.isStrictTransform_flop
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The boundary 3/4 D1 + 3/4 D3 of the target is the strict transform of the boundary 3/4 D2 + 3/4 D4 of the source.
+    - name: MinimalModel.flopStepData
+      kind: def
+      status: proved
+      note: Part of the plan for the check F4 for S20. The flop as a step of a program from (X, 3/4 D2 + 3/4 D4) to (X, 3/4 D1 + 3/4 D3) over the cone Z.
+    - name: MinimalModel.isFlip_flopPairModelA
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. F4 for S20, attack (2). The flop is a flip, since its contraction f is small, so the predicate IsFlip has an instance.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
