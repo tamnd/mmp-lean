@@ -666,6 +666,66 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S24. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.threePointModel_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F2 for S25. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) has dimension 1, it is klt, Δ is big, and it has no infinite program."
+    - name: MinimalModel.terminationBig_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for S25, partial. S25 holds in dimension zero, since a model of dimension zero has no curves, so no step starts at it."
+    - name: MinimalModel.TerminationBigSomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S25. The variant of TerminationBig with some finite program in place of each sequence of steps."
+    - name: MinimalModel.terminationBigSomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S25. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.flopPairModelA_lcFlips
+      kind: theorem
+      status: proved
+      note: "Check F2 for S26. The flop (X, ¾ D₂ + ¾ D₄) is klt, so lc, its contraction to the cone is a flipping contraction, and the klt pair (X, ¾ D₁ + ¾ D₃) is its flip."
+    - name: MinimalModel.kltFlips_of_lcFlips
+      kind: theorem
+      status: proved
+      note: "Check F3 for S26. S26 implies S30, since a klt pair is lc."
+    - name: MinimalModel.LcFlipsNoAmple
+      kind: def
+      status: proved
+      note: "Check F3 for S26. LcFlips without the condition that K_B + Δ_B is ample over Z."
+    - name: MinimalModel.lcFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: "Check F3 for S26. Without the condition that K_B + Δ_B is ample over Z, the statement holds with B = A and g = f."
+    - name: MinimalModel.IsAmple.planeDegreeReal_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. An ample divisor of ℙ² has a positive degree."
+    - name: MinimalModel.IsBig.planeDegreeReal_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. A big divisor of ℙ² has a positive degree."
+    - name: MinimalModel.IsPseudoEffective.planeDegreeReal_nonneg
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. A pseudo-effective divisor of ℙ² has a degree at least zero."
+    - name: MinimalModel.projectivePlanePair_not_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "K = -3 L of ℙ² is not pseudo-effective, since its degree is -3 < 0."
+    - name: MinimalModel.projectivePlanePairModel_moriFibreSpaceOutput
+      kind: theorem
+      status: proved
+      note: "Check F2 for S35. (ℙ², 0) is Q-factorial and klt, K is not pseudo-effective, and the program of length zero ends with the Mori fibre space ℙ² over Spec k."
+    - name: MinimalModel.MoriFibreSpaceOutputMinimal
+      kind: def
+      status: proved
+      note: "Check F3 for S35. MoriFibreSpaceOutput with a minimal model in place of a Mori fibre space at the end of the program."
+    - name: MinimalModel.not_moriFibreSpaceOutputMinimal
+      kind: theorem
+      status: proved
+      note: "Check F3 for S35. The variant with a minimal model is false on (ℙ², 0): no step starts at it, so a finite program from it ends at (ℙ², 0), which is not minimal."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
