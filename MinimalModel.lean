@@ -172,6 +172,7 @@ import MinimalModel.ForMathlib.GermDimension
 import MinimalModel.Kahler.ComplexSpaceComponents
 import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Fidelity.GermDimension
+import MinimalModel.ForMathlib.SquarefreeWeierstrass
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
@@ -186,6 +187,8 @@ import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Kahler.HolomorphicSheaf
 import MinimalModel.Kahler.ComplexManifold
 import MinimalModel.Kahler.ComplexTorusManifold
+import MinimalModel.Kahler.ComplexTorusKahler
+import MinimalModel.Fidelity.ComplexTorusTerminal
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
@@ -251,9 +254,15 @@ import MinimalModel.Fidelity.FlopSmall
 import MinimalModel.Fidelity.FlopSections
 import MinimalModel.Fidelity.FlopAmple
 import MinimalModel.Fidelity.FlopStep
+import MinimalModel.Fidelity.FlopPairKlt
+import MinimalModel.Fidelity.FlopAttacks
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
 import MinimalModel.Fidelity.KahlerMMP
 import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
+import MinimalModel.Fidelity.LcTrivialIdentity
+import MinimalModel.Fidelity.FoundationsF2
+import MinimalModel.Fidelity.BasepointLowDim
+import MinimalModel.Fidelity.TerminationLowDim
