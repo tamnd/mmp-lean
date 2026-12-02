@@ -294,6 +294,10 @@ status:
       kind: statement
       status: known
       note: "H4, a named hypothesis of S5, discharged later. A free Cartier divisor L on a projective normal variety X gives a contraction f : X → Y onto a projective normal variety that contracts a curve exactly when L·C = 0, with L principal on the inverse image of a neighbourhood of each point of Y (Hartshorne II.7.1 and III.11.5; EGA III 4.3.1; Lazarsfeld, Positivity I, Theorem 2.1.27)."
+    - name: MinimalModel.IntersectionNumberBasics
+      kind: statement
+      status: known
+      note: "H6, a named hypothesis of S5, discharged later. On a smooth projective surface over an algebraically closed field: (1) the intersection number of a Cartier divisor D and a curve C given by IsIntersectionNumber does not depend on the rational function and the local equations that compute it, since a principal divisor on the normalization of C has degree zero (Hartshorne II.6.10, V.1.1 and its proof; Beauville, Complex Algebraic Surfaces, Chapter I); (2) if D is effective and C is not in the support of D, then D·C ≥ 0, and D·C ≥ 1 when the closure of C meets the support of D (Hartshorne V.1.4 and its proof; Beauville, Chapter I)."
     - name: MinimalModel.RegularSurfacePointsAt
       kind: def
       status: proved
@@ -2494,6 +2498,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fourth part), in MinimalModel/Toric/RayOrder.lean. For a ray rho of a fan with primitive generator u_rho and m in S_rho, the character chi^m of the chart U_rho, as a rational function on X_Sigma, has order <m, u_rho> along the prime divisor D_rho (Cox, Little and Schenck, Proposition 4.1.1). In k[S_rho] the orbit ideal I_rho is principal, spanned by chi^m0 with <m0, u_rho> = 1, the stalk of X_Sigma at D_rho is the localization of k[S_rho] at I_rho, and chi^m is (chi^m0)^d times a unit.
+    - name: MinimalModel.Toric.Fan.exists_ray_eq_orbitIdeal
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (first part), in MinimalModel/Toric/RayPrime.lean. Let sigma be a cone of a fan and k a field. A prime of height one of k[S_sigma] that contains a monomial chi^m is the orbit ideal I_rho of a ray rho of the fan in sigma, so the prime divisors of the chart U_sigma off the torus are the D_rho (Cox, Little and Schenck, Section 4.1). If no ray works, the sum m' of witnesses m_rho with <m_rho, u_rho> > 0 and chi^(m_rho) outside p has chi^(m') outside p, while (chi^(m'))^N = chi^m chi^(N m' - m) lies in p for N large. So I_rho is contained in p, and both have height one.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -5358,3 +5366,39 @@ status:
       kind: theorem
       status: proved
       note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FundamentalIdentity.lean. The fundamental identity: for K as above and s in K transcendental over k, the poles of s at the places of K, counted with their orders, add up to the degree [K : k(s)]."
+    - name: AlgebraicGeometry.height_add_coheight_eq_topologicalKrullDim
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/ForMathlib/SchemeHeightCoheight.lean. On an integral scheme X that is locally of finite type over a field, the height plus the coheight of each point is the dimension of X. On an affine open set Spec A this is PrimeSpectrum.height_add_coheight_of_finiteType of step A1a. X is a Jacobson space, so two nonempty affine open sets share a closed point of X, whose coheight is the dimension of both, and a chain of points below x lies in an affine open set around its smallest point."
+    - name: AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/ForMathlib/SchemeHeightCoheight.lean. A nonempty open subscheme of an integral scheme X, locally of finite type over a field, has the dimension of X: both dimensions are the coheight of a closed point of the open subscheme, which is a closed point of X because X is a Jacobson space."
+    - name: MinimalModel.NormalVariety.dim_eq_of_isBirationalHom
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. A birational morphism X → Y of normal varieties, an isomorphism over a nonempty open set U of Y, gives dim X = dim Y, since the inverse image of U and U are nonempty open subschemes that are homeomorphic. This gives dim Y = 2 for the target of a birational morphism from a surface."
+    - name: MinimalModel.NormalVariety.primeDivisorEquivCurve
+      kind: def
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. On a normal variety of dimension two, the points of coheight one (PrimeDivisor) are the points of height one (Curve), because height plus coheight is two."
+    - name: MinimalModel.NormalVariety.isClosed_singleton_of_specializes
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. Each point p other than a curve C in the closure of C has height zero, so it is a closed point. This is the reading of the closed points of a curve in the hypothesis H3 of S5."
+    - name: MinimalModel.IntersectionNumberBasicsAt
+      kind: def
+      status: proved
+      note: "Check F2 for H6 of S5. The conclusion of IntersectionNumberBasics for one surface X."
+    - name: MinimalModel.projectivePlane_isSmoothProjectiveSurface
+      kind: theorem
+      status: proved
+      note: "Check F2 for H6 of S5. The projective plane is a smooth projective surface, so H6 applies to it; the same for its blow-up F₁ at a point (MinimalModel.blowUpPlane_isSmoothProjectiveSurface)."
+    - name: MinimalModel.dot_projectivePlane_of_intersectionNumberBasics
+      kind: theorem
+      status: proved
+      note: "Check F2 for H6 of S5. With H6, each IntersectionData of ℙ² takes the value deg D · deg C on a divisor D and a curve C, the value of the instance planeIntersectionData, so H6 agrees with it."
+    - name: MinimalModel.not_intersectionNumberBasicsAnySupport
+      kind: theorem
+      status: proved
+      note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
