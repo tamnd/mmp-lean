@@ -294,3 +294,4 @@ import MinimalModel.Surface.Sections
 import MinimalModel.Surface.PrincipalDivisor
 import MinimalModel.Surface.Intersection
 import MinimalModel.Fidelity.LowDimInstances
+import MinimalModel.Fidelity.ProjectivePlaneLineDVR
