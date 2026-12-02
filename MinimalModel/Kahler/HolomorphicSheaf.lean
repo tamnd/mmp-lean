@@ -34,6 +34,10 @@ open scoped ContDiff Manifold
 
 noncomputable section
 
+-- As in Mathlib's `Mathlib/Geometry/Manifold/Sheaf/Smooth.lean`: the sections of the sheaf are
+-- `C^n` maps only up to unfolding of the types.
+set_option backward.isDefEq.respectTransparency.types false
+
 universe u
 
 namespace MinimalModel
@@ -101,6 +105,7 @@ def contMDiffPresheafCommRing : TopCat.Presheaf CommRingCat.{u} (TopCat.of M) wh
   map_comp _ _ := rfl
 
 /-- The sheaf of commutative rings of `C^n` functions from open sets of `M` to `𝕜`. -/
+@[implicit_reducible]
 def contMDiffSheafCommRing : TopCat.Sheaf CommRingCat.{u} (TopCat.of M) where
   obj := contMDiffPresheafCommRing IM n M
   property := by
@@ -179,8 +184,8 @@ theorem isUnit_stalk_iff {x : M} (f : (contMDiffSheafCommRing IM n M).presheaf.s
       rw [this]
       exact hV₀f z hz
     let g : C^n⟮IM, V; 𝓘(𝕜), 𝕜⟯ := ⟨(f ∘ Set.inclusion hUV)⁻¹, fun y ↦
-      ((contDiffAt_inv _ (hVf y)).contMDiffAt).comp y
-        (f.contMDiff.comp (contMDiff_inclusion hUV)).contMDiffAt⟩
+      (((contDiffAt_inv _ (hVf y)).contMDiffAt).comp y
+        (f.contMDiff.comp (contMDiff_inclusion hUV)).contMDiffAt :)⟩
     refine ⟨⟨S.germ _ x hxV (ContMDiffMap.restrictRingHom IM 𝓘(𝕜) 𝕜 hUV f), S.germ _ x hxV g,
       ?_, ?_⟩, S.germ_res_apply hUV.hom x hxV f⟩
     · rw [← map_mul]
@@ -203,6 +208,11 @@ theorem nonunits_stalk (x : M) :
   rw [mem_nonunits_iff, not_iff_comm, Iff.comm]
   exact isUnit_stalk_iff f
 
+/-- The stalks of the sheaf of `C^n` functions are not zero, since evaluation maps them onto `𝕜`. -/
+instance nontrivial_stalk (x : M) :
+    Nontrivial ((contMDiffSheafCommRing IM n M).presheaf.stalk x) :=
+  (eval IM n M x).domain_nontrivial
+
 /-- The stalks of the sheaf of `C^n` functions are local rings. -/
 instance isLocalRing_stalk (x : M) :
     IsLocalRing ((contMDiffSheafCommRing IM n M).presheaf.stalk x) := by
@@ -219,7 +229,7 @@ def contMDiffSheafCommRingHom (f : M → P) (hf : ContMDiff IM IP n f) :
       (TopCat.Sheaf.pushforward _ (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
         (contMDiffSheafCommRing IM n M) where
   hom.app U := CommRingCat.ofHom
-    { toFun := (contMDiffSheafHom IM IP n M f hf).hom.app U
+    { toFun := (contMDiffSheafHom IP f hf).hom.app U
       map_one' := rfl
       map_mul' _ _ := rfl
       map_zero' := rfl
@@ -230,6 +240,7 @@ end CommRing
 section LocallyRingedSpace
 
 /-- A manifold with the sheaf of `C^n` functions to `𝕜`, as a locally ringed space. For `n = ω` and `𝕜 = ℂ` this is a complex manifold with its sheaf of holomorphic functions. -/
+@[implicit_reducible]
 def contMDiffLocallyRingedSpace : LocallyRingedSpace.{u} where
   carrier := TopCat.of M
   presheaf := contMDiffPresheafCommRing IM n M
@@ -243,7 +254,7 @@ def contMDiffLocallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN n f) :
     (contMDiffLocallyRingedSpace IM n M).toPresheafedSpace ⟶
       (contMDiffLocallyRingedSpace IN n N).toPresheafedSpace where
   base := TopCat.ofHom ⟨f, hf.continuous⟩
-  c := (contMDiffSheafCommRingHom IM IN n M f hf).hom
+  c := (contMDiffSheafCommRingHom IM n M IN f hf).hom
 
 theorem contMDiffLocallyRingedSpaceMapAux_stalkMap (f : M → N) (hf : ContMDiff IM IN n f)
     (x : M) :
@@ -304,11 +315,13 @@ def _root_.Diffeomorph.contMDiffLocallyRingedSpaceIso (e : Diffeomorph IM IN M N
   inv := contMDiffLocallyRingedSpaceMap e.symm e.symm.contMDiff
   hom_inv_id := by
     rw [← contMDiffLocallyRingedSpaceMap_comp,
-      contMDiffLocallyRingedSpaceMap_congr _ (funext e.symm_apply_apply)]
+      contMDiffLocallyRingedSpaceMap_congr _
+        (show ⇑e.symm ∘ ⇑e = id from funext e.symm_apply_apply)]
     rfl
   inv_hom_id := by
     rw [← contMDiffLocallyRingedSpaceMap_comp,
-      contMDiffLocallyRingedSpaceMap_congr _ (funext e.apply_symm_apply)]
+      contMDiffLocallyRingedSpaceMap_congr _
+        (show ⇑e ∘ ⇑e.symm = id from funext e.apply_symm_apply)]
     rfl
 
 @[simp]
@@ -354,10 +367,13 @@ def contMDiffRestrictIso (U : Opens M) :
     ((contMDiffLocallyRingedSpace IM n M).ofRestrict U.isOpenEmbedding)
     (contMDiffLocallyRingedSpaceMap _ contMDiff_subtype_val) (by rfl)
   hom_inv_id := by
-    simp [← cancel_mono ((contMDiffLocallyRingedSpace IM n M).ofRestrict U.isOpenEmbedding)]
+    rw [← cancel_mono ((contMDiffLocallyRingedSpace IM n M).ofRestrict U.isOpenEmbedding),
+      Category.assoc, LocallyRingedSpace.IsOpenImmersion.lift_fac,
+      LocallyRingedSpace.IsOpenImmersion.lift_fac, Category.id_comp]
   inv_hom_id := by
-    simp [← cancel_mono (contMDiffLocallyRingedSpaceMap _ (contMDiff_subtype_val (I := IM) (n := n)
-      (U := U)))]
+    rw [← cancel_mono (contMDiffLocallyRingedSpaceMap _ (contMDiff_subtype_val (I := IM) (n := n)
+      (U := U))), Category.assoc, LocallyRingedSpace.IsOpenImmersion.lift_fac,
+      LocallyRingedSpace.IsOpenImmersion.lift_fac, Category.id_comp]
 
 /-- `contMDiffRestrictIso` commutes with the maps to `M`. -/
 @[reassoc]
@@ -365,7 +381,7 @@ theorem contMDiffRestrictIso_hom_comp (U : Opens M) :
     (contMDiffRestrictIso IM n U).hom ≫
         contMDiffLocallyRingedSpaceMap _ (contMDiff_subtype_val (I := IM) (n := n) (U := U)) =
       (contMDiffLocallyRingedSpace IM n M).ofRestrict U.isOpenEmbedding :=
-  LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ _
+  LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ (by rfl)
 
 end LocallyRingedSpace
 
