@@ -310,3 +310,4 @@ import MinimalModel.Surface.IntersectionForm
 import MinimalModel.Fidelity.ProjectivePlaneLineDVR
 import MinimalModel.Surface.FreeMultiple
 import MinimalModel.Fidelity.KleimanLine
+import MinimalModel.Fidelity.IitakaStrict
