@@ -281,3 +281,5 @@ import MinimalModel.Fidelity.AbundanceLct
 import MinimalModel.Fidelity.MldFujita
 import MinimalModel.Fidelity.AbundanceLowDim
 import MinimalModel.Fidelity.KollarIitaka
+import MinimalModel.Statements.IntersectionNumbers
+import MinimalModel.Fidelity.SurfaceIntersectionNumbers
