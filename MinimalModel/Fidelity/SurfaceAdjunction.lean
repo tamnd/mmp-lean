@@ -17,7 +17,7 @@ Check F2 of spec 06.3 asks for an instance of the hypotheses of each statement, 
 * F2 on `F₁`: the model `(F₁, 0)` is a smooth surface, and its exceptional curve `E` has `E² = -1` and `K · E = -1`, so `E² + K · E = -2` (`adjunctionNumber_blowUpPlane_exceptional`).
 * F3: the variant of part 2 with the bound `-1` in place of `-2` is false, by the line of `ℙ²` (`not_surfaceAdjunctionMinusOne`). The variant of part 3 that also asks `E² < 0` is false, by the same line, whose square is `1` (`not_surfaceAdjunctionNegative`). So part 3 cannot say that each curve with `E² + K · E = -2` is contracted.
 
-Part 1 of H3 and the local rings in part 3 are not checked here: the intersection numbers of `ℙ²` are known only for the line `X₁ = 0`, and the local rings of the line are not computed.
+Part 1 of H3 is checked on `ℙ²` in `MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean`. The local rings of the line in part 3 are checked in `MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean`.
 -/
 
 universe u

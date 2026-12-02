@@ -2154,6 +2154,50 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P7e, in MinimalModel/Kahler/ComplexLocalEquation.lean. At a regular point x a section on a neighbourhood W of x generates the ideal of a prime divisor at each point of W. This is fact 3 of P7.
+    - name: MinimalModel.ReducedComplexSpace.CartierGerm.mk_eq_mk_of_associated
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Two associated germs that are not zero divisors have the same class in 𝓜*/𝓞*.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.vanishingIdeal_ne_bot
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. At a regular point the ideal of a prime divisor is not zero. If it is zero then the dimension of the divisor at the point is the dimension of X.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.primeDivisor
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. A prime divisor as an element of X.PrimeDivisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.mem_nonZeroDivisors
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. On a complex manifold a generator of the ideal of a prime divisor is not a zero divisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierGerm
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The class in 𝓜*/𝓞* of a generator of the ideal of a prime divisor at a point.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierGerm_eq
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Each generator of the ideal of the prime divisor at the point has this class, because two generators differ by a unit.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierDivisor
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Gluing. The Cartier divisor of a prime divisor of a complex manifold. Near each point it is the class of a section that generates the ideal of the divisor at each nearby point. This is fact 4 of P7.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.germ_cartierDivisor
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The germ of this Cartier divisor at a point is the class of a generator of the ideal of the prime divisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.localWeil_cartierDivisor
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The order of this Cartier divisor along a prime ideal p of height one is one if p is a minimal prime of the ideal of the divisor, and zero if not. A squarefree generator f has order one along p if f is in p.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.isCartier
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. A prime divisor of a complex manifold is Cartier. The Weil divisor of its Cartier divisor is the prime divisor.
+    - name: MinimalModel.ReducedComplexSpace.PrimeDivisor.isCartier
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The same statement for an element of X.PrimeDivisor.
     - name: MinimalModel.ComplexTorus.kahlerPotentials
       kind: def
       status: proved
@@ -5694,3 +5738,43 @@ status:
       kind: theorem
       status: proved
       note: "Step A3 of milestone S5, in MinimalModel/Surface/IntersectionForm.lean. With H6, h0 D = 0 when H · D < 0 for a nef divisor H, given the symmetry on prime divisors and that prime divisors are Cartier. A nonzero section φ would give the effective divisor D + div φ, which meets H nonnegatively, and H · div φ = 0 (inter_divisorOf_right)."
+    - name: MinimalModel.height_primeDivisor_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of the hypothesis H3 of S5 on the projective plane, in MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean. Each prime divisor of the projective plane is a curve: its point has height one."
+    - name: MinimalModel.inter_single_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of the hypothesis H3 of S5 on the projective plane, in MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean. For prime divisors P and Q of the projective plane, P · Q = deg P · deg Q, over an algebraically closed field of characteristic zero."
+    - name: MinimalModel.surfaceIntersectionForm_symm_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 1 of the hypothesis H3 (SurfaceIntersectionForm) of S5. The model (P2, 0) is a smooth surface and its intersection form is symmetric on prime divisors: P · Q = Q · P."
+    - name: MinimalModel.not_surfaceInterDisjoint
+      kind: theorem
+      status: proved
+      note: "Check F3 of part 1 of the hypothesis H3 of S5. The variant that asks P · Q = 0 for distinct prime divisors P and Q is false: the lines X0 = 0 and X1 = 0 of the projective plane have L0 · L1 = 1."
+    - name: MinimalModel.isDiscreteValuationRing_chart
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. Let L be the line T_l = 0 of a chart of P2 and p a point of L in the chart with p not L. The image of the local ring at p in the residue field at L is the localization of k[t] at a nonzero prime, so it is a discrete valuation ring."
+    - name: MinimalModel.isDiscreteValuationRing_planeLine
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. For each point p of the line X_1 = 0 of P2 other than its generic point, the image of the local ring at p in the residue field of the line is a discrete valuation ring."
+    - name: MinimalModel.surfaceAdjunction_projectivePlane_line
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. The line L given by X_1 = 0 of the smooth surface P2 has L^2 + K.L = -2, is rational, and has discrete valuation rings as the images of its local rings, so it satisfies all of part 3 of H3."
+    - name: MinimalModel.IsRelAmple.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. Let D be ample relative to X → Spec k. Then a positive multiple m D is free, and each multiple n m D with n > 0 is free. At each point, ampleness gives a section of a positive multiple. Its nonvanishing locus is an open set around the point. X is quasi-compact, so finitely many of these sets cover X. Powers of the sections are sections of a common multiple. The proof uses no named hypothesis."
+    - name: MinimalModel.IsRelAmple.natSMul
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A positive multiple n D of a relatively ample divisor D is relatively ample. The n-th power of a section of m D is a section of m (n D) with the same nonvanishing locus."
+    - name: MinimalModel.IsProjective.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
