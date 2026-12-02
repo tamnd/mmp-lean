@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- A prime divisor of a complex manifold is Cartier. This is step P7f of the plan `docs/fidelity/S59-instance.md` for the check F2 of S59 (`KahlerThreefoldMMP`), route R9 (milestone S6). The new file `MinimalModel/Kahler/ComplexPrimeCartier.lean` glues the local equations of a prime divisor into a Cartier divisor (`MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierDivisor`). At each point, the germ of this Cartier divisor is the class of a generator of the ideal of the divisor. Two generators differ by a unit, so this class does not depend on the generator. The Weil divisor of this Cartier divisor is the prime divisor (`MinimalModel.ReducedComplexSpace.PrimeDivisor.isCartier`).
+
 ## v0.0.21 - 2026-12-02
 
 ### Added
