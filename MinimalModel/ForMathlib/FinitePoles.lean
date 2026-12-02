@@ -22,7 +22,7 @@ Let `K` be a field of transcendence degree at most one over a field `k` of chara
 The proof has these steps.
 
 * A valuation that is at most one on a ring `A` is at most one on the integral closure of `A` (`Valuation.le_one_of_isIntegral`).
-* Let `B` be a Dedekind domain with fraction field `K`, and let `b ≠ 0` in `B`. A normalized discrete valuation that is at most one on `B` and less than one at `b` is fixed by its centre, a prime of `B` that divides `b`. There are finitely many such primes, so there are finitely many such valuations (`IsDedekindDomain.finite_valuation_lt_one`).
+* Let `B` be a Dedekind domain with fraction field `K`. A normalized discrete valuation that is at most one on `B` is fixed by its centre, the prime of the elements where it is less than one, when the centre is not zero (`IsDedekindDomain.valuation_eq_of_ltOneIdeal_eq`). If it is less than one at `b ≠ 0`, then the centre divides `b`. There are finitely many such primes, so there are finitely many such valuations (`IsDedekindDomain.finite_valuation_lt_one`).
 * If `t` is algebraic over `k`, then no such valuation exists. If not, then `K` is a finite separable extension of `k(t)`, and the integral closure of `k[t]` in `K` is a Dedekind domain.
 
 The last part gives a criterion for the hypotheses: a field that is a quotient field of `k[X₀, X₁]` modulo a nonzero prime is essentially of finite type over `k`, and its transcendence degree is at most one (`essFiniteType_and_trdeg_le_one`).
@@ -84,6 +84,47 @@ namespace IsDedekindDomain
 
 variable {B K : Type*} [CommRing B] [IsDedekindDomain B] [Field K] [Algebra B K] [IsFractionRing B K]
 
+/-- Let `B` be a Dedekind domain with fraction field `K`. Two normalized discrete valuations of `K` that are at most one on `B` and have the same nonzero centre `{b | w b < 1}` in `B` are equal. Both are the valuation of the localization of `B` at the centre, which is a discrete valuation ring. -/
+theorem valuation_eq_of_ltOneIdeal_eq {w w' : Valuation K ℤᵐ⁰}
+    (hw : ∀ c : B, w (algebraMap B K c) ≤ 1) (hw' : ∀ c : B, w' (algebraMap B K c) ≤ 1)
+    (hπ : ∃ π, w π = exp (-1)) (hπ' : ∃ π, w' π = exp (-1))
+    (hne : Valuation.ltOneIdeal w hw ≠ ⊥)
+    (h : Valuation.ltOneIdeal w hw = Valuation.ltOneIdeal w' hw') : w = w' := by
+  let Q := Valuation.ltOneIdeal w hw
+  have : Q.IsPrime := Valuation.ltOneIdeal_isPrime w hw
+  have hQ : Q.primeCompl ≤ nonZeroDivisors B := Q.primeCompl_le_nonZeroDivisors
+  let R := Localization.subalgebra K Q.primeCompl hQ
+  have : IsLocalization.AtPrime R Q := Localization.subalgebra.isLocalization_subalgebra _ _ hQ
+  have : IsDiscreteValuationRing R :=
+    IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain B hne R
+  have key : ∀ (v : Valuation K ℤᵐ⁰) (hv : ∀ c : B, v (algebraMap B K c) ≤ 1),
+      (∃ π, v π = exp (-1)) → Valuation.ltOneIdeal v hv = Q → ∀ x, v x = (Ring.ordFrac R x)⁻¹ := by
+    intro v hle hvπ hv x
+    have hmk : ∀ r : R, ∃ (a : B) (s : Q.primeCompl),
+        algebraMap R K r = algebraMap B K a * (algebraMap B K s)⁻¹ ∧
+        (r ∈ IsLocalRing.maximalIdeal R ↔ a ∈ Q) := by
+      intro r
+      obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl r
+      refine ⟨a, s, ?_, IsLocalization.AtPrime.mk'_mem_maximal_iff R Q a s⟩
+      have hs0 : algebraMap B K s ≠ 0 :=
+        IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (hQ s.2)
+      rw [eq_mul_inv_iff_mul_eq₀ hs0, IsScalarTower.algebraMap_apply B R K s, ← map_mul,
+        IsLocalization.mk'_spec, ← IsScalarTower.algebraMap_apply]
+    have hs : ∀ s : Q.primeCompl, v (algebraMap B K s) = 1 := by
+      intro s
+      refine le_antisymm (hle s) (not_lt.mp fun h => s.2 ?_)
+      have hm : (s : B) ∈ Valuation.ltOneIdeal v hle := h
+      rwa [hv] at hm
+    refine IsDiscreteValuationRing.valuation_eq_ordFrac_inv v (fun r => ?_) (fun r hr => ?_) hvπ x
+    · obtain ⟨a, s, he, -⟩ := hmk r
+      rw [he, map_mul, map_inv₀, hs, inv_one, mul_one]
+      exact hle a
+    · obtain ⟨a, s, he, ha⟩ := hmk r
+      rw [he, map_mul, map_inv₀, hs, inv_one, mul_one, ← Valuation.mem_ltOneIdeal _ hle]
+      rw [hv]
+      exact ha.mp hr
+  exact Valuation.ext fun x => (key w hw hπ rfl x).trans (key w' hw' hπ' h.symm x).symm
+
 /-- Let `B` be a Dedekind domain with fraction field `K`, and let `b ≠ 0` in `B`. There are finitely many normalized discrete valuations of `K` that are at most one on `B` and less than one at `b`. -/
 theorem finite_valuation_lt_one {b : B} (hb : b ≠ 0) :
     {w : Valuation K ℤᵐ⁰ | (∀ c : B, w (algebraMap B K c) ≤ 1) ∧ (∃ π, w π = exp (-1)) ∧
@@ -102,41 +143,7 @@ theorem finite_valuation_lt_one {b : B} (hb : b ≠ 0) :
       {v : HeightOneSpectrum B | v.asIdeal ∣ Ideal.span {b}})) := by
     intro w w' h
     have hI : (P w).asIdeal = (P w').asIdeal := congrArg (fun v => v.1.asIdeal) h
-    let Q := (P w).asIdeal
-    have : Q.IsPrime := (P w).isPrime
-    have hQ : Q.primeCompl ≤ nonZeroDivisors B := Q.primeCompl_le_nonZeroDivisors
-    let R := Localization.subalgebra K Q.primeCompl hQ
-    have : IsLocalization.AtPrime R Q := Localization.subalgebra.isLocalization_subalgebra _ _ hQ
-    have : IsDiscreteValuationRing R :=
-      IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain B (P w).ne_bot R
-    have key : ∀ v : S, (P v).asIdeal = Q → ∀ x, v.1 x = (Ring.ordFrac R x)⁻¹ := by
-      intro v hv x
-      have hmk : ∀ r : R, ∃ (a : B) (s : Q.primeCompl),
-          algebraMap R K r = algebraMap B K a * (algebraMap B K s)⁻¹ ∧
-          (r ∈ IsLocalRing.maximalIdeal R ↔ a ∈ Q) := by
-        intro r
-        obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl r
-        refine ⟨a, s, ?_, IsLocalization.AtPrime.mk'_mem_maximal_iff R Q a s⟩
-        have hs0 : algebraMap B K s ≠ 0 :=
-          IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (hQ s.2)
-        rw [eq_mul_inv_iff_mul_eq₀ hs0, IsScalarTower.algebraMap_apply B R K s, ← map_mul,
-          IsLocalization.mk'_spec, ← IsScalarTower.algebraMap_apply]
-      have hs : ∀ s : Q.primeCompl, v.1 (algebraMap B K s) = 1 := by
-        intro s
-        refine le_antisymm (v.2.1 s) (not_lt.mp fun h => s.2 ?_)
-        have hm : (s : B) ∈ (P v).asIdeal := h
-        rwa [hv] at hm
-      refine IsDiscreteValuationRing.valuation_eq_ordFrac_inv v.1 (fun r => ?_) (fun r hr => ?_)
-        v.2.2.1 x
-      · obtain ⟨a, s, he, -⟩ := hmk r
-        rw [he, map_mul, map_inv₀, hs, inv_one, mul_one]
-        exact v.2.1 a
-      · obtain ⟨a, s, he, ha⟩ := hmk r
-        rw [he, map_mul, map_inv₀, hs, inv_one, mul_one, ← Valuation.mem_ltOneIdeal _ v.2.1]
-        change a ∈ (P v).asIdeal
-        rw [hv]
-        exact ha.mp hr
-    exact Subtype.ext (Valuation.ext fun x => (key w rfl x).trans (key w' hI.symm x).symm)
+    exact Subtype.ext (valuation_eq_of_ltOneIdeal_eq w.2.1 w'.2.1 w.2.2.1 w'.2.2.1 (P w).ne_bot hI)
   have := Ideal.finite_factors (I := Ideal.span {b}) (by
     rwa [ne_eq, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot])
   rw [← Set.finite_coe_iff] at this ⊢
