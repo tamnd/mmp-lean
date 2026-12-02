@@ -2146,6 +2146,50 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P7e, in MinimalModel/Kahler/ComplexLocalEquation.lean. At a regular point x a section on a neighbourhood W of x generates the ideal of a prime divisor at each point of W. This is fact 3 of P7.
+    - name: MinimalModel.ReducedComplexSpace.CartierGerm.mk_eq_mk_of_associated
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Two associated germs that are not zero divisors have the same class in 𝓜*/𝓞*.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.vanishingIdeal_ne_bot
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. At a regular point the ideal of a prime divisor is not zero. If it is zero then the dimension of the divisor at the point is the dimension of X.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.primeDivisor
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. A prime divisor as an element of X.PrimeDivisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.mem_nonZeroDivisors
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. On a complex manifold a generator of the ideal of a prime divisor is not a zero divisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierGerm
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The class in 𝓜*/𝓞* of a generator of the ideal of a prime divisor at a point.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierGerm_eq
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Each generator of the ideal of the prime divisor at the point has this class, because two generators differ by a unit.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierDivisor
+      kind: def
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. Gluing. The Cartier divisor of a prime divisor of a complex manifold. Near each point it is the class of a section that generates the ideal of the divisor at each nearby point. This is fact 4 of P7.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.germ_cartierDivisor
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The germ of this Cartier divisor at a point is the class of a generator of the ideal of the prime divisor.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.localWeil_cartierDivisor
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The order of this Cartier divisor along a prime ideal p of height one is one if p is a minimal prime of the ideal of the divisor, and zero if not. A squarefree generator f has order one along p if f is in p.
+    - name: MinimalModel.ReducedComplexSpace.IsPrimeDivisor.isCartier
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. A prime divisor of a complex manifold is Cartier. The Weil divisor of its Cartier divisor is the prime divisor.
+    - name: MinimalModel.ReducedComplexSpace.PrimeDivisor.isCartier
+      kind: theorem
+      status: proved
+      note: Route R9, step P7f, in MinimalModel/Kahler/ComplexPrimeCartier.lean. The same statement for an element of X.PrimeDivisor.
     - name: MinimalModel.ComplexTorus.kahlerPotentials
       kind: def
       status: proved
