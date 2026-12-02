@@ -67,7 +67,7 @@ def chartCocone (F : Fan n) : Cocone (F.chartFunctor k) where
   ι :=
     { app σ := affineToricHom k σ.1
       naturality _ _ f := by
-        simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id]
+        simp only [Functor.const_obj_obj, Functor.const_obj_map]
         exact affineToricMap_affineToricHom k (Subtype.coe_le_coe.mpr (leOfHom f)) }
 
 /-- **The structure morphism `X_Σ ⟶ Spec k`** of the toric variety of a fan, glued from the
@@ -82,6 +82,7 @@ theorem toricChart_toricVarietyHom (F : Fan n) (σ : F.Cone) :
 
 /-- **The toric variety of a fan is locally of finite type over `k`**, as each chart is, by
 Gordan's lemma. -/
+set_option backward.isDefEq.respectTransparency.types false in
 instance locallyOfFiniteType_toricVarietyHom (F : Fan n) :
     LocallyOfFiniteType (F.toricVarietyHom k) := by
   refine IsZariskiLocalAtSource.of_openCover (P := @LocallyOfFiniteType)
