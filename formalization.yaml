@@ -2814,6 +2814,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C2 (fourth part), in MinimalModel/Toric/ClassGroup.lean. Each Weil divisor of X_Sigma is a torus-invariant divisor plus a principal divisor, so the map Div_T(X_Sigma) -> Cl(X_Sigma) is onto (Cox, Little and Schenck, Theorem 4.1.3). The ring k[M] of the torus is a localization of a polynomial ring, so it is a unique factorization domain, and a prime of height one of k[M] is principal, spanned by f. Then f has order one along its prime divisor P and order zero along the other prime divisors that meet the torus (MinimalModel.Toric.Fan.exists_ordAt_eq_one). The prime divisors that do not meet the torus are the D_rho.
+    - name: MinimalModel.Toric.Fan.isQFactorial_of_isSimplicialFan
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C3 (third part), in MinimalModel/Toric/QFactorial.lean. The toric variety X_Sigma of a simplicial fan is Q-factorial in the sense of Statements/Basic.lean (Cox, Little and Schenck, Proposition 4.2.7). Each Weil divisor E is D + div f with D torus-invariant (MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor). A positive multiple c D is Cartier on the fan (MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan), so it is Cartier on X_Sigma (MinimalModel.Toric.Fan.isCartier_toDivisor). A principal divisor is Cartier and a sum of Cartier divisors is Cartier, so c E is Cartier.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
