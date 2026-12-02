@@ -101,7 +101,7 @@ section LiuXu
 /-- The numerical dimension of a divisor that is not pseudo-effective is `⊥`. -/
 theorem numericalDim_of_not_isPseudoEffective {X : NormalVariety k} {D : Divisor ℝ X}
     (h : ¬ IsPseudoEffective D) : numericalDim D = ⊥ := by
-  rw [numericalDim, if_pos h]
+  simp [numericalDim, h]
 
 variable (k) in
 /-- F3 for S44: S40 in dimension `d` implies S44 in dimension `d`. -/
@@ -196,7 +196,7 @@ theorem zero_one_subset_Ici : ({0, 1} : Set ℝ) ⊆ Set.Ici 0 :=
 
 /-- The coefficients of `[∞]` are in `{0, 1}`. -/
 theorem single_infinity_coeffsIn :
-    (Finsupp.single (infinity k) (1 : ℝ) : Divisor ℝ (projectiveLine k)).CoeffsIn {0, 1} := by
+    Divisor.CoeffsIn (Finsupp.single (infinity k) (1 : ℝ) : Divisor ℝ (projectiveLine k)) {0, 1} := by
   classical
   intro Q
   rw [Finsupp.single_apply]
