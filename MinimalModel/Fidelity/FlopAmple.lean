@@ -3,6 +3,7 @@ Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import MinimalModel.Fidelity.FlopSections
+import MinimalModel.Fidelity.FlopSpaceDivisors
 import MinimalModel.Fidelity.BlowDownStep
 import MinimalModel.Fidelity.SmoothLc
 import MinimalModel.Fidelity.AffinePlaneDivisors
@@ -40,19 +41,20 @@ theorem PrimeDivisor.eq_of_specializes_of_ne {P : PrimeDivisor X} {η : X.toSche
     (h : η ⤳ P.1) (hη : η ≠ genericPoint X.toScheme) : η = P.1 := by
   have hle : P.1 ≤ η := h
   by_contra hne
-  have hlt : P.1 < η := lt_of_le_of_ne hle (Ne.symm hne)
+  have hlt : P.1 < η := lt_of_le_not_ge hle fun h' =>
+    hne (h.antisymm (Scheme.le_iff_specializes.mp h')).eq
   have hfin : coheight η < ⊤ :=
     lt_of_le_of_lt (coheight_anti hle) (by rw [P.2]; exact ENat.natCast_lt_top 1)
   have h1 := coheight_strictAnti hlt hfin
   rw [P.2] at h1
   have hmax : IsMax η := coheight_eq_zero.mp (ENat.lt_one_iff_eq_zero.mp h1)
   have hg : η ≤ genericPoint X.toScheme := (genericPoint_spec X.toScheme).specializes trivial
-  exact hη (le_antisymm hg (hmax hg))
+  exact hη ((Scheme.le_iff_specializes.mp (hmax hg)).antisymm (Scheme.le_iff_specializes.mp hg)).eq
 
 /-- Only finitely many prime divisors lie off an open set that contains the generic point. -/
 theorem finite_primeDivisor_notMem {W : X.toScheme.Opens} (hW : genericPoint X.toScheme ∈ W) :
     {P : PrimeDivisor X | P.1 ∉ W}.Finite := by
-  haveI : AlgebraicGeometry.IsNoetherian X.toScheme :=
+  have : AlgebraicGeometry.IsNoetherian X.toScheme :=
     { toIsLocallyNoetherian := inferInstance, toCompactSpace := inferInstance }
   obtain ⟨S, hSf, hSc, hSi, hS⟩ :=
     TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible W.isOpen.isClosed_compl
@@ -127,11 +129,11 @@ theorem IsRelAmple.of_cover {Z : NormalVariety k} (f : X.toScheme ⟶ Z.toScheme
   have hWV' : ∀ y, y ∈ X.toScheme.basicOpen s → y ∈ f ⁻¹ᵁ V' := fun y hy => by
     rw [← hW'] at hy
     exact (TopologicalSpace.Opens.mem_inf.mp (hgle (show f y ∈ Z.toScheme.basicOpen g from hy))).2
-  haveI : Nonempty (f ⁻¹ᵁ V) := ⟨⟨x, hx⟩⟩
+  have : Nonempty (f ⁻¹ᵁ V) := ⟨⟨x, hx⟩⟩
   obtain ⟨ψ, hψ⟩ : ∃ ψ : FF X, ∀ y (hy : y ∈ f ⁻¹ᵁ V),
       algebraMap (X.toScheme.presheaf.stalk y) (FF X)
         (X.toScheme.presheaf.germ (f ⁻¹ᵁ V) y hy s) = ψ :=
-    ⟨_, fun y hy => Scheme.algebraMap_germ_eq_germToFunctionField hy s⟩
+    ⟨_, fun y hy => Scheme.algebraMap_germ_eq_germToFunctionField _ hy s⟩
   have hux : IsUnit (X.toScheme.presheaf.germ (f ⁻¹ᵁ V) x hx s) :=
     (Scheme.mem_basicOpen X.toScheme s x hx).mp hxW
   have hψ0 : ψ ≠ 0 := by
@@ -326,7 +328,7 @@ theorem isDivOn_neg_flopAmple_of {v a : Fin 8} {b : Fin 5}
         3 * flopTorus k (fun x => (flopGenVec a x : ℤ)) P +
           3 * Finsupp.single (flopTorusPrime k b) 1 P)
     (hb : flopGenVec v b ≠ 0) :
-    ∃ φ, IsDivOn (-flopAmple k) φ (flopOpen k v) := by
+    ∃ φ, IsDivOn (-flopAmple k) φ (flopOpen k v : Set (FlopX k)) := by
   have h := ((isDivOn_flopRatio (k := k) a v).zpow 3).mul
     ((isDivOn_flopRatio (k := k) 0 v).zpow (-1))
   refine ⟨_, h.1, fun P hP => ?_⟩
@@ -343,13 +345,14 @@ theorem isDivOn_neg_flopAmple_of {v a : Fin 8} {b : Fin 5}
 /-- Over a base vertex chart of `Z`, the divisor `G` is ample. -/
 theorem isAmpleOn_flopAmple_base (c : Fin 4) :
     IsAmpleOn (flopAmple k) (flopContraction k ⁻¹ᵁ flopBaseOpen k c.castSucc) := by
-  rw [flopContraction_preimage_flopBaseOpen]
-  refine isAmpleOn_of_isAffineOpen (isAffineOpen_flopOpen _) (isCartier_flopSpace _) ?_
-  fin_cases c
-  · exact isDivOn_neg_flopAmple_of (a := 4) (b := 3) flopAmple_apply_four (by decide)
-  · exact isDivOn_neg_flopAmple_of (a := 5) (b := 1) flopAmple_apply_five (by decide)
-  · exact isDivOn_neg_flopAmple_of (a := 4) (b := 3) flopAmple_apply_four (by decide)
-  · exact isDivOn_neg_flopAmple_of (a := 5) (b := 1) flopAmple_apply_five (by decide)
+  have h : IsAmpleOn (flopAmple k) (flopOpen k (flopVertex (flopLift c))) := by
+    refine isAmpleOn_of_isAffineOpen (isAffineOpen_flopOpen _) (isCartier_flopSpace _) ?_
+    fin_cases c
+    · exact isDivOn_neg_flopAmple_of (a := 4) (b := 3) flopAmple_apply_four (by decide)
+    · exact isDivOn_neg_flopAmple_of (a := 5) (b := 1) flopAmple_apply_five (by decide)
+    · exact isDivOn_neg_flopAmple_of (a := 4) (b := 3) flopAmple_apply_four (by decide)
+    · exact isDivOn_neg_flopAmple_of (a := 5) (b := 1) flopAmple_apply_five (by decide)
+  exact (congrArg (IsAmpleOn (flopAmple k)) (flopContraction_preimage_flopBaseOpen c)).mpr h
 
 /-- Over the apex chart of `Z`, the divisor `G` is ample: the divisor `D₀` does not meet the preimage `U₄ ∪ U₅`, so `G` agrees there with `T s₀`, and near a point of `U_c` the section `x^s_c / x^s₀` has the nonvanishing locus `U_c`. -/
 theorem isAmpleOn_flopAmple_apex :
@@ -372,9 +375,10 @@ theorem isAmpleOn_flopAmple_apex :
       · exact Or.inl hy
       · exact Or.inr hy)
   have hN : ∀ y, y ∈ nonvanishing (flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)))
-      (flopContraction k ⁻¹ᵁ flopBaseOpen k 4) ↔ y ∈ flopOpen k (flopVertex c) := fun y =>
-    ⟨fun hy => (mem_flopOpen_iff_forall (flopVertex c) y).mpr hy.2,
-      fun hy => ⟨hcW y hy, (mem_flopOpen_iff_forall (flopVertex c) y).mp hy⟩⟩
+      (flopContraction k ⁻¹ᵁ flopBaseOpen k 4 : Set (FlopX k)) ↔ y ∈ flopOpen k (flopVertex c) :=
+    fun y =>
+      ⟨fun hy => (mem_flopOpen_iff_forall (flopVertex c) y).mpr hy.2,
+        fun hy => ⟨hcW y hy, (mem_flopOpen_iff_forall (flopVertex c) y).mp hy⟩⟩
   have hdiv := isDivOn_flopRatio (k := k) (flopVertex c) 0
   refine ⟨1, one_pos, flopRatio k (flopVertex c) 0,
     flopTorus k (fun x => (flopGenVec (flopVertex c) x : ℤ)), ⟨hdiv.1, fun P hP => ?_⟩,
@@ -388,7 +392,7 @@ theorem isAmpleOn_flopAmple_apex :
 /-- The divisor `G = T s₀ - 3 D₀` is ample relative to the contraction `f`. -/
 theorem isRelAmple_flopAmple : IsRelAmple (flopAmple k) (flopContraction k) := by
   refine IsRelAmple.of_cover (X := flopSpace k) (Z := flopBase k) (flopContraction k)
-    isHartogsAt_flopSpace (isCartier_flopSpace _) fun z => ?_
+    (isHartogsAt_flopSpace k) (isCartier_flopSpace _) fun z => ?_
   obtain ⟨i, hi⟩ := exists_mem_flopBaseOpen z
   refine ⟨flopBaseOpen k i, hi, ?_⟩
   fin_cases i
@@ -415,12 +419,12 @@ theorem isRelAmple_flopTorus_flopContraction' :
 /-- The contraction `f` is a projective morphism. -/
 theorem isProjectiveHom_flopContraction :
     IsProjectiveHom (X := flopSpace k) (flopContraction k) :=
-  ⟨isProper_flopContraction, _, isRelAmple_flopAmple⟩
+  ⟨isProper_flopContraction k, _, isRelAmple_flopAmple⟩
 
 /-- The other contraction `g` is a projective morphism. -/
 theorem isProjectiveHom_flopContraction' :
     IsProjectiveHom (X := flopSpace k) (flopContraction' k) :=
-  ⟨inferInstance, _, isRelAmple_flopAmple'⟩
+  ⟨(inferInstance : IsProper (flopContraction' k)), _, isRelAmple_flopAmple'⟩
 
 end Flop
 
