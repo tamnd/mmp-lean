@@ -67,7 +67,7 @@ theorem nefThreshold_projectivePlane :
       (Divisor.toReal (Finsupp.single (planeLine k 0) (1 : ℤ)) + t • (projectivePlanePair k).KΔ)} =
       Set.Icc 0 (1 / 3) := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_Icc, IsNef, planeIntersectionData_dot,
+    simp only [Set.mem_ofPred_eq, Set.mem_Icc, IsNef, planeIntersectionData_dot,
       planeDegreeReal_planeLine_add_smul_KΔ]
     constructor
     · rintro ⟨h0, h⟩
@@ -97,9 +97,8 @@ theorem projectivePlanePairModel_rationalityTheorem :
     isRelAmple_planeLine, 1, 3, by norm_num, ?_, ?_⟩
   · change 3 ≤ 1 * ((projectivePlane k).dim + 1)
     simp [projectivePlane_dim]
-  · change nefThreshold (planeIntersectionData k) _ (projectivePlanePair k).KΔ / ((1 : ℕ) : ℝ) = _
-    rw [nefThreshold_projectivePlane]
-    norm_num
+  · rw [Nat.cast_one, div_one]
+    exact (nefThreshold_projectivePlane (k := k)).trans (by norm_num)
 
 variable (k)
 
@@ -117,10 +116,10 @@ theorem not_rationalityTheoremDim [IsAlgClosed k] : ¬ RationalityTheoremDim k :
   obtain ⟨u, v, hv, hle, heq⟩ := h (projectivePlanePairModel k) hklt hnef 1 one_pos hE _ hH
   change v ≤ 1 * (projectivePlane k).dim at hle
   rw [projectivePlane_dim] at hle
-  change nefThreshold (planeIntersectionData k) _ (projectivePlanePair k).KΔ / ((1 : ℕ) : ℝ) = _ at heq
-  rw [nefThreshold_projectivePlane, Nat.cast_one, div_one] at heq
+  rw [Nat.cast_one, div_one] at heq
+  have heq' : (1 / 3 : ℝ) = u / v := (nefThreshold_projectivePlane (k := k)).symm.trans heq
   have hv' : (0 : ℝ) < v := by exact_mod_cast hv
-  rw [eq_div_iff hv'.ne'] at heq
+  rw [eq_div_iff hv'.ne'] at heq'
   have h3 : (v : ℝ) = 3 * u := by linarith
   have h3' : v = 3 * u := by exact_mod_cast h3
   omega
@@ -164,8 +163,11 @@ theorem coneFace_isNegative : (coneFace k).IsNegative (projectivePlanePairModel 
   have h3 : (planeIntersectionData k).curveClass (lineCurve k)
       (projectivePlanePairModel k).P.KΔR = -3 :=
     lineExtremalRay_generator_KΔR
-  rw [Pi.smul_apply, smul_eq_mul, h3]
-  exact mul_neg_of_pos_of_neg ht0 (by norm_num)
+  have h4 : t * (planeIntersectionData k).curveClass (lineCurve k)
+      (projectivePlanePairModel k).P.KΔR < 0 := by
+    rw [h3]
+    exact mul_neg_of_pos_of_neg ht0 (by norm_num)
+  exact h4
 
 /-- The zero face of `ℙ²` is `K`-negative, because it has no nonzero class. -/
 theorem zeroFace_isNegative : (zeroFace k).IsNegative (projectivePlanePairModel k).P.KΔR :=
@@ -221,7 +223,7 @@ theorem pointPair_kawamataViehweg_hypotheses :
       IsNumTrivialRel ((0 : Divisor ℤ (pointVariety k)).toReal - (pointPair k).KΔ -
         (0 : Divisor ℚ (pointVariety k)).ratToReal) (pointVariety k).str :=
   ⟨pointPair_isKlt k, pointPair_isRationalBoundary k,
-    MorphismProperty.id_mem @LocallyOfFiniteType _, Category.comp_id _, pointVariety_isProjective k,
+    inferInstance, Category.comp_id _, pointVariety_isProjective k,
     ⟨1, one_pos, 0, isCartier_of_isEmpty _, Subsingleton.elim _ _⟩,
     ⟨1, one_pos, 0, isCartier_of_isEmpty _, Subsingleton.elim _ _⟩,
     fun C => isEmptyElim C,
