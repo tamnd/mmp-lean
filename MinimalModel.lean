@@ -120,6 +120,8 @@ import MinimalModel.ForMathlib.DerivationFractionField
 import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.ForMathlib.PlaceOfTranscendental
 import MinimalModel.ForMathlib.FundamentalIdentity
+import MinimalModel.ForMathlib.PlaneCurveDegree
+import MinimalModel.Fidelity.ProjectivePlaneCurveDegree
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
 import MinimalModel.ForMathlib.LeviForm
