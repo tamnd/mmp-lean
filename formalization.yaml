@@ -1458,6 +1458,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A8 (second part), in MinimalModel/Toric/ToricVarietyDimension.lean. Over a field k, the toric variety X_Sigma of a fan with a cone has dimension n. The ring k[M] of the torus is the localization of the polynomial ring k[N^n] at the product of the variables, so the transcendence degree of k(M) over k is n. For a strongly convex rational polyhedral cone sigma, k[M] is a localization of k[S_sigma] (step A4), so k[S_sigma] has Krull dimension n (ringKrullDim_dualMonoid, via Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization). The charts U_sigma are open and cover X_Sigma (CLS11 Section 3.1).
+    - name: MinimalModel.Toric.isPrime_orbitIdeal
+      kind: instance
+      status: proved
+      note: Milestone S6, step C1 (first part), in MinimalModel/Toric/OrbitIdeal.lean. For cones tau <= sigma and a domain k, the orbit ideal I_tau of k[S_sigma], spanned by the monomials chi^m with m not in tau^perp, is prime. It is the kernel of the k-algebra map orbitProj that keeps the monomials of tau^perp and kills the others, which is multiplicative because the pairings of points of S_sigma with tau are >= 0 (isPerp_add_iff, CLS11 Lemma 3.2.5). An element lies in I_tau exactly when its coefficients on tau^perp vanish (mem_orbitIdeal_iff).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
