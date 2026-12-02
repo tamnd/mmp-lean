@@ -5286,3 +5286,23 @@ status:
       kind: theorem
       status: proved
       note: "Step B4 of milestone S5, in MinimalModel/ForMathlib/FundamentalIdentity.lean. The fundamental identity: for K as above and s in K transcendental over k, the poles of s at the places of K, counted with their orders, add up to the degree [K : k(s)]."
+    - name: AlgebraicGeometry.height_add_coheight_eq_topologicalKrullDim
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/ForMathlib/SchemeHeightCoheight.lean. On an integral scheme X that is locally of finite type over a field, the height plus the coheight of each point is the dimension of X. On an affine open set Spec A this is PrimeSpectrum.height_add_coheight_of_finiteType of step A1a. X is a Jacobson space, so two nonempty affine open sets share a closed point of X, whose coheight is the dimension of both, and a chain of points below x lies in an affine open set around its smallest point."
+    - name: AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/ForMathlib/SchemeHeightCoheight.lean. A nonempty open subscheme of an integral scheme X, locally of finite type over a field, has the dimension of X: both dimensions are the coheight of a closed point of the open subscheme, which is a closed point of X because X is a Jacobson space."
+    - name: MinimalModel.NormalVariety.dim_eq_of_isBirationalHom
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. A birational morphism X → Y of normal varieties, an isomorphism over a nonempty open set U of Y, gives dim X = dim Y, since the inverse image of U and U are nonempty open subschemes that are homeomorphic. This gives dim Y = 2 for the target of a birational morphism from a surface."
+    - name: MinimalModel.NormalVariety.primeDivisorEquivCurve
+      kind: def
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. On a normal variety of dimension two, the points of coheight one (PrimeDivisor) are the points of height one (Curve), because height plus coheight is two."
+    - name: MinimalModel.NormalVariety.isClosed_singleton_of_specializes
+      kind: theorem
+      status: proved
+      note: "Step A1b of milestone S5, in MinimalModel/Surface/Points.lean. Each point p other than a curve C in the closure of C has height zero, so it is a closed point. This is the reading of the closed points of a curve in the hypothesis H3 of S5."
