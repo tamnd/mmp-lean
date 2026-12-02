@@ -5834,3 +5834,19 @@ status:
       kind: theorem
       status: proved
       note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
+    - name: Valuation.PlaceOver.finsum_log_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/ForMathlib/RiemannInequality.lean. Let k be algebraically closed of characteristic zero, and let K have transcendence degree at most one over k. The sum of the orders of a nonzero element of K at the places of K is zero. The proof uses the fundamental identity for x and for its inverse."
+    - name: Valuation.PlaceOver.finrank_rrSpace_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/ForMathlib/RiemannInequality.lean. The Riemann inequality. Let K have an element that is transcendental over k. Then the Riemann-Roch space L(A) has finite dimension, and the dimension is at most deg A + 1. The proof is an induction on the degree. Each place has residue field k, so L(A) is at most one dimension larger than L(A - P)."
+    - name: MinimalModel.Curve.IsRational.degree_eq_one
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/Surface/RationalCurve.lean. Over an algebraically closed field of characteristic zero, each place of a rational curve has degree one."
+    - name: MinimalModel.Curve.IsRational.finrank_rrSpace_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/Surface/RationalCurve.lean. The Riemann inequality on a rational curve: dim L(A) is at most deg A + 1. The proof uses no named hypothesis."
