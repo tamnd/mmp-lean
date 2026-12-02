@@ -64,9 +64,9 @@ theorem exists_planeChartEquiv_transition_pair {i j : Fin 3} (a : Fin 3)
         functionFieldEquivOfIsOpenImmersion (ιPair k i j) φ = e (planeChartEquiv k a φ)) ∧
       ∀ f : PlaneRing k, e (algebraMap (PlaneRing k) (FF (affinePlane k)) f) =
         (Spec (CommRingCat.of (AwayPair k i j))).presheaf.germ ⊤ (genericPoint _) trivial
-          ((Scheme.ΓSpecIso (CommRingCat.of (AwayPair k i j))).inv.hom (g (awayEquiv a f))) := by
+          ((Scheme.ΓSpecIso (CommRingCat.of (AwayPair k i j))).inv.hom (g (ProjSpace.awayEquiv a f))) := by
   let φJ : CommRingCat.of (PlaneRing k) ⟶ CommRingCat.of (AwayPair k i j) :=
-    CommRingCat.ofHom (g.comp (awayEquiv a).toRingHom)
+    CommRingCat.ofHom (g.comp (ProjSpace.awayEquiv a).toRingHom)
   let J : Spec (CommRingCat.of (AwayPair k i j)) ⟶ (affinePlane k).toScheme := Spec.map φJ
   have hJ : J ≫ planeChart k a = ιPair k i j := by
     rw [← hg]
@@ -74,7 +74,7 @@ theorem exists_planeChartEquiv_transition_pair {i j : Fin 3} (a : Fin 3)
     rw [← Category.assoc, ← Spec.map_comp]
     congr 2
     refine CommRingCat.hom_ext (RingHom.ext fun f => ?_)
-    change g ((awayEquiv a) ((awayEquiv a).symm f)) = g f
+    change g ((ProjSpace.awayEquiv a) ((ProjSpace.awayEquiv a).symm f)) = g f
     rw [RingEquiv.apply_symm_apply]
   have : IsOpenImmersion (J ≫ planeChart k a) := by
     rw [hJ]
@@ -95,13 +95,13 @@ theorem exists_pair_germ (i j : Fin 3) :
         ψ ((planeChartEquiv k i).symm (algebraMap (PlaneRing k) (FF (affinePlane k)) f)) =
           (Spec (CommRingCat.of (AwayPair k i j))).presheaf.germ ⊤ (genericPoint _) trivial
             ((Scheme.ΓSpecIso (CommRingCat.of (AwayPair k i j))).inv.hom
-              (awayMap (grading k 2) (X_mem_grading k 2 j) rfl (awayEquiv i f)))) ∧
+              (awayMap (grading k 2) (X_mem_grading k 2 j) rfl (ProjSpace.awayEquiv i f)))) ∧
       ∀ f : PlaneRing k,
         ψ ((planeChartEquiv k j).symm (algebraMap (PlaneRing k) (FF (affinePlane k)) f)) =
           (Spec (CommRingCat.of (AwayPair k i j))).presheaf.germ ⊤ (genericPoint _) trivial
             ((Scheme.ΓSpecIso (CommRingCat.of (AwayPair k i j))).inv.hom
               (awayMap (grading k 2) (X_mem_grading k 2 i) (mul_comm (X i) (X j))
-                (awayEquiv j f))) := by
+                (ProjSpace.awayEquiv j f))) := by
   obtain ⟨ei, hi, hci⟩ := exists_planeChartEquiv_transition_pair (k := k) (i := i) (j := j) i
     (awayMap (grading k 2) (X_mem_grading k 2 j) rfl)
     (Proj.SpecMap_awayMap_awayι (grading k 2) (f_deg := X_mem_grading k 2 i) (hm := one_pos)
@@ -111,8 +111,8 @@ theorem exists_pair_germ (i j : Fin 3) :
     (Proj.SpecMap_awayMap_awayι (grading k 2) (f_deg := X_mem_grading k 2 j) (hm := one_pos)
       (g_deg := X_mem_grading k 2 i) (hx := mul_comm (X i) (X j)))
   exact ⟨functionFieldEquivOfIsOpenImmersion (ιPair k i j),
-    fun f => by rw [hi, RingEquiv.apply_symm_apply, hci],
-    fun f => by rw [hj, RingEquiv.apply_symm_apply, hcj]⟩
+    fun f => (hi _).trans (by rw [RingEquiv.apply_symm_apply, hci]),
+    fun f => (hj _).trans (by rw [RingEquiv.apply_symm_apply, hcj])⟩
 
 /-- Let `j.succAbove l = i` and `i.succAbove m = j`. The rational functions `Xⱼ / Xᵢ` and `Xᵢ / Xⱼ` multiply to one. -/
 theorem planeChartEquiv_symm_mul_eq_one {i j : Fin 3} {l m : Fin 2} (hl : j.succAbove l = i)
@@ -121,15 +121,17 @@ theorem planeChartEquiv_symm_mul_eq_one {i j : Fin 3} {l m : Fin 2} (hl : j.succ
       (planeChartEquiv k j).symm (algebraMap (PlaneRing k) (FF (affinePlane k)) (X l)) = 1 := by
   obtain ⟨ψ, hI, hJ⟩ := exists_pair_germ (k := k) i j
   have hA : awayMap (grading k 2) (X_mem_grading k 2 j)
-      (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (awayCoord i m) *
-      awayMap (grading k 2) (X_mem_grading k 2 i) (mul_comm (X i) (X j)) (awayCoord j l) = 1 := by
+      (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (ProjSpace.awayCoord i m) *
+      awayMap (grading k 2) (X_mem_grading k 2 i) (mul_comm (X i) (X j))
+        (ProjSpace.awayCoord j l) = 1 := by
     apply val_injective
-    simp only [val_mul, val_one, awayCoord, awayMap_mk, Away.val_mk, Localization.mk_mul, hl, hm]
+    simp only [val_mul, val_one, ProjSpace.awayCoord, awayMap_mk, Away.val_mk,
+      Localization.mk_mul, hl, hm]
     rw [← Localization.mk_one, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     exact ⟨1, by simp only [Submonoid.coe_mul, OneMemClass.coe_one]; ring⟩
   apply ψ.injective
-  rw [map_mul, map_one, hI, hJ, awayEquiv_X, awayEquiv_X, ← map_mul, ← map_mul, hA, map_one,
-    map_one]
+  rw [map_mul, map_one, hI, hJ, ProjSpace.awayEquiv_X, ProjSpace.awayEquiv_X, ← map_mul,
+    ← map_mul, hA, map_one, map_one]
 
 /-- Let `j.succAbove l' = i.succAbove m'` and `i.succAbove m = j`. Then `Xₐ / Xᵢ = (Xₐ / Xⱼ) (Xⱼ / Xᵢ)` for `a = i.succAbove m'`. -/
 theorem planeChartEquiv_symm_eq_mul {i j : Fin 3} {m l' m' : Fin 2} (hm : i.succAbove m = j)
@@ -139,17 +141,18 @@ theorem planeChartEquiv_symm_eq_mul {i j : Fin 3} {m l' m' : Fin 2} (hm : i.succ
         (planeChartEquiv k i).symm (algebraMap (PlaneRing k) (FF (affinePlane k)) (X m)) := by
   obtain ⟨ψ, hI, hJ⟩ := exists_pair_germ (k := k) i j
   have hB : awayMap (grading k 2) (X_mem_grading k 2 j)
-      (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (awayCoord i m') =
-      awayMap (grading k 2) (X_mem_grading k 2 i) (mul_comm (X i) (X j)) (awayCoord j l') *
+      (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (ProjSpace.awayCoord i m') =
+      awayMap (grading k 2) (X_mem_grading k 2 i) (mul_comm (X i) (X j)) (ProjSpace.awayCoord j l') *
         awayMap (grading k 2) (X_mem_grading k 2 j)
-          (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (awayCoord i m) := by
+          (rfl : (X i * X j : MvPolynomial (Fin 3) k) = X i * X j) (ProjSpace.awayCoord i m) := by
     apply val_injective
-    simp only [val_mul, awayCoord, awayMap_mk, Away.val_mk, Localization.mk_mul, hm, h']
+    simp only [val_mul, ProjSpace.awayCoord, awayMap_mk, Away.val_mk, Localization.mk_mul, hm,
+      h']
     rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     exact ⟨1, by simp only [Submonoid.coe_mul, OneMemClass.coe_one]; ring⟩
   apply ψ.injective
   rw [map_mul, hI, hJ, hI]
-  simp only [awayEquiv_X]
+  simp only [ProjSpace.awayEquiv_X]
   rw [← map_mul, ← map_mul, hB]
 
 end Transition
@@ -190,20 +193,19 @@ theorem placeOrder_eq_log_max {i : Fin 3} {y : (affinePlane k).toScheme} (hy : c
       change w.1 ((projectivePlane k).toScheme.residue C.1 (chartGerm j y hs f)) ≤ 1
       rw [chartGerm_eq j hs h']
       exact hle f
-    rw [chartFun_self, map_one, map_one, max_eq_left (max_le (hρ 0) (hρ 1)), WithZero.log_one,
-      neg_zero]
+    rw [chartFun_self, map_one, map_one, WithZero.log_one, neg_zero]
+    exact (congrArg WithZero.log (max_eq_left (max_le (hρ 0) (hρ 1)))).symm
   · obtain ⟨m, hm⟩ := Fin.exists_succAbove_eq hij
     obtain ⟨l, hl⟩ := Fin.exists_succAbove_eq (Ne.symm hij)
     rw [chartFun_of_succAbove hl]
-    -- the germ of a polynomial of the chart `i` at `C`
-    have hρr : ∀ f, chartGerm i y hs f = chartGerm i y hs f := fun _ => rfl
     have h1 : w.1 (ρ (X m)) * w.1 (r (X l)) = 1 := by
       have hprod : chartGerm i y hs (X m) * chartGerm j y' h' (X l) = 1 :=
         algebraMap_stalk_injective C.1 (by
           rw [map_mul, algebraMap_chartGerm, algebraMap_chartGerm, map_one]
           exact planeChartEquiv_symm_mul_eq_one hl hm)
       have := congrArg (fun s => w.1 ((projectivePlane k).toScheme.residue C.1 s)) hprod
-      simpa only [map_mul, map_one] using this
+      simp only [map_mul, map_one] at this
+      exact this
     have hkey : ∀ l'' : Fin 2, w.1 (ρ (X l'')) ≤ w.1 (ρ (X m)) := fun l'' => by
       rcases eq_or_ne l'' m with rfl | hne
       · exact le_rfl
@@ -228,7 +230,6 @@ theorem placeOrder_eq_log_max {i : Fin 3} {y : (affinePlane k).toScheme} (hy : c
       · exact le_max_left _ _
       · exact le_max_right _ _
     rw [hmax, eq_inv_of_mul_eq_one_left h1, WithZero.log_inv]
-    exact (neg_neg _).symm.trans (by rw [inv_inv])
 
 end Order
 
@@ -279,7 +280,6 @@ theorem planeCurveDegree_eq_primeDegree (P : PrimeDivisor (projectivePlane k))
       rw [if_neg (planeLine_notMem 0), if_pos hmem]
     rw [primeDegree_planeLine_zero, planeCurveDegree_eq_totalDegree (C := ⟨_, h⟩) (i := 1)
       (Q := coordDivisor k 0) (p := X 0) rfl (congrArg Subtype.val hL).symm hfirst, totalDegree_X]
-    rfl
   · have hfirst : firstChart (planeChartDivisor 0 Q).1 = 0 := by
       unfold firstChart
       rw [if_pos ⟨Q.1, rfl⟩]
