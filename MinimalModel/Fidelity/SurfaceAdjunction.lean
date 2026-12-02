@@ -38,7 +38,7 @@ def adjunctionNumber (A : PairModel k) (E : PrimeDivisor A.X) (hE : height E.1 =
 theorem adjunctionNumber_projectivePlane_line [CharZero k] :
     (projectivePlanePairModel k).IsSmoothSurface ∧
       adjunctionNumber (projectivePlanePairModel k) (planeLine k 1) height_planeLine_one = -2 ∧
-      (⟨(planeLine k 1).1, height_planeLine_one⟩ : Curve (projectivePlane k)).IsRational := by
+      Curve.IsRational (⟨(planeLine k 1).1, height_planeLine_one⟩ : Curve (projectivePlane k)) := by
   refine ⟨projectivePlanePairModel_isSmoothSurface, ?_, lineCurve_isRational⟩
   change (planeIntersectionData k).dot (Divisor.toReal (Finsupp.single (planeLine k 1) 1))
       (lineCurve k) + (planeIntersectionData k).dot (projectivePlanePair k).KΔ (lineCurve k) = -2
