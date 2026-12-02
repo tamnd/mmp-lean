@@ -41,13 +41,11 @@ def interToProd (σ σ' : PointedCone ℝ (NR n)) :
 theorem interToProd_fst (σ σ' : PointedCone ℝ (NR n)) :
     interToProd k σ σ' ≫ pullback.fst (affineToricHom k σ) (affineToricHom k σ') =
       affineToricMap k (inf_le_left : σ ⊓ σ' ≤ σ) := by
-  have e := pullbackSpecIso_inv_fst k (AddMonoidAlgebra k (dualMonoid σ))
-    (AddMonoidAlgebra k (dualMonoid σ'))
-  rw [interToProd, Category.assoc]
-  refine (congrArg
-    (Spec.map (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) ≫ ·) e).trans ?_
-  dsimp only
-  rw [affineToricMap, ← Spec.map_comp]
+  show Spec.map (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) ≫
+      (pullbackSpecIso k (AddMonoidAlgebra k (dualMonoid σ))
+        (AddMonoidAlgebra k (dualMonoid σ'))).inv ≫ pullback.fst _ _ =
+      Spec.map (CommRingCat.ofHom (dualMonoidMap k (inf_le_left : σ ⊓ σ' ≤ σ)))
+  rw [pullbackSpecIso_inv_fst, ← Spec.map_comp]
   congr 1
   ext a
   first
@@ -58,13 +56,11 @@ theorem interToProd_fst (σ σ' : PointedCone ℝ (NR n)) :
 theorem interToProd_snd (σ σ' : PointedCone ℝ (NR n)) :
     interToProd k σ σ' ≫ pullback.snd (affineToricHom k σ) (affineToricHom k σ') =
       affineToricMap k (inf_le_right : σ ⊓ σ' ≤ σ') := by
-  have e := pullbackSpecIso_inv_snd k (AddMonoidAlgebra k (dualMonoid σ))
-    (AddMonoidAlgebra k (dualMonoid σ'))
-  rw [interToProd, Category.assoc]
-  refine (congrArg
-    (Spec.map (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) ≫ ·) e).trans ?_
-  dsimp only
-  rw [affineToricMap, ← Spec.map_comp]
+  show Spec.map (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) ≫
+      (pullbackSpecIso k (AddMonoidAlgebra k (dualMonoid σ))
+        (AddMonoidAlgebra k (dualMonoid σ'))).inv ≫ pullback.snd _ _ =
+      Spec.map (CommRingCat.ofHom (dualMonoidMap k (inf_le_right : σ ⊓ σ' ≤ σ')))
+  rw [pullbackSpecIso_inv_snd, ← Spec.map_comp]
   congr 1
   ext b
   first
@@ -78,7 +74,9 @@ theorem isClosedImmersion_interToProd {σ σ' : PointedCone ℝ (NR n)}
     IsClosedImmersion (interToProd k σ σ') := by
   have := IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) h
-  rw [interToProd]
+  show IsClosedImmersion (Spec.map (CommRingCat.ofHom (interTensorMap k σ σ').toRingHom) ≫
+    (pullbackSpecIso k (AddMonoidAlgebra k (dualMonoid σ))
+      (AddMonoidAlgebra k (dualMonoid σ'))).inv)
   infer_instance
 
 namespace Fan
