@@ -134,6 +134,7 @@ theorem isLocalization_torusStalkHom (y : affineToric k (⊥ : PointedCone ℝ (
     letI := (F.torusStalkHom k hF y).toAlgebra
     IsLocalization.AtPrime ((F.toNormalVariety k hF).toScheme.presheaf.stalk
       (F.torusPoint k hF y)) y.asIdeal := by
+  have := PrimeSpectrum.isPrime (R := AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))) y
   let : Algebra (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n))))
       ((affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.stalk y) :=
     (((affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.germ ⊤ y _root_.trivial).hom.comp
@@ -169,6 +170,7 @@ theorem exists_ordAt_eq_one (P : PrimeDivisor (F.toNormalVariety k hF))
   have := uniqueFactorizationMonoid_dualMonoid_bot (n := n) k
   have := PrimeSpectrum.isPrime (R := AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))) y
   obtain ⟨x, hx⟩ := P
+  change F.torusPoint k hF y = x at hy
   subst hy
   have hp : y.asIdeal.height = 1 := F.height_asIdeal_of_torusPoint k hF y hx
   obtain ⟨⟨f, hf⟩⟩ := UniqueFactorizationMonoid.isPrincipal_of_height_eq_one hp
@@ -202,6 +204,7 @@ theorem exists_ordAt_eq_one (P : PrimeDivisor (F.toNormalVariety k hF))
     rw [Ring.ordFrac_irreducible hirr]
     rfl
   · obtain ⟨x', hx'⟩ := Q
+    change F.torusPoint k hF y' = x' at hy'
     subst hy'
     have := PrimeSpectrum.isPrime
       (R := AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))) y'
