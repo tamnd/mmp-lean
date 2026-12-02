@@ -258,3 +258,4 @@ import MinimalModel.Statements.KahlerMMP
 import MinimalModel.Fidelity.KahlerMMP
 import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
+import MinimalModel.Fidelity.LcTrivialIdentity
