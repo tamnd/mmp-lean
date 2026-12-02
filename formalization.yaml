@@ -686,6 +686,66 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S24. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.threePointModel_terminationBig
+      kind: theorem
+      status: proved
+      note: "Check F2 for S25. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) has dimension 1, it is klt, Δ is big, and it has no infinite program."
+    - name: MinimalModel.terminationBig_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for S25, partial. S25 holds in dimension zero, since a model of dimension zero has no curves, so no step starts at it."
+    - name: MinimalModel.TerminationBigSomeProgram
+      kind: def
+      status: proved
+      note: "Check F3 for S25. The variant of TerminationBig with some finite program in place of each sequence of steps."
+    - name: MinimalModel.terminationBigSomeProgram
+      kind: theorem
+      status: proved
+      note: "Check F3 for S25. The variant with some program holds, with the program of length zero."
+    - name: MinimalModel.flopPairModelA_lcFlips
+      kind: theorem
+      status: proved
+      note: "Check F2 for S26. The flop (X, ¾ D₂ + ¾ D₄) is klt, so lc, its contraction to the cone is a flipping contraction, and the klt pair (X, ¾ D₁ + ¾ D₃) is its flip."
+    - name: MinimalModel.kltFlips_of_lcFlips
+      kind: theorem
+      status: proved
+      note: "Check F3 for S26. S26 implies S30, since a klt pair is lc."
+    - name: MinimalModel.LcFlipsNoAmple
+      kind: def
+      status: proved
+      note: "Check F3 for S26. LcFlips without the condition that K_B + Δ_B is ample over Z."
+    - name: MinimalModel.lcFlipsNoAmple
+      kind: theorem
+      status: proved
+      note: "Check F3 for S26. Without the condition that K_B + Δ_B is ample over Z, the statement holds with B = A and g = f."
+    - name: MinimalModel.IsAmple.planeDegreeReal_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. An ample divisor of ℙ² has a positive degree."
+    - name: MinimalModel.IsBig.planeDegreeReal_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. A big divisor of ℙ² has a positive degree."
+    - name: MinimalModel.IsPseudoEffective.planeDegreeReal_nonneg
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FlipsOutput.lean. A pseudo-effective divisor of ℙ² has a degree at least zero."
+    - name: MinimalModel.projectivePlanePair_not_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "K = -3 L of ℙ² is not pseudo-effective, since its degree is -3 < 0."
+    - name: MinimalModel.projectivePlanePairModel_moriFibreSpaceOutput
+      kind: theorem
+      status: proved
+      note: "Check F2 for S35. (ℙ², 0) is Q-factorial and klt, K is not pseudo-effective, and the program of length zero ends with the Mori fibre space ℙ² over Spec k."
+    - name: MinimalModel.MoriFibreSpaceOutputMinimal
+      kind: def
+      status: proved
+      note: "Check F3 for S35. MoriFibreSpaceOutput with a minimal model in place of a Mori fibre space at the end of the program."
+    - name: MinimalModel.not_moriFibreSpaceOutputMinimal
+      kind: theorem
+      status: proved
+      note: "Check F3 for S35. The variant with a minimal model is false on (ℙ², 0): no step starts at it, so a finite program from it ends at (ℙ², 0), which is not minimal."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -1246,6 +1306,38 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A Weierstrass polynomial P with P A + P' B = delta for a nonzero delta in the other variables is squarefree as a series.
+    - name: Ideal.height_add_ringKrullDim_quotient_le
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a of docs/fidelity/S59-instance.md, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. For a prime ideal p of a commutative ring, ht p + dim R/p <= dim R. The dimension of R/p is the coheight of p in the prime spectrum (ringKrullDim_quotient_eq_coheight), and the height plus the coheight of a point is at most the Krull dimension.
+    - name: Ideal.height_eq_one_of_ringKrullDim_quotient_add_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local domain, a prime ideal p with dim R/p + 1 = dim R has height one. The dimension is finite, so ht p <= 1 by height_add_ringKrullDim_quotient_le, and p is not zero since R/0 has the dimension of R.
+    - name: Ideal.exists_prime_eq_span_of_ringKrullDim_quotient_add_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local factorial ring, a prime ideal p with dim R/p + 1 = dim R is (g) for a prime element g, since it has height one and contains a prime element (Ideal.eq_span_singleton_of_height_eq_one).
+    - name: Ideal.mem_minimalPrimes_span_singleton_iff
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian domain, a prime ideal p of height one is minimal over (f), for f nonzero, exactly when f is in p. A prime strictly between (f) and p would have height zero, so be zero.
+    - name: squarefree_of_isRadical_span_singleton
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. A nonzero element f of a domain that generates a radical ideal is squarefree. If f = a a b then (a b)^2 = f b, so f divides a b and a is a unit.
+    - name: Ideal.exists_squarefree_of_isRadical
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian domain, a radical ideal whose minimal primes are generated by prime elements is generated by the product f of these elements, which is nonzero and squarefree. The radical ideal is the intersection of its finitely many minimal primes, and a product of pairwise non associated primes divides each element that each of them divides (Finset.prod_dvd_of_prime_of_forall_dvd).
+    - name: Ideal.exists_squarefree_of_isRadical_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. In a noetherian local factorial ring, a radical ideal whose minimal primes p all have dim R/p + 1 = dim R is generated by a nonzero squarefree element. This is the local equation of a hypersurface, used in step P7c.
+    - name: intValuation_algebraMap_eq_exp_neg_one
+      kind: theorem
+      status: proved
+      note: Route R9, step P7a, in MinimalModel/ForMathlib/HeightOnePrincipal.lean. If p = (g) for a prime element g, R_p is a discrete valuation ring and f in p is squarefree, then f has valuation exp (-1) at the maximal ideal of R_p. The element f is in p R_p but not in p^2 R_p, since g^2 would divide f s for some s outside p, so g^2 would divide f.
     - name: MinimalModel.ComplexTorus.kahlerPotentials
       kind: def
       status: proved
@@ -1782,6 +1874,10 @@ status:
       kind: def
       status: proved
       note: Milestone S6, step C1 (third part), in MinimalModel/Toric/RayDivisor.lean. The torus-invariant prime divisor D_rho of a ray rho of a fan, as a prime divisor of the normal variety X_Sigma. It is the image under the chart U_rho -> X_Sigma of the point with the orbit ideal I_rho, which has height one (height_orbitIdeal_ray), so coheight one in U_rho and in X_Sigma since the chart is an open immersion (CLS11 Sections 3.2 and 4.1).
+    - name: MinimalModel.Toric.Fan.ordAt_rayChar
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (fourth part), in MinimalModel/Toric/RayOrder.lean. For a ray rho of a fan with primitive generator u_rho and m in S_rho, the character chi^m of the chart U_rho, as a rational function on X_Sigma, has order <m, u_rho> along the prime divisor D_rho (Cox, Little and Schenck, Proposition 4.1.1). In k[S_rho] the orbit ideal I_rho is principal, spanned by chi^m0 with <m0, u_rho> = 1, the stalk of X_Sigma at D_rho is the localization of k[S_rho] at I_rho, and chi^m is (chi^m0)^d times a unit.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
