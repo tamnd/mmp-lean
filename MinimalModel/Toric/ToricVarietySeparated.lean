@@ -46,11 +46,11 @@ theorem interToProd_fst (σ σ' : PointedCone ℝ (NR n)) :
         (AddMonoidAlgebra k (dualMonoid σ'))).inv ≫ pullback.fst _ _ =
       Spec.map (CommRingCat.ofHom (dualMonoidMap k (inf_le_left : σ ⊓ σ' ≤ σ)))
   rw [pullbackSpecIso_inv_fst, ← Spec.map_comp]
-  congr 1
-  ext a
-  first
-    | exact interTensorMap_tmul_one a
-    | simp
+  rw [← CommRingCat.ofHom_comp]
+  exact congrArg (fun f => Spec.map (CommRingCat.ofHom f))
+    (RingHom.ext fun a => interTensorMap_tmul_one a :
+      (interTensorMap k σ σ').toRingHom.comp Algebra.TensorProduct.includeLeftRingHom =
+        dualMonoidMap k (inf_le_left : σ ⊓ σ' ≤ σ))
 
 /-- The second coordinate of `U_{σ ∩ σ'} ⟶ U_σ ×_k U_σ'` is the morphism of `σ ∩ σ' ≤ σ'`. -/
 theorem interToProd_snd (σ σ' : PointedCone ℝ (NR n)) :
@@ -61,11 +61,11 @@ theorem interToProd_snd (σ σ' : PointedCone ℝ (NR n)) :
         (AddMonoidAlgebra k (dualMonoid σ'))).inv ≫ pullback.snd _ _ =
       Spec.map (CommRingCat.ofHom (dualMonoidMap k (inf_le_right : σ ⊓ σ' ≤ σ')))
   rw [pullbackSpecIso_inv_snd, ← Spec.map_comp]
-  congr 1
-  ext b
-  first
-    | exact interTensorMap_one_tmul b
-    | simp
+  rw [← CommRingCat.ofHom_comp]
+  exact congrArg (fun f => Spec.map (CommRingCat.ofHom f))
+    (RingHom.ext fun b => interTensorMap_one_tmul b :
+      (interTensorMap k σ σ').toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom =
+        dualMonoidMap k (inf_le_right : σ ⊓ σ' ≤ σ'))
 
 /-- When `k[S_σ] ⊗[k] k[S_σ'] → k[S_{σ ∩ σ'}]` is surjective, the morphism
 `U_{σ ∩ σ'} ⟶ U_σ ×_k U_σ'` is a closed immersion. -/
