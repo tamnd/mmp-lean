@@ -5746,3 +5746,15 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 of part 1 of the hypothesis H3 of S5. The variant that asks P · Q = 0 for distinct prime divisors P and Q is false: the lines X0 = 0 and X1 = 0 of the projective plane have L0 · L1 = 1."
+    - name: MinimalModel.isDiscreteValuationRing_chart
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. Let L be the line T_l = 0 of a chart of P2 and p a point of L in the chart with p not L. The image of the local ring at p in the residue field at L is the localization of k[t] at a nonzero prime, so it is a discrete valuation ring."
+    - name: MinimalModel.isDiscreteValuationRing_planeLine
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. For each point p of the line X_1 = 0 of P2 other than its generic point, the image of the local ring at p in the residue field of the line is a discrete valuation ring."
+    - name: MinimalModel.surfaceAdjunction_projectivePlane_line
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. The line L given by X_1 = 0 of the smooth surface P2 has L^2 + K.L = -2, is rational, and has discrete valuation rings as the images of its local rings, so it satisfies all of part 3 of H3."
