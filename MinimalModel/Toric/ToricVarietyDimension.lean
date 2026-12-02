@@ -88,10 +88,10 @@ theorem trdeg_fractionRing_dualMonoid_bot :
   have : IsDomain A := inferInstanceAs (IsDomain (MvPolynomial (Fin n) k))
   have : Algebra.FiniteType k A := inferInstanceAs (Algebra.FiniteType k (MvPolynomial (Fin n) k))
   let _ : Algebra A B := (AddMonoidAlgebra.mapDomainRingHom k natToDualMonoidBot).toAlgebra
-  have := isLocalization_away_natToDualMonoidBot k rfl
+  have := isLocalization_away_natToDualMonoidBot (n := n) k rfl
   have h0 : (AddMonoidAlgebra.single (Finsupp.equivFunOnFinite.symm fun _ => 1 : Fin n →₀ ℕ)
       (1 : k) : A) ≠ 0 := AddMonoidAlgebra.single_ne_zero.mpr one_ne_zero
-  obtain ⟨s, hs, hd⟩ := Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization
+  obtain ⟨s, hs, hd⟩ := Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization (B := B)
     (Submonoid.powers (AddMonoidAlgebra.single
       (Finsupp.equivFunOnFinite.symm fun _ => 1 : Fin n →₀ ℕ) (1 : k) : A))
     (powers_le_nonZeroDivisors_of_noZeroDivisors h0)
@@ -115,7 +115,7 @@ theorem ringKrullDim_dualMonoid {σ : PointedCone ℝ (NR n)} (hσ : IsRationalP
   have := hσ.finiteType_dualMonoid k
   have h0 : AddMonoidAlgebra.single m (1 : k) ≠ 0 :=
     AddMonoidAlgebra.single_ne_zero.mpr one_ne_zero
-  obtain ⟨s, hs, hd⟩ := Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization
+  obtain ⟨s, hs, hd⟩ := Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization (B := B)
     (Submonoid.powers (AddMonoidAlgebra.single m (1 : k)))
     (powers_le_nonZeroDivisors_of_noZeroDivisors h0)
     ((IsScalarTower.toAlgHom k B (FractionRing B)).comp (dualMonoidAlgHom k hle)) fun _ => rfl
