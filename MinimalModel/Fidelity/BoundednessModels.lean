@@ -48,7 +48,7 @@ theorem isIso_fromSpecResidueField_of_field {K : Type u} [Field K] (x : Spec (Co
 theorem isIso_fiberι_of_field {K : Type u} [Field K] {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of K))
     (t : Spec (CommRingCat.of K)) : IsIso (f.fiberι t) := by
   have := isIso_fromSpecResidueField_of_field t
-  show IsIso (pullback.fst f ((Spec (CommRingCat.of K)).fromSpecResidueField t))
+  show IsIso (Limits.pullback.fst f ((Spec (CommRingCat.of K)).fromSpecResidueField t))
   infer_instance
 
 /-- Each scheme over the spectrum of a field is its own fibre over each point, by an isomorphism over the scheme. -/
@@ -195,9 +195,10 @@ theorem coneConj_iff [IsAlgClosed k] [CharZero k] :
 
 /-- With no curves, the space of classes is a point, the cone spanned by no divisor. -/
 theorem isRatPolyCone_univ_of_isEmpty {X : NormalVariety k} [IsEmpty (Curve X)]
-    (I : IntersectionData X) : IsRatPolyCone I Set.univ :=
-  ⟨0, Fin.elim0, fun j => j.elim0,
-    (Set.eq_univ_of_forall fun _ => ⟨Fin.elim0, fun j => j.elim0, funext fun C => isEmptyElim C⟩).symm⟩
+    (I : IntersectionData X) : IsRatPolyCone I Set.univ := by
+  refine ⟨0, Fin.elim0, fun j => j.elim0, Eq.symm (Set.eq_univ_of_forall fun z => ?_)⟩
+  rw [Set.mem_setOf_eq]
+  exact ⟨Fin.elim0, fun j => j.elim0, funext fun C => isEmptyElim C⟩
 
 /-- On a variety with no prime divisor and no curve, the conclusion of S55 holds with the whole space of classes, which is a point, as the fundamental domain of both actions. -/
 theorem coneConjConclusion_of_isEmpty (A : PairModel k) [IsEmpty (PrimeDivisor A.X)]
