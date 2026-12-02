@@ -2437,7 +2437,23 @@ status:
     - name: MinimalModel.KahlerThreefoldMMP.exists_minimalModel
       kind: theorem
       status: proved
-      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). No compact Kähler threefold is built yet, so the hypotheses of S59 have no instance."
+      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). The torus ℂ³ / ℤ[i]³ is an instance of S59 (complexTorus_kahlerThreefoldMMP)."
+    - name: MinimalModel.ComplexTorus.complexSpace_isCanonicalNef
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The canonical class of the torus ℂⁿ / ℤ[i]ⁿ is nef. The frame dz₁ ∧ ⋯ ∧ dzₙ of step P6 makes the canonical bundle trivial, and the trivial line bundle on a Kähler space is nef (LineBundle.trivial_isNef).
+    - name: MinimalModel.ComplexTorus.complexSpace_isCanonicalPseudoeffective
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The canonical class of the torus ℂⁿ / ℤ[i]ⁿ is pseudoeffective, with the same frame and LineBundle.trivial_isPseudoeffective. For n = 3 this is the hypothesis IsCanonicalPseudoeffective of S59.
+    - name: MinimalModel.complexTorus_kahlerThreefoldMMP_hypotheses
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The torus ℂ³ / ℤ[i]³ meets all the hypotheses of S59. It is compact Kähler (step P4), of dimension three at each point (step P5), Q-factorial (step P7g), with terminal singularities (step P6), and its canonical class is pseudoeffective.
+    - name: MinimalModel.complexTorus_kahlerThreefoldMMP
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The torus ℂ³ / ℤ[i]³ is an instance of S59. It meets all the hypotheses, and the program with no step gives the conclusion, because the canonical class of the torus is nef.
     - name: MinimalModel.kahlerThreefoldMMP_without_nef
       kind: theorem
       status: proved
