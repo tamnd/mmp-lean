@@ -1422,6 +1422,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A7, in MinimalModel/Toric/ToricVarietySeparated.lean. The toric variety X_Sigma of a fan is separated over k (and a separated scheme, Fan.isSeparated_toricVariety). The charts of sigma and sigma' meet in the chart of the common face sigma cap sigma' (Fan.range_toricChart_inf), so on U_sigma x U_sigma' the diagonal is U_(sigma cap sigma') -> U_sigma x_k U_sigma' = Spec(k[S_sigma] tensor_k k[S_sigma']), the Spec of the surjection Fan.interTensorMap_surjective, a closed immersion (CLS11 Theorem 3.1.5).
+    - name: MinimalModel.Toric.Fan.topologicalKrullDim_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (second part), in MinimalModel/Toric/ToricVarietyDimension.lean. Over a field k, the toric variety X_Sigma of a fan with a cone has dimension n. The ring k[M] of the torus is the localization of the polynomial ring k[N^n] at the product of the variables, so the transcendence degree of k(M) over k is n. For a strongly convex rational polyhedral cone sigma, k[M] is a localization of k[S_sigma] (step A4), so k[S_sigma] has Krull dimension n (ringKrullDim_dualMonoid, via Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization). The charts U_sigma are open and cover X_Sigma (CLS11 Section 3.1).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
