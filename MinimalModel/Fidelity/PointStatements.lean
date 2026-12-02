@@ -18,7 +18,7 @@ Checks F2 and F3 of spec 06.3 for some statements of milestone S2.
 * F3 for the enc pairs of S52: no pair on the point or on a variety of dimension one is enc. The global mld of `(Spec k, 0)` is `0`, the value of `sInf ∅` in `ℝ`.
 * F3 for S57: the conclusion of effective non-vanishing holds for each divisor on the point, so the point is no counterexample.
 
-There is no F2 for S02 and S06 here. Their hypotheses need a curve or a morphism with a cohomology computation, which are not cheap.
+The checks F2 of S02 and S06 are in `MinimalModel/Fidelity/FoundationsF2.lean`: S02 on the point, S06 on `ℙ²`.
 -/
 
 universe u
