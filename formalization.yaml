@@ -1430,6 +1430,38 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S46. The variant with the strict inequality is false for n = m = 0: on the identity of the point it asks κ + κ < κ."
+    - name: MinimalModel.toSkyscraperFFApp
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/KawamataViehwegDegreeZero.lean. Check F3 for S02. The component at an open set of the map toSkyscraperFF."
+    - name: MinimalModel.toSkyscraperFFApp_of_mem
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, the component toSkyscraperFFApp is the inclusion of the sections in k(X)."
+    - name: MinimalModel.toSkyscraperFF
+      kind: def
+      status: proved
+      note: "Check F3 for S02. The map from the presheaf of 𝒪_V(D) to the skyscraper sheaf at a point with the value k(X)."
+    - name: MinimalModel.toSkyscraperFF_app_of_mem
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, toSkyscraperFF is the inclusion of the sections in k(X)."
+    - name: MinimalModel.toSkyscraperFF_app_ne_zero
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, toSkyscraperFF sends a nonzero section to a nonzero element."
+    - name: MinimalModel.nontrivial_H_zero_divisorialSheaf
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. If V contains the generic point and a nonzero φ is a section of 𝒪_X(D) over V, then H⁰(V, 𝒪_X(D)) is not zero."
+    - name: MinimalModel.KawamataViehwegAllDegrees
+      kind: def
+      status: proved
+      note: "Check F3 for S02. The variant of S02 with the vanishing of H^i(π⁻¹ W, 𝒪_X(N)) for each i ≥ 0, and not only for i > 0."
+    - name: MinimalModel.not_kawamataViehwegAllDegrees
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. The variant with i ≥ 0 is false on the point: the function 1 gives a nonzero element of H⁰."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
