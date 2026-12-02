@@ -363,7 +363,7 @@ theorem isAmpleOn_flopAmple_apex :
     Finsupp.single_eq_of_ne' fun h => by
       rw [← h] at hP
       rcases (mem_flopContraction_preimage_apex (flopTorusPrime k 0).1).mp hP with h' | h' <;>
-        exact absurd ((flopTorusPrime_mem_iff _ 0).mp h') (by decide)
+        exact absurd ((flopTorusPrime_mem_iff (k := k) _ 0).mp h') (by decide)
   obtain ⟨c, hc, hxc⟩ : ∃ c : Fin 6, (c = 4 ∨ c = 5) ∧ x ∈ flopOpen k (flopVertex c) := by
     rcases (mem_flopContraction_preimage_apex x).mp hx with h | h
     · exact ⟨4, Or.inl rfl, h⟩
