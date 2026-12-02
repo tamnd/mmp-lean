@@ -1474,6 +1474,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fourth part), in MinimalModel/Toric/RayOrder.lean. For a ray rho of a fan with primitive generator u_rho and m in S_rho, the character chi^m of the chart U_rho, as a rational function on X_Sigma, has order <m, u_rho> along the prime divisor D_rho (Cox, Little and Schenck, Proposition 4.1.1). In k[S_rho] the orbit ideal I_rho is principal, spanned by chi^m0 with <m0, u_rho> = 1, the stalk of X_Sigma at D_rho is the localization of k[S_rho] at I_rho, and chi^m is (chi^m0)^d times a unit.
+    - name: MinimalModel.Toric.Fan.ordAt_character
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (fifth part), in MinimalModel/Toric/Character.lean. For each lattice point m of M, the character chi^m of the torus, as a rational function on X_Sigma through the torus chart (Fan.character), has order <m, u_rho> along the prime divisor D_rho of each ray rho (Cox, Little and Schenck, Proposition 4.1.1). For m in S_rho the character is the character of the chart U_rho (Fan.rayChar_eq_character), and the characters are multiplicative, so the general case follows from m = (m + N m0) - N m0.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
