@@ -128,6 +128,7 @@ import MinimalModel.ForMathlib.PlaceOfTranscendental
 import MinimalModel.ForMathlib.FundamentalIdentity
 import MinimalModel.ForMathlib.PlaneCurveDegree
 import MinimalModel.Fidelity.ProjectivePlaneCurveDegree
+import MinimalModel.Fidelity.ProjectivePlaneSymmetry
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
 import MinimalModel.ForMathlib.LeviForm
@@ -188,6 +189,7 @@ import MinimalModel.Kahler.ComplexGraphDimension
 import MinimalModel.Kahler.ComplexPurity
 import MinimalModel.ForMathlib.SquarefreeNearby
 import MinimalModel.Kahler.ComplexLocalEquation
+import MinimalModel.Kahler.ComplexPrimeCartier
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
