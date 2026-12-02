@@ -293,3 +293,4 @@ import MinimalModel.Fidelity.BoundednessModels
 import MinimalModel.Surface.Sections
 import MinimalModel.Surface.PrincipalDivisor
 import MinimalModel.Surface.Intersection
+import MinimalModel.Fidelity.LowDimInstances
