@@ -314,3 +314,5 @@ import MinimalModel.Surface.RationalCurve
 import MinimalModel.Fidelity.KleimanLine
 import MinimalModel.Fidelity.IitakaStrict
 import MinimalModel.Fidelity.KawamataViehwegDegreeZero
+import MinimalModel.ForMathlib.ProductFormula
+import MinimalModel.Fidelity.IntersectionNumberUnique
