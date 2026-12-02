@@ -180,6 +180,7 @@ import MinimalModel.Kahler.ComplexMMP
 import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Kahler.HolomorphicSheaf
 import MinimalModel.Kahler.ComplexManifold
+import MinimalModel.Kahler.ComplexTorusManifold
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
@@ -241,7 +242,13 @@ import MinimalModel.Fidelity.Conifold
 import MinimalModel.Fidelity.FlopBase
 import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
+import MinimalModel.Fidelity.FlopSmall
+import MinimalModel.Fidelity.FlopSections
+import MinimalModel.Fidelity.FlopAmple
+import MinimalModel.Fidelity.FlopStep
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
 import MinimalModel.Fidelity.KahlerMMP
+import MinimalModel.Fidelity.ToricBlowUpPlane
+import MinimalModel.Fidelity.ToricStep

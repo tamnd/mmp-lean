@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import MinimalModel.Kahler.ComplexSpace
+import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Kahler.HolomorphicSheaf
 
 /-!
@@ -15,7 +15,8 @@ A complex manifold of dimension `m` is a Hausdorff space `M` with an atlas of ch
 * `contMDiffStructureMap IM n M`: the map to `Spec ℂ` of a manifold over `ℂ` with its sheaf of `C^n` functions, given by the constant functions. A `C^n` map of manifolds is a map over `ℂ` (`contMDiffLocallyRingedSpaceMap_comp_structureMap`).
 * `contMDiff_iff_analyticRestrictionLocal`: on an open set `V` of `ℂᵐ`, a function is `C^ω` exactly when it is locally the restriction of a holomorphic function. So the open set `V` with its sheaf of `C^ω` functions is isomorphic over `ℂ` to the local model `ComplexLocalModel.ofOpen` (`openIso`, `openIso_hom_comp_structureMap`).
 * `chartDiffeomorph x`: the chart at `x` is a `C^ω` diffeomorphism from its source to its target.
-* `ComplexManifold.toReducedComplexSpace M`: the complex manifold `M` as a reduced complex space. Near each point it is isomorphic over `ℂ` to the local model given by the target of the chart at that point.
+* `ComplexManifold.toReducedComplexSpace M`: the complex manifold `M` as a reduced complex space. Near each point it is isomorphic over `ℂ` to the local model given by the target of the chart at that point (`ComplexManifold.chartIso`).
+* `ComplexManifold.isRegularAt`, `ComplexManifold.dimAt`, `ComplexManifold.isNormal`: so each point is regular, the dimension at each point is `m`, and `M` is normal with unique factorization local rings, by `MinimalModel/Kahler/ComplexRegularStalk.lean` (step P5 of the plan).
 
 Step P3c applies this to the complex torus `ℂⁿ / ℤ[i]ⁿ` of `MinimalModel/Kahler/ComplexTorus.lean`.
 -/
@@ -191,28 +192,70 @@ end Chart
 section Manifold
 
 variable {m : ℕ} (M : Type) [TopologicalSpace M] [ChartedSpace (Fin m → ℂ) M]
-  [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M] [T2Space M]
+  [IsManifold 𝓘(ℂ, Fin m → ℂ) ω M]
 
-/-- A complex manifold, with its sheaf of holomorphic functions, is a reduced complex space. Near each point `x` it is isomorphic over `ℂ` to the local model given by the target of the chart at `x`. Since `m` is not determined by `M` during elaboration, write `ComplexManifold.toReducedComplexSpace (m := m) M`. -/
+/-- The chart at `x` as an isomorphism from the open submanifold given by its source to the local model given by its target. -/
+def ComplexManifold.chartIso (x : M) :
+    (contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M).restrict
+        (chartSource (E := Fin m → ℂ) M x).isOpenEmbedding ≅
+      (ComplexLocalModel.ofOpen (chartTarget (E := Fin m → ℂ) M x).isOpen).toLocallyRingedSpace :=
+  contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource (E := Fin m → ℂ) M x) ≪≫
+    (chartDiffeomorph (E := Fin m → ℂ) x).contMDiffLocallyRingedSpaceIso ≪≫
+      openIso (chartTarget (E := Fin m → ℂ) M x)
+
+/-- The isomorphism `ComplexManifold.chartIso M x` is an isomorphism over `ℂ`. -/
+theorem ComplexManifold.chartIso_hom_comp_structureMap (x : M) :
+    (ComplexManifold.chartIso M x).hom ≫
+        (ComplexLocalModel.ofOpen (chartTarget (E := Fin m → ℂ) M x).isOpen).structureMap =
+      (contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M).ofRestrict
+          (chartSource (E := Fin m → ℂ) M x).isOpenEmbedding ≫
+        contMDiffStructureMap 𝓘(ℂ, Fin m → ℂ) ω M := by
+  simp only [ComplexManifold.chartIso, Iso.trans_hom, Category.assoc,
+    openIso_hom_comp_structureMap,
+    Diffeomorph.contMDiffLocallyRingedSpaceIso_hom_comp_structureMap,
+    contMDiffRestrictIso_hom_comp_structureMap]
+
+variable [T2Space M]
+
+/-- A complex manifold, with its sheaf of holomorphic functions, is a reduced complex space. Near each point `x` it is isomorphic over `ℂ` to the local model given by the target of the chart at `x` (`ComplexManifold.chartIso`). Since `m` is not determined by `M` during elaboration, write `ComplexManifold.toReducedComplexSpace (m := m) M`. -/
 def ComplexManifold.toReducedComplexSpace : ReducedComplexSpace where
   toLocallyRingedSpace := contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M
   structureMap := contMDiffStructureMap 𝓘(ℂ, Fin m → ℂ) ω M
   t2Space := inferInstanceAs (T2Space M)
-  isLocallyModel (x : M) := by
-    refine ⟨chartSource (E := Fin m → ℂ) M x, mem_chart_source (Fin m → ℂ) x, m,
+  isLocallyModel (x : M) :=
+    ⟨chartSource (E := Fin m → ℂ) M x, mem_chart_source (Fin m → ℂ) x, m,
       ComplexLocalModel.ofOpen (chartTarget (E := Fin m → ℂ) M x).isOpen,
-      contMDiffRestrictIso 𝓘(ℂ, Fin m → ℂ) ω (chartSource (E := Fin m → ℂ) M x) ≪≫
-        (chartDiffeomorph (E := Fin m → ℂ) x).contMDiffLocallyRingedSpaceIso ≪≫
-          openIso (chartTarget (E := Fin m → ℂ) M x), ?_⟩
-    simp only [Iso.trans_hom, Category.assoc, openIso_hom_comp_structureMap,
-      Diffeomorph.contMDiffLocallyRingedSpaceIso_hom_comp_structureMap,
-      contMDiffRestrictIso_hom_comp_structureMap]
+      ComplexManifold.chartIso M x, ComplexManifold.chartIso_hom_comp_structureMap M x⟩
 
 /-- The underlying locally ringed space of `ComplexManifold.toReducedComplexSpace M` is `M` with its sheaf of holomorphic functions. -/
 theorem ComplexManifold.toReducedComplexSpace_toLocallyRingedSpace :
     (ComplexManifold.toReducedComplexSpace (m := m) M).toLocallyRingedSpace =
       contMDiffLocallyRingedSpace 𝓘(ℂ, Fin m → ℂ) ω M :=
   rfl
+
+/-- Each point of a complex manifold of dimension `m` is a regular point: the chart at `x` is an isomorphism over `ℂ` from a neighbourhood of `x` to an open set of `ℂᵐ`. -/
+theorem ComplexManifold.isRegularAt (x : M) :
+    (ComplexManifold.toReducedComplexSpace (m := m) M).IsRegularAt x :=
+  ⟨chartSource (E := Fin m → ℂ) M x, mem_chart_source (Fin m → ℂ) x, m, _,
+    (chartTarget (E := Fin m → ℂ) M x).isOpen, ComplexManifold.chartIso M x,
+    ComplexManifold.chartIso_hom_comp_structureMap M x⟩
+
+/-- A complex manifold of dimension `m` has dimension `m` at each point. -/
+theorem ComplexManifold.dimAt (x : M) :
+    (ComplexManifold.toReducedComplexSpace (m := m) M).dimAt x = m :=
+  ReducedComplexSpace.dimAt_eq_of_iso (X := ComplexManifold.toReducedComplexSpace (m := m) M)
+    (U := chartSource (E := Fin m → ℂ) M x) (mem_chart_source (Fin m → ℂ) x) (chartTarget (E := Fin m → ℂ) M x).isOpen
+    (ComplexManifold.chartIso M x)
+
+/-- A complex manifold is normal: each local ring is an integrally closed domain. -/
+theorem ComplexManifold.isNormal : (ComplexManifold.toReducedComplexSpace (m := m) M).IsNormal :=
+  ReducedComplexSpace.isNormal_of_forall_isRegularAt (ComplexManifold.isRegularAt M)
+
+/-- The local rings of a complex manifold are unique factorization domains. -/
+theorem ComplexManifold.uniqueFactorizationMonoid_stalk (x : M) :
+    UniqueFactorizationMonoid
+      ((ComplexManifold.toReducedComplexSpace (m := m) M).toLocallyRingedSpace.presheaf.stalk x) :=
+  (ComplexManifold.isRegularAt M x).uniqueFactorizationMonoid
 
 end Manifold
 
