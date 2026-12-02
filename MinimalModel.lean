@@ -60,6 +60,7 @@ import MinimalModel.Toric.FaceLocalization
 import MinimalModel.Toric.Chart
 import MinimalModel.Toric.ToricVariety
 import MinimalModel.Toric.ToricVarietyIntegral
+import MinimalModel.Toric.InterTensor
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
