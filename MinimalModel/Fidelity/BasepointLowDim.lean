@@ -121,10 +121,11 @@ theorem projectivePlanePairModel_basepointFree :
       IsCartier (Finsupp.single (planeLine k 0) (1 : ℤ) : Divisor ℤ (projectivePlanePairModel k).X) ∧
       IsNef (projectivePlanePairModel k).I
         (Divisor.toReal (Finsupp.single (planeLine k 0) (1 : ℤ))) ∧
-      IsNef (projectivePlanePairModel k).I ((1 : ℝ) •
-        Divisor.toReal (Finsupp.single (planeLine k 0) (1 : ℤ)) - (projectivePlanePairModel k).P.KΔ) ∧
-      IsBig ((1 : ℝ) • Divisor.toReal (Finsupp.single (planeLine k 0) (1 : ℤ)) -
-        (projectivePlanePairModel k).P.KΔ) ∧
+      IsNef (projectivePlanePairModel k).I
+        ((1 : ℝ) • Divisor.toReal (X := (projectivePlanePairModel k).X)
+          (Finsupp.single (planeLine k 0) (1 : ℤ)) - (projectivePlanePairModel k).P.KΔ) ∧
+      IsBig ((1 : ℝ) • Divisor.toReal (X := (projectivePlanePairModel k).X)
+        (Finsupp.single (planeLine k 0) (1 : ℤ)) - (projectivePlanePairModel k).P.KΔ) ∧
       ∃ b₀ : ℕ, ∀ b : ℕ, b₀ ≤ b →
         IsFree ((b : ℤ) • (Finsupp.single (planeLine k 0) (1 : ℤ) :
           Divisor ℤ (projectivePlanePairModel k).X)) := by
@@ -257,7 +258,7 @@ variable [IsAlgClosed k] [CharZero k]
 /-- Let `k` be algebraically closed of characteristic zero. No step of a program starts at `(ℙ², 0)`. The plane `ℙ²` is the projective space `ℙⁿ⁺¹` with `n = 1`, so it has the Hartogs property, and a function with no pole near a curve that is a constant modulo the functions that vanish at the curve is a constant. -/
 theorem not_isMMPStep_projectivePlanePairModel (B : PairModel k) :
     ¬ IsMMPStep (projectivePlanePairModel k) B :=
-  not_isMMPStep_of_forall (fun x => isHartogsAt_projectivePlane x)
+  not_isMMPStep_of_forall (A := projectivePlanePairModel k) (fun x => isHartogsAt_projectivePlane x)
     (fun C _ hW hCW H _ hφ h => exists_eq_algebraMap_of_sub_mem_vanishAt (n := 1) C hW hCW H hφ h) B
 
 /-- Let `k` be algebraically closed of characteristic zero. Each program from `(ℙ², 0)` ends: there is no step, so there is no infinite program, and a finite program has length zero and ends at `(ℙ², 0)`, which is a Mori fibre space. -/
