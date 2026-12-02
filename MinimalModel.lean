@@ -75,6 +75,7 @@ import MinimalModel.Toric.TorusOrder
 import MinimalModel.Toric.CharacterDivisor
 import MinimalModel.Toric.CartierDivisor
 import MinimalModel.Toric.SimplicialQCartier
+import MinimalModel.Toric.ClassGroup
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -306,3 +307,7 @@ import MinimalModel.Surface.Intersection
 import MinimalModel.Fidelity.LowDimInstances
 import MinimalModel.Surface.DotPrincipal
 import MinimalModel.Surface.IntersectionForm
+import MinimalModel.Fidelity.ProjectivePlaneLineDVR
+import MinimalModel.Surface.FreeMultiple
+import MinimalModel.Fidelity.KleimanLine
+import MinimalModel.Fidelity.IitakaStrict
