@@ -36,7 +36,7 @@ theorem eq_zero_of_eval₂_eq_mul_pow {K : Type*} [Field K] (ι : k →+* K) {t 
     (hts : t * s = 1) (ht : ∀ q : Polynomial k, Polynomial.eval₂ ι t q = 0 → q = 0)
     {P Q : Polynomial k} {m : ℕ} (hm : 1 ≤ m)
     (h : Polynomial.eval₂ ι s Q = Polynomial.eval₂ ι t P * t ^ m) : P = 0 := by
-  letI : Invertible s := ⟨t, hts, by rw [mul_comm]; exact hts⟩
+  let : Invertible s := ⟨t, hts, by rw [mul_comm]; exact hts⟩
   have hr : Polynomial.eval₂ ι t (Q.reflect Q.natDegree) * s ^ Q.natDegree =
       Polynomial.eval₂ ι s Q :=
     Polynomial.eval₂_reflect_mul_pow ι s _ Q le_rfl
@@ -49,7 +49,7 @@ theorem eq_zero_of_eval₂_eq_mul_pow {K : Type*} [Field K] (ι : k →+* K) {t 
   have hR := sub_eq_zero.mp (ht _ he)
   by_contra hP
   have h1 := Polynomial.natDegree_reflect_le (N := Q.natDegree) (p := Q)
-  rw [hR, Polynomial.natDegree_mul_X_pow hP, max_self] at h1
+  rw [hR, Polynomial.natDegree_mul_X_pow (n := m + Q.natDegree) hP, max_self] at h1
   omega
 
 /-- Let `t` be transcendental. If `c' = c tᵐ` with `m ≥ 1` for two constants `c` and `c'`, then `c = 0`. -/
@@ -63,7 +63,8 @@ theorem eq_zero_of_algebraMap_eq_mul_pow {K : Type*} [Field K] (ι : k →+* K) 
       (0 : Polynomial k).coeff m := by
     rw [ht _ he]
   rw [Polynomial.coeff_sub, Polynomial.coeff_C, Polynomial.coeff_C_mul_X_pow,
-    if_neg (show m ≠ 0 by omega), if_pos rfl, Polynomial.coeff_zero, zero_sub, neg_eq_zero] at h0
+    ite_eq_right (show m ≠ 0 by omega), ite_eq_left rfl, Polynomial.coeff_zero, zero_sub,
+    neg_eq_zero] at h0
   exact h0
 
 end Poly
@@ -102,7 +103,7 @@ theorem residue_germ_axisPoint {x : V.toScheme} {l : Fin n} (hx : x = φ.hom (ax
         subst hx
         exact (φ.residue_germ_eq_zero_iff _ rfl _).mpr
           (show MvPolynomial.X i ∈ RingHom.ker (axisMap k n l) from
-            RingHom.mem_ker.mpr (by rw [axisMap_X, if_neg hi]))
+            RingHom.mem_ker.mpr (by rw [axisMap_X, ite_eq_right hi]))
   exact DFunLike.congr_fun key f
 
 /-- Let `x` be the axis `l` of the chart. The residue at `x` of the coordinate `Tₗ` is transcendental. -/
@@ -112,7 +113,7 @@ theorem eq_zero_of_eval₂_residue_axis {x : V.toScheme} {l : Fin n}
       (V.toScheme.residue x (φ.germ _ (specializes_of_eq hx) (MvPolynomial.X l))) q = 0) :
     q = 0 := by
   have hπq : axisMap k n l (Polynomial.aeval (MvPolynomial.X l : SpaceRing k n) q) = q := by
-    rw [← Polynomial.aeval_algHom_apply, axisMap_X, if_pos rfl, Polynomial.aeval_X_left_apply]
+    rw [← Polynomial.aeval_algHom_apply, axisMap_X, ite_eq_left rfl, Polynomial.aeval_X_left_apply]
   rw [← hπq, ← φ.residue_germ_axisPoint hx] at hq
   rw [← hπq]
   subst hx
@@ -135,7 +136,7 @@ theorem notMem_of_ordAt_eq_zero (y : (affineSpace k n).toScheme) {p : SpaceRing 
   have hu : φ.germ y (specializes_refl _) p * s = 1 :=
     PlaneChart.algebraMap_stalk_injective (φ.hom y) (by
       rw [map_mul, algebraMap_germ, hs, mul_inv_cancel₀ hne, map_one])
-  exact ((isUnit_of_mul_eq_one _ _ hu).map (V.toScheme.residue _).hom).ne_zero
+  exact ((IsUnit.of_mul_eq_one _ hu).map (V.toScheme.residue _).hom).ne_zero
     ((φ.residue_germ_eq_zero_iff y rfl p).mpr hm)
 
 /-- Let `p` be a nonzero polynomial of the chart with order zero along each prime divisor through the axis `l`. Then the restriction of `p` to the axis is nonzero. -/
@@ -155,7 +156,7 @@ theorem isUnit_axisMap {l : Fin n} {p : SpaceRing k n} (hp : p ≠ 0)
   by_contra hu
   obtain ⟨M, hM, hpM⟩ :=
     exists_max_ideal_of_mem_nonunits (show axisMap k n l p ∈ nonunits _ from hu)
-  haveI := hM.isPrime
+  have := hM.isPrime
   let y : (affineSpace k n).toScheme :=
     (⟨M.comap (axisMap k n l), inferInstance⟩ : PrimeSpectrum (SpaceRing k n))
   have hle : AffSpace.toPrime (axisPoint k n l) ≤ AffSpace.toPrime y :=
@@ -481,8 +482,9 @@ theorem flopDegInt_single_two : flopDegInt k (Finsupp.single (flopTorusPrime k 2
 
 /-- The boundary `¾ D₂ + ¾ D₄` has degree `-3/2`. -/
 theorem flopDegR_flopPairA_Δ : flopDegR k (flopPairA k).Δ = -3 / 2 := by
-  have e : (flopPairA k).Δ = (3 / 4 : ℝ) • (Finsupp.single (flopTorusPrime k 2) (1 : ℤ)).toReal +
-      (3 / 4 : ℝ) • (Finsupp.single (flopTorusPrime k 4) (1 : ℤ)).toReal := by
+  have e : (flopPairA k).Δ =
+      (3 / 4 : ℝ) • Divisor.toReal (Finsupp.single (flopTorusPrime k 2) (1 : ℤ)) +
+        (3 / 4 : ℝ) • Divisor.toReal (Finsupp.single (flopTorusPrime k 4) (1 : ℤ)) := by
     simp [flopPairA, Divisor.toReal, Finsupp.mapRange_single, Finsupp.smul_single]
   rw [e, map_add, map_smul, map_smul, flopDegR_toReal, flopDegR_toReal, flopDegInt_single_two,
     flopDegInt_single_four]
@@ -544,7 +546,7 @@ theorem not_isRAmpleOver_flopPairA_KΔ :
   rw [map_sub, flopDegR_flopPairA_KΔ, map_sum] at h0
   have hs : 0 ≤ ∑ i, flopDegR k (r i • (A i).toReal) := Finset.sum_nonneg fun i _ => by
     rw [map_smul, flopDegR_toReal, smul_eq_mul]
-    exact mul_nonneg (hr i).le (Int.cast_nonneg.mpr (flopDegInt_nonneg_of_isRelAmple (hA i)))
+    exact mul_nonneg (hr i).le (by exact_mod_cast flopDegInt_nonneg_of_isRelAmple (hA i))
   linarith
 
 /-- Let `k` have characteristic zero. With `B = A` and `g = f`, the conclusion `IsRAmpleOver B.P.KΔ g` of `KltFlips` fails. -/
@@ -601,12 +603,13 @@ theorem flopPrimeMap_injective : Function.Injective (flopPrimeMap k) := by
 
 /-- The order of the pullback `f* g` along a prime divisor `P` of `X` is the order of `g` along `f P`. -/
 theorem ordAt_flopΦ (g : FF (flopBase k)) (P : PrimeDivisor (flopSpace k)) :
-    ordAt (X := flopSpace k) (flopΦ k g) P = ordAt g (flopPrimeMap k P) := by
+    ordAt (X := flopSpace k) (flopΦ k g) P = ordAt (X := flopBase k) g (flopPrimeMap k P) := by
   obtain ⟨c, hc⟩ := exists_mem_flopOpen_flopLift P
   obtain ⟨Q, rfl⟩ := (flopSpaceChart k (flopLift c)).exists_eq_divisor
     ((mem_range_flopChart_iff (flopLift c) P.1).mpr hc)
-  rw [SpaceChart.ordAt_divisor, ordAt_isOpenImmersion (X := flopBase k) (Y := affineSpace k 3)
-    (flopChart k (flopLift c) ≫ flopContraction k) (Q := Q) rfl]
+  refine ((flopSpaceChart k (flopLift c)).ordAt_divisor Q _).trans (Eq.trans ?_
+    (ordAt_isOpenImmersion (X := flopBase k) (Y := affineSpace k 3)
+      (flopChart k (flopLift c) ≫ flopContraction k) (P := flopPrimeMap k _) (Q := Q) rfl g).symm)
   congr 1
   exact (functionFieldMap_comp (flopChart k (flopLift c)) (flopContraction k)
     (genericPoint_eq_of_isOpenImmersion _) (flopContraction_genericPoint k) g).symm
@@ -652,11 +655,13 @@ theorem flopDegInt_flopPullInt_eq_zero_of_isRelAmple {A : Divisor ℤ (flopBase 
     (hA : IsRelAmple (X := flopBase k) A (𝟙 (flopBase k).toScheme)) :
     flopDegInt k (flopPullInt k A) = 0 := by
   have h4 : Set.range (flopChart k 4) ⊆ {x : (flopSpace k).toScheme |
-      flopContraction k x ∈ (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (FlopZ k))} :=
+      flopContraction k x ∈
+        (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (flopBase k).toScheme)} :=
     fun x hx =>
       (mem_flopContraction_preimage_apex x).mpr (Or.inl ((mem_range_flopChart_iff 4 x).mp hx))
   have h5 : Set.range (flopChart k 5) ⊆ {x : (flopSpace k).toScheme |
-      flopContraction k x ∈ (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (FlopZ k))} :=
+      flopContraction k x ∈
+        (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (flopBase k).toScheme)} :=
     fun x hx =>
       (mem_flopContraction_preimage_apex x).mpr (Or.inr ((mem_range_flopChart_iff 5 x).mp hx))
   obtain ⟨m, hm, φ, E, hφ, hE, hx, -⟩ := (hA.2 _ (isAffineOpen_flopBaseOpen 4)).2
@@ -665,7 +670,8 @@ theorem flopDegInt_flopPullInt_eq_zero_of_isRelAmple {A : Divisor ℤ (flopBase 
   rw [map_sub, map_smul] at hpull
   obtain ⟨χ, hχ⟩ := exists_isDivOn_flop (m : ℤ) hpull
   have hE' : ∀ P : PrimeDivisor (flopSpace k), P.1 ∈ {x : (flopSpace k).toScheme |
-      flopContraction k x ∈ (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (FlopZ k))} →
+      flopContraction k x ∈
+        (𝟙 (flopBase k).toScheme ⁻¹ᵁ flopBaseOpen k 4 : Set (flopBase k).toScheme)} →
       0 ≤ flopPullInt k E P := fun P hP => by
     rw [flopPullInt_apply]
     exact hE _ hP
