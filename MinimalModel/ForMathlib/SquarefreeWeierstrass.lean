@@ -32,10 +32,12 @@ where `δ` does not vanish, the germs of `P` stay squarefree.
   is a unit times a Weierstrass polynomial of positive degree, and Weierstrass division by it is
   unique.
 * **Squarefree persists** (`ConvergentPowerSeries.dvd_evalOption_derivative_of_mul_dvd`,
-  `ConvergentPowerSeries.isUnit_of_mul_dvd_evalOption`): if `g * g` divides a Weierstrass
-  polynomial `P`, then `g` divides `P'`, so `g` divides `δ`, and so `g` is a unit.
+  `ConvergentPowerSeries.isUnit_of_mul_dvd_evalOption`): if `g * g` divides a polynomial `P` in `w`
+  regular in `w`, then `g` divides `P'`. So if `P` is a Weierstrass polynomial, `g` divides `δ`,
+  and so `g` is a unit.
 
-The transfer of the relation `P * A + P' * B = δ` to the points near the origin is not done here.
+The transfer of the relation `P * A + P' * B = δ` to the points near the origin is in
+`MinimalModel/ForMathlib/SquarefreeNearby.lean`.
 -/
 
 open Polynomial
@@ -204,14 +206,15 @@ theorem eq_zero_of_dvd_rename_some {g f : ConvergentPowerSeries (Option τ) 𝕜
   rw [eq_one_of_monic_natDegree_zero hG.monic hdeg, map_one, mul_one]
   exact hu
 
-/-- If `g * g` divides a Weierstrass polynomial `P` as a series, then `g` divides the derivative
-`P'` in `w`. The series `g` is a unit times `evalOption G` for a Weierstrass polynomial `G`, and
-`G * G` divides `P` as a polynomial, so `G` divides `P' = 2 G G' H + G * G * H'`. -/
-theorem dvd_evalOption_derivative_of_mul_dvd {P : (ConvergentPowerSeries τ 𝕜)[X]}
-    (hP : P.IsDistinguishedAt (IsLocalRing.maximalIdeal (ConvergentPowerSeries τ 𝕜)))
+/-- If `g * g` divides the series of a polynomial `P` in `w` that is regular in `w`, for instance
+a Weierstrass polynomial, then `g` divides the derivative `P'` in `w`. The series `g` is a unit
+times `evalOption G` for a Weierstrass polynomial `G`, and `G * G` divides `P` as a polynomial, so
+`G` divides `P' = 2 G G' H + G * G * H'`. -/
+theorem dvd_evalOption_derivative_of_mul_dvd {P : (ConvergentPowerSeries τ 𝕜)[X]} {d : ℕ}
+    (hP : IsRegularOfOrder none d (evalOption P : MvPowerSeries (Option τ) 𝕜))
     {g : ConvergentPowerSeries (Option τ) 𝕜} (hg : g * g ∣ evalOption P) :
     g ∣ evalOption (derivative P) := by
-  obtain ⟨e, he⟩ := exists_isRegularOfOrder_of_dvd (isRegularOfOrder_evalOption hP)
+  obtain ⟨e, he⟩ := exists_isRegularOfOrder_of_dvd hP
     (map_dvd (MvPowerSeries.convergentSubalgebra (Option τ) 𝕜).val (dvd_of_mul_right_dvd hg))
   obtain ⟨u, G, hu, hG, -, rfl⟩ := exists_isDistinguishedAt_evalOption he
   have hGG : G * G ∣ P := by
@@ -239,7 +242,8 @@ theorem isUnit_of_mul_dvd_evalOption {P A B : (ConvergentPowerSeries τ 𝕜)[X]
     (isRegularOfOrder_evalOption hP) ?_)
   rw [← evalOption_C, ← hAB, map_add, map_mul, map_mul]
   exact dvd_add (dvd_mul_of_dvd_left (dvd_of_mul_right_dvd hg) _)
-    (dvd_mul_of_dvd_left (dvd_evalOption_derivative_of_mul_dvd hP hg) _)
+    (dvd_mul_of_dvd_left
+      (dvd_evalOption_derivative_of_mul_dvd (isRegularOfOrder_evalOption hP) hg) _)
 
 /-- A Weierstrass polynomial `P` with `P * A + P' * B = δ` for a nonzero `δ` in `O'` is squarefree
 as a series. -/
