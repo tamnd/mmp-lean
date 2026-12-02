@@ -14,6 +14,7 @@ This file makes the complex torus `Torus n = ℂⁿ / ℤ[i]ⁿ` of `MinimalMode
 * `ComplexTorus.eventually_transition_eq_add`: near each point of its domain, a transition map between two charts is a translation by a vector of the lattice. The lattice is discrete (`eq_zero_of_mem_lattice`), so the difference `t y - y` of a transition map `t`, which is in the lattice and continuous, is locally constant.
 * `ComplexTorus.isManifold`: the transition maps are holomorphic, so the torus is a complex manifold.
 * `ComplexTorus.complexSpace n`: the torus as a reduced complex space.
+* `ComplexTorus.complexSpace_dimAt`, `ComplexTorus.complexSpace_isNormal`: the torus has dimension `n` at each point and is normal, since each point is regular (step P5 of the plan).
 -/
 
 open Set Filter Topology
@@ -102,5 +103,24 @@ theorem complexSpace_carrier : ((complexSpace n).toLocallyRingedSpace : Type) = 
 /-- The underlying space of `complexSpace n` is compact. -/
 instance compactSpace_complexSpace : CompactSpace (complexSpace n).toLocallyRingedSpace :=
   inferInstanceAs (CompactSpace (Torus n))
+
+/-- Each point of the torus is a regular point. -/
+theorem complexSpace_isRegularAt (x : (complexSpace n).toLocallyRingedSpace) :
+    (complexSpace n).IsRegularAt x :=
+  ComplexManifold.isRegularAt (m := n) (Torus n) x
+
+/-- The torus `ℂⁿ / ℤ[i]ⁿ` has dimension `n` at each point. -/
+theorem complexSpace_dimAt (x : (complexSpace n).toLocallyRingedSpace) :
+    (complexSpace n).dimAt x = n :=
+  ComplexManifold.dimAt (m := n) (Torus n) x
+
+/-- The torus is normal. -/
+theorem complexSpace_isNormal : (complexSpace n).IsNormal :=
+  ComplexManifold.isNormal (m := n) (Torus n)
+
+/-- The torus `ℂ³ / ℤ[i]³` has dimension three at each point, a hypothesis of S59 (`KahlerThreefoldMMP`). -/
+theorem complexSpace_three_dimAt (x : (complexSpace 3).toLocallyRingedSpace) :
+    (complexSpace 3).dimAt x = 3 := by
+  exact_mod_cast complexSpace_dimAt 3 x
 
 end MinimalModel.ComplexTorus
