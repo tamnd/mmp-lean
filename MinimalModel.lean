@@ -291,3 +291,6 @@ import MinimalModel.Statements.IntersectionNumbers
 import MinimalModel.Fidelity.SurfaceIntersectionNumbers
 import MinimalModel.Fidelity.BCHMModels
 import MinimalModel.Fidelity.BoundednessModels
+import MinimalModel.Surface.Sections
+import MinimalModel.Surface.PrincipalDivisor
+import MinimalModel.Surface.Intersection
