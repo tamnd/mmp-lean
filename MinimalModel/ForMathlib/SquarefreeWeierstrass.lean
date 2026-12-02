@@ -22,7 +22,8 @@ where `δ` does not vanish, the germs of `P` stay squarefree.
   `Polynomial.exists_mul_add_derivative_mul_eq_C_of_squarefree`): in characteristic zero, a
   squarefree monic polynomial of positive degree over an integrally closed domain has a nonzero
   discriminant, and the Sylvester relation `P * A + P' * B = δ` holds with `δ ≠ 0`.
-* **A squarefree Weierstrass polynomial** (`ConvergentPowerSeries.exists_squarefree_isDistinguishedAt_evalOption`,
+* **A squarefree Weierstrass polynomial**
+  (`ConvergentPowerSeries.exists_squarefree_isDistinguishedAt_evalOption`,
   `ConvergentPowerSeries.exists_squarefree_weierstrass_discr`): a squarefree series `f` regular in
   `w` is `u * evalOption P` with `u` a unit and `P` a squarefree Weierstrass polynomial, and over a
   field of characteristic zero `P * A + P' * B = δ` for a nonzero `δ` in `O'`.
@@ -45,7 +46,7 @@ namespace Polynomial
 
 section Gauss
 
-variable {R : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
+variable {R : Type*} [CommRing R] [IsIntegrallyClosed R]
   (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- **Gauss's lemma** for squarefree monic polynomials: a squarefree monic polynomial over an
@@ -57,17 +58,18 @@ theorem Monic.squarefree_map_fraction {P : R[X]} (hP : P.Monic) (hsq : Squarefre
   rintro q ⟨r, hr⟩
   have hq : q ∣ P.map (algebraMap R K) := ⟨q * r, by rw [hr, mul_assoc]⟩
   have hq0 : q ≠ 0 := ne_zero_of_dvd_ne_zero (hP.map _).ne_zero hq
-  have hc : q.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr hq0
   obtain ⟨g, hg⟩ := IsIntegrallyClosed.eq_map_mul_C_of_dvd (K := K) hP hq
+  set c := q.leadingCoeff with hcq
+  have hc : c ≠ 0 := leadingCoeff_ne_zero.mpr hq0
   have hgm : g.Monic := by
     refine monic_of_injective (IsFractionRing.injective R K) ?_
-    have : g.map (algebraMap R K) = q * C q.leadingCoeff⁻¹ := by
+    have : g.map (algebraMap R K) = q * C c⁻¹ := by
       rw [← hg, mul_assoc, ← C_mul, mul_inv_cancel₀ hc, C_1, mul_one]
     rw [this]
     exact monic_mul_leadingCoeff_inv hq0
   have hgg : g * g ∣ P := by
     refine hP.dvd_of_fraction_map_dvd_fraction_map (K := K) (hgm.mul hgm)
-      ⟨C (q.leadingCoeff * q.leadingCoeff) * r, ?_⟩
+      ⟨C (c * c) * r, ?_⟩
     rw [hr, ← hg, Polynomial.map_mul, C_mul]
     ring
   rw [← hg]
@@ -126,7 +128,7 @@ theorem exists_isRegularOfOrder_of_dvd {i : σ} {d : ℕ} {f g : MvPowerSeries �
   classical
   have hex : ∃ k, coeff (Finsupp.single i k) g ≠ 0 := by
     by_contra h
-    push_neg at h
+    simp only [not_exists, ne_eq, not_not] at h
     obtain ⟨q, rfl⟩ := hgf
     have hv := (vanishesBelow_one_iff.mpr h).mul (vanishesBelow_zero_left i q)
     exact hf.2 (hv _ (by simp))
@@ -188,15 +190,15 @@ positive degree, so `h = 0`. -/
 theorem eq_zero_of_dvd_rename_some {g f : ConvergentPowerSeries (Option τ) 𝕜} (hg : ¬IsUnit g)
     (hgf : g ∣ f) {d : ℕ} (hf : IsRegularOfOrder none d (f : MvPowerSeries (Option τ) 𝕜))
     {h : ConvergentPowerSeries τ 𝕜} (hgh : g ∣ rename Option.some h) : h = 0 := by
-  obtain ⟨e, he⟩ :=
-    exists_isRegularOfOrder_of_dvd hf (map_dvd (convergentSubalgebra (Option τ) 𝕜).val hgf)
+  obtain ⟨e, he⟩ := exists_isRegularOfOrder_of_dvd hf
+    (map_dvd (MvPowerSeries.convergentSubalgebra (Option τ) 𝕜).val hgf)
   obtain ⟨u, G, hu, hG, -, rfl⟩ := exists_isDistinguishedAt_evalOption he
   by_contra h0
   have hGh : G ∣ C h := by
     refine dvd_of_evalOption_dvd hG ?_
     rw [evalOption_C]
     exact hu.mul_left_dvd.mp hgh
-  have hdeg := natDegree_le_of_dvd hG.monic (C_ne_zero.mpr h0) hGh
+  have hdeg := natDegree_le_of_dvd hGh (C_ne_zero.mpr h0)
   rw [natDegree_C, Nat.le_zero] at hdeg
   apply hg
   rw [eq_one_of_monic_natDegree_zero hG.monic hdeg, map_one, mul_one]
@@ -210,7 +212,7 @@ theorem dvd_evalOption_derivative_of_mul_dvd {P : (ConvergentPowerSeries τ 𝕜
     {g : ConvergentPowerSeries (Option τ) 𝕜} (hg : g * g ∣ evalOption P) :
     g ∣ evalOption (derivative P) := by
   obtain ⟨e, he⟩ := exists_isRegularOfOrder_of_dvd (isRegularOfOrder_evalOption hP)
-    (map_dvd (convergentSubalgebra (Option τ) 𝕜).val (dvd_of_mul_right_dvd hg))
+    (map_dvd (MvPowerSeries.convergentSubalgebra (Option τ) 𝕜).val (dvd_of_mul_right_dvd hg))
   obtain ⟨u, G, hu, hG, -, rfl⟩ := exists_isDistinguishedAt_evalOption he
   have hGG : G * G ∣ P := by
     refine dvd_of_evalOption_dvd (hG.mul hG) ?_
@@ -219,8 +221,8 @@ theorem dvd_evalOption_derivative_of_mul_dvd {P : (ConvergentPowerSeries τ 𝕜
     convert hg using 1
     ring
   obtain ⟨H, rfl⟩ := hGG
-  refine dvd_mul_of_dvd_right (map_dvd evalOption
-    ⟨derivative G * H + derivative G * H + G * derivative H, ?_⟩) u
+  refine hu.mul_left_dvd.mpr (map_dvd evalOption
+    ⟨derivative G * H + derivative G * H + G * derivative H, ?_⟩)
   rw [derivative_mul, derivative_mul]
   ring
 
