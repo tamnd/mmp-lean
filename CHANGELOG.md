@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - A prime divisor of a complex manifold is Cartier. This is step P7f of the plan `docs/fidelity/S59-instance.md` for the check F2 of S59 (`KahlerThreefoldMMP`), route R9 (milestone S6). The new file `MinimalModel/Kahler/ComplexPrimeCartier.lean` glues the local equations of a prime divisor into a Cartier divisor (`MinimalModel.ReducedComplexSpace.IsPrimeDivisor.cartierDivisor`). At each point, the germ of this Cartier divisor is the class of a generator of the ideal of the divisor. Two generators differ by a unit, so this class does not depend on the generator. The Weil divisor of this Cartier divisor is the prime divisor (`MinimalModel.ReducedComplexSpace.PrimeDivisor.isCartier`).
+- Each Weil divisor of the toric variety `X_Σ` is a torus-invariant divisor plus a principal divisor, the fourth part of step C2 (milestone S6). The new file `MinimalModel/Toric/ClassGroup.lean` shows that the ring `k[M]` of the torus is a unique factorization domain (`MinimalModel.Toric.uniqueFactorizationMonoid_dualMonoid_bot`). A prime divisor that meets the torus has a rational function of order one along it and of order zero along the other prime divisors that meet the torus (`MinimalModel.Toric.Fan.exists_ordAt_eq_one`). So the map `Div_T(X_Σ) → Cl(X_Σ)` is onto (`MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor`, Cox, Little and Schenck, Theorem 4.1.3).
 
 ## v0.0.21 - 2026-12-02
 
