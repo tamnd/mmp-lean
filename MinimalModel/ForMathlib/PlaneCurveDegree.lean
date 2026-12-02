@@ -50,29 +50,34 @@ theorem shear_shearInv (c : k) (f : MvPolynomial (Fin 2) k) : shear c (shearInv 
 /-- The map `shear c` keeps homogeneous polynomials homogeneous of the same degree. -/
 theorem IsHomogeneous.shear (c : k) {f : MvPolynomial (Fin 2) k} {n : ℕ} (hf : f.IsHomogeneous n) :
     (shear c f).IsHomogeneous n := by
-  have h := hf.aeval ![C c * X 0 + X 1, X 0] (n := 1) (Fin.forall_fin_two.mpr
-    ⟨(isHomogeneous_C_mul_X c 0).add (isHomogeneous_X k 1), isHomogeneous_X k 0⟩)
-  rwa [one_mul] at h
+  have hv : ∀ i, (![C c * X 0 + X 1, X 0] i : MvPolynomial (Fin 2) k).IsHomogeneous 1 := by
+    intro i
+    fin_cases i
+    · exact (isHomogeneous_C_mul_X c 0).add (isHomogeneous_X k 1)
+    · exact isHomogeneous_X k 0
+  have h := hf.aeval (![C c * X 0 + X 1, X 0] : Fin 2 → MvPolynomial (Fin 2) k) hv
+  rw [one_mul] at h
+  exact h
 
 /-- The map `shear c` does not raise the total degree. -/
 theorem totalDegree_shear_le (c : k) (f : MvPolynomial (Fin 2) k) :
     (shear c f).totalDegree ≤ f.totalDegree := by
   conv_lhs => rw [← sum_homogeneousComponent f]
   rw [map_sum]
-  refine (totalDegree_finset_sum _ _).trans (Finset.sup_le fun n hn => ?_)
+  refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun n hn => ?_)
   exact ((homogeneousComponent_isHomogeneous n f).shear c).totalDegree_le.trans
     (Nat.lt_succ_iff.mp (Finset.mem_range.mp hn))
 
 /-- A homogeneous polynomial `g` of degree `d` in two variables has the coefficient `g (1, 0)` at `X₀ ^ d`. -/
 theorem IsHomogeneous.coeff_single_zero {g : MvPolynomial (Fin 2) k} {d : ℕ}
-    (hg : g.IsHomogeneous d) : coeff (Finsupp.single 0 d) g = eval ![1, 0] g := by
+    (hg : g.IsHomogeneous d) : g.coeff (Finsupp.single 0 d) = eval ![1, 0] g := by
   classical
   rw [eval_eq', Finset.sum_eq_single (Finsupp.single 0 d)]
   · simp [Fin.prod_univ_two]
   · intro m hm hne
     have hdeg : m 0 + m 1 = d := by
       have h := hg (mem_support_iff.mp hm)
-      simpa [weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using h
+      simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using h
     have h1 : m 1 ≠ 0 := fun h1 => hne (by
       ext i
       fin_cases i
@@ -83,17 +88,27 @@ theorem IsHomogeneous.coeff_single_zero {g : MvPolynomial (Fin 2) k} {d : ℕ}
   · intro h
     rw [notMem_support_iff.mp h, zero_mul]
 
+/-- Evaluating `shear c g` at `(1, 0)` is evaluating `g` at `(c, 1)`. -/
+theorem eval_shear (c : k) (g : MvPolynomial (Fin 2) k) :
+    eval ![1, 0] (shear c g) = eval ![c, 1] g := by
+  induction g using MvPolynomial.induction_on with
+  | C a => simp [shear]
+  | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
+  | mul_X p i hp =>
+    rw [map_mul, map_mul, map_mul, hp]
+    fin_cases i <;> simp [shear]
+
 /-- The coefficient of `shear c f` at `X₀ ^ d` is `f_d (c, 1)`, where `d` is the total degree of `f` and `f_d` is the part of `f` of degree `d`. -/
 theorem coeff_shear (c : k) (f : MvPolynomial (Fin 2) k) :
-    coeff (Finsupp.single 0 f.totalDegree) (shear c f) =
+    (shear c f).coeff (Finsupp.single 0 f.totalDegree) =
       eval ![c, 1] (homogeneousComponent f.totalDegree f) := by
   classical
   have hsum := sum_homogeneousComponent f
   set d := f.totalDegree
-  calc coeff (Finsupp.single 0 d) (shear c f)
-      = coeff (Finsupp.single 0 d)
-          (shear c (∑ n ∈ Finset.range (d + 1), homogeneousComponent n f)) := by rw [hsum]
-    _ = coeff (Finsupp.single 0 d) (shear c (homogeneousComponent d f)) := by
+  calc (shear c f).coeff (Finsupp.single 0 d)
+      = (shear c (∑ n ∈ Finset.range (d + 1), homogeneousComponent n f)).coeff
+          (Finsupp.single 0 d) := by rw [hsum]
+    _ = (shear c (homogeneousComponent d f)).coeff (Finsupp.single 0 d) := by
       rw [map_sum, coeff_sum, Finset.sum_eq_single d]
       · intro n _ hn
         exact ((homogeneousComponent_isHomogeneous n f).shear c).coeff_eq_zero (by
@@ -103,11 +118,7 @@ theorem coeff_shear (c : k) (f : MvPolynomial (Fin 2) k) :
         exact absurd (Finset.self_mem_range_succ d) h
     _ = eval ![1, 0] (shear c (homogeneousComponent d f)) :=
       ((homogeneousComponent_isHomogeneous d f).shear c).coeff_single_zero
-    _ = eval ![c, 1] (homogeneousComponent d f) := by
-      rw [shear, ← coe_aeval_eq_eval, ← AlgHom.comp_apply, comp_aeval, coe_aeval_eq_eval]
-      congr 1
-      funext i
-      fin_cases i <;> simp
+    _ = eval ![c, 1] (homogeneousComponent d f) := eval_shear c _
 
 /-- Let `k` be infinite and let `f` be nonzero. Then `f_d (c, 1) ≠ 0` for some `c`, where `d` is the total degree of `f` and `f_d` is the part of `f` of degree `d`. -/
 theorem exists_eval_homogeneousComponent_ne_zero [Infinite k] {f : MvPolynomial (Fin 2) k}
@@ -116,13 +127,18 @@ theorem exists_eval_homogeneousComponent_ne_zero [Infinite k] {f : MvPolynomial 
     fun h => homogeneousComponent_totalDegree_ne_zero hf
       ((homogeneousComponent_isHomogeneous _ _).eq_zero_of_aeval_X_one h)
   by_contra hall
-  push_neg at hall
+  push Not at hall
+  have key : ∀ (c : k) (g : MvPolynomial (Fin 2) k),
+      Polynomial.eval c (aeval ![(Polynomial.X : Polynomial k), 1] g) = eval ![c, 1] g := by
+    intro c g
+    induction g using MvPolynomial.induction_on with
+    | C a => simp
+    | add p q hp hq => rw [map_add, Polynomial.eval_add, map_add, hp, hq]
+    | mul_X p i hp =>
+      rw [map_mul, Polynomial.eval_mul, map_mul, hp]
+      fin_cases i <;> simp
   refine hG (Polynomial.funext fun c => ?_)
-  rw [Polynomial.eval_zero, ← Polynomial.coe_aeval_eq_eval, ← AlgHom.comp_apply, comp_aeval,
-    ← hall c, ← coe_aeval_eq_eval]
-  congr 1
-  funext i
-  fin_cases i <;> simp
+  rw [Polynomial.eval_zero, key, hall c]
 
 end MvPolynomial
 
@@ -141,7 +157,7 @@ theorem log_max_one (z : ℤᵐ⁰) : log (max 1 z) = if 1 < z then log z else 0
 /-- Let `q` have total degree at most `d` and a nonzero coefficient at `X₀ ^ d`, and let `ρ q = 0` for a map of `k`-algebras `ρ`. Then each valuation `w` that is one on the nonzero constants has `w (ρ X₀) ≤ max 1 (w (ρ X₁))`. Otherwise the term of `X₀ ^ d` in `ρ q` is larger than all the others. -/
 theorem le_max_one_of_coeff (w : Valuation K ℤᵐ⁰) (hw : ∀ a : k, a ≠ 0 → w (algebraMap k K a) = 1)
     (ρ : MvPolynomial (Fin 2) k →ₐ[k] K) {q : MvPolynomial (Fin 2) k} {d : ℕ}
-    (hα : coeff (Finsupp.single 0 d) q ≠ 0) (hdeg : q.totalDegree ≤ d) (hq : ρ q = 0) :
+    (hα : q.coeff (Finsupp.single 0 d) ≠ 0) (hdeg : q.totalDegree ≤ d) (hq : ρ q = 0) :
     w (ρ (X 0)) ≤ max 1 (w (ρ (X 1))) := by
   classical
   set x := ρ (X 0)
@@ -151,7 +167,7 @@ theorem le_max_one_of_coeff (w : Valuation K ℤᵐ⁰) (hw : ∀ a : k, a ≠ 0
   have hx1 : 1 < w x := lt_of_le_of_lt (le_max_left _ _) hlt
   have hy : w y < w x := lt_of_le_of_lt (le_max_right _ _) hlt
   have hx0 : w x ≠ 0 := ne_of_gt (lt_trans zero_lt_one hx1)
-  let T : (Fin 2 →₀ ℕ) → K := fun m => algebraMap k K (coeff m q) * (x ^ m 0 * y ^ m 1)
+  let T : (Fin 2 →₀ ℕ) → K := fun m => algebraMap k K (q.coeff m) * (x ^ m 0 * y ^ m 1)
   have hsum : ∑ m ∈ q.support, T m = 0 := by
     rw [← hq, aeval_unique ρ, aeval_def, eval₂_eq']
     refine Finset.sum_congr rfl fun m _ => ?_
@@ -160,10 +176,12 @@ theorem le_max_one_of_coeff (w : Valuation K ℤᵐ⁰) (hw : ∀ a : k, a ≠ 0
   have hm₀ : Finsupp.single 0 d ∈ q.support := mem_support_iff.mpr hα
   rw [← Finset.add_sum_erase _ _ hm₀] at hsum
   have hT₀ : w (T (Finsupp.single 0 d)) = w x ^ d := by
-    simp only [T, map_mul, map_pow, hw _ hα, Finsupp.single_eq_same,
-      Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide), pow_zero, mul_one, one_mul]
-  have hcoeff : ∀ m, w (algebraMap k K (coeff m q)) ≤ 1 := fun m => by
-    by_cases h0 : coeff m q = 0
+    have h1 : (Finsupp.single (0 : Fin 2) d) 1 = 0 :=
+      Finsupp.single_apply_eq_zero.mpr fun h => absurd h (by decide)
+    simp only [T, map_mul, map_pow, hw _ hα, Finsupp.single_eq_same, h1, pow_zero, mul_one,
+      one_mul]
+  have hcoeff : ∀ m, w (algebraMap k K (q.coeff m)) ≤ 1 := fun m => by
+    by_cases h0 : q.coeff m = 0
     · rw [h0, map_zero, map_zero]
       exact zero_le_one
     · exact (hw _ h0).le
@@ -201,7 +219,7 @@ variable [IsAlgClosed k] [CharZero k] [Algebra.EssFiniteType k K]
 /-- Let `ρ : k[X₀, X₁] → K` have kernel generated by `q`, where `q` has total degree at most `d` and a nonzero coefficient at `X₀ ^ d`. Let `K` be the field of fractions of the image of `ρ`. Then the poles of `s = ρ X₁` add up to `d`. Over `k[X₁]`, the polynomial `q` is a constant times a monic polynomial of degree `d` in `X₀`, so by Gauss's lemma it is the minimal polynomial of `ρ X₀` over `k(s)` up to a constant, and `[K : k(s)] = d`. -/
 theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
     (ρ : MvPolynomial (Fin 2) k →ₐ[k] K) {q : MvPolynomial (Fin 2) k} {d : ℕ}
-    (hker : RingHom.ker ρ = Ideal.span {q}) (hα : coeff (Finsupp.single 0 d) q ≠ 0)
+    (hker : RingHom.ker ρ = Ideal.span {q}) (hα : q.coeff (Finsupp.single 0 d) ≠ 0)
     (hdeg : q.totalDegree ≤ d) (hgen : ∀ z : K, ∃ a b, ρ b ≠ 0 ∧ z * ρ b = ρ a) :
     ∑ᶠ w : {w : Valuation K ℤᵐ⁰ // (∀ a : k, a ≠ 0 → w (algebraMap k K a) = 1) ∧
         ∃ π, w π = exp (-1)}, log (max 1 (w.1 (ρ (X 1)))) = d := by
@@ -214,29 +232,31 @@ theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
   have hd : 0 < d := by
     refine Nat.pos_of_ne_zero fun h0 => ?_
     subst h0
-    have hqC : q = C (coeff 0 q) := totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp hdeg)
-    have hc : coeff 0 q ≠ 0 := by simpa using hα
+    have hqC : q = C (q.coeff 0) := totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp hdeg)
+    have hc : q.coeff 0 ≠ 0 := by simpa using hα
     rw [hqC, algHom_C] at hq0
     exact hc ((algebraMap k K).injective (by rw [hq0, map_zero]))
   -- `q` as a polynomial in `X₀` over `k[X₁]`
   let E : MvPolynomial (Fin 2) k ≃ₐ[k] Polynomial (Polynomial k) :=
-    (finSuccEquiv k 1).trans (Polynomial.mapAlgEquiv (uniqueAlgEquiv (Fin 1)))
+    (finSuccEquiv k 1).trans (Polynomial.mapAlgEquiv (uniqueAlgEquiv k (Fin 1)))
   have hEX0 : E (X 0) = Polynomial.X := by
-    simp [E, Polynomial.coe_mapAlgEquiv]
+    change Polynomial.map _ (finSuccEquiv k 1 (X 0)) = _
+    rw [finSuccEquiv_X_zero, Polynomial.map_X]
   have hEX1 : E (X 1) = Polynomial.C Polynomial.X := by
     change Polynomial.map _ (finSuccEquiv k 1 (X (Fin.succ 0))) = _
     rw [finSuccEquiv_X_succ, Polynomial.map_C]
     simp
-  have hEcoeff : ∀ f n, (E f).coeff n = uniqueAlgEquiv (Fin 1) ((finSuccEquiv k 1 f).coeff n) :=
+  have hEcoeff : ∀ f n, (E f).coeff n = uniqueAlgEquiv k (Fin 1) ((finSuccEquiv k 1 f).coeff n) :=
     fun f n => Polynomial.coeff_map _ _
-  have hcons : ∀ n (m : Fin 1 →₀ ℕ), d < n + m 0 → coeff (Finsupp.cons n m) q = 0 :=
+  have hcons : ∀ n (m : Fin 1 →₀ ℕ), d < n + m 0 → q.coeff (Finsupp.cons n m) = 0 :=
     fun n m h => by
       by_contra hne
       have h' := le_totalDegree (mem_support_iff.mpr hne)
-      rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two, Finsupp.cons_zero,
-        Finsupp.cons_succ] at h'
+      rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two, Finsupp.cons_zero] at h'
+      change n + Finsupp.cons n m (Fin.succ 0) ≤ q.totalDegree at h'
+      rw [Finsupp.cons_succ] at h'
       omega
-  have hlead : (finSuccEquiv k 1 q).coeff d = C (coeff (Finsupp.single 0 d) q) := by
+  have hlead : (finSuccEquiv k 1 q).coeff d = C (q.coeff (Finsupp.single 0 d)) := by
     ext m
     rw [finSuccEquiv_coeff_coeff, coeff_C]
     split_ifs with hm
@@ -245,21 +265,19 @@ theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
       ext i
       refine Fin.cases ?_ (fun j => ?_) i
       · simp
-      · simp [Finsupp.single_apply, Fin.succ_ne_zero]
+      · simp [Fin.succ_ne_zero]
     · refine hcons d m ?_
-      have h0 : m 0 ≠ 0 := fun h0 => hm (by
-        ext i
-        fin_cases i
-        simpa using h0.symm)
+      have h0 : m 0 ≠ 0 := fun h0 =>
+        hm (Finsupp.unique_ext (h0.symm : (0 : Fin 1 →₀ ℕ) 0 = m 0))
       omega
-  have hEd : (E q).coeff d = Polynomial.C (coeff (Finsupp.single 0 d) q) := by
+  have hEd : (E q).coeff d = Polynomial.C (q.coeff (Finsupp.single 0 d)) := by
     rw [hEcoeff, hlead]
-    exact (uniqueAlgEquiv (Fin 1)).commutes _
+    exact (uniqueAlgEquiv k (Fin 1)).commutes _
   have hEn : ∀ n, d < n → (E q).coeff n = 0 := fun n hn => by
     rw [hEcoeff]
     have h : (finSuccEquiv k 1 q).coeff n = 0 := by
       ext m
-      rw [finSuccEquiv_coeff_coeff, coeff_zero]
+      rw [finSuccEquiv_coeff_coeff]
       exact hcons n m (by omega)
     rw [h, map_zero]
   have hnat : (E q).natDegree = d :=
@@ -286,11 +304,11 @@ theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
       (Polynomial.natDegree_eq_of_degree_eq_some
         (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible halg.isIntegral)))
     have hmem : X 1 - C a ∈ RingHom.ker ρ := by
-      rw [RingHom.mem_ker, map_sub, algHom_C, ha, sub_self]
+      rw [RingHom.mem_ker, _root_.map_sub, algHom_C, ha, sub_self]
     rw [hker, Ideal.mem_span_singleton] at hmem
     have hdvd := map_dvd E hmem
     have h1 : E (X 1 - C a) = Polynomial.C (Polynomial.X - Polynomial.C a) := by
-      rw [map_sub, hEX1, ← algebraMap_eq, AlgEquiv.commutes, Polynomial.algebraMap_apply,
+      rw [_root_.map_sub, hEX1, ← algebraMap_eq, AlgEquiv.commutes, Polynomial.algebraMap_apply,
         Polynomial.C_sub]
       rfl
     rw [h1] at hdvd
@@ -309,7 +327,7 @@ theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
         (IntermediateField.AdjoinSimple.gen k y) p
   -- Gauss's lemma
   have hirr : Irreducible (E q) := by
-    have hq : q ≠ 0 := fun h => hα (by rw [h, coeff_zero])
+    have hq : q ≠ 0 := fun h => hα (by simp [h])
     have hprime : (Ideal.span {q}).IsPrime := hker ▸ RingHom.ker_isPrime ρ
     exact (MulEquiv.irreducible_iff E.toMulEquiv).mpr
       ((Ideal.span_singleton_prime hq).mp hprime).irreducible
@@ -321,7 +339,7 @@ theorem finsum_log_max_one_eq_of_coeff (htr : Algebra.trdeg k K ≤ 1)
     (hprim.irreducible_iff_irreducible_map_fraction_map (K := F)).mp hirr
   have hroot : Polynomial.aeval x ((E q).map (algebraMap (Polynomial k) F)) = 0 := by
     rw [Polynomial.aeval_map_algebraMap, hρE, hq0]
-  have hint : IsIntegral F x := (⟨_, hirrF.ne_zero, hroot⟩ : IsAlgebraic F x).isIntegral
+  have hint : IsIntegral F x := IsAlgebraic.isIntegral (show IsAlgebraic F x from ⟨_, hirrF.ne_zero, hroot⟩)
   have hfr : Module.finrank F (IntermediateField.adjoin F {x}) = d := by
     rw [IntermediateField.adjoin.finrank hint, ← minpoly.eq_of_irreducible hirrF hroot,
       Polynomial.natDegree_mul_C (inv_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hirrF.ne_zero)),
@@ -367,7 +385,7 @@ theorem finsum_log_max_eq_totalDegree (htr : Algebra.trdeg k K ≤ 1)
   have hgen' : ∀ z : K, ∃ a b, ρ' b ≠ 0 ∧ z * ρ' b = ρ' a := fun z => by
     obtain ⟨a, b, hb, hab⟩ := hgen z
     exact ⟨shear c a, shear c b, by rwa [hρ'], by rw [hρ', hρ', hab]⟩
-  have hα : coeff (Finsupp.single 0 p.totalDegree) (shear c p) ≠ 0 := by
+  have hα : (shear c p).coeff (Finsupp.single 0 p.totalDegree) ≠ 0 := by
     rw [coeff_shear]
     exact hc
   have hq0 : ρ' (shear c p) = 0 := by
@@ -391,7 +409,7 @@ theorem finsum_log_max_eq_totalDegree (htr : Algebra.trdeg k K ≤ 1)
     · exact (w.2.1 c hc0).le
   refine le_antisymm (max_le (le_max_left _ _) (max_le ?_ hv)) (max_le (le_max_left _ _) ?_)
   · calc w.1 A = w.1 ((A - algebraMap k K c * B) + algebraMap k K c * B) := by rw [sub_add_cancel]
-      _ ≤ max (w.1 (A - algebraMap k K c * B)) (w.1 (algebraMap k K c * B)) := map_add _ _ _
+      _ ≤ max (w.1 (A - algebraMap k K c * B)) (w.1 (algebraMap k K c * B)) := w.1.map_add _ _
       _ ≤ max 1 (w.1 (A - algebraMap k K c * B)) :=
         max_le (le_max_right _ _) (hcB.trans hv)
   · exact ((map_sub _ _ _).trans (max_le_max le_rfl hcB)).trans (le_max_right _ _)
