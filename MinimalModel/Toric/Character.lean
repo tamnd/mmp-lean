@@ -48,13 +48,11 @@ def torusFF :
       (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))))).inv.hom
 
 /-- The map `k[M] → k(T_N)` is injective: `k(T_N)` is the fraction field of `k[M]`. -/
-theorem torusFF_injective : Function.Injective (torusFF k (n := n)) := by
-  have : IsDomain (CommRingCat.of (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n))))) :=
-    inferInstanceAs (IsDomain (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))))
-  exact IsFractionRing.injective
-    (CommRingCat.of (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))))
-    (Spec (CommRingCat.of
-      (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))))).functionField
+theorem torusFF_injective : Function.Injective (torusFF k (n := n)) := fun _ _ h =>
+  RingEquiv.injective (Iso.commRingCatIsoToRingEquiv (Scheme.ΓSpecIso (CommRingCat.of
+    (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n))))))).symm
+    (germ_injective_of_isIntegral (affineToric k (⊥ : PointedCone ℝ (NR n)))
+      (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) (U := ⊤) trivial h)
 
 namespace Fan
 
@@ -74,20 +72,29 @@ theorem character_add (m m' : Fin n → ℤ) :
     rw [single_mul_single, mul_one]
     rfl
   simp only [character, h, map_mul]
+  rfl
 
 /-- A character is not zero. -/
 theorem character_ne_zero (m : Fin n → ℤ) : F.character k hF m ≠ 0 := by
-  haveI := F.isIntegral_toricVariety k hF
-  rw [character, ne_eq, map_eq_zero_iff _ (RingEquiv.injective _),
-    map_eq_zero_iff _ (torusFF_injective k), single_eq_zero]
-  exact one_ne_zero
+  have := F.isIntegral_toricVariety k hF
+  intro h
+  have h' : (functionFieldEquivOfIsOpenImmersion (F.toricChart k (F.torusCone hF))).symm
+      (torusFF k (single ⟨m, mem_dualMonoid_bot m⟩ 1)) = 0 := h
+  rw [map_eq_zero_iff _ (RingEquiv.injective _), map_eq_zero_iff _ (torusFF_injective k),
+    single_eq_zero] at h'
+  exact one_ne_zero h'
 
 /-- **For a ray `ρ` and `m ∈ S_ρ`, the character of the chart `U_ρ` is the character `χ^m`.** The
 torus chart is the chart `U_ρ` after the open immersion `T_N → U_ρ`. -/
 theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
     F.rayChar k ρ hF m = F.character k hF m := by
-  haveI := F.isIntegral_toricVariety k hF
+  have := F.isIntegral_toricVariety k hF
   let y : affineToric k ρ.1 := orbitPoint k (F.isFaceOf_latticeCone_generator ρ).le
+  have h0 : stalkRingEquivOfIsOpenImmersion (F.toricChart k (F.rayCone ρ)) y
+      (F.rayStalkHom k ρ (single m 1)) =
+      (affineToric k ρ.1).presheaf.germ ⊤ y _root_.trivial ((Scheme.ΓSpecIso (CommRingCat.of
+        (AddMonoidAlgebra k (dualMonoid ρ.1)))).inv.hom (single m 1)) :=
+    RingEquiv.apply_symm_apply _ _
   have h1 : functionFieldEquivOfIsOpenImmersion (F.toricChart k (F.rayCone ρ))
       (F.rayChar k ρ hF m) =
       (affineToric k (F.rayCone ρ).1).presheaf.germ ⊤ (genericPoint (affineToric k (F.rayCone ρ).1))
@@ -95,13 +102,9 @@ theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
           (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)) := by
     refine (functionFieldEquivOfIsOpenImmersion_algebraMap (F.toricChart k (F.rayCone ρ)) y
       (F.rayStalkHom k ρ (single m 1))).trans ?_
-    simp only [rayStalkHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
-    exact congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of
-        (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)))
-      ((affineToric k (F.rayCone ρ).1).presheaf.germ_stalkSpecializes (U := ⊤) (y := y)
-        _root_.trivial
-        ((genericPoint_spec (affineToric k (F.rayCone ρ).1)).specializes _root_.trivial))
+    rw [h0]
+    have : Nonempty (⊤ : (affineToric k ρ.1).Opens) := ⟨⟨y, _root_.trivial⟩⟩
+    exact Scheme.algebraMap_germ_eq_germToFunctionField _ (U := ⊤) _root_.trivial _
   have h3 : (affineToricMap k (σ := (F.rayCone ρ).1) (τ := (F.torusCone hF).1) bot_le).appTop
       ((Scheme.ΓSpecIso (CommRingCat.of
         (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)) =
@@ -114,17 +117,20 @@ theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom,
       dualMonoidMap_single] at h2
     exact h2.symm
-  haveI : IsOpenImmersion
+  have : IsOpenImmersion
       (affineToricMap k (σ := (F.rayCone ρ).1) (τ := (F.torusCone hF).1) bot_le) :=
     isOpenImmersion_affineToricMap k (F.rational _ (F.rays_subset ρ.2))
       (F.isFaceOf_of_le_of_mem (F.rays_subset ρ.2) (F.torusCone hF).2 bot_le) bot_le
   apply (functionFieldEquivOfIsOpenImmersion (F.toricChart k (F.torusCone hF))).injective
-  rw [character, RingEquiv.apply_symm_apply,
-    ← functionFieldEquivOfIsOpenImmersion_congr _
-      (F.affineToricMap_toricChart k (τ := F.torusCone hF) (σ := F.rayCone ρ) bot_le),
-    functionFieldEquivOfIsOpenImmersion_comp, h1, functionFieldEquivOfIsOpenImmersion_germ_top]
-  exact congrArg (fun s => (affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.germ ⊤
-    (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) _root_.trivial s) h3
+  refine (functionFieldEquivOfIsOpenImmersion_congr _
+    (F.affineToricMap_toricChart k (τ := F.torusCone hF) (σ := F.rayCone ρ) bot_le).symm _).trans ?_
+  refine (functionFieldEquivOfIsOpenImmersion_comp _ _ _).trans ?_
+  refine (congrArg (functionFieldEquivOfIsOpenImmersion
+    (affineToricMap k (σ := (F.rayCone ρ).1) (τ := (F.torusCone hF).1) bot_le)) h1).trans ?_
+  refine (functionFieldEquivOfIsOpenImmersion_germ_top _ _).trans ?_
+  refine (congrArg (fun s => (affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.germ ⊤
+    (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) _root_.trivial s) h3).trans ?_
+  exact (RingEquiv.apply_symm_apply _ _).symm
 
 /-- **The order of a character along `D_ρ`.** For each `m ∈ M`, the character `χ^m` vanishes to
 order `⟨m, u_ρ⟩` along the prime divisor `D_ρ` of `X_Σ`. -/
