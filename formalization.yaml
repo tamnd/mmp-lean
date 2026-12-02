@@ -3346,6 +3346,38 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The contraction of X to Z is an extremal contraction, of the curve C only.
+    - name: MinimalModel.functionFieldMap_comp
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20, in MinimalModel/Fidelity/FlopSections.lean. The map of function fields of a composition of morphisms of integral schemes is the composition of the maps.
+    - name: MinimalModel.functionFieldMap_germ_genericPoint
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The map of function fields sends the germ of a section at the generic point to the germ of its pull back.
+    - name: MinimalModel.specGerm_injective
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. For a domain R the map of R to the function field of Spec R is injective.
+    - name: MinimalModel.exists_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. A section on an open set of Spec R that holds D(g) times a power of g comes from R.
+    - name: MinimalModel.exists_flopHA_eq
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. An element of the ring of the chart 4 of X whose image on the overlap with the chart 5 comes from the chart 5 comes from the ring of the apex chart of Z.
+    - name: MinimalModel.exists_algebraMap_eq_of_apex
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The rational function of a section on the preimage of U is regular at the points of U in the apex chart of Z.
+    - name: MinimalModel.surjective_flopContraction_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is surjective on sections.
+    - name: MinimalModel.isIso_flopContraction_app
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. The contraction of X to Z is an isomorphism on sections, so f_* O_X = O_Z.
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
