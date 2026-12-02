@@ -1142,6 +1142,82 @@ status:
       kind: theorem
       status: proved
       note: "Check F4 for S45. The conclusion of GeneralizedAbundance fails on (ℙ¹, 0) with L = 0, so the hypothesis that K + Δ is pseudo-effective is needed."
+    - name: MinimalModel.divisorialSections_eq_top_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. On a variety with no prime divisor, each rational function is a section of 𝒪_X(D) over each set."
+    - name: MinimalModel.mulSectionsHom_bijective_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. On a variety with no prime divisor, multiplication by a nonzero φ is a bijection on sections."
+    - name: MinimalModel.isIso_mulPresheafHom_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. On a variety with no prime divisor, multiplication by a nonzero φ is an isomorphism of presheaves."
+    - name: MinimalModel.isIso_mulSheafHom_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. On a variety with no prime divisor, multiplication by a nonzero φ is an isomorphism of sheaves 𝒪_V(D) → 𝒪_V(D + E)."
+    - name: MinimalModel.cohomMap_injective_of_isIso
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F4 for S03. An isomorphism of sheaves gives an injective map on each Hⁱ."
+    - name: MinimalModel.cohomMap_mulSheafHom_injective_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. On a variety with no prime divisor, multiplication by a nonzero φ is injective on each Hⁱ."
+    - name: MinimalModel.isSmooth_pointVariety
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. The point Spec k is smooth over k."
+    - name: MinimalModel.pointVariety_kollarInjectivity
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F2 for S03, injectivity. The point is smooth and projective, and the map of Kollár's injectivity theorem is injective on each H^q."
+    - name: MinimalModel.pointVariety_kollarTorsionFreeness
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F2 for S03, torsion-freeness. For the identity of the point, multiplication by a nonzero regular function is injective on each Hⁱ."
+    - name: MinimalModel.qFactorialTerminalTermination_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F4 for S29. In dimension zero, ℚ-factorial terminal pairs have no infinite sequence of flips."
+    - name: MinimalModel.hanLiuReduction_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F2 for S29. The reduction of Han and Liu holds in dimension zero."
+    - name: MinimalModel.hanLiuReduction_of_termination
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F3 for S29. Termination in each dimension up to d implies S29 in dimension d."
+    - name: MinimalModel.HanLiuReductionSomeProgram
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. S29 with some program finite in place of each sequence of flips finite in its conclusion."
+    - name: MinimalModel.hanLiuReductionSomeProgram
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F3 for S29. The variant with some program holds in each dimension, with the program of length zero."
+    - name: MinimalModel.hanLiuReduction_one_iff
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F4 for S29. In dimension one the ACC hypothesis holds, so S29 says that termination for ℚ-factorial terminal pairs gives termination."
+    - name: MinimalModel.roundDown_toReal
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. The round down of m D for an integral divisor D is m D."
+    - name: MinimalModel.kodairaDim_projectiveSpace
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Each canonical divisor of ℙⁿ⁺¹ has Kodaira dimension ⊥."
+    - name: MinimalModel.kodairaDim_pointCanonical_ne_bot
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F4 for S46. The canonical divisor 0 of the point has a Kodaira dimension other than ⊥."
+    - name: MinimalModel.projectivePlane_iitakaConj
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KollarIitaka.lean. Check F2 for S46. The identity of ℙ² meets the hypotheses of S46, and the inequality holds on V = ℙ² since κ(ℙ²) = ⊥."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
