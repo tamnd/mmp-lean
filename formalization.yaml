@@ -450,6 +450,46 @@ status:
       kind: theorem
       status: proved
       note: "Check F4 for S47. K of ℙ¹ is not a semiample Q-divisor, so IsQSemiample does not hold for each divisor."
+    - name: MinimalModel.nefThreshold_projectivePlane
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/FoundationsF2.lean. On ℙ², the nef threshold of K with respect to a line L is 1/3, since (L + tK)·C = (1 - 3t) deg C."
+    - name: MinimalModel.projectivePlanePairModel_rationalityTheorem
+      kind: theorem
+      status: proved
+      note: "Check F2 for S07. (ℙ², 0) with a = 1 and H = L meets the hypotheses of RationalityTheorem, and the nef threshold 1/3 has the denominator 3 = 1·(dim ℙ² + 1)."
+    - name: MinimalModel.RationalityTheoremDim
+      kind: def
+      status: proved
+      note: "Check F3 for S07. The variant of RationalityTheorem with the bound a·dim X in place of a·(dim X + 1)."
+    - name: MinimalModel.not_rationalityTheoremDim
+      kind: theorem
+      status: proved
+      note: "Check F3 for S07. The variant RationalityTheoremDim is false on ℙ², since 1/3 has no denominator at most 2."
+    - name: MinimalModel.coneFace
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/FoundationsF2.lean. The cone of curves of ℙ² as an extremal face of itself."
+    - name: MinimalModel.projectivePlanePairModel_contractionTheorem
+      kind: theorem
+      status: proved
+      note: "Check F2 for S06. (ℙ², 0) with the face coneFace meets the hypotheses of ContractionTheorem, and the structure morphism ℙ² → Spec k is a contraction of the face."
+    - name: MinimalModel.ContractionTheoremAll
+      kind: def
+      status: proved
+      note: "Check F3 for S06. The variant of ContractionTheorem in which the contraction contracts each curve."
+    - name: MinimalModel.not_contractionTheoremAll
+      kind: theorem
+      status: proved
+      note: "Check F3 for S06. The variant ContractionTheoremAll is false on ℙ² with the zero face, which is K-negative for empty reasons."
+    - name: MinimalModel.pointPair_kawamataViehweg_hypotheses
+      kind: theorem
+      status: proved
+      note: "Check F2 for S02. The point Spec k with the boundary 0, the identity as π and N = M = 0 meets the hypotheses of KawamataViehweg. The instance is degenerate: π has relative dimension zero."
+    - name: MinimalModel.not_isNefRel_neg_planeLine
+      kind: theorem
+      status: proved
+      note: "Check F4 for S02. On ℙ² over Spec k, -L is not nef over the structure morphism, so IsNefRel does not hold for each divisor. not_isNumTrivialRel_planeLine and not_isBigRel_zero_projectivePlane do the same for IsNumTrivialRel and IsBigRel."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
