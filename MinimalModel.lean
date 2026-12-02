@@ -74,6 +74,7 @@ import MinimalModel.Toric.Character
 import MinimalModel.Toric.TorusOrder
 import MinimalModel.Toric.CharacterDivisor
 import MinimalModel.Toric.CartierDivisor
+import MinimalModel.Toric.SimplicialQCartier
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -125,6 +126,8 @@ import MinimalModel.ForMathlib.DerivationFractionField
 import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.ForMathlib.PlaceOfTranscendental
 import MinimalModel.ForMathlib.FundamentalIdentity
+import MinimalModel.ForMathlib.PlaneCurveDegree
+import MinimalModel.Fidelity.ProjectivePlaneCurveDegree
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
 import MinimalModel.ForMathlib.LeviForm
