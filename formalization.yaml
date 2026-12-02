@@ -1294,6 +1294,78 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/BCHMModels.lean. Check F3 for S31. Each klt pair projective over U is its own model in the sense without nef, so the variant of conclusion 1 without nef holds for free."
+    - name: MinimalModel.isIso_fromSpecResidueField_of_field
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Over the spectrum of a field, the map from the spectrum of the residue field at a point is an isomorphism."
+    - name: MinimalModel.isIso_fiberι_of_field
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. The projection from the fibre of a morphism to the spectrum of a field is an isomorphism."
+    - name: MinimalModel.exists_iso_fiber_of_field
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Each scheme over the spectrum of a field is its own fibre over each point."
+    - name: MinimalModel.pointVariety_isClosed_singleton
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Each point of Spec k is closed."
+    - name: MinimalModel.pointPair_isEpsLc
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. The pair (Spec k, 0) is ε-lc for each ε."
+    - name: MinimalModel.pointModel_bab
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F2 for S53. The point meets the hypotheses of S53 and is the fibre of the identity of the point over its closed point."
+    - name: MinimalModel.BABUnbounded
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. S53 without the bound on the number of families."
+    - name: MinimalModel.babUnbounded
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F3 for S53. The variant without the bound on the number of families holds for free: each projective variety is a fibre of its structure morphism."
+    - name: MinimalModel.isEmpty_primeDivisor_of_dim_eq_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. A variety of dimension zero has no prime divisor."
+    - name: MinimalModel.indexConj_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F2 for S54. The index conjecture holds in dimension zero, with N = 1."
+    - name: MinimalModel.pointPair_indexConj_hypotheses
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F2 for S54. The pair (Spec k, 0) meets the hypotheses of S54 in dimension zero."
+    - name: MinimalModel.IndexConjReal
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. S54 with N (K + Δ) ∼_ℝ 0 in place of N (K + Δ) ∼ 0."
+    - name: MinimalModel.indexConjReal
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F3 for S54. The variant with ∼_ℝ in the conclusion holds for free, with N = 1."
+    - name: MinimalModel.ConeConjConclusion
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. The conclusion of S55 for a pair model."
+    - name: MinimalModel.coneConj_iff
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. S55 says that each model that meets its hypotheses has its conclusion."
+    - name: MinimalModel.isRatPolyCone_univ_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. On a variety with no curve, the whole space of classes is a rational polyhedral cone."
+    - name: MinimalModel.coneConjConclusion_of_isEmpty
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. On a variety with no prime divisor and no curve, the conclusion of S55 holds with the whole space of classes as the fundamental domain."
+    - name: MinimalModel.pointModel_coneConj
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F2 for S55. The point meets the hypotheses and the conclusion of S55."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -2506,6 +2578,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fifth part), in MinimalModel/Toric/Character.lean. For each lattice point m of M, the character chi^m of the torus, as a rational function on X_Sigma through the torus chart (Fan.character), has order <m, u_rho> along the prime divisor D_rho of each ray rho (Cox, Little and Schenck, Proposition 4.1.1). For m in S_rho the character is the character of the chart U_rho (Fan.rayChar_eq_character), and the characters are multiplicative, so the general case follows from m = (m + N m0) - N m0.
+    - name: MinimalModel.Toric.Fan.ordAt_character_of_mem_torus
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (second part), in MinimalModel/Toric/TorusOrder.lean. The character chi^m of m in M is a unit of k[M], the ring of the torus chart of X_Sigma, so its germ at a point of the torus is a unit of the stalk of X_Sigma, and the order of chi^m along a prime divisor of X_Sigma that meets the torus is zero (Cox, Little and Schenck, Section 4.1). The general fact is Scheme.ord_algebraMap_of_isUnit.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
