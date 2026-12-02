@@ -160,6 +160,7 @@ import MinimalModel.ForMathlib.GermComponents
 import MinimalModel.Fidelity.GermComponents
 import MinimalModel.ForMathlib.GermDimension
 import MinimalModel.Kahler.ComplexSpaceComponents
+import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Fidelity.GermDimension
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles

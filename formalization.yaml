@@ -978,6 +978,34 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for terminal singularities of route R9. The complex line has terminal singularities. On an open set of C^n, the coefficient of the pull-back of dz_1 ^ ... ^ dz_n is the Jacobian determinant, which vanishes on each exceptional prime divisor of a resolution by the inverse function theorem (ComplexLocalModel.hasPositiveDiscrepancy). The identity of a regular space is a resolution (isResolution_id).
+    - name: analyticRestrictionSheafCommRing.ofConvergentEquiv
+      kind: def
+      status: proved
+      note: Route R9, step P1 of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/ComplexRegularStalk.lean. On an open set A of k^sigma, the map ofConvergent from the convergent power series to the stalk at x is injective (ofConvergent_injective), since a series whose sum vanishes near x on A vanishes near x, so it is a ring isomorphism.
+    - name: MinimalModel.ComplexLocalModel.stalkEquiv
+      kind: def
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. The local ring of an open set V of C^n at each point is C{z_1, ..., z_n}. So it is a domain, a UFD and integrally closed (isDomain_stalk, uniqueFactorizationMonoid_stalk, isIntegrallyClosed_stalk).
+    - name: MinimalModel.ComplexLocalModel.ofOpen_isNormal
+      kind: theorem
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. An open set of C^n is normal, the first normal space of dimension above one.
+    - name: MinimalModel.ComplexLocalModel.ofOpen_dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. An open set of C^n has dimension n at each point, the Krull dimension of C{z_1, ..., z_n} (ConvergentPowerSeries.ringKrullDim_eq_card).
+    - name: MinimalModel.ReducedComplexSpace.stalkEquivOfIso
+      kind: def
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. When an open neighbourhood of x is isomorphic to an open set of C^n, the local ring at x is C{z_1, ..., z_n}. So x has dimension n (dimAt_eq_of_iso), its local ring is a UFD (uniqueFactorizationMonoid_of_iso) and x is normal (isNormalAt_of_iso). Each regular point is normal (IsRegularAt.isNormalAt).
+    - name: MinimalModel.ComplexLocalModel.ofOpen_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for terminal singularities of route R9, step P1, in MinimalModel/Fidelity/ComplexTerminal.lean. An open set of C^n has terminal singularities, since it is normal (ofOpen_isNormal), with the trivial frame canonicalPowerFrame and positive discrepancies (hasPositiveDiscrepancy).
+    - name: MinimalModel.ReducedComplexSpace.complexSpaceThree_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P1, in MinimalModel/Fidelity/ComplexTerminal.lean. The space C^3 has terminal singularities and dimension three at each point (complexSpaceThree_dimAt). It is not compact, so it is not an instance of the hypotheses of S59.
     - name: MinimalModel.ReducedComplexSpace.cuspComplexSpace_not_isTerminal
       kind: theorem
       status: proved
