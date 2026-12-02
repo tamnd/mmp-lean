@@ -126,6 +126,8 @@ import MinimalModel.ForMathlib.DerivationFractionField
 import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.ForMathlib.PlaceOfTranscendental
 import MinimalModel.ForMathlib.FundamentalIdentity
+import MinimalModel.ForMathlib.PlaneCurveDegree
+import MinimalModel.Fidelity.ProjectivePlaneCurveDegree
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
 import MinimalModel.ForMathlib.LeviForm
@@ -185,6 +187,7 @@ import MinimalModel.ForMathlib.GermGraph
 import MinimalModel.Kahler.ComplexGraphDimension
 import MinimalModel.Kahler.ComplexPurity
 import MinimalModel.ForMathlib.SquarefreeNearby
+import MinimalModel.Kahler.ComplexLocalEquation
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
@@ -298,4 +301,6 @@ import MinimalModel.Surface.Sections
 import MinimalModel.Surface.PrincipalDivisor
 import MinimalModel.Surface.Intersection
 import MinimalModel.Fidelity.LowDimInstances
+import MinimalModel.Surface.DotPrincipal
+import MinimalModel.Surface.IntersectionForm
 import MinimalModel.Fidelity.ProjectivePlaneLineDVR
