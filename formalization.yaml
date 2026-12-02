@@ -1350,6 +1350,14 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A4, in MinimalModel/Toric/FaceLocalization.lean. For a face tau of a rational polyhedral cone sigma there is a lattice point m of S_sigma with tau = sigma cap m^perp and k[S_tau] the localization of k[S_sigma] at chi^m, so the affine toric variety U_tau is the principal open subset D(chi^m) of U_sigma.
+    - name: MinimalModel.Toric.isOpenImmersion_affineToricMap
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A5, in MinimalModel/Toric/Chart.lean. For a face tau of a rational polyhedral cone sigma, the morphism U_tau -> U_sigma of affine toric varieties U_sigma = Spec k[S_sigma] is an open immersion (CLS11 Proposition 1.3.16), from the localization of step A4 and AlgebraicGeometry.IsOpenImmersion.of_isLocalization. Its image is the principal open subset D(chi^m) for m in S_sigma with tau = sigma cap m^perp (opensRange_affineToricMap).
+    - name: MinimalModel.Toric.Fan.chartFunctor
+      kind: def
+      status: proved
+      note: Milestone S6, step A5, in MinimalModel/Toric/Chart.lean. The charts sigma -> U_sigma = Spec k[S_sigma] of the toric variety of a fan, as a functor from the cones of the fan ordered by inclusion to schemes. Its maps are open immersions (Fan.isOpenImmersion_chartFunctor_map), since a cone of a fan inside another is a face of it (Fan.isFaceOf_of_le_of_mem). The toric variety X_Sigma is to be its colimit; the gluing is not done yet.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
