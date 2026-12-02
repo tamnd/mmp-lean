@@ -93,7 +93,7 @@ variable (n)
 
 /-- The complex torus `ℂⁿ / ℤ[i]ⁿ` as a reduced complex space. -/
 def complexSpace : ReducedComplexSpace :=
-  ComplexManifold.toReducedComplexSpace (Torus n)
+  ComplexManifold.toReducedComplexSpace (m := n) (Torus n)
 
 /-- The underlying topological space of `complexSpace n` is the torus. -/
 theorem complexSpace_carrier : ((complexSpace n).toLocallyRingedSpace : Type) = Torus n :=
