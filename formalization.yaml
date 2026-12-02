@@ -2678,6 +2678,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C2 (third part), in MinimalModel/Toric/CharacterDivisor.lean. Each prime divisor of X_Sigma meets the torus or is a D_rho; in a chart U_sigma its prime has height one, and if it contains a monomial it is the orbit ideal of a ray of sigma. So div chi^m = sum over the rays of <m, u_rho> D_rho (Cox, Little and Schenck, Proposition 4.1.2), and this divisor is principal (MinimalModel.Toric.Fan.isPrincipal_charDivisor).
+    - name: MinimalModel.Toric.Fan.isCartier_toDivisor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C3 (first part), in MinimalModel/Toric/CartierDivisor.lean. A torus-invariant divisor sum a_rho D_rho that is Cartier on the fan (for each cone sigma some m_sigma in M with <m_sigma, u_rho> = -a_rho for the rays of sigma, Cox, Little and Schenck, Theorem 4.2.8) is Cartier on X_Sigma in the sense of Statements/Basic.lean; on the chart U_sigma it is the divisor of chi^(-m_sigma), since the point of D_rho lies in U_sigma exactly when rho is a ray of sigma. The Q-Cartier version is MinimalModel.Toric.Fan.isQCartier_toDivisor.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
