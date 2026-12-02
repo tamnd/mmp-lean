@@ -110,27 +110,31 @@ theorem functionFieldMap_specGerm {S : CommRingCat.{u}} [IsDomain S] (ψ : R ⟶
   refine (functionFieldMap_germ_genericPoint _ h ⊤ trivial trivial _).trans ?_
   exact (congrArg (fun z => (Spec S).presheaf.germ ⊤ (genericPoint (Spec S)) trivial z) e).symm
 
-theorem germ_algebraMap_eq_specGerm (D : (Spec R).Opens) (hD : genericPoint (Spec R) ∈ D) (x : R) :
-    (Spec R).presheaf.germ D (genericPoint (Spec R)) hD (algebraMap R Γ(Spec R, D) x) =
-      specGerm R x := by
-  rw [algebraMap_Spec_obj]
-  exact TopCat.Presheaf.germ_res_apply (Spec R).presheaf (homOfLE le_top : D ⟶ ⊤) _ hD
-    ((Scheme.ΓSpecIso R).inv x)
-
 /-- Let `V` be an open set of `Spec R` that holds `D(g)`, and let `s` be a section on `V`. Then `s gⁿ` is in the image of `R` in the function field for some `n`. -/
 theorem exists_mul_pow_eq (g : R) (V : (Spec R).Opens) (hV : PrimeSpectrum.basicOpen g ≤ V)
     (hη : genericPoint (Spec R) ∈ PrimeSpectrum.basicOpen g) (s : Γ(Spec R, V)) :
     ∃ (n : ℕ) (a : R), (Spec R).presheaf.germ V (genericPoint (Spec R)) (hV hη) s *
       specGerm R g ^ n = specGerm R a := by
-  obtain ⟨n, a, h⟩ := IsLocalization.Away.surj g ((Spec R).presheaf.map (homOfLE hV).op s)
-  have h2 : (Spec R).presheaf.germ (PrimeSpectrum.basicOpen g) (genericPoint (Spec R)) hη
-      ((Spec R).presheaf.map (homOfLE hV).op s * algebraMap R _ g ^ n) =
-      (Spec R).presheaf.germ (PrimeSpectrum.basicOpen g) (genericPoint (Spec R)) hη
-        (algebraMap R _ a) := by
-    rw [h]
-  rw [map_mul, map_pow, TopCat.Presheaf.germ_res_apply, germ_algebraMap_eq_specGerm R,
-    germ_algebraMap_eq_specGerm R] at h2
-  exact ⟨n, a, h2⟩
+  have hD : (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv g) = PrimeSpectrum.basicOpen g :=
+    basicOpen_eq_of_affine g
+  have hV' : (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv g) ≤ V := by
+    rw [hD]
+    exact hV
+  have hη' : genericPoint (Spec R) ∈ (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv g) := by
+    rw [hD]
+    exact hη
+  obtain ⟨n, y, e⟩ := exists_eq_pow_mul_of_isAffineOpen (Spec R) ⊤ (isAffineOpen_top _)
+    ((Scheme.ΓSpecIso R).inv g) ((Spec R).presheaf.map (homOfLE hV').op s)
+  have h2 := congrArg (fun z => (Spec R).presheaf.germ ((Spec R).basicOpen
+    ((Scheme.ΓSpecIso R).inv g)) (genericPoint (Spec R)) hη' z) e
+  simp only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict, map_mul, map_pow,
+    TopCat.Presheaf.germ_res_apply] at h2
+  refine ⟨n, (Scheme.ΓSpecIso R).hom y, ?_⟩
+  change _ * (Spec R).presheaf.germ ⊤ (genericPoint (Spec R)) trivial
+      ((Scheme.ΓSpecIso R).inv g) ^ n =
+    (Spec R).presheaf.germ ⊤ (genericPoint (Spec R)) trivial
+      ((Scheme.ΓSpecIso R).inv ((Scheme.ΓSpecIso R).hom y))
+  rw [Iso.hom_inv_id_apply, h2, mul_comm]
 
 end SpecGerm
 
@@ -207,10 +211,14 @@ abbrev flopAwA :
   awayMap (flopGrading k) (flopContrS_mem k 5)
     (show flopContrS k 4 * flopContrS k 5 = flopContrS k 4 * flopContrS k 5 from rfl)
 
+theorem flopContrS_mul_comm :
+    flopContrS k 4 * flopContrS k 5 = flopContrS k 5 * flopContrS k 4 :=
+  mul_comm _ _
+
 /-- The restriction from the chart `5` of `X` to the overlap. -/
 abbrev flopAwB :
     Away (flopGrading k) (flopContrS k 5) →+* Away (flopGrading k) (flopContrS k 4 * flopContrS k 5) :=
-  awayMap (flopGrading k) (flopContrS_mem k 4) (mul_comm (flopContrS k 4) (flopContrS k 5))
+  awayMap (flopGrading k) (flopContrS_mem k 4) (flopContrS_mul_comm k)
 
 theorem flopXι_genericPoint (c : Fin 6) :
     flopXι k c (genericPoint (Spec (flopXRing k c))) = genericPoint (FlopX k) :=
@@ -242,7 +250,7 @@ theorem flopJA_comp : Spec.map (CommRingCat.ofHom (flopAwA k)) ≫ flopXι k 4 =
 
 theorem flopJB_comp : Spec.map (CommRingCat.ofHom (flopAwB k)) ≫ flopXι k 5 = flopCι k :=
   Proj.SpecMap_awayMap_awayι (flopGrading k) (flopContrS_mem k 5) one_pos (flopContrS_mem k 4)
-    (mul_comm (flopContrS k 4) (flopContrS k 5))
+    (flopContrS_mul_comm k)
 
 theorem flopJA_genericPoint :
     Spec.map (CommRingCat.ofHom (flopAwA k)) (genericPoint (Spec (flopCRing k))) =
@@ -371,12 +379,12 @@ theorem flopContr_awayMap_eq (G : Away (flopBaseGrading k) (flopContrT k 4)) :
     flopContrHom_mul_pow k 0 1 (flopBaseGen 4) (flopBaseDeg_gen _) n a (by simpa using ha)
   have e4 : flopHA k 4 (Away.mk (flopBaseGrading k) (flopContrT_mem k 4) n a ha) =
       Away.mk (flopGrading k) (flopContrS_mem k 4) n (flopContrHom k 0 a)
-        (map_mem (flopContrHom k 0) ha) :=
+        ((flopContrHom k 0).map_mem ha) :=
     Away.map_mk _ _ (flopContrT_mem k 4) n a ha
   have e5 : flopHA k 5 (Away.mk (flopBaseGrading k) (flopContrT_mem k 4) n a ha :
         Away (flopBaseGrading k) (flopContrT k 4)) =
       Away.mk (flopGrading k) (flopContrS_mem k 5) n (flopContrHom k 1 a)
-        (map_mem (flopContrHom k 1) ha) :=
+        ((flopContrHom k 1).map_mem ha) :=
     Away.map_mk _ _ (flopContrT_mem k 5) n a ha
   rw [e4, e5]
   simp only [flopAwA, flopAwB, awayMap_mk]
@@ -441,10 +449,10 @@ theorem flopChart_exists_mul_pow (c : Fin 6) {U : (FlopZ k).Opens}
     exact hηZ
   have hV : PrimeSpectrum.basicOpen (flopHA k c G) ≤
       flopXι k c ⁻¹ᵁ (flopContraction k ⁻¹ᵁ U) := by
-    intro x hx
+    intro (x : Spec (flopXRing k c)) hx
     have h1 := hGU (show flopSpecHA k c x ∈ PrimeSpectrum.basicOpen G from hx)
     show flopContraction k (flopXι k c x) ∈ U
-    rw [← Scheme.Hom.comp_apply, awayι_comp_flopContraction]
+    rw [flopContraction_awayι_apply]
     exact h1
   rw [functionFieldMap_germ_genericPoint (flopXι k c) (flopXι_genericPoint k c) _ hU (hV hηX)]
   exact exists_mul_pow_eq (flopXRing k c) (flopHA k c G) _ hV hηX ((flopXι k c).app _ t)
@@ -486,29 +494,24 @@ theorem exists_algebraMap_eq_of_apex {U : (FlopZ k).Opens} (t : Γ(FlopX k, flop
     rw [map_mul, map_pow, flopContr_functionFieldMap, hφ, flopSpecHA_specGerm, flopSpecHA_specGerm]
     exact h6
   have h8 := (flopΦH k 4).injective h7
-  obtain ⟨s', hs'⟩ : ∃ s' : Γ(Spec (flopZRing k 4), PrimeSpectrum.basicOpen G),
-      s' * algebraMap (flopZRing k 4) _ G ^ (n4 + n5) = algebraMap (flopZRing k 4) _ r :=
-    ⟨IsLocalization.mk' _ r (⟨G ^ (n4 + n5), n4 + n5, rfl⟩ : Submonoid.powers G), by
-      rw [← map_pow]
-      exact IsLocalization.mk'_spec _ r _⟩
-  have h : (Spec (flopZRing k 4)).presheaf.germ (PrimeSpectrum.basicOpen G) _ hηZ
-      (s' * algebraMap (flopZRing k 4) _ G ^ (n4 + n5)) =
-      (Spec (flopZRing k 4)).presheaf.germ (PrimeSpectrum.basicOpen G) _ hηZ
-        (algebraMap (flopZRing k 4) _ r) := by
-    rw [hs']
-  rw [map_mul, map_pow, germ_algebraMap_eq_specGerm (flopZRing k 4),
-    germ_algebraMap_eq_specGerm (flopZRing k 4)] at h
-  have hG : G ≠ 0 := fun h0 =>
-    (PrimeSpectrum.mem_basicOpen G m).mp hmG' (by rw [h0]; exact zero_mem _)
-  have hsG : specGerm (flopZRing k 4) G ≠ 0 := fun h0 =>
-    hG (specGerm_injective (flopZRing k 4) (h0.trans (map_zero _).symm))
-  have hfin := mul_right_cancel₀ (pow_ne_zero _ hsG) (h.trans h8.symm)
+  have hu : IsUnit ((Spec (flopZRing k 4)).presheaf.germ ⊤ m trivial
+      ((Scheme.ΓSpecIso (flopZRing k 4)).inv G)) := by
+    rw [← Scheme.mem_basicOpen_top, basicOpen_eq_of_affine]
+    exact hmG'
+  have hF : ∀ x : flopZRing k 4, algebraMap _ (Spec (flopZRing k 4)).functionField
+      ((Spec (flopZRing k 4)).presheaf.germ ⊤ m trivial ((Scheme.ΓSpecIso (flopZRing k 4)).inv x)) =
+      specGerm (flopZRing k 4) x :=
+    fun x => algebraMap_germ_eq_germ _ trivial trivial _
+  have hinv : algebraMap _ (Spec (flopZRing k 4)).functionField
+      (↑hu.unit⁻¹ : (Spec (flopZRing k 4)).presheaf.stalk m) * specGerm (flopZRing k 4) G = 1 := by
+    rw [← hF, ← map_mul, IsUnit.val_inv_mul, map_one]
   obtain ⟨a', ha'⟩ := ((ConcreteCategory.isIso_iff_bijective
     ((flopZι k 4).stalkMap m)).mp inferInstance).2
-      ((Spec (flopZRing k 4)).presheaf.germ _ m hmG' s')
+      ((Spec (flopZRing k 4)).presheaf.germ ⊤ m trivial ((Scheme.ΓSpecIso (flopZRing k 4)).inv r) *
+        (↑hu.unit⁻¹ : (Spec (flopZRing k 4)).presheaf.stalk m) ^ (n4 + n5))
   refine ⟨a', (flopΦZ k 4).injective ?_⟩
-  rw [functionFieldMap_algebraMap, ha', ← hfin]
-  exact algebraMap_germ_eq_germ _ hmG' hηZ s'
+  rw [functionFieldMap_algebraMap, ha', map_mul, map_pow, hF, ← h8, mul_assoc, ← mul_pow,
+    mul_comm (specGerm (flopZRing k 4) G), hinv, one_pow, mul_one]
 
 /-! ## The sections -/
 
