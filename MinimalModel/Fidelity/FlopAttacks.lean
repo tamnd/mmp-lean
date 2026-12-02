@@ -607,9 +607,15 @@ theorem ordAt_flopΦ (g : FF (flopBase k)) (P : PrimeDivisor (flopSpace k)) :
   obtain ⟨c, hc⟩ := exists_mem_flopOpen_flopLift P
   obtain ⟨Q, rfl⟩ := (flopSpaceChart k (flopLift c)).exists_eq_divisor
     ((mem_range_flopChart_iff (flopLift c) P.1).mpr hc)
+  have hP : (flopPrimeMap k ((flopSpaceChart k (flopLift c)).divisor Q)).1 =
+      (flopChart k (flopLift c) ≫ flopContraction k) Q.1 :=
+    rfl
+  have : IsOpenImmersion (flopChart k (flopLift c) ≫ flopContraction k :
+      (affineSpace k 3).toScheme ⟶ (flopBase k).toScheme) :=
+    isOpenImmersion_flopChart_comp_flopContraction c
   refine ((flopSpaceChart k (flopLift c)).ordAt_divisor Q _).trans (Eq.trans ?_
     (ordAt_isOpenImmersion (X := flopBase k) (Y := affineSpace k 3)
-      (flopChart k (flopLift c) ≫ flopContraction k) (P := flopPrimeMap k _) (Q := Q) rfl g).symm)
+      (flopChart k (flopLift c) ≫ flopContraction k) hP g).symm)
   congr 1
   exact (functionFieldMap_comp (flopChart k (flopLift c)) (flopContraction k)
     (genericPoint_eq_of_isOpenImmersion _) (flopContraction_genericPoint k) g).symm
