@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.21 - 2026-12-02
+
 ### Added
 
 - Torus-invariant Cartier divisors, the first part of step C3 of the construction of the toric variety `X_Σ` (milestone S6). The new file `MinimalModel/Toric/CartierDivisor.lean` shows that the point of `D_ρ` lies in the chart `U_σ` exactly when `ρ` is a ray of `σ` (`MinimalModel.Toric.Fan.rayPoint_mem_range_toricChart_iff`), that on `U_σ` a torus-invariant divisor is the divisor of a character (`MinimalModel.Toric.Fan.isDivOn_toDivisor_of_dotProduct_eq`), and so that a torus-invariant divisor that is Cartier or `ℚ`-Cartier on the fan is Cartier or `ℚ`-Cartier on `X_Σ` (`MinimalModel.Toric.Fan.isCartier_toDivisor`, `MinimalModel.Toric.Fan.isQCartier_toDivisor`).
