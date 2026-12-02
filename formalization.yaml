@@ -169,6 +169,22 @@ sources:
     relationship: background
     note: The source of statement S36 (Theorem 1.3, with Theorem 1.1 as a consequence) and of the Sarkisov links of types I to IV (Section 1) that it uses.
     author_endorsement: false
+  - title: On the strong Sarkisov program
+    authors: [Yang He]
+    id: "mmp:He26"
+    type: paper
+    location: Journal of Pure and Applied Algebra 230 (2026), arXiv:2311.08750 v2
+    relationship: background
+    note: The source of statement S38 (Conjecture 3.2, proved in dimension at most four in Corollary 1.9) and of the Sarkisov degree (Definition 2.9), the pairs with linear systems (Definition 2.4), the square isomorphisms (Definition 2.10), the maximal extractions (Definition 2.13) and the untwisting links (Construction 3.1) that it uses.
+    author_endorsement: false
+  - title: Full termination of MMP for klt pairs with big boundaries
+    authors: [Kenta Hashizume]
+    id: "mmp:Has26"
+    type: paper
+    location: arXiv:2609.33679 v2
+    relationship: background
+    note: Claims statement S38 in all dimensions (Corollary 1.7), from He Theorem 1.8. The claim is not refereed, and the paper has an AI disclosure.
+    author_endorsement: false
   - title: Existence of the minimal model program for log canonical generalized pairs
     authors: [Zhengyu Hu, Jihao Liu]
     id: "mmp:HuL26"
@@ -341,11 +357,11 @@ status:
     - name: MinimalModel.TerminationBigLe5
       kind: statement
       status: claimed
-      note: S24, the termination of each program for klt pairs of dimension at most 5 with a big boundary or a big log canonical divisor (Han, Liu and Zhuang). It is never a hypothesis of another proof.
+      note: S24, the termination of each program for klt pairs of dimension at most 5 with K+Δ big, or K+Δ pseudo-effective and Δ big, or of dimension 4 with Δ big (Han, Liu and Zhuang, Corollary 3.2 and Theorem 1.1). It is never a hypothesis of another proof.
     - name: MinimalModel.TerminationBig
       kind: statement
       status: claimed
-      note: S25, the statement of S24 in each dimension (Hashizume). It is never a hypothesis of another proof.
+      note: S25, the termination of each program for klt pairs of each dimension with Δ big or K+Δ big (Hashizume, Theorem 1.1). It is never a hypothesis of another proof.
     - name: MinimalModel.LcFlips
       kind: statement
       status: known
@@ -438,6 +454,10 @@ status:
       kind: statement
       status: known
       note: S36, Hacon-McKernan Theorem 1.3. Two Mori fibre spaces that are outcomes of runs of the minimal model program from one projective Q-factorial klt pair are joined by a sequence of Sarkisov links of types I, II, III, IVm and IVs, which induces the birational map between them.
+    - name: MinimalModel.StrongSarkisov
+      kind: statement
+      status: open
+      note: S38, the strong Sarkisov program in dimension n, He Conjecture 3.2. For terminal Q-factorial Mori fibre spaces and a very ample linear system |m(-K + f^*A)| on the target, each birational map that is not a square isomorphism has an untwisting (the link of He Construction 3.1 that the Sarkisov degree of Definition 2.9 chooses), and no infinite sequence of untwistings exists. Proved by He for n at most 4 (Corollary 1.9), claimed for all n by Hashizume Corollary 1.7, not refereed.
     - name: MinimalModel.FanoTypeMDS
       kind: statement
       status: known
@@ -462,6 +482,14 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for S36. Each Mori fibre space is related to itself by the empty sequence of links (sarkisov_refl gives the conclusion of S36 for the run with no step). A Mori fibre space of Sarkisov.lean satisfies IsMoriFibreSpace and has positive dimension, a sequence of links gives a birational map, the contraction of a flop contracts a curve, and a divisorial contraction has an exceptional prime divisor.
+    - name: MinimalModel.IsUntwisting.isSarkisovLink
+      kind: theorem
+      status: proved
+      note: Check F3 for S38. An untwisting is a Sarkisov link of S36, the links with the condition True are the links of S36 (isLinkI_iff_from to isLinkIVs_iff_from), and a finite sequence of untwistings that ends at a square isomorphism is a sequence of links of S36 (IsUntwisting.sarkisovChain, IsSquareIso.sarkisovChain). The order of the Sarkisov degrees is irreflexive and transitive (SarkisovDegree.lt_irrefl, SarkisovDegree.Lt.trans).
+    - name: MinimalModel.not_exists_untwisting_refl
+      kind: theorem
+      status: proved
+      note: Check F3 for S38. The identity is a square isomorphism (IsSquareIso.refl) and has no untwisting, so the existence part of S38 without the hypothesis that the map is not a square isomorphism is false.
     - name: MinimalModel.pointGenPair_isGenLc
       kind: theorem
       status: proved
@@ -878,6 +906,54 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the Kähler forms on reduced complex spaces of route R9. On an open set of C^n with n > 0, a potential is not constant on any nonempty open subset of its domain, so on the complex line a potential is never constant near a point (complexLineComplexSpace_potential_not_const). The proof uses KahlerPotentials.toManifold. The check at a regular point of a general reduced complex space is not done.
+    - name: MinimalModel.ComplexTorus.lattice
+      kind: def
+      status: proved
+      note: Route R9, step P2 of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/ComplexTorus.lean. The lattice Z[i]^n of the points of C^n whose coordinates are Gaussian integers (gaussianLattice). It is closed (isClosed_lattice), and its only point of norm less than 1 is 0 (eq_zero_of_mem_lattice).
+    - name: MinimalModel.ComplexTorus.compactSpace
+      kind: theorem
+      status: proved
+      note: Route R9, step P2, in MinimalModel/Kahler/ComplexTorus.lean. The complex torus Torus n = C^n / Z[i]^n is compact, since each point is the image of a point of norm less than 2 (exists_proj_eq_norm_lt). It is Hausdorff (t2Space), since the lattice is closed. Its structure of reduced complex space (step P3) is not built, so it is not yet an instance of the hypotheses of S59.
+    - name: MinimalModel.ComplexTorus.isLocalHomeomorph_proj
+      kind: theorem
+      status: proved
+      note: Route R9, step P2, in MinimalModel/Kahler/ComplexTorus.lean. The projection proj from C^n to the torus is a local homeomorphism. It is injective on each ball of radius 1/2 (injOn_proj_ball), so it is an open embedding on each ball of radius at most 1/2 (isOpenEmbedding_proj_ball). These balls are the charts of step P3.
+    - name: MinimalModel.contMDiffLocallyRingedSpace
+      kind: def
+      status: proved
+      note: Route R9, step P3a of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/HolomorphicSheaf.lean. A manifold with its sheaf of C^n functions to the scalar field, as a locally ringed space, for any smoothness n. It generalizes the smooth case of Mathlib (ChartedSpace.locallyRingedSpace, n = infinity). For n = omega over C it is a complex manifold with its sheaf of holomorphic functions. The stalks are local rings because a germ is a unit exactly when its value is not zero (contMDiffSheafCommRing.isUnit_stalk_iff).
+    - name: MinimalModel.contMDiffLocallyRingedSpaceMap
+      kind: def
+      status: proved
+      note: Route R9, step P3a, in MinimalModel/Kahler/HolomorphicSheaf.lean. A C^n map of manifolds gives a map of locally ringed spaces, compatible with identities and compositions, and a C^n diffeomorphism gives an isomorphism (Diffeomorph.contMDiffLocallyRingedSpaceIso).
+    - name: MinimalModel.contMDiffRestrictIso
+      kind: def
+      status: proved
+      note: Route R9, step P3a, in MinimalModel/Kahler/HolomorphicSheaf.lean. The restriction of the locally ringed space of a manifold to an open set U is the locally ringed space of the manifold U. With the chart diffeomorphisms this gives the local isomorphisms to the local models in step P3b.
+    - name: MinimalModel.openIso
+      kind: def
+      status: proved
+      note: Route R9, step P3b, in MinimalModel/Kahler/ComplexManifold.lean. An open set V of ℂᵐ with its sheaf of C^ω functions is isomorphic over ℂ to the local model ComplexLocalModel.ofOpen V, because a function on an open subset of V is C^ω exactly when it is locally the restriction of a holomorphic function (contMDiff_iff_analyticRestrictionLocal).
+    - name: MinimalModel.ComplexManifold.toReducedComplexSpace
+      kind: def
+      status: proved
+      note: Route R9, step P3b, in MinimalModel/Kahler/ComplexManifold.lean. A Hausdorff complex manifold of dimension m (ChartedSpace (Fin m → ℂ) M and IsManifold 𝓘(ℂ, Fin m → ℂ) ω M) with its sheaf of holomorphic functions is a reduced complex space. Near each point it is isomorphic over ℂ to the target of the chart there, through the restriction (contMDiffRestrictIso), the chart diffeomorphism (chartDiffeomorph) and openIso. The same construction gives the torus in step P3c and projective space later.
+    - name: MinimalModel.ComplexTorus.isManifold
+      kind: def
+      status: proved
+      note: Route R9, step P3c, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ is a complex manifold. Its charts are the inverses of local inverses of proj (localChart), and near each point a transition map is a translation by a lattice vector, because the lattice is discrete (eventually_transition_eq_add). So the transition maps are holomorphic.
+    - name: MinimalModel.ComplexTorus.complexSpace
+      kind: def
+      status: proved
+      note: Route R9, step P3c, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ as a reduced complex space, by ComplexManifold.toReducedComplexSpace. Its underlying space is the torus (complexSpace_carrier), so it is compact (compactSpace_complexSpace). For n = 3 this is the space of the instance of S59 in the plan docs/fidelity/S59-instance.md.
+    - name: MinimalModel.ComplexManifold.dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P5, in MinimalModel/Kahler/ComplexManifold.lean. Each point x of a complex manifold of dimension m is regular (ComplexManifold.isRegularAt), through the chart at x as an isomorphism over ℂ to an open set of ℂᵐ (ComplexManifold.chartIso). So the dimension at x is m (dimAt_eq_of_iso), the local ring is a UFD, and the manifold is normal (ComplexManifold.isNormal).
+    - name: MinimalModel.ComplexTorus.complexSpace_dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P5, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ has dimension n at each point and is normal (complexSpace_isNormal), from ComplexManifold.dimAt and ComplexManifold.isNormal. For n = 3 this gives the hypothesis dimAt x = 3 of S59 (complexSpace_three_dimAt).
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
@@ -938,6 +1014,34 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for terminal singularities of route R9. The complex line has terminal singularities. On an open set of C^n, the coefficient of the pull-back of dz_1 ^ ... ^ dz_n is the Jacobian determinant, which vanishes on each exceptional prime divisor of a resolution by the inverse function theorem (ComplexLocalModel.hasPositiveDiscrepancy). The identity of a regular space is a resolution (isResolution_id).
+    - name: analyticRestrictionSheafCommRing.ofConvergentEquiv
+      kind: def
+      status: proved
+      note: Route R9, step P1 of docs/fidelity/S59-instance.md, in MinimalModel/Kahler/ComplexRegularStalk.lean. On an open set A of k^sigma, the map ofConvergent from the convergent power series to the stalk at x is injective (ofConvergent_injective), since a series whose sum vanishes near x on A vanishes near x, so it is a ring isomorphism.
+    - name: MinimalModel.ComplexLocalModel.stalkEquiv
+      kind: def
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. The local ring of an open set V of C^n at each point is C{z_1, ..., z_n}. So it is a domain, a UFD and integrally closed (isDomain_stalk, uniqueFactorizationMonoid_stalk, isIntegrallyClosed_stalk).
+    - name: MinimalModel.ComplexLocalModel.ofOpen_isNormal
+      kind: theorem
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. An open set of C^n is normal, the first normal space of dimension above one.
+    - name: MinimalModel.ComplexLocalModel.ofOpen_dimAt
+      kind: theorem
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. An open set of C^n has dimension n at each point, the Krull dimension of C{z_1, ..., z_n} (ConvergentPowerSeries.ringKrullDim_eq_card).
+    - name: MinimalModel.ReducedComplexSpace.stalkEquivOfIso
+      kind: def
+      status: proved
+      note: Route R9, step P1, in MinimalModel/Kahler/ComplexRegularStalk.lean. When an open neighbourhood of x is isomorphic to an open set of C^n, the local ring at x is C{z_1, ..., z_n}. So x has dimension n (dimAt_eq_of_iso), its local ring is a UFD (uniqueFactorizationMonoid_of_iso) and x is normal (isNormalAt_of_iso). Each regular point is normal (IsRegularAt.isNormalAt).
+    - name: MinimalModel.ComplexLocalModel.ofOpen_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for terminal singularities of route R9, step P1, in MinimalModel/Fidelity/ComplexTerminal.lean. An open set of C^n has terminal singularities, since it is normal (ofOpen_isNormal), with the trivial frame canonicalPowerFrame and positive discrepancies (hasPositiveDiscrepancy).
+    - name: MinimalModel.ReducedComplexSpace.complexSpaceThree_isTerminal
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P1, in MinimalModel/Fidelity/ComplexTerminal.lean. The space C^3 has terminal singularities and dimension three at each point (complexSpaceThree_dimAt). It is not compact, so it is not an instance of the hypotheses of S59.
     - name: MinimalModel.ReducedComplexSpace.cuspComplexSpace_not_isTerminal
       kind: theorem
       status: proved
@@ -986,6 +1090,18 @@ status:
       kind: theorem
       status: proved
       note: Check F3 for the steps of route R9. The exceptional locus of the identity is empty (exceptionalLocus_id), so the identity is neither a divisorial contraction nor a small contraction, and no flip starts from it. Check F2 is weak, since no blow-up of a complex space is defined yet. The identity of a normal space is a bimeromorphic contraction (isBimeromorphicContraction_id), and a space with K nef has the program with no step (exists_isKahlerMMPProgram_of_isCanonicalNef).
+    - name: MinimalModel.KahlerThreefoldMMP
+      kind: statement
+      status: known
+      note: "S59, HP16 Theorem 1.1, in MinimalModel/Statements/KahlerMMP.lean. Let X be a Q-factorial compact Kähler space of pure dimension three with terminal singularities and K_X pseudoeffective. Then some program of divisorial contractions and flips from X ends with a space X' with K_X' nef, and X' is again Q-factorial and compact Kähler with terminal singularities. The case where K_X is not pseudoeffective (Mori fibre spaces) is not stated, and the flips are not required to be extremal (relative Picard number one), so the statement is weaker than HP16's. The reviewers of F5 and F6 should check this deviation."
+    - name: MinimalModel.KahlerThreefoldMMP.exists_minimalModel
+      kind: theorem
+      status: proved
+      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). No compact Kähler threefold is built yet, so the hypotheses of S59 have no instance."
+    - name: MinimalModel.kahlerThreefoldMMP_without_nef
+      kind: theorem
+      status: proved
+      note: "Check F3 for S59. Without the condition that K of the end is nef, the statement is trivial, with the program with no step. kahlerThreefoldMMP_without_program shows that without the program it is trivial too, with the point as the end."
     - name: MinimalModel.FujitaFreeness
       kind: statement
       status: open
@@ -1278,6 +1394,62 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A1, in MinimalModel/Toric/DualMonoid.lean. The dual monoid S_sigma of a rational polyhedral cone sigma, the lattice points m of Z^n with <m, v> >= 0 on sigma (dualMonoid), is finitely generated (CLS11 Proposition 1.2.17). So k[S_sigma] is a finitely generated k-algebra (IsRationalPolyhedral.finiteType_dualMonoid), and Fan.fg_dualMonoid applies it to the cones of a fan. The scheme X_Sigma is not built yet.
+    - name: AddMonoidAlgebra.isIntegrallyClosed_pi_prod_pi
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3 (the toric variety of a fan), in MinimalModel/ForMathlib/MonoidAlgebraLaurent.lean. The ring k[N^i x Z^k] of Laurent polynomials, with i and k finite, is integrally closed. It is the localization of the polynomial ring k[N^i x N^k] at the product of the last k variables (AddMonoidAlgebra.isLocalization_away_of_mapDomain).
+    - name: MinimalModel.Toric.IsRationalPolyhedral.isFractionRing
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3, in MinimalModel/Toric/DualMonoidAlgebra.lean. For a strongly convex rational polyhedral cone sigma, the fraction field of k[Z^n] is a fraction field of k[S_sigma]. The proof finds an integral form m0 positive on the nonzero generators of sigma (IsStronglyConvex.exists_dotProduct_pos), so that k[Z^n] is the localization of k[S_sigma] at the monomial of m0 (IsRationalPolyhedral.isLocalization_away) and S_sigma generates Z^n as a group (IsRationalPolyhedral.closure_dualMonoid, CLS11 Proposition 1.2.12).
+    - name: MinimalModel.Toric.IsRationalPolyhedral.isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A3, in MinimalModel/Toric/DualMonoidAlgebra.lean. The ring k[S_sigma] of a rational polyhedral cone over a field is an integrally closed domain (CLS11 Theorem 1.3.5). The map m -> ((<m, u>)_u, m) embeds S_sigma into N^S x Z^n as the solutions of b_u = <m, u>, and AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus_of_isIntegrallyClosed, the generalization of AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus to a monoid G with k[G] integrally closed, applies with G = N^S x Z^n.
+    - name: MinimalModel.Toric.isLocalization_away_of_eq_inf_ker
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A4, in MinimalModel/Toric/FaceLocalization.lean. For a rational polyhedral cone sigma, a lattice point m of S_sigma and the face tau = sigma cap m^perp, the ring k[S_tau] is the localization of k[S_sigma] at the monomial chi^m (CLS11 Proposition 1.3.16), along the map dualMonoidMap of the inclusion S_sigma in S_tau. Each element of S_tau is in S_sigma after adding a multiple of m (mem_dualMonoid_iff_of_eq_inf_ker of step A2), and -m is in S_tau, so AddMonoidAlgebra.isLocalization_away_of_mapDomain applies.
+    - name: MinimalModel.Toric.IsRationalPolyhedral.exists_isLocalization_away_of_isFaceOf
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A4, in MinimalModel/Toric/FaceLocalization.lean. For a face tau of a rational polyhedral cone sigma there is a lattice point m of S_sigma with tau = sigma cap m^perp and k[S_tau] the localization of k[S_sigma] at chi^m, so the affine toric variety U_tau is the principal open subset D(chi^m) of U_sigma.
+    - name: MinimalModel.Toric.isOpenImmersion_affineToricMap
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A5, in MinimalModel/Toric/Chart.lean. For a face tau of a rational polyhedral cone sigma, the morphism U_tau -> U_sigma of affine toric varieties U_sigma = Spec k[S_sigma] is an open immersion (CLS11 Proposition 1.3.16), from the localization of step A4 and AlgebraicGeometry.IsOpenImmersion.of_isLocalization. Its image is the principal open subset D(chi^m) for m in S_sigma with tau = sigma cap m^perp (opensRange_affineToricMap).
+    - name: MinimalModel.Toric.Fan.chartFunctor
+      kind: def
+      status: proved
+      note: Milestone S6, step A5, in MinimalModel/Toric/Chart.lean. The charts sigma -> U_sigma = Spec k[S_sigma] of the toric variety of a fan, as a functor from the cones of the fan ordered by inclusion to schemes. Its maps are open immersions (Fan.isOpenImmersion_chartFunctor_map), since a cone of a fan inside another is a face of it (Fan.isFaceOf_of_le_of_mem). The toric variety X_Sigma is to be its colimit; the gluing is not done yet.
+    - name: MinimalModel.Toric.Fan.isLocallyDirected_chartFunctor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVariety.lean. The diagram of charts U_sigma = Spec k[S_sigma] of a fan is locally directed, so Mathlib's gluing of locally directed diagrams of open immersions applies. For faces tau1 = sigma cap m1^perp and tau2 = sigma cap m2^perp, the intersection is sigma cap (m1 + m2)^perp, and its chart in U_sigma is D(chi^(m1 + m2)) = D(chi^m1) cap D(chi^m2) (range_affineToricMap_inf).
+    - name: MinimalModel.Toric.Fan.toricVariety
+      kind: def
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVariety.lean. The toric variety X_Sigma of a fan as a Mathlib scheme, the colimit of the charts U_sigma = Spec k[S_sigma] (CLS11 Theorem 3.1.5). The charts U_sigma -> X_Sigma are open immersions (Fan.isOpenImmersion_toricChart) that cover X_Sigma (Fan.exists_toricChart_eq), two points of charts agree when they come from a common face (Fan.toricChart_eq_toricChart_iff), and X_Sigma is quasi-compact (Fan.compactSpace_toricVariety). Separatedness, normality and dimension are later steps.
+    - name: MinimalModel.Toric.Fan.locallyOfFiniteType_toricVarietyHom
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVarietyIntegral.lean. The structure morphism X_Sigma -> Spec k of the toric variety of a fan (Fan.toricVarietyHom), glued from the structure morphisms of the charts U_sigma = Spec k[S_sigma], is locally of finite type, since each k[S_sigma] is a finitely generated k-algebra by Gordan's lemma.
+    - name: MinimalModel.Toric.Fan.isIntegral_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVarietyIntegral.lean. Over a domain k, the toric variety X_Sigma of a fan with a cone is an integral scheme. The torus T_N, the chart of the zero cone, is a nonempty open subset of each irreducible chart, so it is dense in X_Sigma (Fan.dense_range_toricChart_torusCone, CLS11 Theorem 3.1.5), and X_Sigma is irreducible; it is reduced since each chart is.
+    - name: MinimalModel.Toric.Fan.interTensorMap_surjective
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A7 (first part), in MinimalModel/Toric/InterTensor.lean. For two cones sigma, sigma' of a fan, the map k[S_sigma] tensor_k k[S_sigma'] -> k[S_(sigma cap sigma')], a tensor b -> a b (interTensorMap), is surjective, since S_(sigma cap sigma') = S_sigma + S_sigma' by the separation lemma (Fan.dualMonoid_inf, CLS11 Lemma 1.3.16). So U_(sigma cap sigma') -> U_sigma x_k U_sigma' is a closed immersion, the input to the separatedness of X_Sigma (CLS11 Theorem 3.1.5).
+    - name: MinimalModel.Toric.Fan.isSeparated_toricVarietyHom
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A7, in MinimalModel/Toric/ToricVarietySeparated.lean. The toric variety X_Sigma of a fan is separated over k (and a separated scheme, Fan.isSeparated_toricVariety). The charts of sigma and sigma' meet in the chart of the common face sigma cap sigma' (Fan.range_toricChart_inf), so on U_sigma x U_sigma' the diagonal is U_(sigma cap sigma') -> U_sigma x_k U_sigma' = Spec(k[S_sigma] tensor_k k[S_sigma']), the Spec of the surjection Fan.interTensorMap_surjective, a closed immersion (CLS11 Theorem 3.1.5).
+    - name: MinimalModel.Toric.Fan.isNormalScheme_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (first part), in MinimalModel/Toric/ToricVarietyNormal.lean. Over a field k, the toric variety X_Sigma of a fan is a normal scheme. Each stalk of a chart U_sigma = Spec k[S_sigma] is a localization of the integrally closed domain k[S_sigma] (step A3, CLS11 Theorem 1.3.5), and the charts are open immersions covering X_Sigma (CLS11 Theorem 3.1.5). It is also locally noetherian (Fan.isLocallyNoetherian_toricVariety).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -3318,6 +3490,174 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The projective quadric cone Z is projective in the sense of MinimalModel.IsProjective.
+    - name: MinimalModel.Toric.E9.isCircuit_of_relation
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricMMPInstances.lean. A relation with a nonzero coefficient at k is a circuit when every relation vanishing at k is zero."
+    - name: MinimalModel.Toric.E9.mem_indexCone_univ
+      kind: theorem
+      status: proved
+      note: "A vector in the span of rays with a positive relation lies in the cone of all of them."
+    - name: MinimalModel.Toric.E9.sum_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: "A coordinate of a linear relation among integer rays, as a real sum."
+    - name: MinimalModel.Toric.E9.not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "A cone holding a nonzero vector and its negative is not strongly convex."
+    - name: MinimalModel.Toric.E9.run0Flip
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the wall circuit of the (2,2) flip."
+    - name: MinimalModel.Toric.E9.run0FlipHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0: the heights h of the four rays of the flip circuit."
+    - name: MinimalModel.Toric.E9.run0Flip_jMinus
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the negative part of the wall relation is {0,1}."
+    - name: MinimalModel.Toric.E9.run0Flip_jPlus
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the positive part of the wall relation is {2,3}."
+    - name: MinimalModel.Toric.E9.run0Flip_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the flip has type (2,2)."
+    - name: MinimalModel.Toric.E9.run0Flip_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: the sums of the relation and of its heights, and the threshold t = 4/1383."
+    - name: MinimalModel.Toric.E9.run0Flip_flip
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 0: both sides of the flip are simplicial fans with the same support, with the recorded cones."
+    - name: MinimalModel.Toric.E9.run0Div1
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the wall circuit of the first divisorial contraction."
+    - name: MinimalModel.Toric.E9.run0Div1Heights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0Div1_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run0Div1_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the step is divisorial, of type (1,3)."
+    - name: MinimalModel.Toric.E9.run0Div1_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the sums of the relation and of its heights, and t = 14/5345."
+    - name: MinimalModel.Toric.E9.run0Div1_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 1: the contracted ray lies in the cone of the other three."
+    - name: MinimalModel.Toric.E9.run0Div2
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the wall circuit of the second divisorial contraction."
+    - name: MinimalModel.Toric.E9.run0Div2Heights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0Div2_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run0Div2_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the step is divisorial, of type (1,3)."
+    - name: MinimalModel.Toric.E9.run0Div2_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the sums of the relation and of its heights, and t = 20/8309."
+    - name: MinimalModel.Toric.E9.run0Div2_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, step 2: the contracted ray lies in the cone of the other three."
+    - name: MinimalModel.Toric.E9.run0End
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the circuit of its four rays, a positive relation."
+    - name: MinimalModel.Toric.E9.run0EndHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the heights of the four rays."
+    - name: MinimalModel.Toric.E9.run0End_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the relation is positive, so the step is a Mori fibre space with fibre 3 and base a point."
+    - name: MinimalModel.Toric.E9.run0End_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the sums of the relation and of its heights, and t = 50/20819."
+    - name: MinimalModel.Toric.E9.run0End_mem_cone
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: every vector lies in the cone of the four rays."
+    - name: MinimalModel.Toric.E9.run0End_fan
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the circuit fan is complete and simplicial."
+    - name: MinimalModel.Toric.E9.run0End_not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 0, final model: the cone of all four rays is not strongly convex."
+    - name: MinimalModel.Toric.E9.run9Div
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the wall circuit of a divisorial contraction, in coordinates e0 and e2."
+    - name: MinimalModel.Toric.E9.run9DivHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the heights of the three rays."
+    - name: MinimalModel.Toric.E9.run9Div_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the sign sets of the wall relation."
+    - name: MinimalModel.Toric.E9.run9Div_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the step is divisorial, of type (1,2)."
+    - name: MinimalModel.Toric.E9.run9Div_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the sums of the relation and of its heights, and t = 2/577."
+    - name: MinimalModel.Toric.E9.run9Div_mem
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 9, step 1: the contracted ray lies in the cone of the other two."
+    - name: MinimalModel.Toric.E9.run19End
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the circuit of the final Mori fibre space with fibre 2 and base 1, a positive relation on three rays."
+    - name: MinimalModel.Toric.E9.run19EndHeights
+      kind: def
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the heights of the three rays."
+    - name: MinimalModel.Toric.E9.run19End_signs
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the relation is positive, so the step is a Mori fibre space."
+    - name: MinimalModel.Toric.E9.run19End_type
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the positive part has three elements, so the fibre has dimension 2."
+    - name: MinimalModel.Toric.E9.run19End_degrees
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the sums of the relation and of its heights, and t = 1/316."
+    - name: MinimalModel.Toric.E9.run19End_not_isStronglyConvex
+      kind: theorem
+      status: proved
+      note: "Run 2026-12-01-e9-toric-mmp-3-e4cbd74d of experiment E9, run 19: the cone of the three rays is not strongly convex."
     - name: MinimalModel.bijective_awayMap_of_awayChart
       kind: theorem
       status: proved
@@ -3346,6 +3686,58 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The contraction of X to Z is an extremal contraction, of the curve C only.
+    - name: MinimalModel.Toric.BlowUpP2.fan
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricBlowUpPlane.lean. The fan of F₁, the blow-up of ℙ² at a torus-fixed point, with the rays e₁, e₂, e₀ = -e₁ - e₂ and e₃ = e₁ + e₂."
+    - name: MinimalModel.Toric.BlowUpP2.isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "The fan of F₁ is complete, simplicial (isComplete, isSimplicialFan) and projective: the anticanonical divisor is ample (isAmple_neg_canonical), with the support function min(-x₀, -x₁, 2x₀ - x₁, -x₀ + 2x₁), strictly convex at each maximal cone."
+    - name: MinimalModel.Toric.BlowUpP2.degree_single_ray3
+      kind: theorem
+      status: proved
+      note: "The two maximal cones of F₁ that contain the ray of e₃ are a wall pair (isWallPair_c13_c32), and the prime divisor of the exceptional curve E has degree -1 on its wall."
+    - name: MinimalModel.Toric.Fan.exists_isToricStep_single
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricStep.lean. On a complete simplicial fan with an ample divisor, a prime divisor with negative degree on a wall has a toric step."
+    - name: MinimalModel.Toric.IsToricStep.not_self
+      kind: theorem
+      status: proved
+      note: "Check F4 for ToricFlipExists. No toric step goes from a complete model to itself."
+    - name: MinimalModel.Toric.BlowUpP2.exists_isToricStep
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. A toric step starts at (F₁, D_E), where E is the exceptional curve of the blow-up of ℙ² at a point."
+    - name: MinimalModel.Toric.BlowUpP2.not_isNef_modelE
+      kind: theorem
+      status: proved
+      note: "The prime divisor D_E of F₁ is not nef."
+    - name: MinimalModel.Toric.BlowUpP2.exists_steps_one
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. A sequence of one toric step starts at (F₁, D_E)."
+    - name: MinimalModel.Toric.BlowUpP2.toricMMP_hypotheses
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. F₁ is simplicial and projective, and D_E is rational."
+    - name: MinimalModel.Toric.BlowUpP2.instances
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. The proved statements applied to (F₁, D_E)."
+    - name: MinimalModel.Toric.toricTerminationSome
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant with the quantifiers moved holds by the constant sequence."
+    - name: MinimalModel.Toric.not_toricNoStep
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant in which no toric step starts at a complete model is false."
+    - name: MinimalModel.Toric.not_toricMMPNef
+      kind: theorem
+      status: proved
+      note: "Check F3 for S39. The variant in which the divisor is nef at each last model is false."
     - name: MinimalModel.functionFieldMap_comp
       kind: theorem
       status: proved
