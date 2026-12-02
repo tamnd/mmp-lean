@@ -280,3 +280,4 @@ import MinimalModel.ForMathlib.HeightCoheight
 import MinimalModel.Fidelity.AbundanceLct
 import MinimalModel.Fidelity.MldFujita
 import MinimalModel.Fidelity.AbundanceLowDim
+import MinimalModel.Fidelity.KollarIitaka
