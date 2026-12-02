@@ -69,7 +69,6 @@ theorem flopSpaceCanonical_K_divisor_three (Q : PrimeDivisor (affineSpace k 3)) 
   rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 3 1 3 rfl Q,
     single_flopTorusPrime_divisor 3 2 4 rfl Q, ordAt_mul h1 h2, ordAt_flopCoord_inv_pow,
     ordAt_flopCoord_inv_pow]
-  all_goals ring
 
 /-- On the chart `4` the factor is `u = -V₂⁻³`. -/
 theorem flopSpaceCanonical_K_divisor_four (Q : PrimeDivisor (affineSpace k 3)) :
@@ -90,7 +89,6 @@ theorem flopSpaceCanonical_K_divisor_five (Q : PrimeDivisor (affineSpace k 3)) :
   rw [flopSpaceCanonical_K_apply, single_flopTorusPrime_divisor 5 1 3 rfl Q,
     single_flopTorusPrime_divisor 5 2 4 rfl Q, ordAt_neg_flop (mul_ne_zero h1 h2),
     ordAt_mul h1 h2, ordAt_flopCoord_inv_pow, ordAt_flopCoord_inv_pow]
-  all_goals ring
 
 /-- On each chart `c`, the form `dT₀ ∧ dT₁ ∧ dT₂` of the chart `0` is `u` times the form of the chart `c`, and the canonical divisor is the divisor of `u` on the chart. -/
 theorem exists_flopSpaceCanonical_factor (c : Fin 6) :
@@ -134,8 +132,8 @@ theorem single_real_flopTorusPrime_divisor (c : Fin 6) (x : Fin 5) (r : ℝ)
 /-- On the chart `c`, the boundary `¾ Dₐ + ¾ D_b` is `∑ δₗ div(Tₗ)`, with `δₗ = ¾` when the plane `Tₗ = 0` is `Dₐ` or `D_b`, and `δₗ = 0` otherwise. -/
 theorem flopBoundary_apply_divisor {a b : Fin 5} (hab : a ≠ b) (c : Fin 6)
     (Q : PrimeDivisor (affineSpace k 3)) :
-    (Finsupp.single (flopTorusPrime k a) (3 / 4 : ℝ) + Finsupp.single (flopTorusPrime k b) (3 / 4))
-        ((flopSpaceChart k c).divisor Q) =
+    (Finsupp.single (flopTorusPrime k a) (3 / 4 : ℝ) + Finsupp.single (flopTorusPrime k b) (3 / 4) :
+        PrimeDivisor (flopSpace k) →₀ ℝ) ((flopSpaceChart k c).divisor Q) =
       ∑ l : Fin 3, (if flopIdx c l = a ∨ flopIdx c l = b then (3 / 4 : ℝ) else 0) *
         ((Finsupp.single (AffSpace.coordDivisor k 3 l) (1 : ℤ) Q : ℤ) : ℝ) := by
   rw [Finsupp.add_apply, single_real_flopTorusPrime_divisor, single_real_flopTorusPrime_divisor,
@@ -154,7 +152,7 @@ theorem flopBoundary_apply_divisor {a b : Fin 5} (hab : a ≠ b) (c : Fin 6)
 /-- The coefficients of the boundary `¾ Dₐ + ¾ D_b` are less than one. -/
 theorem flopBoundary_lt_one {a b : Fin 5} (hab : a ≠ b) (P : PrimeDivisor (flopSpace k)) :
     (Finsupp.single (flopTorusPrime k a) (3 / 4 : ℝ) +
-      Finsupp.single (flopTorusPrime k b) (3 / 4)) P < 1 := by
+      Finsupp.single (flopTorusPrime k b) (3 / 4) : PrimeDivisor (flopSpace k) →₀ ℝ) P < 1 := by
   classical
   rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
   split_ifs with h1 h2
