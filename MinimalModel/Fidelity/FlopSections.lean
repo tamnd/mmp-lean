@@ -248,9 +248,18 @@ theorem flopSpecHA_genericPoint (c : Fin 6) :
 theorem flopJA_comp : Spec.map (CommRingCat.ofHom (flopAwA k)) ≫ flopXι k 4 = flopCι k :=
   Proj.SpecMap_awayMap_awayι (flopGrading k) (flopContrS_mem k 4) one_pos (flopContrS_mem k 5) rfl
 
+/-- The restriction from the chart `5` to an overlap `D₊(x)` with `x = s₅ s₄`, for a variable `x`. -/
+theorem flopJB_comp_aux {x : FlopRing k} (hx : x = flopContrS k 5 * flopContrS k 4)
+    (hx' : x ∈ flopGrading k (1 + 1)) (h0 : 0 < 1 + 1) :
+    Spec.map (CommRingCat.ofHom (awayMap (flopGrading k) (flopContrS_mem k 4) hx)) ≫ flopXι k 5 =
+      Proj.awayι (flopGrading k) x hx' h0 := by
+  subst hx
+  exact Proj.SpecMap_awayMap_awayι (flopGrading k) (flopContrS_mem k 5) one_pos
+    (flopContrS_mem k 4) rfl
+
 theorem flopJB_comp : Spec.map (CommRingCat.ofHom (flopAwB k)) ≫ flopXι k 5 = flopCι k :=
-  Proj.SpecMap_awayMap_awayι (flopGrading k) (flopContrS_mem k 5) one_pos (flopContrS_mem k 4)
-    (flopContrS_mul_comm k)
+  flopJB_comp_aux k (x := flopContrS k 4 * flopContrS k 5) (flopContrS_mul_comm k)
+    (SetLike.mul_mem_graded (flopContrS_mem k 4) (flopContrS_mem k 5)) (by norm_num)
 
 theorem flopJA_genericPoint :
     Spec.map (CommRingCat.ofHom (flopAwA k)) (genericPoint (Spec (flopCRing k))) =
@@ -348,7 +357,7 @@ theorem exists_flopShift_zero_eq (w : flopMonoid) (h : flopDeg w ≤ w.1 3) :
     omega
   · refine Subtype.ext (funext fun i => ?_)
     rw [flopShift_apply, flopBaseDeg_apply]
-    fin_cases i <;> simp [flopShiftIdx] <;> omega
+    fin_cases i <;> simp [flopShiftIdx]; omega
 
 theorem le_of_mul_single_eq {p q : FlopRing k} {V V' : flopMonoid}
     (h : p * single V (1 : k) = q * single V' (1 : k)) {w : flopMonoid}
@@ -501,7 +510,7 @@ theorem exists_algebraMap_eq_of_apex {U : (FlopZ k).Opens} (t : Γ(FlopX k, flop
   have hF : ∀ x : flopZRing k 4, algebraMap _ (Spec (flopZRing k 4)).functionField
       ((Spec (flopZRing k 4)).presheaf.germ ⊤ m trivial ((Scheme.ΓSpecIso (flopZRing k 4)).inv x)) =
       specGerm (flopZRing k 4) x :=
-    fun x => algebraMap_germ_eq_germ _ trivial trivial _
+    fun x => algebraMap_germ_eq_germ (⊤ : (Spec (flopZRing k 4)).Opens) (x := m) trivial trivial _
   have hinv : algebraMap _ (Spec (flopZRing k 4)).functionField
       (↑hu.unit⁻¹ : (Spec (flopZRing k 4)).presheaf.stalk m) * specGerm (flopZRing k 4) G = 1 := by
     rw [← hF, ← map_mul, IsUnit.val_inv_mul, map_one]
