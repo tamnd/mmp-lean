@@ -54,7 +54,7 @@ theorem hyperplane_injective : Function.Injective (hyperplane k n) := by
       have h2 : (X (i.pred hi) : SpaceRing k (n + 1)) ∈ Ideal.span {X (j.pred hj)} :=
         h1 ▸ Ideal.mem_span_singleton_self _
       rw [Ideal.mem_span_singleton, MvPolynomial.X_dvd_X] at h2
-      exact Fin.pred_inj.mp h2
+      exact (Fin.pred_inj.mp h2).symm
 
 variable (k n) in
 /-- The toric boundary `H₀ + ... + Hₙ₊₁` of `ℙⁿ⁺¹`, the sum of the coordinate hyperplanes. -/
@@ -136,11 +136,12 @@ theorem spaceToricPair_isPrincipal :
 
 /-- `K + Δ` of the toric pair is nef: its intersection number with each curve is `0`. -/
 theorem spaceToricModel_isNef [CharZero k] :
-    IsNef (spaceToricModel k n).I (spaceToricModel k n).P.KΔ := fun C =>
-  le_of_eq (by
-    change 0 = (spaceIntersectionData k n).dot (spaceToricPair k n).KΔ C
-    rw [spaceIntersectionData_dot, spaceToricPair_KΔ, spaceDegreeReal_toReal,
-      spaceDegree_K_add_spaceToricBoundary, Int.cast_zero, zero_mul])
+    IsNef (spaceToricModel k n).I (spaceToricModel k n).P.KΔ := by
+  change IsNef (spaceIntersectionData k n) (spaceToricPair k n).KΔ
+  intro C
+  refine le_of_eq ?_
+  rw [spaceIntersectionData_dot, spaceToricPair_KΔ, spaceDegreeReal_toReal,
+    spaceDegree_K_add_spaceToricBoundary, Int.cast_zero, zero_mul]
 
 /-- `K + Δ` of the toric pair is semiample: it is `ℝ`-linearly equivalent to `0`. -/
 theorem spaceToricPair_isSemiample : IsSemiample (spaceToricPair k n).KΔ := by
@@ -218,7 +219,7 @@ theorem spaceToricPair_isLogGeneratedAt (x : (projectiveSpace k (n + 1)).toSchem
           ∑ l : Fin (n + 1), ((Finsupp.single (hyperplane k n l.succ) (1 : ℤ) Q : ℤ) : ℝ) +
             ((Finsupp.single (hyperplane k n 0) (1 : ℤ) Q : ℤ) : ℝ) := by
         simp only [hq, Int.cast_add, Int.cast_ite, Int.cast_zero, Finset.sum_add_distrib,
-          Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
       have hneg : ordAt (-(t ^ (n + 2))) Q = ordAt (t ^ (n + 2)) Q := by
         rw [← neg_one_smul k (t ^ (n + 2)), ordAt_smul (neg_ne_zero.mpr one_ne_zero) htn]
       rw [spaceToricPair_KΔ_apply, hsum, hneg, ← zpow_natCast, ordAt_zpow ht, ordAt_spaceFun_X, hp,
@@ -382,14 +383,15 @@ theorem threePointPair_numEquiv [IsAlgClosed k] :
 theorem threePointModel_generalizedAbundance [IsAlgClosed k] :
     (threePointModel k).X.dim = 1 ∧ IsKlt (threePointModel k).P ∧
       (threePointModel k).P.IsRationalBoundary ∧ IsPseudoEffective (threePointModel k).P.KΔ ∧
-      IsCartier (0 : Divisor ℤ (projectiveLine k)) ∧
-      IsNef (threePointModel k).I (Divisor.toReal (0 : Divisor ℤ (projectiveLine k))) ∧
+      IsCartier (0 : Divisor ℤ (threePointModel k).X) ∧
+      IsNef (threePointModel k).I (Divisor.toReal (0 : Divisor ℤ (threePointModel k).X)) ∧
       IsNef (threePointModel k).I
-        ((threePointModel k).P.KΔ + Divisor.toReal (0 : Divisor ℤ (projectiveLine k))) ∧
-      ∃ (M : Divisor ℚ (projectiveLine k)) (m : ℕ) (E : Divisor ℤ (projectiveLine k)), 0 < m ∧
+        ((threePointModel k).P.KΔ + Divisor.toReal (0 : Divisor ℤ (threePointModel k).X)) ∧
+      ∃ (M : Divisor ℚ (threePointModel k).X) (m : ℕ) (E : Divisor ℤ (threePointModel k).X), 0 < m ∧
         IsFree E ∧ (m : ℝ) • M.ratToReal = E.toReal ∧
         NumEquiv (threePointModel k).I
-          ((threePointModel k).P.KΔ + Divisor.toReal (0 : Divisor ℤ (projectiveLine k))) M.ratToReal := by
+          ((threePointModel k).P.KΔ + Divisor.toReal (0 : Divisor ℤ (threePointModel k).X))
+          M.ratToReal := by
   classical
   refine ⟨projectiveLine_dim k, threePointPair_isKlt, threePointPair_isRationalBoundary k,
     threePointPair_isPseudoEffective k, isCartier_projectiveLine 0, isNef_toReal_zero_projectiveLine k,
@@ -411,22 +413,26 @@ def GeneralizedAbundanceIntegral [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :
       IsNef A.I (A.P.KΔ + L.toReal) →
         ∃ E : Divisor ℤ A.X, IsFree E ∧ NumEquiv A.I (A.P.KΔ + L.toReal) E.toReal
 
+/-- On `(ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1])`, `K + Δ` has degree `⅖`, so it is not numerically equivalent to an integral divisor. -/
+theorem not_numEquiv_threePointPair_toReal [IsAlgClosed k] (E : Divisor ℤ (projectiveLine k)) :
+    ¬ NumEquiv (intersectionDataProjectiveLine k)
+      ((threePointPair k).KΔ + Divisor.toReal (0 : Divisor ℤ (projectiveLine k))) E.toReal := by
+  intro hE
+  have h1 := curveDegree_eq_of_numEquiv hE
+  rw [toReal_zero_divisor, add_zero, curveDegree_threePointPair_KΔ, curveDegree_toReal] at h1
+  have h2 : ((5 * curveDegree (hη := height_genericPoint_projectiveLine) E : ℤ) : ℝ) = 2 := by
+    push_cast
+    linarith
+  have h3 : 5 * curveDegree (hη := height_genericPoint_projectiveLine) E = 2 := by
+    exact_mod_cast h2
+  omega
+
 /-- F3 for S45: the variant with an integral free divisor is false in dimension one. On `(ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1])` with `L = 0`, the degree of `K + Δ` is `⅖`, which is not the degree of an integral divisor. -/
 theorem not_generalizedAbundanceIntegral [IsAlgClosed k] [CharZero k] :
     ¬ GeneralizedAbundanceIntegral k 1 := fun h => by
   obtain ⟨-, hklt, hrat, hpsef, hL, hnefL, hnef, -⟩ := threePointModel_generalizedAbundance k
   obtain ⟨E, -, hE⟩ := h (threePointModel k) (projectiveLine_dim k) hklt hrat hpsef 0 hL hnefL hnef
-  have h1 := curveDegree_eq_of_numEquiv
-    (D := (threePointPair k).KΔ + Divisor.toReal (0 : Divisor ℤ (projectiveLine k)))
-    (D' := Divisor.toReal (E : Divisor ℤ (projectiveLine k))) hE
-  rw [toReal_zero_divisor, add_zero, curveDegree_threePointPair_KΔ, curveDegree_toReal] at h1
-  have h2 : ((5 * curveDegree (hη := height_genericPoint_projectiveLine) (E : Divisor ℤ (projectiveLine k)) :
-      ℤ) : ℝ) = 2 := by
-    push_cast
-    linarith
-  have h3 : 5 * curveDegree (hη := height_genericPoint_projectiveLine) (E : Divisor ℤ (projectiveLine k)) = 2 := by
-    exact_mod_cast h2
-  omega
+  exact not_numEquiv_threePointPair_toReal k E hE
 
 /-- F4 for S45: the conclusion of S45 fails on `(ℙ¹, 0)` with `L = 0`. A free divisor has a degree at least zero, so `M` has a degree at least zero, and `K` has degree `-2`. The hypothesis that `K + Δ` is pseudo-effective fails there (`projectiveLinePair_not_isPseudoEffective`). -/
 theorem not_generalizedAbundance_conclusion_projectiveLine [IsAlgClosed k] :
