@@ -80,9 +80,9 @@ theorem toricChart_toricVarietyHom (F : Fan n) (σ : F.Cone) :
     F.toricChart k σ ≫ F.toricVarietyHom k = affineToricHom k σ.1 :=
   colimit.ι_desc (F.chartCocone k) σ
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The toric variety of a fan is locally of finite type over `k`**, as each chart is, by
 Gordan's lemma. -/
-set_option backward.isDefEq.respectTransparency.types false in
 instance locallyOfFiniteType_toricVarietyHom (F : Fan n) :
     LocallyOfFiniteType (F.toricVarietyHom k) := by
   refine IsZariskiLocalAtSource.of_openCover (P := @LocallyOfFiniteType)
