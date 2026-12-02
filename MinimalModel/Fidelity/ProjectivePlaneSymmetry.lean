@@ -46,10 +46,14 @@ theorem dot_single_projectivePlane (P Q : PrimeDivisor (projectivePlane k)) :
     (planeIntersectionData k).dot (Divisor.toReal (Finsupp.single P 1))
         ⟨Q.1, height_primeDivisor_projectivePlane Q⟩ =
       (primeDegree P : ℝ) * primeDegree Q := by
-  rw [planeIntersectionData_dot, planeDegreeReal_toReal, planeDegree_single,
-    planeCurveDegree_eq_primeDegree]
-  push_cast
-  ring
+  have h1 := planeCurveDegree_eq_primeDegree Q (height_primeDivisor_projectivePlane Q)
+  have h2 := planeDegreeReal_toReal (Finsupp.single P (1 : ℤ))
+  rw [planeDegree_single, one_mul] at h2
+  calc _ = planeDegreeReal k (Divisor.toReal (Finsupp.single P 1)) *
+        planeCurveDegree ⟨Q.1, height_primeDivisor_projectivePlane Q⟩ :=
+        planeIntersectionData_dot _ _
+    _ = (primeDegree P : ℝ) * primeDegree Q := by
+        rw [h2, h1, Int.cast_natCast, Int.cast_natCast]
 
 /-- For prime divisors `P` and `Q` of `ℙ²`, the intersection number `P · Q` is `deg P · deg Q`. -/
 theorem inter_single_projectivePlane (P Q : PrimeDivisor (projectivePlane k)) :
@@ -70,8 +74,9 @@ theorem surfaceIntersectionForm_symm_projectivePlane :
           Surface.inter (projectivePlanePairModel k).I (Divisor.toReal (Finsupp.single Q 1))
             (Divisor.toReal (Finsupp.single P 1)) := by
   refine ⟨projectivePlanePairModel_isSmoothSurface, fun P Q => ?_⟩
-  change Surface.inter (planeIntersectionData k) _ _ = Surface.inter (planeIntersectionData k) _ _
-  rw [inter_single_projectivePlane, inter_single_projectivePlane, mul_comm]
+  have h2 := inter_single_projectivePlane (k := k) Q P
+  rw [mul_comm] at h2
+  exact (inter_single_projectivePlane (k := k) P Q).trans h2.symm
 
 /-- The lines `X₀ = 0` and `X₁ = 0` of `ℙ²` are distinct: the first one lies in the chart `1`, and the second one does not. -/
 theorem planeLine_zero_ne_one : planeLine k 0 ≠ planeLine k 1 := fun h => by
@@ -106,8 +111,6 @@ theorem not_surfaceInterDisjoint [IsAlgClosed k] [CharZero k] : ¬ SurfaceInterD
   fun h => by
     have := h _ projectivePlanePairModel_isSmoothSurface (planeLine k 0) (planeLine k 1)
       planeLine_zero_ne_one
-    change Surface.inter (planeIntersectionData k) _ _ = 0 at this
-    rw [inter_planeLine_zero_one] at this
-    exact one_ne_zero this
+    exact one_ne_zero ((inter_planeLine_zero_one (k := k)).symm.trans this)
 
 end MinimalModel
