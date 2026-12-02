@@ -6,7 +6,7 @@ import MinimalModel.Fidelity.SmoothLc
 import MinimalModel.ForMathlib.AlternatingMapShear
 
 /-!
-# A criterion for log canonical pairs with a boundary
+# Criteria for lc and klt pairs with a boundary
 
 `MinimalModel/Fidelity/SmoothLc.lean` gives a criterion for a pair with zero boundary. This file gives a criterion for a pair `(X, Δ)` with a boundary, in each dimension `n`. It covers a smooth variety with a boundary of simple normal crossings and coefficients at most one.
 
@@ -19,6 +19,8 @@ The `aᵢ` are regular at `x`. They need not vanish at `x`, and they need not be
 
 If the condition and the Hartogs property hold at each point, then each log discrepancy is nonnegative (`Pair.nonneg_of_logDiscrepancyIs`). So the pair is lc when the coefficients of `Δ` are at most one (`Pair.isLc_of_logGeneratedAt`).
 
+The condition `Pair.IsKltGeneratedAt` is `IsLogGeneratedAt` with `δᵢ < 1`. If it and the Hartogs property hold at each point, then each log discrepancy is positive (`Pair.pos_of_logDiscrepancyIs`). So the pair is klt when the coefficients of `Δ` are less than one (`Pair.isKlt_of_kltGeneratedAt`). Both criteria use the formula `A = 1 + c - ∑ δᵢ nᵢ` with `c ≥ 0` and `c ≥ ∑ nᵢ - 1` (`Pair.exists_logDiscrepancy_eq`).
+
 ## The proof
 
 Let `v` be a divisorial valuation with centre `x` and a uniformizer `π`, so `v π = exp (-1)`. Write `v u = exp (-e)` and `v aᵢ = exp (-nᵢ)`. Then `nᵢ ≥ 0`, because `aᵢ` is in the stalk at `x`.
@@ -26,8 +28,9 @@ Let `v` be a divisorial valuation with centre `x` and a uniformizer `π`, so `v 
 * Each nonzero `a` is `π^n w` with `v w = 1` (`exists_eq_zpow_mul`). So `da / a = n dπ / π + dw / w`. In the wedge product of the `daᵢ / aᵢ`, the terms with `dπ` in two places vanish (`AlternatingMap.map_smul_add_eq_add_sum`, a general fact about alternating maps that can go upstream). So `π • da₁ / a₁ ∧ ... ∧ daₙ / aₙ` is regular on the valuation ring (`smul_ιMulti_dlog_mem_formLattice`). This form is `π u⁻¹ (∏ aᵢ)⁻¹ • ω`, so the order `m` of `ω` along `v` satisfies `m ≥ e + ∑ nᵢ - 1`.
 * Write `K + Δ = ∑ rⱼ div(hⱼ)` near `x`, with `v hⱼ = exp (-εⱼ)`. As in `SmoothLc.lean`, the Hartogs property gives `∑ rⱼ εⱼ = e + ∑ δᵢ nᵢ` (`IsCentre.sum_mul_eq_zero`).
 * So the log discrepancy is `1 + m - ∑ rⱼ εⱼ ≥ ∑ (1 - δᵢ) nᵢ ≥ 0`.
+* Also `m ≥ e`, since the `aᵢ` are regular on the valuation ring. So when all `nᵢ` are `0` the log discrepancy is at least `1`, and when some `nᵢ` is positive and all `δᵢ < 1` it is at least `∑ (1 - δᵢ) nᵢ > 0`.
 
-The hypothesis `aᵢ ∈ O_x` enters the proof only through `nᵢ ≥ 0`, and only for the `i` with `δᵢ < 1`. The definition asks it for all `i`.
+In the lc criterion, the hypothesis `aᵢ ∈ O_x` enters the proof only through `nᵢ ≥ 0`, and only for the `i` with `δᵢ < 1`. The definition asks it for all `i`. The klt criterion also uses it for `m ≥ e`.
 -/
 
 universe u
@@ -201,12 +204,18 @@ theorem Pair.isLogGeneratedAt_of_isGeneratedAt (P : Pair X) {x : X.toScheme}
   simp only [Pair.KΔ, Divisor.toReal, Finsupp.add_apply, Finsupp.mapRange_apply, huK Q hQ, hΔ Q hQ,
     Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero]
 
-/-- Each log discrepancy of `P` is nonnegative, when the condition `IsLogGeneratedAt` and the Hartogs property hold at each point. In fact the log discrepancy is at least `∑ (1 - δᵢ) nᵢ`, where `v aᵢ = exp (-nᵢ)`. -/
-theorem Pair.nonneg_of_logDiscrepancyIs (P : Pair X) (hP : ∀ x, P.IsLogGeneratedAt x)
-    (hH : ∀ x : X.toScheme, IsHartogsAt x) {v : Valuation (FF X) VZ} (hv : IsDivisorial v)
-    {A : ℝ} (hA : LogDiscrepancyIs P v A) : 0 ≤ A := by
+/-- The log discrepancy of `v` from a log form at its centre. Let `v` be divisorial with centre `x`, and let `A` be a log discrepancy of `v`. Let the form of the canonical divisor be `u • da₁ ∧ ... ∧ daₙ` with nonzero `aᵢ` in the stalk at `x`, and let `K + Δ = div(u) + ∑ δᵢ div(aᵢ)` on the prime divisors through `x`. Then `A = 1 + c - ∑ δᵢ nᵢ`, where `v aᵢ = exp (-nᵢ)`, `nᵢ ≥ 0`, `c ≥ 0` and `c ≥ ∑ nᵢ - 1`. -/
+theorem Pair.exists_logDiscrepancy_eq (P : Pair X) (hH : ∀ x : X.toScheme, IsHartogsAt x)
+    {v : Valuation (FF X) VZ} (hv : IsDivisorial v) {A : ℝ} (hA : LogDiscrepancyIs P v A) :
+    ∃ x, IsCentre v x ∧ ∀ (u : FF X) (a : Fin X.dim → FF X) (δ : Fin X.dim → ℝ), u ≠ 0 →
+      (∀ i, a i ≠ 0) → (∀ i, a i ∈ stalkSubring x) →
+      P.K.ω = u • exteriorPower.ιMulti (FF X) X.dim
+        (fun i => KaehlerDifferential.D k (FF X) (a i)) →
+      (∀ Q : PrimeDivisor X, Q.1 ⤳ x → P.KΔ Q = ordAt u Q + ∑ i, δ i * (ordAt (a i) Q : ℝ)) →
+      ∃ (n : Fin X.dim → ℤ) (c : ℤ), (∀ i, 0 ≤ n i) ∧ 0 ≤ c ∧ -1 + ∑ i, n i ≤ c ∧
+        A = 1 + c - ∑ i, δ i * (n i : ℝ) := by
   obtain ⟨x, hx, U, hxU, N, r, h, e, m, hhe, hm, hKΔ, hAeq⟩ := hA
-  obtain ⟨u, hu0, a, ha0, ha, δ, hδ, hω, hKx⟩ := hP x
+  refine ⟨x, hx, fun u a δ hu0 ha0 ha hω hKx => ?_⟩
   obtain ⟨π, hπ⟩ := hv.2.1
   have hπ0 : π ≠ 0 := fun h => WithZero.exp_ne_zero (hπ.symm.trans (by rw [h, map_zero]))
   obtain ⟨eu, heu⟩ : ∃ eu : ℤ, v u = WithZero.exp (-eu) :=
@@ -220,6 +229,10 @@ theorem Pair.nonneg_of_logDiscrepancyIs (P : Pair X) (hP : ∀ x, P.IsLogGenerat
     have := hx.1 s
     rw [hs, hn i, ← WithZero.exp_zero, WithZero.exp_le_exp] at this
     omega
+  -- The order `m` of the form is at least `eu`, since the `aᵢ` are regular on the valuation ring.
+  have hm_eu : eu ≤ m := by
+    have := hx.valuation_inv_le_of_formOrd hu0 ha hω hm
+    rwa [map_inv₀, heu, ← WithZero.exp_neg, neg_neg, WithZero.exp_le_exp] at this
   -- The order `m` of the form is at least `eu + ∑ nᵢ - 1`.
   have hm_ge : -1 + eu + ∑ i, n i ≤ m := by
     have hprod : (∏ i, a i) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => ha0 i
@@ -261,24 +274,82 @@ theorem Pair.nonneg_of_logDiscrepancyIs (P : Pair X) (hP : ∀ x, P.IsLogGenerat
       linarith
   simp only [Fintype.sum_option, Fintype.sum_sum_type, Option.elim_none, Option.elim_some,
     Sum.elim_inl, Sum.elim_inr] at hsum
-  have h1 : ((-1 + eu + ∑ i, n i : ℤ) : ℝ) ≤ m := by exact_mod_cast hm_ge
-  push_cast at h1
   have h2 : ∑ i, r i * (e i : ℝ) = ∑ i, (e i : ℝ) * r i :=
     Finset.sum_congr rfl fun i _ => mul_comm _ _
   have h3 : ∑ i, (n i : ℝ) * -δ i = -∑ i, δ i * (n i : ℝ) := by
     rw [← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
+  refine ⟨n, m - eu, hn0, by omega, by omega, ?_⟩
+  rw [hAeq, h2]
+  push_cast
+  linarith
+
+/-- Each log discrepancy of `P` is nonnegative, when the condition `IsLogGeneratedAt` and the Hartogs property hold at each point. In fact the log discrepancy is at least `∑ (1 - δᵢ) nᵢ`, where `v aᵢ = exp (-nᵢ)`. -/
+theorem Pair.nonneg_of_logDiscrepancyIs (P : Pair X) (hP : ∀ x, P.IsLogGeneratedAt x)
+    (hH : ∀ x : X.toScheme, IsHartogsAt x) {v : Valuation (FF X) VZ} (hv : IsDivisorial v)
+    {A : ℝ} (hA : LogDiscrepancyIs P v A) : 0 ≤ A := by
+  obtain ⟨x, -, hb⟩ := P.exists_logDiscrepancy_eq hH hv hA
+  obtain ⟨u, hu0, a, ha0, ha, δ, hδ, hω, hKx⟩ := hP x
+  obtain ⟨n, c, hn0, -, hc, rfl⟩ := hb u a δ hu0 ha0 ha hω hKx
+  have h1 : ((-1 + ∑ i, n i : ℤ) : ℝ) ≤ c := by exact_mod_cast hc
+  push_cast at h1
   have h4 : 0 ≤ ∑ i, (1 - δ i) * (n i : ℝ) :=
     Finset.sum_nonneg fun i _ => mul_nonneg (sub_nonneg.mpr (hδ i)) (by exact_mod_cast hn0 i)
   have h5 : ∑ i, (1 - δ i) * (n i : ℝ) = ∑ i, (n i : ℝ) - ∑ i, δ i * (n i : ℝ) := by
     rw [← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
-  rw [hAeq, h2]
   linarith
 
 /-- A pair is lc when the coefficients of the boundary are at most one, and the condition `IsLogGeneratedAt` and the Hartogs property hold at each point. -/
 theorem Pair.isLc_of_logGeneratedAt (P : Pair X) (hΔ : ∀ Q, P.Δ Q ≤ 1)
     (hP : ∀ x, P.IsLogGeneratedAt x) (hH : ∀ x : X.toScheme, IsHartogsAt x) : IsLc P :=
   ⟨hΔ, fun _ hv _ hA => P.nonneg_of_logDiscrepancyIs hP hH hv hA⟩
+
+/-! ## The klt criterion -/
+
+/-- The condition at `x` of the klt criterion: the condition `IsLogGeneratedAt` with `δᵢ < 1`. At a smooth point with a boundary of simple normal crossings and coefficients less than one, take a regular system of parameters that contains local equations of the components of `Δ` through `x`. -/
+def Pair.IsKltGeneratedAt (P : Pair X) (x : X.toScheme) : Prop :=
+  ∃ u : FF X, u ≠ 0 ∧ ∃ a : Fin X.dim → FF X, (∀ i, a i ≠ 0) ∧ (∀ i, a i ∈ stalkSubring x) ∧
+    ∃ δ : Fin X.dim → ℝ, (∀ i, δ i < 1) ∧
+    P.K.ω = u • exteriorPower.ιMulti (FF X) X.dim (fun i => KaehlerDifferential.D k (FF X) (a i)) ∧
+    ∀ Q : PrimeDivisor X, Q.1 ⤳ x → P.KΔ Q = ordAt u Q + ∑ i, δ i * (ordAt (a i) Q : ℝ)
+
+/-- Each log discrepancy of `P` is positive, when the condition `IsKltGeneratedAt` and the Hartogs property hold at each point. Write `A = 1 + c - ∑ δᵢ nᵢ`. If all `nᵢ` are `0`, then `A = 1 + c ≥ 1`. Otherwise `A ≥ ∑ (1 - δᵢ) nᵢ > 0`. -/
+theorem Pair.pos_of_logDiscrepancyIs (P : Pair X) (hP : ∀ x, P.IsKltGeneratedAt x)
+    (hH : ∀ x : X.toScheme, IsHartogsAt x) {v : Valuation (FF X) VZ} (hv : IsDivisorial v)
+    {A : ℝ} (hA : LogDiscrepancyIs P v A) : 0 < A := by
+  obtain ⟨x, -, hb⟩ := P.exists_logDiscrepancy_eq hH hv hA
+  obtain ⟨u, hu0, a, ha0, ha, δ, hδ, hω, hKx⟩ := hP x
+  obtain ⟨n, c, hn0, hc0, hc, rfl⟩ := hb u a δ hu0 ha0 ha hω hKx
+  by_cases hn : ∀ i, n i = 0
+  · have h0 : ∑ i, δ i * (n i : ℝ) = 0 := Finset.sum_eq_zero fun i _ => by simp [hn i]
+    have hc0' : (0 : ℝ) ≤ c := by exact_mod_cast hc0
+    linarith
+  · push_neg at hn
+    obtain ⟨j, hj⟩ := hn
+    have h1 : ((-1 + ∑ i, n i : ℤ) : ℝ) ≤ c := by exact_mod_cast hc
+    push_cast at h1
+    have hterm : ∀ i, 0 ≤ (1 - δ i) * (n i : ℝ) := fun i =>
+      mul_nonneg (sub_nonneg.mpr (hδ i).le) (by exact_mod_cast hn0 i)
+    have hj1 : (1 : ℝ) ≤ n j := by exact_mod_cast (show 1 ≤ n j by have := hn0 j; omega)
+    have hjpos : 0 < (1 - δ j) * (n j : ℝ) := mul_pos (sub_pos.mpr (hδ j)) (by linarith)
+    have h4 : (1 - δ j) * (n j : ℝ) ≤ ∑ i, (1 - δ i) * (n i : ℝ) :=
+      Finset.single_le_sum (f := fun i => (1 - δ i) * (n i : ℝ)) (fun i _ => hterm i)
+        (Finset.mem_univ j)
+    have h5 : ∑ i, (1 - δ i) * (n i : ℝ) = ∑ i, (n i : ℝ) - ∑ i, δ i * (n i : ℝ) := by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    linarith
+
+/-- The condition `IsKltGeneratedAt` gives the condition `IsLogGeneratedAt`. -/
+theorem Pair.IsKltGeneratedAt.isLogGeneratedAt {P : Pair X} {x : X.toScheme}
+    (h : P.IsKltGeneratedAt x) : P.IsLogGeneratedAt x := by
+  obtain ⟨u, hu0, a, ha0, ha, δ, hδ, hω, hKx⟩ := h
+  exact ⟨u, hu0, a, ha0, ha, δ, fun i => (hδ i).le, hω, hKx⟩
+
+/-- A pair is klt when the coefficients of the boundary are less than one, and the condition `IsKltGeneratedAt` and the Hartogs property hold at each point. -/
+theorem Pair.isKlt_of_kltGeneratedAt (P : Pair X) (hΔ : ∀ Q, P.Δ Q < 1)
+    (hP : ∀ x, P.IsKltGeneratedAt x) (hH : ∀ x : X.toScheme, IsHartogsAt x) : IsKlt P :=
+  ⟨hΔ, fun _ hv _ hA => P.pos_of_logDiscrepancyIs hP hH hv hA⟩
 
 end MinimalModel
