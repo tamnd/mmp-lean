@@ -76,6 +76,7 @@ import MinimalModel.Toric.CharacterDivisor
 import MinimalModel.Toric.CartierDivisor
 import MinimalModel.Toric.SimplicialQCartier
 import MinimalModel.Toric.ClassGroup
+import MinimalModel.Toric.QFactorial
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -312,3 +313,4 @@ import MinimalModel.ForMathlib.RiemannInequality
 import MinimalModel.Surface.RationalCurve
 import MinimalModel.Fidelity.KleimanLine
 import MinimalModel.Fidelity.IitakaStrict
+import MinimalModel.Fidelity.KawamataViehwegDegreeZero
