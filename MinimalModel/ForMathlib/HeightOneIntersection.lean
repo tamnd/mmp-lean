@@ -42,7 +42,7 @@ theorem isDiscreteValuationRing_of_dvd_mul {b c : A} (hb : b ≠ 0) (hc : ¬b �
     rintro rfl
     exact hc (dvd_zero b)
   suffices hp : (maximalIdeal A).IsPrincipal from
-    ((IsDiscreteValuationRing.TFAE A hnf).out 0 4).mpr hp
+    ((IsDiscreteValuationRing.TFAE A hnf).out 1 5).mpr hp
   by_cases hcase : ∃ z ∈ maximalIdeal A, ∃ u, z * c = b * u ∧ IsUnit u
   · obtain ⟨z, hz, u, hzu, hu⟩ := hcase
     obtain ⟨w, hw⟩ := hu.exists_left_inv
@@ -53,11 +53,11 @@ theorem isDiscreteValuationRing_of_dvd_mul {b c : A} (hb : b ≠ 0) (hc : ¬b �
   · push Not at hcase
     let L := FractionRing A
     have hb' : algebraMap A L b ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective A L)).mpr hb
-    let N : Submodule A L := (maximalIdeal A).map (Algebra.linearMap A L)
+    let N : Submodule A L := Submodule.map (Algebra.linearMap A L) (maximalIdeal A)
     have hN : N ≠ ⊥ := by
       intro h0
-      have hbN : algebraMap A L b ∈ N := Submodule.mem_map_of_mem hbm
-      rw [h0, Submodule.mem_bot] at hbN
+      have hbN : Algebra.linearMap A L b ∈ N := Submodule.mem_map_of_mem hbm
+      rw [h0, Submodule.mem_bot, Algebra.linearMap_apply] at hbN
       exact hb' hbN
     have hN' : N.FG := (IsNoetherian.noetherian (maximalIdeal A)).map (Algebra.linearMap A L)
     have hint : IsIntegral A (algebraMap A L c / algebraMap A L b) := by
@@ -71,8 +71,8 @@ theorem isDiscreteValuationRing_of_dvd_mul {b c : A} (hb : b ≠ 0) (hc : ¬b �
       rw [Algebra.linearMap_apply, Algebra.linearMap_apply, smul_eq_mul, eq_comm,
         div_mul_eq_mul_div, div_eq_iff hb', ← map_mul, ← map_mul, mul_comm c z, hv, mul_comm b v]
     obtain ⟨r, hr⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-    exact hc ⟨r, IsFractionRing.injective A L (by
-      rw [map_mul, hr, mul_comm, div_mul_cancel₀ _ hb'])⟩
+    exact (hc ⟨r, IsFractionRing.injective A L (by
+      rw [map_mul, hr, mul_comm, div_mul_cancel₀ _ hb'])⟩).elim
 
 end IsLocalRing
 
@@ -109,9 +109,9 @@ theorem exists_height_eq_one_of_not_dvd {a b : R} (hb : b ≠ 0) (ha : ¬b ∣ a
   let A := Localization.AtPrime (col c)
   have hinj : Function.Injective (algebraMap R A) :=
     IsLocalization.injective A (Ideal.primeCompl_le_nonZeroDivisors (col c))
-  haveI : IsIntegrallyClosed A := isIntegrallyClosed_of_isLocalization A (col c).primeCompl
+  have : IsIntegrallyClosed A := isIntegrallyClosed_of_isLocalization A (col c).primeCompl
     (Ideal.primeCompl_le_nonZeroDivisors (col c))
-  haveI hdvr : IsDiscreteValuationRing A := by
+  have hdvr : IsDiscreteValuationRing A := by
     refine IsLocalRing.isDiscreteValuationRing_of_dvd_mul (b := algebraMap R A b)
       (c := algebraMap R A c) ((map_ne_zero_iff _ hinj).mpr hb) ?_ ?_
     · rintro ⟨w, hw⟩
