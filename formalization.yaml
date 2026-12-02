@@ -1406,6 +1406,14 @@ status:
       kind: def
       status: proved
       note: Milestone S6, step A6, in MinimalModel/Toric/ToricVariety.lean. The toric variety X_Sigma of a fan as a Mathlib scheme, the colimit of the charts U_sigma = Spec k[S_sigma] (CLS11 Theorem 3.1.5). The charts U_sigma -> X_Sigma are open immersions (Fan.isOpenImmersion_toricChart) that cover X_Sigma (Fan.exists_toricChart_eq), two points of charts agree when they come from a common face (Fan.toricChart_eq_toricChart_iff), and X_Sigma is quasi-compact (Fan.compactSpace_toricVariety). Separatedness, normality and dimension are later steps.
+    - name: MinimalModel.Toric.Fan.locallyOfFiniteType_toricVarietyHom
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVarietyIntegral.lean. The structure morphism X_Sigma -> Spec k of the toric variety of a fan (Fan.toricVarietyHom), glued from the structure morphisms of the charts U_sigma = Spec k[S_sigma], is locally of finite type, since each k[S_sigma] is a finitely generated k-algebra by Gordan's lemma.
+    - name: MinimalModel.Toric.Fan.isIntegral_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A6, in MinimalModel/Toric/ToricVarietyIntegral.lean. Over a domain k, the toric variety X_Sigma of a fan with a cone is an integral scheme. The torus T_N, the chart of the zero cone, is a nonempty open subset of each irreducible chart, so it is dense in X_Sigma (Fan.dense_range_toricChart_torusCone, CLS11 Theorem 3.1.5), and X_Sigma is irreducible; it is reduced since each chart is.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
