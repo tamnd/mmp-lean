@@ -27,6 +27,7 @@ The computation of part 9 with the relation `-c` gives that `-D` is ample over `
 * `Fan.IsExtremalRay.hasRelPicardOne_contractionFan`: `F` has relative Picard number one over the contraction fan.
 * `Fan.IsExtremalRay.isAmpleOver_contraction`, `Fan.IsExtremalRay.hasRelPicardOne_contraction`: the same for the contraction as a set of cones, also when `J₋` is empty.
 * `Fan.IsExtremalRay.flipExists`: **the existence of toric flips.** When `D · c < 0` and `J₋` has two rays, the flipped fan with the strict transform of `D` is a toric step from `(F, D)`.
+* `Fan.IsExtremalRay.exists_le_contractionFan_iff`: the contraction fan contracts exactly the curves of `R`: a cone of it contains the two cones of a wall exactly when the class of the wall curve is in `R`.
 * `toricFlipExists`: the pinned statement `ToricFlipExists` of `MinimalModel/Statements/ToricFlip.lean`.
 -/
 
@@ -336,6 +337,36 @@ theorem IsExtremalRay.exists_isToricStep (hc : F.IsComplete) (hs : F.IsSimplicia
   ⟨_, hR.flipExists hc hs hw₀ W₀ hW₀ hk hk' hkk' hD,
     hR.rays_flippedFan hc hs hw₀ W₀ hW₀ hk hk' hkk'⟩
 
+/-- **The contraction fan contracts exactly the curves of `R`.** Let `τ, τ'` be a wall pair of `F` with wall data `V`. A cone of the contraction fan contains `τ` and `τ'` exactly when the class of the curve of the wall is in `R`. Let `φ` be the support function of the divisor that supports `R`. If a cone of the contraction fan contains `τ` and `τ'`, it is a face of a cone `K_ν`, and `φ` agrees on `K_ν` with the linear form `m` of `φ` on `ν` (`Fan.IsRaySupport.apply_eq_of_mem_contractCone`). So `m` agrees with `φ` on `τ` and at the generator of the ray of `τ'` outside `τ`, the degree of the supporting divisor on the wall is zero (`Fan.WallData.degree_eq_sub`), and the class is in `R`. Conversely, a class in `R` is proportional to `c` (`Fan.IsExtremalRay.isProportional`), so `cone(u_{J₋})` lies in `τ` (`Fan.WallData.IsProportional.negCone_le_inf`), and `c` is positive at the ray of `τ'` outside `τ` (`Fan.WallData.IsProportional.curveClass_ray_pos`). So the cone `K_τ` contains `τ` and `τ'`. -/
+theorem IsExtremalRay.exists_le_contractionFan_iff (hc : F.IsComplete) (hs : F.IsSimplicialFan)
+    (hR : F.IsExtremalRay R) {σ₀ σ₀' : PointedCone ℝ (NR n)} (hw₀ : F.IsWallPair σ₀ σ₀')
+    (W₀ : F.WallData σ₀ σ₀') (hW₀ : W₀.curveClass ∈ R) (hJ : ∃ k, W₀.curveClass k < 0)
+    {τ τ' : PointedCone ℝ (NR n)} (hw : F.IsWallPair τ τ') (V : F.WallData τ τ') :
+    (∃ K ∈ (hR.contractionFan hc hs hw₀ W₀ hW₀ hJ).cones, τ ≤ K ∧ τ' ≤ K) ↔
+      V.curveClass ∈ R := by
+  obtain ⟨D, φ, h⟩ := hR.exists_isRaySupport hc hs
+  constructor
+  · rintro ⟨K, ⟨ν, hν, hK⟩, hτK, hτ'K⟩
+    obtain ⟨m, hm⟩ := h.isSupportFunctionOf.1 ν hν.mem
+    have hφ : ∀ x ∈ K, φ x = m x := fun x hx =>
+      h.apply_eq_of_mem_contractCone hc hs hw₀ W₀ hW₀ hν hm (hK.le hx)
+    rw [← h.degree_eq_zero_iff τ τ' hw V,
+      V.degree_eq_sub h.isSupportFunctionOf fun x hx => hφ x (hτK hx),
+      hφ _ (hτ'K (V.ray_le (F.toNR_generator_mem V.ray))), sub_self]
+  · intro hV
+    have hprop := hR.isProportional hW₀ hV
+    have hneg := hprop.negCone_le_inf (hs τ hw.1.mem) hw
+    refine ⟨F.contractCone W₀.curveClass τ,
+      (⟨τ, hw.1, PointedCone.IsFaceOf.refl _⟩ :
+        F.contractCone W₀.curveClass τ ∈ F.contraction W₀.curveClass),
+      le_contractCone hw.1.mem _, (F.eq_hull_generator hw.2.1.mem).trans_le ?_⟩
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨ρ, hρ, rfl⟩
+    refine Submodule.subset_span ⟨ρ, ?_, rfl⟩
+    rcases V.eq_or_le ρ hρ with rfl | hle
+    · exact Or.inr ⟨hneg.trans inf_le_left, hprop.curveClass_ray_pos.ne'⟩
+    · exact Or.inl hle
+
 end Fan
 
 /-- The class of a wall curve at a ray `ρ` is the degree `D_ρ · C` of the prime divisor of `ρ` on the curve. -/
@@ -352,7 +383,7 @@ theorem Fan.WallData.curveClass_eq_degree {F : Fan n} {σ σ' : PointedCone ℝ 
     (W : F.WallData σ σ') : W.curveClass = fun ρ => W.degree (Finsupp.single ρ 1) :=
   funext W.curveClass_apply_eq_degree
 
-/-- **The existence of toric flips**, in the form of the pinned statement `ToricFlipExists` of `MinimalModel/Statements/ToricFlip.lean`. The statement writes out the class of a wall curve, the cone of curves and the extremal rays (`Fan.WallData.curveClass_eq_degree`), and the theorem is `Fan.IsExtremalRay.exists_isToricStep`. -/
+/-- **The existence of toric flips**, in the form of the pinned statement `ToricFlipExists` of `MinimalModel/Statements/ToricFlip.lean`. The statement writes out the class of a wall curve, the cone of curves and the extremal rays (`Fan.WallData.curveClass_eq_degree`). The base is the contraction fan of `R` and the new model is the flipped fan with the strict transform of `D`, as in `Fan.IsExtremalRay.flipExists`, and the contraction fan contracts exactly the curves of `R` (`Fan.IsExtremalRay.exists_le_contractionFan_iff`). -/
 theorem toricFlipExists : ToricFlipExists := by
   intro n F hc hs σ σ' hw W R hRf hRc hW k k' hkk' hk hk' D hD
   have hcone : F.curveCone = PointedCone.hull ℝ {c | ∃ τ τ' : PointedCone ℝ (NR n),
@@ -361,6 +392,20 @@ theorem toricFlipExists : ToricFlipExists := by
   have hR : F.IsExtremalRay R := ⟨hcone ▸ hRf, hRc⟩
   rw [← W.curveClass_eq_degree] at hW
   rw [← W.curveClass_apply_eq_degree] at hk hk'
-  exact hR.exists_isToricStep hc hs hw W hW hk hk' hkk' hD
+  have hrays := hR.rays_flippedFan hc hs hw W hW hk hk' hkk'
+  refine ⟨hR.contractionFan hc hs hw W hW ⟨k, hk⟩,
+    ⟨hR.flippedFan hc hs hw W hW, strictTransform D _ hrays.subset⟩,
+    ⟨hR.isProjectiveFan_contractionFan hc hs hw W hW ⟨k, hk⟩,
+      hR.refines_contraction hc hs hw W hW,
+      hR.hasRelPicardOne_contractionFan hc hs hw W hW ⟨k, hk⟩ hD.ne,
+      hR.isAmpleOver_contractionFan hc hs hw W hW ⟨k, hk⟩ hD,
+      hR.isSimplicialFan_flippedFan hc hs hw W hW,
+      hR.refines_flippedFan hc hs hw W hW ⟨k, hk⟩,
+      hrays.trans (hR.rays_contractionFan hc hs hw W hW hk hk' hkk').symm,
+      hR.isAmpleOver_flippedFan hc hs hw W hW ⟨k, hk⟩ hrays.subset hD,
+      fun _ _ hρ => strictTransform_apply_of_eq D hrays.subset hρ⟩,
+    hrays, fun τ τ' hw' V => ?_⟩
+  rw [← V.curveClass_eq_degree]
+  exact hR.exists_le_contractionFan_iff hc hs hw W hW ⟨k, hk⟩ hw' V
 
 end MinimalModel.Toric
