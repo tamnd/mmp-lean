@@ -98,7 +98,6 @@ theorem finsum_eq_finrank [IsAlgClosed k] [FaithfulSMul k[X] K] [Module.Finite k
     change (vq q).valuation K (algebraMap k[X] K X) = _
     rw [IsScalarTower.algebraMap_apply k[X] B K, (vq q).valuation_of_algebraMap,
       (vq q).intValuation_eq_exp_neg_multiplicity hXB0, hram]
-    rfl
   have hlt : ∀ q, (g q).1 (algebraMap k[X] K X) < 1 := fun q => by
     change (vq q).valuation K (algebraMap k[X] K X) < 1
     rw [IsScalarTower.algebraMap_apply k[X] B K]
@@ -286,7 +285,7 @@ theorem finsum_pole_eq_finrank (htr : Algebra.trdeg k K ≤ 1) {s : K} (hs : Tra
   refine finsum_congr fun w => ?_
   obtain ⟨n, hn⟩ : ∃ n : ℤ, w.1 s = exp n :=
     ⟨log (w.1 s), (exp_log ((Valuation.ne_zero_iff _).mpr hs0)).symm⟩
-  rw [map_inv₀, hn, ← exp_neg, log_exp, log_exp, exp_lt_one_iff, one_lt_exp_iff, neg_neg,
-    neg_lt_zero]
+  rw [map_inv₀, hn, ← exp_neg, log_exp, log_exp, neg_neg]
+  simp only [exp_lt_one_iff, one_lt_exp_iff, neg_lt_zero]
 
 end Valuation
