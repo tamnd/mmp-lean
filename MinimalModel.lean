@@ -66,6 +66,7 @@ import MinimalModel.Toric.ToricVarietySeparated
 import MinimalModel.Toric.ToricVarietyDimension
 import MinimalModel.Toric.ToricNormalVariety
 import MinimalModel.Toric.OrbitIdeal
+import MinimalModel.Toric.OrbitIdealRay
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs

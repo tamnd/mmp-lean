@@ -1462,6 +1462,10 @@ status:
       kind: instance
       status: proved
       note: Milestone S6, step C1 (first part), in MinimalModel/Toric/OrbitIdeal.lean. For cones tau <= sigma and a domain k, the orbit ideal I_tau of k[S_sigma], spanned by the monomials chi^m with m not in tau^perp, is prime. It is the kernel of the k-algebra map orbitProj that keeps the monomials of tau^perp and kills the others, which is multiplicative because the pairings of points of S_sigma with tau are >= 0 (isPerp_add_iff, CLS11 Lemma 3.2.5). An element lies in I_tau exactly when its coefficients on tau^perp vanish (mem_orbitIdeal_iff).
+    - name: MinimalModel.Toric.height_orbitIdeal_ray
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C1 (second part), in MinimalModel/Toric/OrbitIdealRay.lean. For a rational polyhedral cone sigma, a ray cone(u) of sigma with u primitive, and a field k, the orbit ideal I_rho of k[S_sigma] has height one, so it is the ideal of the prime divisor D_rho in the chart U_sigma. By Bezout and the face point m_rho there is m_0 in S_sigma with <m_0, u> = 1, and I_rho is minimal over (chi^m_0) (orbitIdeal_le_of_le), so Krull's principal ideal theorem gives height at most one.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
