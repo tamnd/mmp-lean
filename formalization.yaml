@@ -3686,6 +3686,18 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The contraction of X to Z is an extremal contraction, of the curve C only.
+    - name: MinimalModel.Toric.BlowUpP2.fan
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricBlowUpPlane.lean. The fan of F₁, the blow-up of ℙ² at a torus-fixed point, with the rays e₁, e₂, e₀ = -e₁ - e₂ and e₃ = e₁ + e₂."
+    - name: MinimalModel.Toric.BlowUpP2.isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "The fan of F₁ is complete, simplicial (isComplete, isSimplicialFan) and projective: the anticanonical divisor is ample (isAmple_neg_canonical), with the support function min(-x₀, -x₁, 2x₀ - x₁, -x₀ + 2x₁), strictly convex at each maximal cone."
+    - name: MinimalModel.Toric.BlowUpP2.degree_single_ray3
+      kind: theorem
+      status: proved
+      note: "The two maximal cones of F₁ that contain the ray of e₃ are a wall pair (isWallPair_c13_c32), and the prime divisor of the exceptional curve E has degree -1 on its wall."
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
