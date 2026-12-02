@@ -73,6 +73,7 @@ import MinimalModel.Toric.RayOrder
 import MinimalModel.Toric.Character
 import MinimalModel.Toric.TorusOrder
 import MinimalModel.Toric.CharacterDivisor
+import MinimalModel.Toric.CartierDivisor
 import MinimalModel.Toric.SimplicialQCartier
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
@@ -183,6 +184,7 @@ import MinimalModel.ForMathlib.HeightOnePrincipal
 import MinimalModel.ForMathlib.GermGraph
 import MinimalModel.Kahler.ComplexGraphDimension
 import MinimalModel.Kahler.ComplexPurity
+import MinimalModel.ForMathlib.SquarefreeNearby
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
