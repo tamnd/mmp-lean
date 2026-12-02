@@ -5758,3 +5758,15 @@ status:
       kind: theorem
       status: proved
       note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. The line L given by X_1 = 0 of the smooth surface P2 has L^2 + K.L = -2, is rational, and has discrete valuation rings as the images of its local rings, so it satisfies all of part 3 of H3."
+    - name: MinimalModel.IsRelAmple.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. Let D be ample relative to X → Spec k. Then a positive multiple m D is free, and each multiple n m D with n > 0 is free. At each point, ampleness gives a section of a positive multiple. Its nonvanishing locus is an open set around the point. X is quasi-compact, so finitely many of these sets cover X. Powers of the sections are sections of a common multiple. The proof uses no named hypothesis."
+    - name: MinimalModel.IsRelAmple.natSMul
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A positive multiple n D of a relatively ample divisor D is relatively ample. The n-th power of a section of m D is a section of m (n D) with the same nonvanishing locus."
+    - name: MinimalModel.IsProjective.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
