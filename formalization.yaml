@@ -1426,6 +1426,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A7 (first part), in MinimalModel/Toric/InterTensor.lean. For two cones sigma, sigma' of a fan, the map k[S_sigma] tensor_k k[S_sigma'] -> k[S_(sigma cap sigma')], a tensor b -> a b (interTensorMap), is surjective, since S_(sigma cap sigma') = S_sigma + S_sigma' by the separation lemma (Fan.dualMonoid_inf, CLS11 Lemma 1.3.16). So U_(sigma cap sigma') -> U_sigma x_k U_sigma' is a closed immersion, the input to the separatedness of X_Sigma (CLS11 Theorem 3.1.5).
+    - name: MinimalModel.Toric.Fan.isSeparated_toricVarietyHom
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A7, in MinimalModel/Toric/ToricVarietySeparated.lean. The toric variety X_Sigma of a fan is separated over k (and a separated scheme, Fan.isSeparated_toricVariety). The charts of sigma and sigma' meet in the chart of the common face sigma cap sigma' (Fan.range_toricChart_inf), so on U_sigma x U_sigma' the diagonal is U_(sigma cap sigma') -> U_sigma x_k U_sigma' = Spec(k[S_sigma] tensor_k k[S_sigma']), the Spec of the surjection Fan.interTensorMap_surjective, a closed immersion (CLS11 Theorem 3.1.5).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
