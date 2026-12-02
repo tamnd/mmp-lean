@@ -954,6 +954,14 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P5, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ has dimension n at each point and is normal (complexSpace_isNormal), from ComplexManifold.dimAt and ComplexManifold.isNormal. For n = 3 this gives the hypothesis dimAt x = 3 of S59 (complexSpace_three_dimAt).
+    - name: MinimalModel.ComplexTorus.kahlerPotentials
+      kind: def
+      status: proved
+      note: Route R9, step P4, in MinimalModel/Kahler/ComplexTorusKahler.lean. The flat Kähler form of the torus ℂⁿ / ℤ[i]ⁿ. The potential at p is ‖φ_p‖² on the source of the chart φ_p at p, strictly plurisubharmonic in that chart (ComplexManifold.isLocalRestriction_flatPotential). Near a point of an overlap the change of charts is a translation w ↦ w + c, so two potentials differ by ‖w‖² - ‖w + c‖², which is pluriharmonic because the Levi form of ‖w‖² is the same at each point (pluriharmonicOn_flatPotential_sub).
+    - name: MinimalModel.ComplexTorus.isCompactKahler
+      kind: theorem
+      status: proved
+      note: Route R9, step P4, in MinimalModel/Kahler/ComplexTorusKahler.lean. The torus ℂⁿ / ℤ[i]ⁿ is compact Kähler, from compactSpace_complexSpace and kahlerPotentials. For n = 3 this is the hypothesis IsCompactKahler of S59.
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
