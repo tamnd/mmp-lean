@@ -2862,6 +2862,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C3 (third part), in MinimalModel/Toric/QFactorial.lean. The toric variety X_Sigma of a simplicial fan is Q-factorial in the sense of Statements/Basic.lean (Cox, Little and Schenck, Proposition 4.2.7). Each Weil divisor E is D + div f with D torus-invariant (MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor). A positive multiple c D is Cartier on the fan (MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan), so it is Cartier on X_Sigma (MinimalModel.Toric.Fan.isCartier_toDivisor). A principal divisor is Cartier and a sum of Cartier divisors is Cartier, so c E is Cartier.
+    - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C4 (first part), in MinimalModel/Toric/Ample.lean. Let D be a torus-invariant divisor with integer coefficients, and for each maximal cone sigma let m_sigma in M satisfy <m_sigma, u_rho> = -a_rho for the rays of sigma and <m_sigma, u_rho> > -a_rho for the other rays (MinimalModel.Toric.Fan.IsStrictlyConvex). Then the Weil divisor of D is ample relative to X_Sigma -> Spec k in the sense of Statements/Basic.lean (Cox, Little and Schenck, Section 6.1). The divisor D + div chi^(m_sigma) is effective and vanishes nowhere exactly on the affine chart U_sigma (MinimalModel.Toric.Fan.nonvanishing_toDivisor_eq).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
