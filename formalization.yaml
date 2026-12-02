@@ -834,6 +834,70 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S35. The variant with a minimal model is false on (ℙ², 0): no step starts at it, so a finite program from it ends at (ℙ², 0), which is not minimal."
+    - name: MinimalModel.isFree_infinity
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/AbundanceLct.lean. The divisor [∞] of ℙ¹ is free: the sections 1 and X₁ / X₀ of [∞] do not vanish on the two charts."
+    - name: MinimalModel.threePointPair_isSemiample_KΔ
+      kind: theorem
+      status: proved
+      note: "K + Δ of (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is semiample, since it is ℝ-linearly equivalent to ⅖ [∞] and [∞] is free."
+    - name: MinimalModel.threePointModel_abundanceBig
+      kind: theorem
+      status: proved
+      note: "Check F2 for S42. (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]) is klt, K + Δ is nef and big, and K + Δ is semiample."
+    - name: MinimalModel.abundanceBig_of_abundance
+      kind: theorem
+      status: proved
+      note: "Check F3 for S42. S40 in each dimension implies S42, since a klt pair is lc."
+    - name: MinimalModel.AbundanceBigNoPositivity
+      kind: def
+      status: proved
+      note: "Check F3 for S42. AbundanceBig without the hypotheses that K + Δ is nef and big."
+    - name: MinimalModel.not_abundanceBigNoPositivity
+      kind: theorem
+      status: proved
+      note: "Check F3 for S42. The variant without the hypotheses that K + Δ is nef and big is false on (ℙ¹, 0), whose K has degree -2."
+    - name: MinimalModel.numericalDim_of_not_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "Check F4 for S44. The numerical dimension of a divisor that is not pseudo-effective is ⊥, so the bound ν ≤ 1 holds for it."
+    - name: MinimalModel.liuXuReduction_of_abundance
+      kind: theorem
+      status: proved
+      note: "Check F3 for S44. S40 in dimension d implies S44 in dimension d."
+    - name: MinimalModel.LiuXuReductionNoNef
+      kind: def
+      status: proved
+      note: "Check F3 for S44. LiuXuReduction without the hypothesis that K + Δ is nef."
+    - name: MinimalModel.liuXuReductionNoNef_one_iff
+      kind: theorem
+      status: proved
+      note: "Check F3 for S44. The variant without the hypothesis that K + Δ is nef holds in dimension one exactly when non-vanishing fails in dimension one, by (ℙ¹, 0)."
+    - name: MinimalModel.infinityPair
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/AbundanceLct.lean. The pair (ℙ¹, c [∞]) for c ≥ 0."
+    - name: MinimalModel.lct_infinityPair
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/AbundanceLct.lean. For 0 ≤ c ≤ 1, the log canonical threshold of [∞] with respect to (ℙ¹, c [∞]) is 1 - c."
+    - name: MinimalModel.lct_zero_of_isLc
+      kind: theorem
+      status: proved
+      note: "Check F4 for S48. The log canonical threshold of the divisor 0 with respect to an lc pair is the junk value 0, so M = 0 adds at most the value 0 to the thresholds."
+    - name: MinimalModel.accLct_instance
+      kind: theorem
+      status: proved
+      note: "Check F2 for S48. With I = {0}, J = {0, 1} and the constant sequence 1, the hypotheses of S48 hold on (ℙ¹, 0 [∞]) with M = [∞], and the sequence is not strictly increasing."
+    - name: MinimalModel.ACCLctNoDCC
+      kind: def
+      status: proved
+      note: "Check F3 for S48. ACCLct without the hypothesis that I satisfies the DCC."
+    - name: MinimalModel.not_accLctNoDCC
+      kind: theorem
+      status: proved
+      note: "Check F3 for S48. The variant without the DCC on I is false in dimension one: the thresholds 1 - 1 / (i + 2) of [∞] with respect to (ℙ¹, 1 / (i + 2) [∞]) increase strictly."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
