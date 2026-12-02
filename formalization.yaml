@@ -1406,6 +1406,14 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S44. The point (Spec k, 0) meets the hypotheses and the conclusion of S44."
+    - name: MinimalModel.isAmple_lineRC
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KleimanLine.lean. Check F4 for S01. The line L of ℙ² given by X₀ = 0 is ample."
+    - name: MinimalModel.projectivePlane_kleiman_line
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/KleimanLine.lean. Check F4 for S01. Both sides of Kleiman's criterion hold on ℙ² for the line L."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
