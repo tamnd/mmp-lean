@@ -4,9 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import MinimalModel.Statements.Hypotheses
 import MinimalModel.Fidelity.BasepointLowDim
+import MinimalModel.Fidelity.BlowDownContraction
 import MinimalModel.Fidelity.BlowUpPlaneDivisors
+import MinimalModel.Fidelity.IntersectionNumberUnique
 import MinimalModel.Fidelity.LcTrivial
 import MinimalModel.Fidelity.ProjectivePlaneF2
+import MinimalModel.Fidelity.TrivialityAttacks
 
 /-!
 # Fidelity: the checks F2 and F3 of the hypotheses H1 and H4 of S5
@@ -18,9 +21,11 @@ Check F2 of spec 06.3 asks for an instance of the hypotheses of each statement, 
 * F3 for H1: the variant in which each divisor of a smooth surface is principal, and not only Cartier, is false: the line `L` of `ℙ²` has degree one, and a principal divisor has degree zero (`not_isPrincipal_planeLine`, `not_regularSurfacePointsPrincipal`).
 * `FreeContractionAt X L` is the conclusion of H4 for one projective variety `X` and one free divisor `L` (`freeContraction_iff`).
 * F2 for H4: let `k` have characteristic zero. The divisor `0` of `ℙ²` is free, and the structure morphism `ℙ² → Spec k` is a contraction for it: it contracts each curve `C`, and `0 · C = 0` (`freeContractionAt_projectivePlane_zero`).
+* F2 for H4 with a nonzero `L`: let `k` be algebraically closed of characteristic zero. The line `L` of `ℙ²` given by `X₀ = 0` is free, and the identity of `ℙ²` is a contraction for it. The identity contracts no curve, because a curve is not a closed point. The intersection numbers are unique, and `L · C = deg C` is positive, so `L · C = 0` fails for each curve `C` (`freeContractionAt_projectivePlane_line`).
+* F2 for H4 on `F₁`: the divisor `0` of `F₁` is free, and the structure morphism `F₁ → Spec k` is a contraction for it (`freeContractionAt_blowUpPlane_zero`). The structure morphism is the blow-down `F₁ → ℙ²` followed by `ℙ² → Spec k`, and both give isomorphisms of the sections (`isContraction_blowUpPlane_str`).
 * F3 for H4: the variant in which the function `φ` that makes `L` principal is chosen before the point `y` of `Y` is false on `ℙ²` with `L` the line. The inverse images of the neighbourhoods cover `ℙ²`, so the variant makes `L` principal on all of `ℙ²` (`isPrincipal_of_freeContractionOneFunction`, `not_freeContractionOneFunction`).
 
-The instance of H4 with `L` the line and `f` the identity of `ℙ²` needs that `L · C = 0` fails for each curve `C`, which needs that the intersection numbers of `IsIntersectionNumber` are unique. This is not in Lean (see `docs/fidelity/F4.md`, S12).
+The instance of H4 on `F₁` with `L` the pullback of a line and `f` the blow-down is a later step (B2c of milestone S5).
 -/
 
 universe u
@@ -120,6 +125,62 @@ theorem freeContractionAt_projectivePlane_zero [CharZero k] :
   have h := isIntersectionNumber_projectivePlane (0 : Divisor ℤ (projectivePlane k)) C
   rw [map_zero, zero_mul] at h
   exact ⟨fun _ => h, fun _ => isContracted_projectivePlane_str C⟩
+
+/-- The structure morphism of a variety contracts each curve, because `Spec k` is a point. -/
+theorem isContracted_str {X : NormalVariety k} (C : Curve X) : IsContracted X.str C := by
+  have : Subsingleton (Spec (CommRingCat.of k)) :=
+    (inferInstance : Subsingleton (pointVariety k).toScheme)
+  have h : ∀ x : Spec (CommRingCat.of k), IsClosed ({x} : Set (Spec (CommRingCat.of k))) := fun x => by
+    rw [show ({x} : Set (Spec (CommRingCat.of k))) = Set.univ from
+      Set.eq_univ_of_forall fun p => Subsingleton.elim p x]
+    exact isClosed_univ
+  exact h _
+
+/-- F2 for H4 on `ℙ²` with `L` the line `X₀ = 0`: `ℙ²` is projective, `L` is free, and the identity of `ℙ²` is the contraction of `L`. The identity contracts no curve `C`, and `L · C = deg C` is not zero. -/
+theorem freeContractionAt_projectivePlane_line [IsAlgClosed k] [CharZero k] :
+    IsProjective (projectivePlane k) ∧ IsFree (Finsupp.single (planeLine k 0) (1 : ℤ)) ∧
+      FreeContractionAt (projectivePlane k) (Finsupp.single (planeLine k 0) (1 : ℤ)) := by
+  have hL := isFree_smul_planeLine (k := k) 1 zero_le_one
+  rw [one_smul] at hL
+  refine ⟨isProjective_projectivePlane, hL, projectivePlane k, 𝟙 _, Category.id_comp _,
+    isContraction_id_projectivePlane, isProjective_projectivePlane, fun C => ?_, fun y => ?_⟩
+  · refine ⟨fun h => absurd h C.not_isClosed, fun h => ?_⟩
+    have h2 := IsIntersectionNumber.eq_projectivePlane h
+      (isIntersectionNumber_projectivePlane (Finsupp.single (planeLine k 0) (1 : ℤ)) C)
+    simp only [planeDegree_single, primeDegree_planeLine_zero, Nat.cast_one, one_mul] at h2
+    exact absurd h2.symm (planeCurveDegree_pos C).ne'
+  · obtain ⟨U, hy, φ, hφ⟩ := hL.1 y
+    exact ⟨U, hy, φ, hφ⟩
+
+/-- The structure morphism `F₁ → Spec k` gives isomorphisms of the sections over each open set of `Spec k`. It is the blow-down `F₁ → ℙ²` followed by `ℙ² → Spec k`, and both give isomorphisms of the sections. -/
+theorem isIso_app_blowUpPlane_str (U : (Spec (CommRingCat.of k)).Opens) :
+    IsIso ((blowUpPlane k).str.app U) := by
+  have h1 : IsIso ((P2Str k).app U) := isIso_app_projectivePlane_str U
+  have h2 : IsIso ((blowDown k).app (P2Str k ⁻¹ᵁ U)) := isIso_blowDown_app _
+  have h3 : IsIso ((blowDown k ≫ P2Str k).app U) := by
+    rw [Scheme.Hom.comp_app]
+    exact IsIso.comp_isIso' h1 h2
+  rw [blowDown_comp_P2Str] at h3
+  exact h3
+
+/-- The structure morphism `F₁ → Spec k` is a contraction. -/
+theorem isContraction_blowUpPlane_str :
+    IsContraction (Z := pointVariety k) (blowUpPlane k).str :=
+  ⟨isProjective_blowUpPlane, isIso_app_blowUpPlane_str⟩
+
+/-- F2 for H4 on `F₁` with `L = 0`: `F₁` is projective, `0` is free, and the structure morphism `F₁ → Spec k` is the contraction of `0`. It contracts each curve `C`, and `0 · C = 0`. The divisor `0` is the divisor of `1` on all of `F₁`. -/
+theorem freeContractionAt_blowUpPlane_zero [CharZero k] :
+    IsProjective (blowUpPlane k) ∧ IsFree (0 : Divisor ℤ (blowUpPlane k)) ∧
+      FreeContractionAt (blowUpPlane k) 0 := by
+  refine ⟨isProjective_blowUpPlane, isFree_zero, pointVariety k, (blowUpPlane k).str,
+    Category.comp_id _, isContraction_blowUpPlane_str, pointVariety_isProjective k,
+    fun C => ?_, fun y => ⟨⊤, TopologicalSpace.Opens.mem_top y, 1, isDivOn_zero_one _⟩⟩
+  have h := isIntersectionNumber_blowUpPlane (0 : Divisor ℤ (blowUpPlane k)) C (a := 0) (b := 0)
+    (by
+      simp only [zero_smul, sub_zero]
+      exact ⟨1, isDivOn_zero_one _⟩)
+  simp only [zero_mul, mul_zero, sub_self, add_zero] at h
+  exact ⟨fun _ => h, fun _ => isContracted_str C⟩
 
 variable (k) in
 /-- A wrong variant of H4: the function `φ` with `L = div φ` on the inverse image of a neighbourhood of `y` is chosen before the point `y`. -/
