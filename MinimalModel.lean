@@ -71,6 +71,7 @@ import MinimalModel.Toric.RayPrime
 import MinimalModel.Toric.RayDivisor
 import MinimalModel.Toric.RayOrder
 import MinimalModel.Toric.Character
+import MinimalModel.Toric.TorusOrder
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -288,5 +289,7 @@ import MinimalModel.Surface.Points
 import MinimalModel.Statements.IntersectionNumbers
 import MinimalModel.Fidelity.SurfaceIntersectionNumbers
 import MinimalModel.Fidelity.BCHMModels
+import MinimalModel.Fidelity.BoundednessModels
+import MinimalModel.Surface.Sections
 import MinimalModel.Surface.PrincipalDivisor
 import MinimalModel.Surface.Intersection
