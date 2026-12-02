@@ -152,7 +152,8 @@ theorem isDiscreteValuationRing_chart {j : Fin 3} {l m : Fin 2} (hlm : l ≠ m)
   let θ : Polynomial k →+* π.range := π.rangeRestrict.comp (g.comp (lineSection m))
   let _ : Algebra (Polynomial k) π.range := θ.toAlgebra
   have hloc : IsLocalization.AtPrime π.range P₀ := by
-    refine isLocalization_iff.mpr ⟨fun s => ?_, fun z => ?_, fun {a b} hab => ?_⟩
+    show IsLocalization P₀.primeCompl π.range
+    refine { map_units := fun s => ?_, surj := fun z => ?_, exists_of_eq := fun {a b} hab => ?_ }
     · have hs : lineSection m s ∉ (toPlanePrime y).asIdeal := s.2
       exact (isUnit_chartGerm j y (specializes_refl _) hs).map π.rangeRestrict
     · obtain ⟨w, hw⟩ := RingHom.mem_range.mp z.2
