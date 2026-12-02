@@ -2626,6 +2626,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C2 (third part), in MinimalModel/Toric/CharacterDivisor.lean. Each prime divisor of X_Sigma meets the torus or is a D_rho; in a chart U_sigma its prime has height one, and if it contains a monomial it is the orbit ideal of a ray of sigma. So div chi^m = sum over the rays of <m, u_rho> D_rho (Cox, Little and Schenck, Proposition 4.1.2), and this divisor is principal (MinimalModel.Toric.Fan.isPrincipal_charDivisor).
+    - name: MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C3 (second part), in MinimalModel/Toric/SimplicialQCartier.lean. On a simplicial fan every torus-invariant divisor is Q-Cartier (Cox, Little and Schenck, Proposition 4.2.7). The primitive generators of the rays of a simplicial cone are linearly independent (MinimalModel.Toric.Fan.linearIndependent_generator), so a linear form over Q takes the values -a_rho on them.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
