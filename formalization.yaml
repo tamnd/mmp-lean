@@ -5758,3 +5758,27 @@ status:
       kind: theorem
       status: proved
       note: "Check F2 of part 3 of H3 (milestone S5), in MinimalModel/Fidelity/ProjectivePlaneLineDVR.lean. The line L given by X_1 = 0 of the smooth surface P2 has L^2 + K.L = -2, is rational, and has discrete valuation rings as the images of its local rings, so it satisfies all of part 3 of H3."
+    - name: AlgebraicGeometry.Scheme.eq_of_specializes_valuation_le_one
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/ForMathlib/ValuativeCentre.lean. Let f from X to Spec R satisfy the uniqueness part of the valuative criterion. Then a valuation of the residue field at x has at most one centre on the closure of x."
+    - name: Valuation.finsum_log_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/ForMathlib/ProductFormula.lean. The product formula: let K have transcendence degree at most one over an algebraically closed field k of characteristic zero. Then a nonzero element of K has as many zeros as poles at the places of K, counted with their orders."
+    - name: MinimalModel.IsPlaceCentre.eq
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. A place of a curve of a normal variety has at most one centre, because the variety is separated over k."
+    - name: MinimalModel.IsIntersectionNumber.eq
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On a surface with the Hartogs property at each point, a divisor and a curve whose residue field is a function field of one variable have at most one intersection number."
+    - name: MinimalModel.IsIntersectionNumber.eq_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of H6 on P2 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On P2, a divisor and a curve have at most one intersection number."
+    - name: MinimalModel.IsIntersectionNumber.eq_blowUpPlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of H6 on F1 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On F1, a divisor and a curve have at most one intersection number."
