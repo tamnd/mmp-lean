@@ -1126,6 +1126,10 @@ status:
       kind: def
       status: proved
       note: "Check F3 for S45. The variant of GeneralizedAbundance with an integral free divisor in place of M."
+    - name: MinimalModel.not_numEquiv_threePointPair_toReal
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/AbundanceLowDim.lean. On (ℙ¹, ⅘ [∞] + ⅘ [0] + ⅘ [1]), K + Δ has degree 2/5, so it is not numerically equivalent to an integral divisor."
     - name: MinimalModel.not_generalizedAbundanceIntegral
       kind: theorem
       status: proved
