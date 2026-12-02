@@ -3634,6 +3634,46 @@ status:
       kind: theorem
       status: proved
       note: "The two maximal cones of F₁ that contain the ray of e₃ are a wall pair (isWallPair_c13_c32), and the prime divisor of the exceptional curve E has degree -1 on its wall."
+    - name: MinimalModel.Toric.Fan.exists_isToricStep_single
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ToricStep.lean. On a complete simplicial fan with an ample divisor, a prime divisor with negative degree on a wall has a toric step."
+    - name: MinimalModel.Toric.IsToricStep.not_self
+      kind: theorem
+      status: proved
+      note: "Check F4 for ToricFlipExists. No toric step goes from a complete model to itself."
+    - name: MinimalModel.Toric.BlowUpP2.exists_isToricStep
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. A toric step starts at (F₁, D_E), where E is the exceptional curve of the blow-up of ℙ² at a point."
+    - name: MinimalModel.Toric.BlowUpP2.not_isNef_modelE
+      kind: theorem
+      status: proved
+      note: "The prime divisor D_E of F₁ is not nef."
+    - name: MinimalModel.Toric.BlowUpP2.exists_steps_one
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. A sequence of one toric step starts at (F₁, D_E)."
+    - name: MinimalModel.Toric.BlowUpP2.toricMMP_hypotheses
+      kind: theorem
+      status: proved
+      note: "Check F2 for S39. F₁ is simplicial and projective, and D_E is rational."
+    - name: MinimalModel.Toric.BlowUpP2.instances
+      kind: theorem
+      status: proved
+      note: "Check F2 for ToricTermination and S39. The proved statements applied to (F₁, D_E)."
+    - name: MinimalModel.Toric.toricTerminationSome
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant with the quantifiers moved holds by the constant sequence."
+    - name: MinimalModel.Toric.not_toricNoStep
+      kind: theorem
+      status: proved
+      note: "Check F3 for ToricTermination. The variant in which no toric step starts at a complete model is false."
+    - name: MinimalModel.Toric.not_toricMMPNef
+      kind: theorem
+      status: proved
+      note: "Check F3 for S39. The variant in which the divisor is nef at each last model is false."
     - name: MinimalModel.ShokurovLemma
       kind: statement
       status: known
