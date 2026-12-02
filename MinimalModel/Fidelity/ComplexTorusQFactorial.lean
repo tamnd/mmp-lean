@@ -41,12 +41,10 @@ theorem WeilDivisor.eq_sum_ofPrime [CompactSpace X.toLocallyRingedSpace] (D : X.
     D = ∑ Z ∈ D.finite_support.toFinset, D.1 Z • WeilDivisor.ofPrime Z := by
   apply Subtype.ext
   funext Z'
-  simp only [AddSubgroup.val_finset_sum, AddSubgroup.coe_zsmul, Finset.sum_apply, Pi.smul_apply,
-    WeilDivisor.ofPrime, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finite.mem_toFinset, Function.mem_support]
-  split_ifs with h
-  · rfl
-  · exact not_not.mp h
+  simp only [AddSubgroup.val_finsetSum, AddSubgroup.coe_zsmul, Finset.sum_apply, Pi.smul_apply,
+    WeilDivisor.ofPrime, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  rw [Finset.sum_eq_single Z' (fun b _ hb => by simp [Ne.symm hb]) fun h => by simpa using h]
+  all_goals simp
 
 /-- A multiple of a Cartier Weil divisor by an integer is Cartier. -/
 theorem WeilDivisor.IsCartier.zsmul {D : X.WeilDivisor} (h : D.IsCartier) (m : ℤ) :
