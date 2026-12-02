@@ -120,6 +120,7 @@ import MinimalModel.Fidelity.ProjectivePlaneIntersection
 import MinimalModel.ForMathlib.DerivationFractionField
 import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.ForMathlib.PlaceOfTranscendental
+import MinimalModel.ForMathlib.FundamentalIdentity
 import MinimalModel.ForMathlib.MvPolynomialPoint
 import MinimalModel.Fidelity.ProjectivePlaneF2
 import MinimalModel.ForMathlib.LeviForm
@@ -175,6 +176,9 @@ import MinimalModel.Kahler.ComplexRegularStalk
 import MinimalModel.Fidelity.GermDimension
 import MinimalModel.ForMathlib.SquarefreeWeierstrass
 import MinimalModel.ForMathlib.HeightOnePrincipal
+import MinimalModel.ForMathlib.GermGraph
+import MinimalModel.Kahler.ComplexGraphDimension
+import MinimalModel.Kahler.ComplexPurity
 import MinimalModel.Kahler.ComplexLineBundle
 import MinimalModel.Fidelity.ComplexLineBundles
 import MinimalModel.Kahler.ComplexQFactorial
@@ -261,6 +265,7 @@ import MinimalModel.Fidelity.FlopAttacks
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
+import MinimalModel.Statements.Hypotheses
 import MinimalModel.Fidelity.KahlerMMP
 import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
@@ -269,3 +274,15 @@ import MinimalModel.Fidelity.FoundationsF2
 import MinimalModel.Fidelity.BasepointLowDim
 import MinimalModel.Fidelity.TerminationLowDim
 import MinimalModel.Fidelity.TerminationBig
+import MinimalModel.Fidelity.FlipsOutput
+import MinimalModel.Fidelity.SurfaceHypotheses
+import MinimalModel.Fidelity.SurfaceAdjunction
+import MinimalModel.ForMathlib.HeightCoheight
+import MinimalModel.Fidelity.AbundanceLct
+import MinimalModel.Fidelity.MldFujita
+import MinimalModel.Fidelity.AbundanceLowDim
+import MinimalModel.Fidelity.KollarIitaka
+import MinimalModel.ForMathlib.SchemeHeightCoheight
+import MinimalModel.Surface.Points
+import MinimalModel.Statements.IntersectionNumbers
+import MinimalModel.Fidelity.SurfaceIntersectionNumbers
