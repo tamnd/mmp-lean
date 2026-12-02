@@ -227,4 +227,5 @@ import MinimalModel.ForMathlib.ProjAwayCompat
 import MinimalModel.Fidelity.FlopContraction
 import MinimalModel.Fidelity.FlopSmall
 import MinimalModel.Fidelity.FlopSections
+import MinimalModel.Fidelity.FlopAmple
 import MinimalModel.Fidelity.FlopBaseTorus
