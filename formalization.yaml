@@ -1366,6 +1366,46 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/BoundednessModels.lean. Check F2 for S55. The point meets the hypotheses and the conclusion of S55."
+    - name: MinimalModel.spaceToricPair_rLinEquiv_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. K + Δ of the toric pair (ℙⁿ⁺¹, H₀ + ... + Hₙ₊₁) is ℝ-linearly equivalent to 0."
+    - name: MinimalModel.spaceToricPair_isPseudoEffective
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. K + Δ of the toric pair is pseudo-effective."
+    - name: MinimalModel.not_isMMPStep_spaceToricModel
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. No step of a program starts at the toric pair."
+    - name: MinimalModel.spaceToricModel_not_hasInfiniteFlips
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. The toric pair has no infinite sequence of flips."
+    - name: MinimalModel.spaceToricModel_everyProgramEnds
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Each program from the toric pair ends, at the pair itself, a minimal model."
+    - name: MinimalModel.spaceToricModel_threefoldLcMMP
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S18. The pair (ℙ³, H₀ + ... + H₃) is an lc pair of dimension 3, and each program from it ends."
+    - name: MinimalModel.spaceToricModel_terminationPseffLc4
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S21. The pair (ℙ⁴, H₀ + ... + H₄) is lc of dimension 4 with K + Δ pseudo-effective, and has no infinite sequence of flips."
+    - name: MinimalModel.nonVanishing_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S44. Non-vanishing holds in dimension zero."
+    - name: MinimalModel.liuXuReduction_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S44. S44 holds in dimension zero."
+    - name: MinimalModel.pointModel_liuXuReduction
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LowDimInstances.lean. Check F2 for S44. The point (Spec k, 0) meets the hypotheses and the conclusion of S44."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -5534,3 +5574,43 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
+    - name: MinimalModel.NormalVariety.bijective_toΓ
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. On a normal variety that is universally closed over an algebraically closed field k, the map k → Γ(X, O_X) is bijective: the global functions are integral over k (Mathlib's isIntegral_appTop_of_universallyClosed) and form a domain. The variants for proper and projective X follow."
+    - name: MinimalModel.sections_eq_RRSpace
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The space sections D, spanned by the nonzero rational functions φ with D + div φ ≥ 0, is the space RRSpace D of these functions and 0."
+    - name: MinimalModel.h0_mono
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. D ≤ D' gives h0 D ≤ h0 D' when sections D' has finite dimension. The finite dimension is a hypothesis, since h0 is a finrank."
+    - name: MinimalModel.one_le_h0_zero
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The constants are sections of the divisor 0, so 1 ≤ h0 0 when sections 0 has finite dimension. The equality h0 0 = 1 on a proper normal variety is Γ(X, O_X) = k together with algebraic Hartogs, which is still to come."
+    - name: MinimalModel.h0_eq_of_isPrincipal_sub
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. Linearly equivalent divisors have the same h0: if E is the divisor of f, multiplication by f maps sections D onto sections (D - E) (MinimalModel.sections_sub_eq_map)."
+    - name: MinimalModel.finite_ordAt_ne_zero
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A rational function on a normal variety has order zero along all but finitely many prime divisors. It is a unit on a nonempty open set W (Mathlib's AlgebraicGeometry.exists_isUnit_germ_eq), the complement of W is a finite union of irreducible closed sets, and a prime divisor outside W is the generic point of one of them, because its coheight is one."
+    - name: MinimalModel.divisorOf
+      kind: def
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. The divisor div φ of a rational function φ, with coefficient ordAt φ P at the prime divisor P. For φ ≠ 0 it is principal (MinimalModel.isPrincipal_divisorOf)."
+    - name: MinimalModel.exists_isLinSysMember
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A nonzero section φ of a divisor D gives the effective member D + div φ of the linear system |D|."
+    - name: MinimalModel.Surface.inter_add_left
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. The intersection number Surface.inter I D E is additive in D on the R-Cartier divisors, by the field dot_add of IntersectionData. It is also homogeneous in D (inter_smul_left) and linear in E (inter_add_right, inter_smul_right), for any choice of I."
+    - name: MinimalModel.Surface.inter_nonneg_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. A nef divisor meets each effective divisor nonnegatively."
