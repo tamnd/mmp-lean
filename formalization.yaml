@@ -5074,3 +5074,19 @@ status:
       kind: theorem
       status: proved
       note: "Step B4 of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneCurveDegree.lean. The degree of a curve of the projective plane defined from its places is the degree of its equation: planeCurveDegree C = primeDegree C, over an algebraically closed field of characteristic zero."
+    - name: MinimalModel.height_primeDivisor_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of the hypothesis H3 of S5 on the projective plane, in MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean. Each prime divisor of the projective plane is a curve: its point has height one."
+    - name: MinimalModel.inter_single_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of the hypothesis H3 of S5 on the projective plane, in MinimalModel/Fidelity/ProjectivePlaneSymmetry.lean. For prime divisors P and Q of the projective plane, P · Q = deg P · deg Q, over an algebraically closed field of characteristic zero."
+    - name: MinimalModel.surfaceIntersectionForm_symm_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 of part 1 of the hypothesis H3 (SurfaceIntersectionForm) of S5. The model (P2, 0) is a smooth surface and its intersection form is symmetric on prime divisors: P · Q = Q · P."
+    - name: MinimalModel.not_surfaceInterDisjoint
+      kind: theorem
+      status: proved
+      note: "Check F3 of part 1 of the hypothesis H3 of S5. The variant that asks P · Q = 0 for distinct prime divisors P and Q is false: the lines X0 = 0 and X1 = 0 of the projective plane have L0 · L1 = 1."
