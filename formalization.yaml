@@ -5406,3 +5406,23 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
+    - name: MinimalModel.finite_ordAt_ne_zero
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A rational function on a normal variety has order zero along all but finitely many prime divisors. It is a unit on a nonempty open set W (Mathlib's Scheme.exists_isUnit_germ_eq), the complement of W is a finite union of irreducible closed sets, and a prime divisor outside W is the generic point of one of them, because its coheight is one."
+    - name: MinimalModel.divisorOf
+      kind: def
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. The divisor div φ of a rational function φ, with coefficient ordAt φ P at the prime divisor P. For φ ≠ 0 it is principal (MinimalModel.isPrincipal_divisorOf)."
+    - name: MinimalModel.exists_isLinSysMember
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A nonzero section φ of a divisor D gives the effective member D + div φ of the linear system |D|."
+    - name: MinimalModel.Surface.inter_add_left
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. The intersection number Surface.inter I D E is additive in D on the R-Cartier divisors, by the field dot_add of IntersectionData. It is also homogeneous in D (inter_smul_left) and linear in E (inter_add_right, inter_smul_right), for any choice of I."
+    - name: MinimalModel.Surface.inter_nonneg_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. A nef divisor meets each effective divisor nonnegatively."
