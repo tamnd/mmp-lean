@@ -142,8 +142,9 @@ theorem pointVariety_isRelFG (D : Divisor ℝ (pointVariety k)) : IsRelFG D (poi
   · exact Subring.subset_closure ⟨n, a, Or.inr fun P => isEmptyElim P, rfl⟩
   · obtain ⟨s, hs⟩ := pointVariety_str_germ_surjective k V hX a
     rw [← Polynomial.C_mul_X_pow_eq_monomial]
-    exact mul_mem (Subring.subset_closure (Or.inl ⟨s, congrArg Polynomial.C hs⟩))
-      (pow_mem (Subring.subset_closure (Or.inr (Finset.mem_coe.2 (Finset.mem_singleton_self _)))) n)
+    refine mul_mem ?_ (pow_mem ?_ n)
+    · exact Subring.subset_closure (Or.inl ⟨s, congrArg Polynomial.C hs⟩)
+    · exact Subring.subset_closure (Or.inr (Finset.mem_coe.2 (Finset.mem_singleton_self _)))
 
 /-- F2 for S31: the pair `(Spec k, 0)` over the point satisfies the hypotheses of BCHM, both forms of the bigness hypothesis and the hypothesis of the third conclusion, and it has the three conclusions. The models are the pair itself. -/
 theorem pointPair_bchm :
