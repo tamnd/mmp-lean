@@ -262,3 +262,4 @@ import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
 import MinimalModel.Fidelity.LcTrivialIdentity
 import MinimalModel.Fidelity.FoundationsF2
+import MinimalModel.Fidelity.BasepointLowDim
