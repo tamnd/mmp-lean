@@ -67,6 +67,7 @@ import MinimalModel.Toric.ToricVarietyDimension
 import MinimalModel.Toric.ToricNormalVariety
 import MinimalModel.Toric.OrbitIdeal
 import MinimalModel.Toric.OrbitIdealRay
+import MinimalModel.Toric.RayDivisor
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -184,6 +185,7 @@ import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Kahler.HolomorphicSheaf
 import MinimalModel.Kahler.ComplexManifold
 import MinimalModel.Kahler.ComplexTorusManifold
+import MinimalModel.Kahler.ComplexTorusKahler
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
