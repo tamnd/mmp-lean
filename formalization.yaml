@@ -357,11 +357,11 @@ status:
     - name: MinimalModel.TerminationBigLe5
       kind: statement
       status: claimed
-      note: S24, the termination of each program for klt pairs of dimension at most 5 with a big boundary or a big log canonical divisor (Han, Liu and Zhuang). It is never a hypothesis of another proof.
+      note: S24, the termination of each program for klt pairs of dimension at most 5 with K+Δ big, or K+Δ pseudo-effective and Δ big, or of dimension 4 with Δ big (Han, Liu and Zhuang, Corollary 3.2 and Theorem 1.1). It is never a hypothesis of another proof.
     - name: MinimalModel.TerminationBig
       kind: statement
       status: claimed
-      note: S25, the statement of S24 in each dimension (Hashizume). It is never a hypothesis of another proof.
+      note: S25, the termination of each program for klt pairs of each dimension with Δ big or K+Δ big (Hashizume, Theorem 1.1). It is never a hypothesis of another proof.
     - name: MinimalModel.LcFlips
       kind: statement
       status: known
