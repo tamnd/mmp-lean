@@ -1430,6 +1430,38 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S46. The variant with the strict inequality is false for n = m = 0: on the identity of the point it asks κ + κ < κ."
+    - name: MinimalModel.toSkyscraperFFApp
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/KawamataViehwegDegreeZero.lean. Check F3 for S02. The component at an open set of the map toSkyscraperFF."
+    - name: MinimalModel.toSkyscraperFFApp_of_mem
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, the component toSkyscraperFFApp is the inclusion of the sections in k(X)."
+    - name: MinimalModel.toSkyscraperFF
+      kind: def
+      status: proved
+      note: "Check F3 for S02. The map from the presheaf of 𝒪_V(D) to the skyscraper sheaf at a point with the value k(X)."
+    - name: MinimalModel.toSkyscraperFF_app_of_mem
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, toSkyscraperFF is the inclusion of the sections in k(X)."
+    - name: MinimalModel.toSkyscraperFF_app_ne_zero
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. On an open set that contains the point, toSkyscraperFF sends a nonzero section to a nonzero element."
+    - name: MinimalModel.nontrivial_H_zero_divisorialSheaf
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. If V contains the generic point and a nonzero φ is a section of 𝒪_X(D) over V, then H⁰(V, 𝒪_X(D)) is not zero."
+    - name: MinimalModel.KawamataViehwegAllDegrees
+      kind: def
+      status: proved
+      note: "Check F3 for S02. The variant of S02 with the vanishing of H^i(π⁻¹ W, 𝒪_X(N)) for each i ≥ 0, and not only for i > 0."
+    - name: MinimalModel.not_kawamataViehwegAllDegrees
+      kind: theorem
+      status: proved
+      note: "Check F3 for S02. The variant with i ≥ 0 is false on the point: the function 1 gives a nonzero element of H⁰."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
@@ -2810,6 +2842,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C2 (fourth part), in MinimalModel/Toric/ClassGroup.lean. Each Weil divisor of X_Sigma is a torus-invariant divisor plus a principal divisor, so the map Div_T(X_Sigma) -> Cl(X_Sigma) is onto (Cox, Little and Schenck, Theorem 4.1.3). The ring k[M] of the torus is a localization of a polynomial ring, so it is a unique factorization domain, and a prime of height one of k[M] is principal, spanned by f. Then f has order one along its prime divisor P and order zero along the other prime divisors that meet the torus (MinimalModel.Toric.Fan.exists_ordAt_eq_one). The prime divisors that do not meet the torus are the D_rho.
+    - name: MinimalModel.Toric.Fan.isQFactorial_of_isSimplicialFan
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C3 (third part), in MinimalModel/Toric/QFactorial.lean. The toric variety X_Sigma of a simplicial fan is Q-factorial in the sense of Statements/Basic.lean (Cox, Little and Schenck, Proposition 4.2.7). Each Weil divisor E is D + div f with D torus-invariant (MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor). A positive multiple c D is Cartier on the fan (MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan), so it is Cartier on X_Sigma (MinimalModel.Toric.Fan.isCartier_toDivisor). A principal divisor is Cartier and a sum of Cartier divisors is Cartier, so c E is Cartier.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -5826,3 +5862,43 @@ status:
       kind: theorem
       status: proved
       note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
+    - name: Valuation.PlaceOver.finsum_log_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/ForMathlib/RiemannInequality.lean. Let k be algebraically closed of characteristic zero, and let K have transcendence degree at most one over k. The sum of the orders of a nonzero element of K at the places of K is zero. The proof uses the fundamental identity for x and for its inverse."
+    - name: Valuation.PlaceOver.finrank_rrSpace_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/ForMathlib/RiemannInequality.lean. The Riemann inequality. Let K have an element that is transcendental over k. Then the Riemann-Roch space L(A) has finite dimension, and the dimension is at most deg A + 1. The proof is an induction on the degree. Each place has residue field k, so L(A) is at most one dimension larger than L(A - P)."
+    - name: MinimalModel.Curve.IsRational.degree_eq_one
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/Surface/RationalCurve.lean. Over an algebraically closed field of characteristic zero, each place of a rational curve has degree one."
+    - name: MinimalModel.Curve.IsRational.finrank_rrSpace_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 1, of milestone S5, in MinimalModel/Surface/RationalCurve.lean. The Riemann inequality on a rational curve: dim L(A) is at most deg A + 1. The proof uses no named hypothesis."
+    - name: AlgebraicGeometry.Scheme.eq_of_specializes_valuation_le_one
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/ForMathlib/ValuativeCentre.lean. Let f from X to Spec R satisfy the uniqueness part of the valuative criterion. Then a valuation of the residue field at x has at most one centre on the closure of x."
+    - name: Valuation.finsum_log_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/ForMathlib/ProductFormula.lean. The product formula: let K have transcendence degree at most one over an algebraically closed field k of characteristic zero. Then a nonzero element of K has as many zeros as poles at the places of K, counted with their orders."
+    - name: MinimalModel.IsPlaceCentre.eq
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. A place of a curve of a normal variety has at most one centre, because the variety is separated over k."
+    - name: MinimalModel.IsIntersectionNumber.eq
+      kind: theorem
+      status: proved
+      note: "Step B2a of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On a surface with the Hartogs property at each point, a divisor and a curve whose residue field is a function field of one variable have at most one intersection number."
+    - name: MinimalModel.IsIntersectionNumber.eq_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of H6 on P2 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On P2, a divisor and a curve have at most one intersection number."
+    - name: MinimalModel.IsIntersectionNumber.eq_blowUpPlane
+      kind: theorem
+      status: proved
+      note: "Part 1 of H6 on F1 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On F1, a divisor and a curve have at most one intersection number."
