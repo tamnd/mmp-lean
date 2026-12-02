@@ -1446,6 +1446,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A7, in MinimalModel/Toric/ToricVarietySeparated.lean. The toric variety X_Sigma of a fan is separated over k (and a separated scheme, Fan.isSeparated_toricVariety). The charts of sigma and sigma' meet in the chart of the common face sigma cap sigma' (Fan.range_toricChart_inf), so on U_sigma x U_sigma' the diagonal is U_(sigma cap sigma') -> U_sigma x_k U_sigma' = Spec(k[S_sigma] tensor_k k[S_sigma']), the Spec of the surjection Fan.interTensorMap_surjective, a closed immersion (CLS11 Theorem 3.1.5).
+    - name: MinimalModel.Toric.Fan.isNormalScheme_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (first part), in MinimalModel/Toric/ToricVarietyNormal.lean. Over a field k, the toric variety X_Sigma of a fan is a normal scheme. Each stalk of a chart U_sigma = Spec k[S_sigma] is a localization of the integrally closed domain k[S_sigma] (step A3, CLS11 Theorem 1.3.5), and the charts are open immersions covering X_Sigma (CLS11 Theorem 3.1.5). It is also locally noetherian (Fan.isLocallyNoetherian_toricVariety).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
