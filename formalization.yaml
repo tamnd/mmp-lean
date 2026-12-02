@@ -966,6 +966,50 @@ status:
       kind: theorem
       status: proved
       note: Route R9, step P5, in MinimalModel/Kahler/ComplexTorusManifold.lean. The torus ℂⁿ / ℤ[i]ⁿ has dimension n at each point and is normal (complexSpace_isNormal), from ComplexManifold.dimAt and ComplexManifold.isNormal. For n = 3 this gives the hypothesis dimAt x = 3 of S59 (complexSpace_three_dimAt).
+    - name: Polynomial.Monic.squarefree_map_fraction
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d of docs/fidelity/S59-instance.md, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. Gauss's lemma for squarefree monic polynomials. A squarefree monic polynomial over an integrally closed domain is squarefree over the fraction field. A factor q over the fraction field is a constant times a monic polynomial g over the ring (IsIntegrallyClosed.eq_map_mul_C_of_dvd), and g g divides P over the ring when q q divides it over the fraction field.
+    - name: Polynomial.discr_ne_zero_of_squarefree
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. In characteristic zero, a squarefree monic polynomial of positive degree over an integrally closed domain has nonzero discriminant. It is squarefree over the fraction field, so separable there, so the resultant with its derivative is nonzero. This generalizes discr_ne_zero_of_irreducible of GermPrimitive.lean.
+    - name: Polynomial.exists_mul_add_derivative_mul_eq_C_of_squarefree
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. The Sylvester relation Q a + Q' b = delta with delta a nonzero constant, for a squarefree monic polynomial Q over an integrally closed domain of characteristic zero. For Q of positive degree delta is the discriminant, and for Q = 1 it is 1.
+    - name: MvPowerSeries.exists_isRegularOfOrder_of_dvd
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A divisor of a power series regular in the variable X i is regular in X i, of some order. If all the coefficients of the powers of X i in g vanish, then so do those of each multiple of g.
+    - name: ConvergentPowerSeries.evalOption_C
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A constant polynomial h over the series in the variables tau goes under evalOption to the series h renamed to the variables Option tau.
+    - name: ConvergentPowerSeries.exists_squarefree_isDistinguishedAt_evalOption
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A squarefree convergent series f regular of order d in w = X none is u evalOption P with u a unit and P a Weierstrass polynomial of degree d that is squarefree as a polynomial over the series in the other variables. A square factor of P gives a square factor of f, and a factor of P whose image is a unit is a unit.
+    - name: ConvergentPowerSeries.exists_squarefree_weierstrass_discr
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. Over a field of characteristic zero, a squarefree convergent series f regular in w is u evalOption P with P a squarefree Weierstrass polynomial, and P A + P' B = delta for a nonzero series delta in the other variables. The base ring is a UFD, so integrally closed, and P is coprime to its derivative over its fraction field.
+    - name: ConvergentPowerSeries.eq_zero_of_dvd_rename_some
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A nonunit g that divides a convergent series regular in w divides no nonzero series h in the other variables. By Weierstrass preparation g is a unit times evalOption G with G a Weierstrass polynomial of positive degree, and by the uniqueness of Weierstrass division G divides the constant polynomial h.
+    - name: ConvergentPowerSeries.dvd_evalOption_derivative_of_mul_dvd
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. If g g divides a Weierstrass polynomial P as a series, then g divides the derivative P' in w. The series g is a unit times evalOption G, G G divides P as a polynomial, and G divides P' = 2 G G' H + G G H'.
+    - name: ConvergentPowerSeries.isUnit_of_mul_dvd_evalOption
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. Squarefree persists. If P A + P' B = delta with delta nonzero in the other variables and g g divides the Weierstrass polynomial P, then g is a unit, because g divides P and P', so delta, and a nonunit divisor of a series regular in w divides no nonzero series in the other variables. The transfer of the relation to the points near the origin is a later step.
+    - name: ConvergentPowerSeries.squarefree_evalOption
+      kind: theorem
+      status: proved
+      note: Route R9, step P7d, in MinimalModel/ForMathlib/SquarefreeWeierstrass.lean. A Weierstrass polynomial P with P A + P' B = delta for a nonzero delta in the other variables is squarefree as a series.
     - name: MinimalModel.ComplexTorus.kahlerPotentials
       kind: def
       status: proved
