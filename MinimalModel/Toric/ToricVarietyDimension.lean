@@ -101,8 +101,7 @@ theorem trdeg_fractionRing_dualMonoid_bot :
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, ringKrullDim_eq_zero_of_field,
     zero_add, Nat.card_eq_fintype_card, Fintype.card_fin] at hd'
   have h : s = n := by exact_mod_cast hd'.symm
-  rw [← h]
-  exact hs
+  exact hs.trans (by rw [h])
 
 /-- **The ring `k[S_σ]` of a strongly convex rational polyhedral cone has Krull dimension `n`**: the ring `k[M]` of the torus is a localization of `k[S_σ]`, so the Krull dimension of `k[S_σ]` is the transcendence degree of `k(M)`. -/
 theorem ringKrullDim_dualMonoid {σ : PointedCone ℝ (NR n)} (hσ : IsRationalPolyhedral σ)
@@ -120,8 +119,7 @@ theorem ringKrullDim_dualMonoid {σ : PointedCone ℝ (NR n)} (hσ : IsRationalP
     (powers_le_nonZeroDivisors_of_noZeroDivisors h0)
     ((IsScalarTower.toAlgHom k B (FractionRing B)).comp (dualMonoidAlgHom k hle)) fun _ => rfl
   have h : s = n := by exact_mod_cast hs.symm.trans (trdeg_fractionRing_dualMonoid_bot k)
-  rw [← h]
-  exact hd
+  exact hd.trans (by rw [h])
 
 /-- **The affine toric variety `U_σ` of a strongly convex rational polyhedral cone has dimension `n`.** -/
 theorem topologicalKrullDim_affineToric {σ : PointedCone ℝ (NR n)} (hσ : IsRationalPolyhedral σ)
