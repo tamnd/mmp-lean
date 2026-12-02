@@ -5482,3 +5482,23 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
+    - name: MinimalModel.NormalVariety.bijective_toΓ
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. On a normal variety that is universally closed over an algebraically closed field k, the map k → Γ(X, O_X) is bijective: the global functions are integral over k (Mathlib's isIntegral_appTop_of_universallyClosed) and form a domain. The variants for proper and projective X follow."
+    - name: MinimalModel.sections_eq_RRSpace
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The space sections D, spanned by the nonzero rational functions φ with D + div φ ≥ 0, is the space RRSpace D of these functions and 0."
+    - name: MinimalModel.h0_mono
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. D ≤ D' gives h0 D ≤ h0 D' when sections D' has finite dimension. The finite dimension is a hypothesis, since h0 is a finrank."
+    - name: MinimalModel.one_le_h0_zero
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The constants are sections of the divisor 0, so 1 ≤ h0 0 when sections 0 has finite dimension. The equality h0 0 = 1 on a proper normal variety is Γ(X, O_X) = k together with algebraic Hartogs, which is still to come."
+    - name: MinimalModel.h0_eq_of_isPrincipal_sub
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. Linearly equivalent divisors have the same h0: if E is the divisor of f, multiplication by f maps sections D onto sections (D - E) (MinimalModel.sections_sub_eq_map)."
