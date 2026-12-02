@@ -294,6 +294,66 @@ status:
       kind: statement
       status: known
       note: "H4, a named hypothesis of S5, discharged later. A free Cartier divisor L on a projective normal variety X gives a contraction f : X → Y onto a projective normal variety that contracts a curve exactly when L·C = 0, with L principal on the inverse image of a neighbourhood of each point of Y (Hartshorne II.7.1 and III.11.5; EGA III 4.3.1; Lazarsfeld, Positivity I, Theorem 2.1.27)."
+    - name: MinimalModel.RegularSurfacePointsAt
+      kind: def
+      status: proved
+      note: "Check F2 for H1 of S5. The conclusion of RegularSurfacePoints for one surface X."
+    - name: MinimalModel.regularSurfacePoints_iff
+      kind: theorem
+      status: proved
+      note: "H1 of S5 says that RegularSurfacePointsAt holds for each normal variety of dimension 2."
+    - name: MinimalModel.NormalVariety.isSmoothAt_of_isSmooth
+      kind: theorem
+      status: proved
+      note: "A smooth normal variety is smooth at each point."
+    - name: MinimalModel.regularSurfacePointsAt_of_isSmooth
+      kind: theorem
+      status: proved
+      note: "The conclusion of H1 of S5 holds for a smooth variety on which each divisor is Cartier."
+    - name: MinimalModel.regularSurfacePointsAt_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 for H1 of S5. ℙ² is a smooth surface, and the conclusion of H1 holds for it, since each divisor of ℙ² is Cartier."
+    - name: MinimalModel.regularSurfacePointsAt_blowUpPlane
+      kind: theorem
+      status: proved
+      note: "Check F2 for H1 of S5. F₁, the blow-up of ℙ² at a point, is a smooth surface, and the conclusion of H1 holds for it, since each divisor of F₁ is Cartier."
+    - name: MinimalModel.not_isPrincipal_planeLine
+      kind: theorem
+      status: proved
+      note: "The line of ℙ² is not principal, since its degree is one."
+    - name: MinimalModel.RegularSurfacePointsPrincipal
+      kind: def
+      status: proved
+      note: "Check F3 for H1 of S5. The variant of the first part of H1 with IsPrincipal in place of IsCartier."
+    - name: MinimalModel.not_regularSurfacePointsPrincipal
+      kind: theorem
+      status: proved
+      note: "Check F3 for H1 of S5. The variant with IsPrincipal is false on ℙ²: the line is not principal."
+    - name: MinimalModel.FreeContractionAt
+      kind: def
+      status: proved
+      note: "Check F2 for H4 of S5. The conclusion of FreeContraction for one projective variety X and one free divisor L."
+    - name: MinimalModel.freeContraction_iff
+      kind: theorem
+      status: proved
+      note: "H4 of S5 says that FreeContractionAt holds for each free divisor of each projective normal variety."
+    - name: MinimalModel.freeContractionAt_projectivePlane_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for H4 of S5. The divisor 0 of ℙ² is free, and the structure morphism ℙ² → Spec k is its contraction: it contracts each curve C, and 0 · C = 0."
+    - name: MinimalModel.FreeContractionOneFunction
+      kind: def
+      status: proved
+      note: "Check F3 for H4 of S5. The variant of FreeContraction in which the function φ with L = div φ near the fibre of y is chosen before y."
+    - name: MinimalModel.isPrincipal_of_freeContractionOneFunction
+      kind: theorem
+      status: proved
+      note: "Check F3 for H4 of S5. The variant FreeContractionOneFunction makes each free divisor principal."
+    - name: MinimalModel.not_freeContractionOneFunction
+      kind: theorem
+      status: proved
+      note: "Check F3 for H4 of S5. The variant FreeContractionOneFunction is false on ℙ², since the line is free and not principal."
     - name: MinimalModel.Termination
       kind: statement
       status: open
