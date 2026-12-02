@@ -60,6 +60,7 @@ import MinimalModel.Toric.FaceLocalization
 import MinimalModel.Toric.Chart
 import MinimalModel.Toric.ToricVariety
 import MinimalModel.Toric.ToricVarietyIntegral
+import MinimalModel.Toric.ToricVarietyNormal
 import MinimalModel.Toric.InterTensor
 import MinimalModel.Toric.ToricVarietySeparated
 import MinimalModel.Toric.ToricVarietyDimension
@@ -178,6 +179,7 @@ import MinimalModel.Fidelity.ComplexPositivity
 import MinimalModel.Kahler.ComplexMMP
 import MinimalModel.Kahler.ComplexTorus
 import MinimalModel.Kahler.HolomorphicSheaf
+import MinimalModel.Kahler.ComplexManifold
 import MinimalModel.Fidelity.ComplexMMP
 import MinimalModel.ForMathlib.MonoidAlgebraAway
 import MinimalModel.Fidelity.BlowUpPlane
