@@ -174,7 +174,8 @@ theorem isDiscreteValuationRing_chart {j : Fin 3} {l m : Fin 2} (hlm : l ≠ m)
       have hψ : ψ (lineSection m a) = ψ (lineSection m b) := by
         rw [← hπg, ← hπg]
         exact congrArg Subtype.val hab
-      rw [hinj (by rw [RingHom.comp_apply, RingHom.comp_apply]; exact hψ)]
+      have hab' : a = b := @hinj a b hψ
+      rw [hab']
   exact IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (Polynomial k) hP₀
     π.range
 
