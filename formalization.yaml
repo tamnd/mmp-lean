@@ -2210,6 +2210,34 @@ status:
       kind: theorem
       status: proved
       note: Check F2 for S59, step P6, in MinimalModel/Fidelity/ComplexTorusTerminal.lean. The torus ℂⁿ / ℤ[i]ⁿ has terminal singularities, since near each point its changes of charts are translations (hasTranslationCharts). For n = 3 this is the hypothesis IsTerminal of S59 (complexSpace_three_isTerminal).
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor.finite_support
+      kind: theorem
+      status: proved
+      note: Route R9, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. On a compact space a Weil divisor has a nonzero coefficient on only a finite number of prime divisors. A finite number of locally finite neighbourhoods cover the space, and a prime divisor is not empty.
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor.eq_sum_ofPrime
+      kind: theorem
+      status: proved
+      note: Route R9, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. On a compact space a Weil divisor is the finite sum of its prime divisors with their coefficients.
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor.IsCartier.zsmul
+      kind: theorem
+      status: proved
+      note: Route R9, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. An integer multiple of a Cartier Weil divisor is Cartier.
+    - name: MinimalModel.ReducedComplexSpace.WeilDivisor.isCartier_of_compactSpace
+      kind: theorem
+      status: proved
+      note: Route R9, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. Each Weil divisor of a compact complex manifold is Cartier, because each prime divisor is Cartier (step P7f).
+    - name: MinimalModel.ReducedComplexSpace.isQFactorial_of_compactSpace
+      kind: theorem
+      status: proved
+      note: Route R9, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. A compact complex manifold that is ℚ-Gorenstein is ℚ-factorial.
+    - name: MinimalModel.ComplexTorus.complexSpace_isQFactorial
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. The torus ℂⁿ / ℤ[i]ⁿ is ℚ-factorial. It is a compact complex manifold, and it is ℚ-Gorenstein because its singularities are terminal (step P6).
+    - name: MinimalModel.ComplexTorus.complexSpace_three_isQFactorial
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P7g, in MinimalModel/Fidelity/ComplexTorusQFactorial.lean. The torus ℂ³ / ℤ[i]³ is ℚ-factorial. This is the hypothesis IsQFactorial of S59 (KahlerThreefoldMMP).
     - name: MinimalModel.ReducedComplexSpace.LineBundle
       kind: def
       status: proved
