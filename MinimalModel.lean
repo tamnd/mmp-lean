@@ -255,6 +255,7 @@ import MinimalModel.Fidelity.FlopSections
 import MinimalModel.Fidelity.FlopAmple
 import MinimalModel.Fidelity.FlopStep
 import MinimalModel.Fidelity.FlopPairKlt
+import MinimalModel.Fidelity.FlopAttacks
 import MinimalModel.Fidelity.FlopBaseTorus
 import MinimalModel.Fidelity.ToricMMPInstances
 import MinimalModel.Statements.KahlerMMP
@@ -262,3 +263,6 @@ import MinimalModel.Fidelity.KahlerMMP
 import MinimalModel.Fidelity.ToricBlowUpPlane
 import MinimalModel.Fidelity.ToricStep
 import MinimalModel.Fidelity.LcTrivialIdentity
+import MinimalModel.Fidelity.FoundationsF2
+import MinimalModel.Fidelity.BasepointLowDim
+import MinimalModel.Fidelity.TerminationLowDim
