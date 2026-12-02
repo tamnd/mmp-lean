@@ -48,7 +48,7 @@ theorem not_isMMPStep_of_forall_eq_genericPoint {A B : PairModel k}
   rintro ⟨s⟩
   obtain ⟨C₀, hC₀, -⟩ := s.extremal
   obtain ⟨U, ⟨z, hz⟩, hUi⟩ := s.birational_f
-  haveI := hUi
+  have := hUi
   obtain ⟨x, hx⟩ : ∃ x, x ∈ s.f ⁻¹ᵁ U := ⟨_, ((inv (s.f ∣_ U)).base ⟨z, hz⟩).2⟩
   have hC : C₀.1 ∈ s.f ⁻¹ᵁ U := by
     rw [h C₀]
@@ -157,10 +157,10 @@ variable (k) in
 theorem threePointPair_Δ_sub :
     (threePointPair k).Δ - (12 / 5 : ℝ) • Divisor.toReal (Finsupp.single (infinity k) (1 : ℤ)) =
       threePointDiff k := by
+  classical
   ext Q
   simp only [threePointDiff, threePointPair, threePointBoundary, Divisor.toReal,
-    Finsupp.mapRange_apply, Finsupp.coe_add, Finsupp.coe_sub, Finsupp.coe_smul, Pi.add_apply,
-    Pi.sub_apply, Pi.smul_apply, Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
+    Finsupp.mapRange_apply, Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
     Int.cast_sub, Finsupp.single_apply]
   split_ifs <;> norm_num
 
@@ -169,11 +169,11 @@ variable (k) in
 theorem threePointPair_KΔ_sub :
     (threePointPair k).KΔ - (2 / 5 : ℝ) • Divisor.toReal (Finsupp.single (infinity k) (1 : ℤ)) =
       threePointDiff k := by
+  classical
   ext Q
   simp only [threePointDiff, Pair.KΔ, threePointPair, threePointBoundary, projectiveLineCanonical_K,
-    Divisor.toReal, Finsupp.mapRange_apply, Finsupp.coe_add, Finsupp.coe_sub, Finsupp.coe_smul,
-    Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
-    Int.cast_sub, Finsupp.single_apply]
+    Divisor.toReal, Finsupp.mapRange_apply, Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply,
+    smul_eq_mul, Int.cast_sub, Finsupp.single_apply]
   split_ifs <;> norm_num
 
 variable (k) in
