@@ -3542,6 +3542,10 @@ status:
       kind: theorem
       status: proved
       note: Part of the plan for the check F4 for S20. The other contraction g is birational.
+    - name: MinimalModel.flopContraction'_mem_preimage
+      kind: theorem
+      status: proved
+      note: Part of the plan for the check F4 for S20. If f x is in W then g x is in the preimage of W under tau.
     - name: MinimalModel.isSmallHom_flopContraction'
       kind: theorem
       status: proved

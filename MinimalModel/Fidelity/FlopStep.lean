@@ -253,8 +253,7 @@ section Other
 theorem isIso_flopContraction'_app (U : (FlopZ k).Opens) :
     IsIso ((flopContraction' k).app U) := by
   rw [flopContraction', Scheme.Hom.comp_app]
-  have := isIso_flopContraction_app k (flopBaseSwap k ⁻¹ᵁ U)
-  infer_instance
+  exact IsIso.comp_isIso' inferInstance (isIso_flopContraction_app k (flopBaseSwap k ⁻¹ᵁ U))
 
 /-- Let `f` be an isomorphism over `W`. Then `g = f ≫ τ` is an isomorphism over `τ⁻¹ W`. -/
 theorem isIso_flopContraction'_restrict {W : (FlopZ k).Opens}
@@ -266,7 +265,7 @@ theorem isIso_flopContraction'_restrict {W : (FlopZ k).Opens}
     rw [hW]
     exact h
   rw [flopContraction', morphismRestrict_comp]
-  infer_instance
+  exact IsIso.comp_isIso' this inferInstance
 
 /-- The other contraction `g = f ≫ τ` is birational. -/
 theorem isBirationalHom_flopContraction' : IsBirationalHom (flopContraction' k) := by
@@ -276,15 +275,20 @@ theorem isBirationalHom_flopContraction' : IsBirationalHom (flopContraction' k) 
   rw [flopBaseSwap_flopBaseSwap_apply]
   exact hz
 
+/-- Let `f x` be in `W`. Then `g x` is in `τ⁻¹ W`, since `τ` is an involution. -/
+theorem flopContraction'_mem_preimage {W : (FlopZ k).Opens} {x : FlopX k}
+    (hx : flopContraction k x ∈ W) : flopContraction' k x ∈ flopBaseSwap k ⁻¹ᵁ W := by
+  change flopBaseSwap k ((flopContraction k ≫ flopBaseSwap k) x) ∈ W
+  rw [Scheme.Hom.comp_apply, flopBaseSwap_flopBaseSwap_apply]
+  exact hx
+
 /-- The other contraction `g = f ≫ τ` is small, since `f` is small and `τ` is an isomorphism. -/
 theorem isSmallHom_flopContraction' :
     IsSmallHom (Y := flopSpace k) (Z := flopBase k) (flopContraction' k) := by
   refine ⟨isBirationalHom_flopContraction', fun P => ?_⟩
   obtain ⟨W, hW, hWiso⟩ := (isSmallHom_flopContraction (k := k)).2 P
-  refine ⟨flopBaseSwap k ⁻¹ᵁ W, ?_, isIso_flopContraction'_restrict hWiso⟩
-  change flopBaseSwap k ((flopContraction k ≫ flopBaseSwap k) P.1) ∈ W
-  rw [Scheme.Hom.comp_apply, flopBaseSwap_flopBaseSwap_apply]
-  exact hW
+  exact ⟨flopBaseSwap k ⁻¹ᵁ W, flopContraction'_mem_preimage hW,
+    isIso_flopContraction'_restrict hWiso⟩
 
 end Other
 
