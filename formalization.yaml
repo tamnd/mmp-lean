@@ -1450,6 +1450,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step A8 (first part), in MinimalModel/Toric/ToricVarietyNormal.lean. Over a field k, the toric variety X_Sigma of a fan is a normal scheme. Each stalk of a chart U_sigma = Spec k[S_sigma] is a localization of the integrally closed domain k[S_sigma] (step A3, CLS11 Theorem 1.3.5), and the charts are open immersions covering X_Sigma (CLS11 Theorem 3.1.5). It is also locally noetherian (Fan.isLocallyNoetherian_toricVariety).
+    - name: MinimalModel.Toric.Fan.topologicalKrullDim_toricVariety
+      kind: theorem
+      status: proved
+      note: Milestone S6, step A8 (second part), in MinimalModel/Toric/ToricVarietyDimension.lean. Over a field k, the toric variety X_Sigma of a fan with a cone has dimension n. The ring k[M] of the torus is the localization of the polynomial ring k[N^n] at the product of the variables, so the transcendence degree of k(M) over k is n. For a strongly convex rational polyhedral cone sigma, k[M] is a localization of k[S_sigma] (step A4), so k[S_sigma] has Krull dimension n (ringKrullDim_dualMonoid, via Algebra.exists_trdeg_eq_and_ringKrullDim_eq_of_isLocalization). The charts U_sigma are open and cover X_Sigma (CLS11 Section 3.1).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
