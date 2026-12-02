@@ -41,7 +41,7 @@ theorem Curve.IsRational.essFiniteType_and_trdeg {C : Curve X} (hC : C.IsRationa
       Algebra.trdeg k (X.toScheme.residueField C.1) ≤ 1 ∧
         ∃ t : X.toScheme.residueField C.1, Transcendental k t := by
   obtain ⟨t, ht, hgen⟩ := hC
-  obtain ⟨h1, h2⟩ := essFiniteType_and_trdeg_le_one_of_adjoin_eq_top ht hgen
+  obtain ⟨h1, h2⟩ := essFiniteType_and_trdeg_le_one_of_adjoin_eq_top hgen
   exact ⟨h1, h2, t, ht⟩
 
 /-- A place `w` has degree one when each element of its valuation ring is a constant modulo the maximal ideal: for each `a` with `w a ≤ 1` there is `c : k` with `w (a - c) < 1`. -/

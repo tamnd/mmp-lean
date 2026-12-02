@@ -10,7 +10,7 @@ import MinimalModel.ForMathlib.ValuationSimpleExtension
 
 Let `k` be an algebraically closed field of characteristic zero, and let `K` be a field over `k` of transcendence degree at most one that is essentially of finite type over `k`. A place of `K` is a valuation of `K` with values in `ℤᵐ⁰` that is trivial on `k` and takes the value `exp (-1)` (`Valuation.PlaceOver`). This file proves these facts.
 
-* A field `k(t)` with `t` transcendental over `k` is essentially of finite type over `k`, and its transcendence degree is at most one (`essFiniteType_and_trdeg_le_one_of_adjoin_eq_top`). So the facts below hold for `k(t)`.
+* A field `k(t)` is essentially of finite type over `k`, and its transcendence degree is at most one (`essFiniteType_and_trdeg_le_one_of_adjoin_eq_top`). So the facts below hold for `k(t)`.
 * Let `x ≠ 0`. The value `log (w x)` is zero at all places `w` but a finite number (`Valuation.PlaceOver.finite_support_log`), and the sum of these values is zero (`Valuation.PlaceOver.finsum_log_eq_zero`). This is the statement that a principal divisor has degree zero. It follows from the fundamental identity for `x` and for `x⁻¹`.
 * Let `A` be a function on the places with finite support. The Riemann-Roch space `L(A)` is the `k`-subspace of the elements `x` with `w x ≤ exp (A w)` at each place `w` (`Valuation.PlaceOver.rrSpace`). In additive terms, the order of `x` at `w` is at least `-A w`. If the degree `∑ A w` is negative, then `L(A) = 0` (`Valuation.PlaceOver.rrSpace_eq_bot`).
 * The Riemann inequality. If `K` has an element that is transcendental over `k`, then `L(A)` has finite dimension, and the dimension is at most `∑ A w + 1` (`Valuation.PlaceOver.finrank_rrSpace_le`).
@@ -31,9 +31,9 @@ theorem WithZero.le_exp_sub_one_of_lt {y : ℤᵐ⁰} {a : ℤ} (h : y < exp a) 
   · have h1 := (log_lt_iff_lt_exp hy).mpr h
     exact (log_le_iff_le_exp hy).mp (by omega)
 
-/-- Let `t` be transcendental over `k` with `k(t) = K`. Then `K` is essentially of finite type over `k`, and its transcendence degree over `k` is at most one. -/
+/-- Let `K = k(t)` for an element `t`. Then `K` is essentially of finite type over `k`, and its transcendence degree over `k` is at most one. -/
 theorem essFiniteType_and_trdeg_le_one_of_adjoin_eq_top {k K : Type*} [Field k] [Field K]
-    [Algebra k K] {t : K} (ht : Transcendental k t) (hgen : IntermediateField.adjoin k {t} = ⊤) :
+    [Algebra k K] {t : K} (hgen : IntermediateField.adjoin k {t} = ⊤) :
     Algebra.EssFiniteType k K ∧ Algebra.trdeg k K ≤ 1 := by
   have hι : ∀ p : k[X], MvPolynomial.aeval ![t, 0]
       (Polynomial.aeval (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) p) = Polynomial.aeval t p :=
@@ -106,7 +106,7 @@ theorem exists_sub_smul_mem_rrSpace {P : PlaceOver k K}
       exact zero_le
     · have hlog := (log_le_iff_le_exp ((Valuation.ne_zero_iff _).mpr hx0)).mpr
         (mem_rrSpace.mp hx P)
-      rw [← exp_log ((Valuation.ne_zero_iff _).mpr hx0), ← exp_sub, exp_le_one_iff]
+      rw [← exp_log ((Valuation.ne_zero_iff P.1).mpr hx0), ← exp_sub, exp_le_one_iff]
       omega
   obtain ⟨c, hc⟩ := hres _ hy
   refine ⟨c, mem_rrSpace.mpr fun w => ?_⟩
@@ -129,6 +129,7 @@ section FunctionField
 
 variable [IsAlgClosed k] [CharZero k] [Algebra.EssFiniteType k K]
 
+omit [IsAlgClosed k] in
 /-- Let `K` have transcendence degree at most one over `k`, and let `x ≠ 0`. Then `log (w x)` is zero at all places `w` but a finite number. -/
 theorem finite_support_log (htr : Algebra.trdeg k K ≤ 1) {x : K} (hx : x ≠ 0) :
     (Function.support fun w : PlaceOver k K => log (w.1 x)).Finite := by
@@ -234,50 +235,49 @@ theorem finrank_rrSpace_le (htr : Algebra.trdeg k K ≤ 1) {t : K} (ht : Transce
     exact ⟨inferInstance, by simp⟩
   | succ n ih =>
     intro A hA hn
-    have hS : (Function.support (Pi.single P (1 : ℤ))).Finite :=
+    obtain ⟨δ, hδP, hδne⟩ : ∃ δ : PlaceOver k K → ℤ, δ P = 1 ∧ ∀ w, w ≠ P → δ w = 0 :=
+      ⟨Pi.single P 1, by simp, fun w hw => Pi.single_eq_of_ne hw 1⟩
+    have hS : (Function.support δ).Finite :=
       (Set.finite_singleton P).subset fun w hw => by
         by_contra h
-        exact hw (Pi.single_eq_of_ne h 1)
-    have hA' : (Function.support fun w => A w - Pi.single P (1 : ℤ) w).Finite :=
+        exact hw (hδne w h)
+    have hA' : (Function.support fun w => A w - δ w).Finite :=
       (hA.union (Set.finite_singleton P)).subset fun w hw => by
         by_cases h : w = P
         · exact Or.inr h
         · refine Or.inl fun hAw => hw ?_
-          show A w - Pi.single P (1 : ℤ) w = 0
-          rw [Pi.single_eq_of_ne h, hAw, sub_zero]
-    have hsum : ∑ᶠ w, (A w - Pi.single P (1 : ℤ) w) = (∑ᶠ w, A w) - 1 := by
-      rw [finsum_sub_distrib (f := A) (g := Pi.single P (1 : ℤ)) hA hS,
-        finsum_eq_single (Pi.single P (1 : ℤ)) P fun w hw => Pi.single_eq_of_ne hw 1,
-        Pi.single_eq_same]
-    obtain ⟨hfin, hrank⟩ := ih (fun w => A w - Pi.single P (1 : ℤ) w) hA' (by rw [hsum]; omega)
+          show A w - δ w = 0
+          rw [hδne w h, hAw, sub_zero]
+    have hsum : ∑ᶠ w, (A w - δ w) = (∑ᶠ w, A w) - 1 := by
+      rw [finsum_sub_distrib (f := A) (g := δ) hA hS, finsum_eq_single δ P hδne, hδP]
+    obtain ⟨hfin, hrank⟩ := ih (fun w => A w - δ w) hA' (by rw [hsum]; omega)
     haveI := hfin
-    have hP : A P - Pi.single P (1 : ℤ) P = A P - 1 := by
-      rw [Pi.single_eq_same]
-    have hne : ∀ w, w ≠ P → A w - Pi.single P (1 : ℤ) w = A w := fun w hw => by
-      rw [Pi.single_eq_of_ne hw, sub_zero]
-    by_cases hex : ∃ x₀ ∈ rrSpace A, x₀ ∉ rrSpace fun w => A w - Pi.single P (1 : ℤ) w
+    have hP : A P - δ P = A P - 1 := by
+      rw [hδP]
+    have hne : ∀ w, w ≠ P → A w - δ w = A w := fun w hw => by
+      rw [hδne w hw, sub_zero]
+    by_cases hex : ∃ x₀ ∈ rrSpace A, x₀ ∉ rrSpace fun w => A w - δ w
     · obtain ⟨x₀, hx₀, hx₀'⟩ := hex
       have h0 : x₀ ≠ 0 := by
         rintro rfl
         exact hx₀' (Submodule.zero_mem _)
-      have hsub : rrSpace A ≤ (rrSpace fun w => A w - Pi.single P (1 : ℤ) w) ⊔ k ∙ x₀ :=
+      have hsub : rrSpace A ≤ (rrSpace fun w => A w - δ w) ⊔ k ∙ x₀ :=
         fun x hx => by
           obtain ⟨c, hc⟩ := exists_sub_smul_mem_rrSpace (P := P) (A := A)
-            (A' := fun w => A w - Pi.single P (1 : ℤ) w) hres hP hne hx₀ hx₀' hx
+            (A' := fun w => A w - δ w) hres hP hne hx₀ hx₀' hx
           have h := Submodule.add_mem_sup hc
             (Submodule.smul_mem _ c (Submodule.mem_span_singleton_self x₀))
           rwa [sub_add_cancel] at h
       refine ⟨Submodule.finiteDimensional_of_le hsub, ?_⟩
       calc Module.finrank k (rrSpace A)
-          ≤ Module.finrank k ↥((rrSpace fun w => A w - Pi.single P (1 : ℤ) w) ⊔ k ∙ x₀) :=
+          ≤ Module.finrank k ↥((rrSpace fun w => A w - δ w) ⊔ k ∙ x₀) :=
             Submodule.finrank_mono hsub
-        _ ≤ Module.finrank k (rrSpace fun w => A w - Pi.single P (1 : ℤ) w) +
-              Module.finrank k (k ∙ x₀) :=
+        _ ≤ Module.finrank k (rrSpace fun w => A w - δ w) + Module.finrank k (k ∙ x₀) :=
             Submodule.finrank_add_le_finrank_add_finrank _ _
         _ ≤ n + 1 := by
           rw [finrank_span_singleton h0]
           omega
-    · have hle : rrSpace A ≤ rrSpace fun w => A w - Pi.single P (1 : ℤ) w :=
+    · have hle : rrSpace A ≤ rrSpace fun w => A w - δ w :=
         fun x hx => Classical.byContradiction fun h => hex ⟨x, hx, h⟩
       exact ⟨Submodule.finiteDimensional_of_le hle,
         (Submodule.finrank_mono hle).trans (by omega)⟩
