@@ -139,7 +139,7 @@ theorem exists_bound_of_finite_branching
     (hno : ¬ ∃ f : ℕ → α, f 0 = a₀ ∧ ∀ i, step (f i) (f (i + 1))) :
     ∃ N : ℕ, ∀ n, HasChain step a₀ n → n ≤ N := by
   by_contra hN
-  push_neg at hN
+  push Not at hN
   refine hno (exists_seq_of_forall_hasChain compat fin fun n => ?_)
   obtain ⟨m, hm, hnm⟩ := hN n
   exact hm.mono hnm.le
@@ -165,7 +165,7 @@ theorem exists_len_le_of_finite_branching {A : PairModel k}
   · exfalso
     refine h ⟨p.model, p.start, fun i => p.step i ?_⟩
     rw [ht]
-    exact ENat.coe_lt_top i
+    exact ENat.natCast_lt_top i
   · obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp ht
     have hc : HasChain IsMMPStep A n := ⟨p.model, p.start, fun i hi => p.step i (by
       rw [← hn]
