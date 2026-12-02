@@ -2754,6 +2754,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C3 (second part), in MinimalModel/Toric/SimplicialQCartier.lean. On a simplicial fan every torus-invariant divisor is Q-Cartier (Cox, Little and Schenck, Proposition 4.2.7). The primitive generators of the rays of a simplicial cone are linearly independent (MinimalModel.Toric.Fan.linearIndependent_generator), so a linear form over Q takes the values -a_rho on them.
+    - name: MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (fourth part), in MinimalModel/Toric/ClassGroup.lean. Each Weil divisor of X_Sigma is a torus-invariant divisor plus a principal divisor, so the map Div_T(X_Sigma) -> Cl(X_Sigma) is onto (Cox, Little and Schenck, Theorem 4.1.3). The ring k[M] of the torus is a localization of a polynomial ring, so it is a unique factorization domain, and a prime of height one of k[M] is principal, spanned by f. Then f has order one along its prime divisor P and order zero along the other prime divisors that meet the torus (MinimalModel.Toric.Fan.exists_ordAt_eq_one). The prime divisors that do not meet the torus are the D_rho.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
