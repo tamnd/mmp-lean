@@ -394,7 +394,7 @@ theorem toricFlipExists : ToricFlipExists := by
   rw [← W.curveClass_apply_eq_degree] at hk hk'
   have hrays := hR.rays_flippedFan hc hs hw W hW hk hk' hkk'
   refine ⟨hR.contractionFan hc hs hw W hW ⟨k, hk⟩,
-    ⟨hR.flippedFan hc hs hw W hW, strictTransform D _ hrays.subset⟩,
+    ⟨hR.flippedFan hc hs hw W hW, Fan.strictTransform D _ hrays.subset⟩,
     ⟨hR.isProjectiveFan_contractionFan hc hs hw W hW ⟨k, hk⟩,
       hR.refines_contraction hc hs hw W hW,
       hR.hasRelPicardOne_contractionFan hc hs hw W hW ⟨k, hk⟩ hD.ne,
@@ -403,7 +403,7 @@ theorem toricFlipExists : ToricFlipExists := by
       hR.refines_flippedFan hc hs hw W hW ⟨k, hk⟩,
       hrays.trans (hR.rays_contractionFan hc hs hw W hW hk hk' hkk').symm,
       hR.isAmpleOver_flippedFan hc hs hw W hW ⟨k, hk⟩ hrays.subset hD,
-      fun _ _ hρ => strictTransform_apply_of_eq D hrays.subset hρ⟩,
+      fun _ _ hρ => Fan.strictTransform_apply_of_eq D hrays.subset hρ⟩,
     hrays, fun τ τ' hw' V => ?_⟩
   rw [← V.curveClass_eq_degree]
   exact hR.exists_le_contractionFan_iff hc hs hw W hW ⟨k, hk⟩ hw' V
