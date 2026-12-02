@@ -68,6 +68,7 @@ import MinimalModel.Toric.ToricNormalVariety
 import MinimalModel.Toric.OrbitIdeal
 import MinimalModel.Toric.OrbitIdealRay
 import MinimalModel.Toric.RayDivisor
+import MinimalModel.Toric.RayOrder
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -269,3 +270,4 @@ import MinimalModel.Fidelity.FoundationsF2
 import MinimalModel.Fidelity.BasepointLowDim
 import MinimalModel.Fidelity.TerminationLowDim
 import MinimalModel.Fidelity.TerminationBig
+import MinimalModel.Fidelity.FlipsOutput
