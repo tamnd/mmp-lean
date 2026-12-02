@@ -91,7 +91,7 @@ theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
   have h1 : functionFieldEquivOfIsOpenImmersion (F.toricChart k (F.rayCone ρ))
       (F.rayChar k ρ hF m) =
       (affineToric k (F.rayCone ρ).1).presheaf.germ ⊤ (genericPoint (affineToric k (F.rayCone ρ).1))
-        trivial ((Scheme.ΓSpecIso (CommRingCat.of
+        _root_.trivial ((Scheme.ΓSpecIso (CommRingCat.of
           (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)) := by
     refine (functionFieldEquivOfIsOpenImmersion_algebraMap (F.toricChart k (F.rayCone ρ)) y
       (F.rayStalkHom k ρ (single m 1))).trans ?_
@@ -99,8 +99,9 @@ theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
       RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
     exact congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of
         (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)))
-      ((affineToric k (F.rayCone ρ).1).presheaf.germ_stalkSpecializes (U := ⊤) (y := y) trivial
-        ((genericPoint_spec (affineToric k (F.rayCone ρ).1)).specializes trivial))
+      ((affineToric k (F.rayCone ρ).1).presheaf.germ_stalkSpecializes (U := ⊤) (y := y)
+        _root_.trivial
+        ((genericPoint_spec (affineToric k (F.rayCone ρ).1)).specializes _root_.trivial))
   have h3 : (affineToricMap k (σ := (F.rayCone ρ).1) (τ := (F.torusCone hF).1) bot_le).appTop
       ((Scheme.ΓSpecIso (CommRingCat.of
         (AddMonoidAlgebra k (dualMonoid (F.rayCone ρ).1)))).inv.hom (single m 1)) =
@@ -123,7 +124,7 @@ theorem rayChar_eq_character (ρ : F.Ray) (m : dualMonoid ρ.1) :
       (F.affineToricMap_toricChart k (τ := F.torusCone hF) (σ := F.rayCone ρ) bot_le),
     functionFieldEquivOfIsOpenImmersion_comp, h1, functionFieldEquivOfIsOpenImmersion_germ_top]
   exact congrArg (fun s => (affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.germ ⊤
-    (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) trivial s) h3
+    (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) _root_.trivial s) h3
 
 /-- **The order of a character along `D_ρ`.** For each `m ∈ M`, the character `χ^m` vanishes to
 order `⟨m, u_ρ⟩` along the prime divisor `D_ρ` of `X_Σ`. -/
