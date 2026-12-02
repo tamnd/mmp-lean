@@ -286,3 +286,4 @@ import MinimalModel.ForMathlib.SchemeHeightCoheight
 import MinimalModel.Surface.Points
 import MinimalModel.Statements.IntersectionNumbers
 import MinimalModel.Fidelity.SurfaceIntersectionNumbers
+import MinimalModel.Fidelity.BCHMModels
