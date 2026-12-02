@@ -308,5 +308,6 @@ import MinimalModel.Surface.DotPrincipal
 import MinimalModel.Surface.IntersectionForm
 import MinimalModel.Fidelity.ProjectivePlaneLineDVR
 import MinimalModel.Surface.FreeMultiple
+import MinimalModel.Fidelity.KleimanLine
 import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.Fidelity.IntersectionNumberUnique
