@@ -305,3 +305,4 @@ import MinimalModel.Surface.Intersection
 import MinimalModel.Fidelity.LowDimInstances
 import MinimalModel.Surface.DotPrincipal
 import MinimalModel.Surface.IntersectionForm
+import MinimalModel.Surface.FreeMultiple

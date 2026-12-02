@@ -5746,3 +5746,15 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 of part 1 of the hypothesis H3 of S5. The variant that asks P · Q = 0 for distinct prime divisors P and Q is false: the lines X0 = 0 and X1 = 0 of the projective plane have L0 · L1 = 1."
+    - name: MinimalModel.IsRelAmple.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. Let D be ample relative to X → Spec k. Then a positive multiple m D is free, and each multiple n m D with n > 0 is free. At each point, ampleness gives a section of a positive multiple. Its nonvanishing locus is an open set around the point. X is quasi-compact, so finitely many of these sets cover X. Powers of the sections are sections of a common multiple. The proof uses no named hypothesis."
+    - name: MinimalModel.IsRelAmple.natSMul
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A positive multiple n D of a relatively ample divisor D is relatively ample. The n-th power of a section of m D is a section of m (n D) with the same nonvanishing locus."
+    - name: MinimalModel.IsProjective.exists_isFree
+      kind: theorem
+      status: proved
+      note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
