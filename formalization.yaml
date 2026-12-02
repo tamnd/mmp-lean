@@ -2426,6 +2426,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fourth part), in MinimalModel/Toric/RayOrder.lean. For a ray rho of a fan with primitive generator u_rho and m in S_rho, the character chi^m of the chart U_rho, as a rational function on X_Sigma, has order <m, u_rho> along the prime divisor D_rho (Cox, Little and Schenck, Proposition 4.1.1). In k[S_rho] the orbit ideal I_rho is principal, spanned by chi^m0 with <m0, u_rho> = 1, the stalk of X_Sigma at D_rho is the localization of k[S_rho] at I_rho, and chi^m is (chi^m0)^d times a unit.
+    - name: MinimalModel.Toric.Fan.exists_ray_eq_orbitIdeal
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (first part), in MinimalModel/Toric/RayPrime.lean. Let sigma be a cone of a fan and k a field. A prime of height one of k[S_sigma] that contains a monomial chi^m is the orbit ideal I_rho of a ray rho of the fan in sigma, so the prime divisors of the chart U_sigma off the torus are the D_rho (Cox, Little and Schenck, Section 4.1). If no ray works, the sum m' of witnesses m_rho with <m_rho, u_rho> > 0 and chi^(m_rho) outside p has chi^(m') outside p, while (chi^(m'))^N = chi^m chi^(N m' - m) lies in p for N large. So I_rho is contained in p, and both have height one.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
