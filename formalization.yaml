@@ -2618,6 +2618,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C1 (fifth part), in MinimalModel/Toric/Character.lean. For each lattice point m of M, the character chi^m of the torus, as a rational function on X_Sigma through the torus chart (Fan.character), has order <m, u_rho> along the prime divisor D_rho of each ray rho (Cox, Little and Schenck, Proposition 4.1.1). For m in S_rho the character is the character of the chart U_rho (Fan.rayChar_eq_character), and the characters are multiplicative, so the general case follows from m = (m + N m0) - N m0.
+    - name: MinimalModel.Toric.Fan.ordAt_character_of_mem_torus
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C2 (second part), in MinimalModel/Toric/TorusOrder.lean. The character chi^m of m in M is a unit of k[M], the ring of the torus chart of X_Sigma, so its germ at a point of the torus is a unit of the stalk of X_Sigma, and the order of chi^m along a prime divisor of X_Sigma that meets the torus is zero (Cox, Little and Schenck, Section 4.1). The general fact is Scheme.ord_algebraMap_of_isUnit.
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -5518,3 +5522,43 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for H6 of S5. The variant of part 2 of H6 without the condition that C is not in the support of D is false: the exceptional curve E of F₁ is effective and E · E = -1."
+    - name: MinimalModel.NormalVariety.bijective_toΓ
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. On a normal variety that is universally closed over an algebraically closed field k, the map k → Γ(X, O_X) is bijective: the global functions are integral over k (Mathlib's isIntegral_appTop_of_universallyClosed) and form a domain. The variants for proper and projective X follow."
+    - name: MinimalModel.sections_eq_RRSpace
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The space sections D, spanned by the nonzero rational functions φ with D + div φ ≥ 0, is the space RRSpace D of these functions and 0."
+    - name: MinimalModel.h0_mono
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. D ≤ D' gives h0 D ≤ h0 D' when sections D' has finite dimension. The finite dimension is a hypothesis, since h0 is a finrank."
+    - name: MinimalModel.one_le_h0_zero
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. The constants are sections of the divisor 0, so 1 ≤ h0 0 when sections 0 has finite dimension. The equality h0 0 = 1 on a proper normal variety is Γ(X, O_X) = k together with algebraic Hartogs, which is still to come."
+    - name: MinimalModel.h0_eq_of_isPrincipal_sub
+      kind: theorem
+      status: proved
+      note: "Step A2 of milestone S5, in MinimalModel/Surface/Sections.lean. Linearly equivalent divisors have the same h0: if E is the divisor of f, multiplication by f maps sections D onto sections (D - E) (MinimalModel.sections_sub_eq_map)."
+    - name: MinimalModel.finite_ordAt_ne_zero
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A rational function on a normal variety has order zero along all but finitely many prime divisors. It is a unit on a nonempty open set W (Mathlib's AlgebraicGeometry.exists_isUnit_germ_eq), the complement of W is a finite union of irreducible closed sets, and a prime divisor outside W is the generic point of one of them, because its coheight is one."
+    - name: MinimalModel.divisorOf
+      kind: def
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. The divisor div φ of a rational function φ, with coefficient ordAt φ P at the prime divisor P. For φ ≠ 0 it is principal (MinimalModel.isPrincipal_divisorOf)."
+    - name: MinimalModel.exists_isLinSysMember
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/PrincipalDivisor.lean. A nonzero section φ of a divisor D gives the effective member D + div φ of the linear system |D|."
+    - name: MinimalModel.Surface.inter_add_left
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. The intersection number Surface.inter I D E is additive in D on the R-Cartier divisors, by the field dot_add of IntersectionData. It is also homogeneous in D (inter_smul_left) and linear in E (inter_add_right, inter_smul_right), for any choice of I."
+    - name: MinimalModel.Surface.inter_nonneg_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/Intersection.lean. A nef divisor meets each effective divisor nonnegatively."
