@@ -5,14 +5,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import MinimalModel.Fidelity.ProjectivePlaneCurveDegree
 import MinimalModel.Fidelity.ProjectivePlaneCanonical
 import MinimalModel.Statements.Hypotheses
-import MinimalModel.ForMathlib.HeightCoheight
+import MinimalModel.Surface.Points
 
 /-!
 # Fidelity: the checks F2 and F3 of part 1 of the hypothesis H3 of S5 on `ℙ²`
 
 Check F2 of spec 06.3 asks for an instance of the hypotheses of each statement, and check F3 for a wrong variant that fails. This file does both for part 1 of the named hypothesis `SurfaceIntersectionForm` (H3) of `MinimalModel/Statements/Hypotheses.lean`, the symmetry `P · Q = Q · P` of the intersection form, on the projective plane `ℙ²`. Let `k` be an algebraically closed field of characteristic zero.
 
-* Each prime divisor of `ℙ²` is a curve: its point has height one (`height_primeDivisor_projectivePlane`). The point is below the generic point, of height two. The point lies in a chart, where its prime ideal has height one and so is not maximal.
+* Each prime divisor of `ℙ²` is a curve: its point has height one (`height_primeDivisor_projectivePlane`), as on each surface.
 * For prime divisors `P` and `Q` of `ℙ²`, `P · Q = deg P · deg Q` (`inter_single_projectivePlane`). The intersection number `P · Q` is `deg P` times the degree of the curve `Q`, and the degree of the curve `Q` is the degree of its equation (`planeCurveDegree_eq_primeDegree`).
 * F2: the model `(ℙ², 0)` is a smooth surface, and `P · Q = Q · P` for its prime divisors (`surfaceIntersectionForm_symm_projectivePlane`).
 * F3: the variant of part 1 that asks `P · Q = 0` for distinct prime divisors is false, by the lines `X₀ = 0` and `X₁ = 0` of `ℙ²`, which meet with `L₀ · L₁ = 1` (`not_surfaceInterDisjoint`).
@@ -30,49 +30,10 @@ variable {k : Type u} [Field k]
 
 /-! ## Prime divisors of `ℙ²` are curves -/
 
-/-- Each prime divisor of `ℙ²` is a curve: its point has height one. Its point is below the generic point, of height two, so its height is at most one. In a chart the point is a prime ideal of height one of `k[T₀, T₁]`, so its coheight in the prime spectrum is one, and a larger prime ideal gives a point of `ℙ²` below it. -/
+/-- Each prime divisor of `ℙ²` is a curve: its point has height one, since `ℙ²` is a surface. -/
 theorem height_primeDivisor_projectivePlane (P : PrimeDivisor (projectivePlane k)) :
-    height P.1 = 1 := by
-  have hgen : P.1 < genericPoint (projectivePlane k).toScheme := by
-    refine lt_of_le_not_ge (genericPoint_specializes P.1) fun h => ?_
-    have heq : P.1 = genericPoint (projectivePlane k).toScheme :=
-      (Specializes.antisymm (x := P.1) h (genericPoint_specializes P.1)).eq
-    have h1 : coheight P.1 = 1 := P.2
-    rw [heq, coheight_eq_zero.mpr fun y _ => genericPoint_specializes y] at h1
-    exact zero_ne_one h1
-  have hle : height P.1 < 2 := by
-    rw [← height_genericPoint_projectivePlane (k := k)]
-    refine height_strictMono hgen (lt_of_le_of_lt (height_mono hgen.le) ?_)
-    rw [height_genericPoint_projectivePlane]
-    exact ENat.natCast_lt_top 2
-  obtain ⟨i, hi⟩ := exists_mem_range_planeChart k P.1
-  obtain ⟨Q, rfl⟩ := exists_eq_planeChartDivisor i hi
-  let p : PrimeSpectrum (PlaneRing k) := toPlanePrime Q.1
-  have h1 : height p = 1 :=
-    (PrimeSpectrum.height_eq_orderHeight p).symm.trans (height_toPlanePrime Q)
-  have hdim : krullDim (PrimeSpectrum (PlaneRing k)) = 2 :=
-    (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (PlaneRing k)).symm.trans
-      (topologicalKrullDim_affinePlane k)
-  have hsum : height p + coheight p = 2 :=
-    WithBot.coe_injective ((PrimeSpectrum.height_add_coheight_of_finiteType k p).trans hdim)
-  have hc : coheight p ≠ 0 := fun h0 => by
-    rw [h1, h0, add_zero] at hsum
-    exact absurd hsum (by norm_num)
-  obtain ⟨q, hpq⟩ := not_isMax_iff.mp fun hmax => hc (coheight_eq_zero.mpr hmax)
-  let z : (affinePlane k).toScheme := q
-  have hsp : (planeChartDivisor i Q).1 ⤳ planeChart k i z :=
-    ((PrimeSpectrum.le_iff_specializes p q).mp hpq.le).map (planeChart k i).continuous
-  have hne : planeChart k i z ≠ (planeChartDivisor i Q).1 := fun h =>
-    hpq.ne' ((planeChart k i).isOpenEmbedding.injective h)
-  have hlt : planeChart k i z < (planeChartDivisor i Q).1 :=
-    lt_of_le_not_ge hsp fun h => hne (Specializes.antisymm h hsp).eq
-  have h0 : 0 < height (planeChartDivisor i Q).1 := height_pos.mpr (not_isMin_iff.mpr ⟨_, hlt⟩)
-  generalize height (planeChartDivisor i Q).1 = n at h0 hle ⊢
-  induction n using ENat.recTopCoe with
-  | top => exact absurd hle (by decide)
-  | coe n =>
-    norm_cast at h0 hle ⊢
-    omega
+    height P.1 = 1 :=
+  ((projectivePlane k).coheight_eq_one_iff_height_eq_one (projectivePlane_dim k)).mp P.2
 
 /-! ## The intersection numbers of prime divisors -/
 

@@ -67,8 +67,11 @@ import MinimalModel.Toric.ToricVarietyDimension
 import MinimalModel.Toric.ToricNormalVariety
 import MinimalModel.Toric.OrbitIdeal
 import MinimalModel.Toric.OrbitIdealRay
+import MinimalModel.Toric.RayPrime
 import MinimalModel.Toric.RayDivisor
 import MinimalModel.Toric.RayOrder
+import MinimalModel.Toric.Character
+import MinimalModel.Toric.TorusOrder
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -282,3 +285,15 @@ import MinimalModel.Fidelity.SurfaceAdjunction
 import MinimalModel.ForMathlib.HeightCoheight
 import MinimalModel.Fidelity.AbundanceLct
 import MinimalModel.Fidelity.MldFujita
+import MinimalModel.Fidelity.AbundanceLowDim
+import MinimalModel.Fidelity.KollarIitaka
+import MinimalModel.ForMathlib.SchemeHeightCoheight
+import MinimalModel.Surface.Points
+import MinimalModel.Statements.IntersectionNumbers
+import MinimalModel.Fidelity.SurfaceIntersectionNumbers
+import MinimalModel.Fidelity.BCHMModels
+import MinimalModel.Fidelity.BoundednessModels
+import MinimalModel.Surface.Sections
+import MinimalModel.Surface.PrincipalDivisor
+import MinimalModel.Surface.Intersection
+import MinimalModel.Fidelity.LowDimInstances
