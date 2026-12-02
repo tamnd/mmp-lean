@@ -49,7 +49,7 @@ theorem Divisor.toReal_zsmul (n : ℤ) (D : Divisor ℤ X) : (n • D).toReal = 
   Finsupp.ext fun P => by simp
 
 theorem Divisor.toReal_single (P : PrimeDivisor X) (n : ℤ) :
-    (Finsupp.single P n).toReal = Finsupp.single P (n : ℝ) :=
+    Divisor.toReal (Finsupp.single P n) = Finsupp.single P (n : ℝ) :=
   Finsupp.mapRange_single
 
 theorem Divisor.toReal_nonneg {D : Divisor ℤ X} (h : 0 ≤ D) : 0 ≤ D.toReal :=
@@ -121,7 +121,7 @@ theorem inter_add_left {D D' : Divisor ℝ X} (hD : IsRCartier D) (hD' : IsRCart
   rw [← Finsupp.sum_add]
   refine Finsupp.sum_congr fun P _ => ?_
   split_ifs with h
-  · rw [I.dot_add D D' hD hD', mul_add]
+  · exact (congrArg (E P * ·) (I.dot_add D D' hD hD' _)).trans (mul_add _ _ _)
   · simp
 
 theorem inter_smul_left (r : ℝ) {D : Divisor ℝ X} (hD : IsRCartier D) (E : Divisor ℝ X) :
@@ -130,8 +130,7 @@ theorem inter_smul_left (r : ℝ) {D : Divisor ℝ X} (hD : IsRCartier D) (E : D
   rw [Finsupp.mul_sum]
   refine Finsupp.sum_congr fun P _ => ?_
   split_ifs with h
-  · rw [I.dot_smul r D hD]
-    ring
+  · exact (congrArg (E P * ·) (I.dot_smul r D hD _)).trans (mul_left_comm _ _ _)
   · simp
 
 theorem inter_neg_left {D : Divisor ℝ X} (hD : IsRCartier D) (E : Divisor ℝ X) :

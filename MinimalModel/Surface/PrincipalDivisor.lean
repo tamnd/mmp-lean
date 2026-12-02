@@ -9,7 +9,7 @@ import MinimalModel.Statements.LinearSystems
 
 On a normal variety `X` over a field `k`, a nonzero rational function `φ` has order `0` along all but finitely many prime divisors (`MinimalModel.finite_ordAt_ne_zero`). So `φ` has a divisor `div φ` (`MinimalModel.divisorOf`), and `div φ` is principal (`MinimalModel.isPrincipal_divisorOf`). A nonzero section `φ` of a divisor `D` gives the effective divisor `D + div φ` of the linear system `|D|` (`MinimalModel.exists_isLinSysMember`).
 
-The proof of finiteness: `φ` is a unit on a nonempty open set `W` (Mathlib's `Scheme.exists_isUnit_germ_eq`), so its order is `0` at each prime divisor in `W`. The complement of `W` is a finite union of irreducible closed sets, since `X` is a Noetherian space. A prime divisor outside `W` is the generic point of one of these sets, because its coheight is one.
+The proof of finiteness: `φ` is a unit on a nonempty open set `W` (Mathlib's `AlgebraicGeometry.exists_isUnit_germ_eq`), so its order is `0` at each prime divisor in `W`. The complement of `W` is a finite union of irreducible closed sets, since `X` is a Noetherian space. A prime divisor outside `W` is the generic point of one of these sets, because its coheight is one.
 
 This is part of step A3 of milestone S5.
 -/
@@ -45,7 +45,7 @@ theorem PrimeDivisor.eq_genericPoint_of_mem {W : X.toScheme.Opens}
   rw [P.2] at h1
   have h3 : coheight (genericPoint X.toScheme) + 1 + 1 ≤ 1 := (add_le_add h2 le_rfl).trans h1
   have h4 : (1 : ℕ∞) + 1 ≤ 1 := (add_le_add le_add_self le_rfl).trans h3
-  simp at h4
+  exact lt_irrefl 1 ((ENat.add_one_le_iff ENat.one_ne_top).mp h4)
 
 /-- A rational function that is the image of a unit on an open set `W` has order zero along each prime divisor in `W`. -/
 theorem ordAt_eq_zero_of_isUnit {φ : FF X} {W : X.toScheme.Opens} [Nonempty W]
@@ -60,7 +60,7 @@ theorem finite_ordAt_ne_zero (φ : FF X) : {P : PrimeDivisor X | ordAt φ P ≠ 
   · convert Set.finite_empty
     ext P
     simp [hφ, ordAt]
-  obtain ⟨W, -, u, hW, hu, hu'⟩ := X.toScheme.exists_isUnit_germ_eq φ hφ
+  obtain ⟨W, -, u, hW, hu, hu'⟩ := exists_isUnit_germ_eq X.toScheme φ hφ
   have : IsNoetherian X.toScheme :=
     { toIsLocallyNoetherian := inferInstance, toCompactSpace := inferInstance }
   obtain ⟨S, hSf, hSc, hSi, hS⟩ :=
@@ -75,7 +75,8 @@ theorem finite_ordAt_ne_zero (φ : FF X) : {P : PrimeDivisor X | ordAt φ P ≠ 
   have hPS : P.1 ∈ ⋃₀ S := hS ▸ hPW
   obtain ⟨t, htS, hPt⟩ := hPS
   have htW : t ⊆ (W : Set X.toScheme)ᶜ := hS ▸ Set.subset_sUnion_of_mem htS
-  exact ⟨⟨t, htS⟩, (P.eq_genericPoint_of_mem hWne (hSc t htS) (hSi t htS) htW hPt).symm⟩
+  exact ⟨⟨t, htS⟩,
+    (PrimeDivisor.eq_genericPoint_of_mem hWne (hSc t htS) (hSi t htS) htW P hPt).symm⟩
 
 /-- The divisor `div φ` of a rational function `φ`: its coefficient at a prime divisor `P` is the order of `φ` along `P`. -/
 noncomputable def divisorOf (φ : FF X) : Divisor ℤ X :=
