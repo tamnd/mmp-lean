@@ -122,15 +122,20 @@ theorem pointVariety_kollarInjectivity :
 theorem pointVariety_kollarTorsionFreeness :
     𝟙 (pointVariety k).toScheme ≫ (pointVariety k).str = (pointVariety k).str ∧
       (pointVariety k).IsSmooth ∧ IsProjective (pointVariety k) ∧
-      Function.Surjective (𝟙 (pointVariety k).toScheme).base ∧
+      Function.Surjective
+        (𝟙 (pointVariety k).toScheme : (pointVariety k).toScheme ⟶ (pointVariety k).toScheme).base ∧
       ∀ (D : Divisor ℤ (pointVariety k)) (W : (pointVariety k).toScheme.Opens)
-        (hX : genericPoint (pointVariety k).toScheme ∈ 𝟙 (pointVariety k).toScheme ⁻¹ᵁ W)
+        (hX : genericPoint (pointVariety k).toScheme ∈
+          (𝟙 (pointVariety k).toScheme : (pointVariety k).toScheme ⟶ (pointVariety k).toScheme) ⁻¹ᵁ W)
         (a : Γ((pointVariety k).toScheme, W))
-        (ha : ((𝟙 (pointVariety k).toScheme).app W ≫ (pointVariety k).toScheme.presheaf.germ
-          (𝟙 (pointVariety k).toScheme ⁻¹ᵁ W) _ hX).hom a ≠ 0)
-        (hreg : ∀ P : PrimeDivisor (pointVariety k), P.1 ∈ 𝟙 (pointVariety k).toScheme ⁻¹ᵁ W →
-          0 ≤ (0 : Divisor ℤ (pointVariety k)) P + ordAt (((𝟙 (pointVariety k).toScheme).app W ≫
-            (pointVariety k).toScheme.presheaf.germ (𝟙 (pointVariety k).toScheme ⁻¹ᵁ W) _ hX).hom a) P)
+        (ha : ((𝟙 (pointVariety k).toScheme :
+            (pointVariety k).toScheme ⟶ (pointVariety k).toScheme).app W ≫
+          (pointVariety k).toScheme.presheaf.germ _ _ hX).hom a ≠ 0)
+        (hreg : ∀ P : PrimeDivisor (pointVariety k), P.1 ∈
+            (𝟙 (pointVariety k).toScheme : (pointVariety k).toScheme ⟶ (pointVariety k).toScheme) ⁻¹ᵁ W →
+          0 ≤ (0 : Divisor ℤ (pointVariety k)) P + ordAt (((𝟙 (pointVariety k).toScheme :
+            (pointVariety k).toScheme ⟶ (pointVariety k).toScheme).app W ≫
+            (pointVariety k).toScheme.presheaf.germ _ _ hX).hom a) P)
         (i : ℕ), Function.Injective (cohomMap (mulSheafHom (D := D) ha hreg) i) :=
   ⟨Category.id_comp _, isSmooth_pointVariety k, pointVariety_isProjective k,
     fun x => ⟨x, Subsingleton.elim (α := (pointVariety k).toScheme) _ _⟩,
@@ -200,12 +205,12 @@ theorem kodairaDim_projectiveSpace (K : CanonicalDivisor (projectiveSpace k (n +
   have h : ∀ m : ℕ, 0 < m → h0 (K.K.toReal.roundDown m) = 0 := fun m hm => by
     rw [roundDown_toReal, h0, sections_canonicalDivisor_eq_bot K hm.ne', finrank_bot]
   unfold kodairaDim iitakaDim
-  exact if_pos h
+  exact ite_cond_eq_true _ _ (eq_true h)
 
 variable (k) in
 /-- The canonical divisor `0` of the point has a Kodaira dimension other than `⊥`: the constant `1` is a section of each multiple, and the function field of the point is `k`, of dimension one. -/
 theorem kodairaDim_pointCanonical_ne_bot : kodairaDim (pointCanonical k) ≠ ⊥ := by
-  haveI : Module.Finite k (FF (pointVariety k)) :=
+  have : Module.Finite k (FF (pointVariety k)) :=
     Module.Finite.of_surjective (Algebra.linearMap k (FF (pointVariety k)))
       (pointVariety_algebraMap_surjective k)
   have h : ¬ ∀ m : ℕ, 0 < m → h0 ((pointCanonical k).K.toReal.roundDown m) = 0 := fun h => by
@@ -213,7 +218,7 @@ theorem kodairaDim_pointCanonical_ne_bot : kodairaDim (pointCanonical k) ≠ ⊥
     rw [h0, Submodule.finrank_eq_zero] at h1
     exact pointVariety_sections_ne_bot k _ h1
   unfold kodairaDim iitakaDim
-  rw [if_neg h]
+  rw [ite_cond_eq_false _ _ (eq_false h)]
   exact WithBot.coe_ne_bot
 
 variable (k)
@@ -226,8 +231,11 @@ theorem projectivePlane_iitakaConj :
       IsContraction (𝟙 (projectivePlane k).toScheme : _ ⟶ (projectivePlane k).toScheme) ∧
       ∃ V : (projectivePlane k).toScheme.Opens, (V : Set (projectivePlane k).toScheme).Nonempty ∧
         ∀ y ∈ V, IsClosed ({y} : Set (projectivePlane k).toScheme) →
-          ∀ (F : NormalVariety k) (e : F.toScheme ≅ (𝟙 (projectivePlane k).toScheme).fiber y),
-            e.hom ≫ (𝟙 (projectivePlane k).toScheme).fiberι y ≫ (projectivePlane k).str = F.str →
+          ∀ (F : NormalVariety k) (e : F.toScheme ≅ (𝟙 (projectivePlane k).toScheme :
+              (projectivePlane k).toScheme ⟶ (projectivePlane k).toScheme).fiber y),
+            e.hom ≫ (𝟙 (projectivePlane k).toScheme :
+              (projectivePlane k).toScheme ⟶ (projectivePlane k).toScheme).fiberι y ≫
+              (projectivePlane k).str = F.str →
             ∀ (KX KY : CanonicalDivisor (projectivePlane k)) (KF : CanonicalDivisor F),
               kodairaDim KF + kodairaDim KY ≤ kodairaDim KX :=
   ⟨isSmooth_projectivePlane k, isProjective_projectivePlane, projectivePlane_dim k,
