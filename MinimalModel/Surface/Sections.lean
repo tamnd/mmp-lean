@@ -116,7 +116,7 @@ theorem h0_mono {D D' : Divisor ℤ X} (h : D ≤ D') [FiniteDimensional k (sect
 
 /-- The constants are sections of the zero divisor. -/
 theorem algebraMap_mem_sections_zero (c : k) : algebraMap k (FF X) c ∈ sections (0 : Divisor ℤ X) :=
-  mem_sections_iff.mpr (Or.inr fun P => by rw [ordAt_algebraMap, Finsupp.zero_apply])
+  mem_sections_iff.mpr (Or.inr fun P => by rw [ordAt_algebraMap, Finsupp.zero_apply, add_zero])
 
 /-- The function `1` is a section of the zero divisor. -/
 theorem one_mem_sections_zero : (1 : FF X) ∈ sections (0 : Divisor ℤ X) := by
@@ -173,7 +173,8 @@ theorem h0_sub_eq {D E : Divisor ℤ X} (hE : IsPrincipal E) : h0 (D - E) = h0 D
 /-- Linearly equivalent divisors have the same `h0`: if `D - D'` is principal, then `h0 D = h0 D'`. -/
 theorem h0_eq_of_isPrincipal_sub {D D' : Divisor ℤ X} (h : IsPrincipal (D - D')) : h0 D = h0 D' := by
   have := h0_sub_eq (D := D) h
-  rwa [sub_sub_cancel] at this
+  rw [sub_sub_cancel] at this
+  exact this.symm
 
 /-- If `E` is principal, then `sections D` has finite dimension exactly when `sections (D - E)` has. -/
 theorem finiteDimensional_sections_sub_iff {D E : Divisor ℤ X} (hE : IsPrincipal E) :
