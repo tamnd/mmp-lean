@@ -311,3 +311,4 @@ import MinimalModel.Surface.FreeMultiple
 import MinimalModel.Fidelity.KleimanLine
 import MinimalModel.Fidelity.IitakaStrict
 import MinimalModel.Fidelity.KawamataViehwegDegreeZero
+import MinimalModel.ForMathlib.HeightOneIntersection

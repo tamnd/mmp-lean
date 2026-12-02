@@ -5830,3 +5830,15 @@ status:
       kind: theorem
       status: proved
       note: "Step A4 of milestone S5, in MinimalModel/Surface/FreeMultiple.lean. A projective variety has a Cartier divisor that is both ample and free."
+    - name: IsLocalRing.isDiscreteValuationRing_of_dvd_mul
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. Let A be a noetherian local domain that is integrally closed. Let b be nonzero, let b not divide c, and let b divide z c for each z in the maximal ideal. Then A is a discrete valuation ring. The proof uses the integrality of c / b (Matsumura, Commutative ring theory, Theorem 11.5)."
+    - name: IsIntegrallyClosed.exists_height_eq_one_of_not_dvd
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. Let R be a noetherian domain that is integrally closed. Let b be nonzero and let b not divide a. Then there is a prime P of height one such that b does not divide s a for each s outside P."
+    - name: IsIntegrallyClosed.exists_algebraMap_eq_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. The algebraic Hartogs property. Let R be a noetherian domain that is integrally closed, with fraction field K. An element of K that is in the localization of R at each prime of height one is in R."
