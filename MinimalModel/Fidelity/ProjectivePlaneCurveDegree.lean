@@ -194,7 +194,7 @@ theorem placeOrder_eq_log_max {i : Fin 3} {y : (affinePlane k).toScheme} (hy : c
       rw [chartGerm_eq j hs h']
       exact hle f
     rw [chartFun_self, map_one, map_one, WithZero.log_one, neg_zero]
-    exact (congrArg WithZero.log (max_eq_left (max_le (hρ 0) (hρ 1)))).symm
+    rw [max_eq_left (max_le (hρ (X 0)) (hρ (X 1))), WithZero.log_one]
   · obtain ⟨m, hm⟩ := Fin.exists_succAbove_eq hij
     obtain ⟨l, hl⟩ := Fin.exists_succAbove_eq (Ne.symm hij)
     rw [chartFun_of_succAbove hl]
@@ -245,9 +245,9 @@ theorem planeCurveDegree_eq_totalDegree {C : Curve (projectivePlane k)} {i : Fin
     (hp : Ideal.span {p} = (toPlanePrime Q.1).asIdeal) (hQ : chartHom i Q.1 = C.1)
     (hfirst : firstChart C.1 = i) : planeCurveDegree C = p.totalDegree := by
   let κ := (projectivePlane k).toScheme.residueField C.1
-  letI : Algebra k κ := ((projectivePlane k).toResidueField C.1).toAlgebra
+  let : Algebra k κ := ((projectivePlane k).toResidueField C.1).toAlgebra
   obtain ⟨hess, htr⟩ := essFiniteType_and_trdeg_residueField C
-  haveI := hess
+  have := hess
   let hs : C.1 ⤳ chartHom i Q.1 := specializes_of_eq hQ.symm
   let ρ : PlaneRing k →ₐ[k] κ :=
     { ((projectivePlane k).toScheme.residue C.1).hom.comp (chartGerm i Q.1 hs) with
