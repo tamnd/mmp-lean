@@ -45,7 +45,7 @@ theorem isUnit_single_of_dotProduct_eq_zero
     (hS : ∀ m : Fin n → ℤ, m ∈ dualMonoid σ ↔ 0 ≤ m ⬝ᵥ u) {w : dualMonoid σ}
     (hw : (w : Fin n → ℤ) ⬝ᵥ u = 0) : IsUnit (single w (1 : k)) := by
   have hneg : -(w : Fin n → ℤ) ∈ dualMonoid σ := (hS _).mpr (by rw [neg_dotProduct, hw, neg_zero])
-  refine isUnit_of_mul_eq_one _ (single (⟨_, hneg⟩ : dualMonoid σ) 1) ?_
+  refine IsUnit.of_mul_eq_one (single (⟨_, hneg⟩ : dualMonoid σ) 1) ?_
   have h0 : w + (⟨_, hneg⟩ : dualMonoid σ) = 0 := by
     apply Subtype.ext
     show (w : Fin n → ℤ) + -(w : Fin n → ℤ) = 0
@@ -70,11 +70,8 @@ theorem exists_single_eq_pow_mul
   rw [single_pow, single_mul_single, one_pow, mul_one]
   congr 1
   apply Subtype.ext
-  first
-    | (push_cast; abel)
-    | (simp only [AddMemClass.coe_add, AddSubmonoidClass.coe_nsmul]; abel)
-    | (show (m : Fin n → ℤ) = ((m : Fin n → ℤ) ⬝ᵥ u).toNat • (m₀ : Fin n → ℤ) +
-          ((m : Fin n → ℤ) - ((m : Fin n → ℤ) ⬝ᵥ u).toNat • (m₀ : Fin n → ℤ)); abel)
+  push_cast
+  abel
 
 /-- **The orbit ideal of the ray chart is principal.** In `k[S_σ]` with `S_σ = {m | ⟨m, u⟩ ≥ 0}`,
 let `⟨m₀, u⟩ = 1`. The orbit ideal `I_ρ` of `ρ = cone(u)` is `(χ^{m₀})`. -/
@@ -127,7 +124,7 @@ def rayStalkHom :
   (stalkRingEquivOfIsOpenImmersion (F.toricChart k (F.rayCone ρ))
       (orbitPoint k (F.isFaceOf_latticeCone_generator ρ).le)).symm.toRingHom.comp
     (((affineToric k ρ.1).presheaf.germ ⊤ (orbitPoint k (F.isFaceOf_latticeCone_generator ρ).le)
-        trivial).hom.comp
+        _root_.trivial).hom.comp
       (Scheme.ΓSpecIso (CommRingCat.of (AddMonoidAlgebra k (dualMonoid ρ.1)))).inv.hom)
 
 /-- **The stalk of `X_Σ` at the generic point of `D_ρ` is the localization of `k[S_ρ]` at the orbit
@@ -138,10 +135,10 @@ theorem isLocalization_rayStalkHom :
       (orbitIdeal k (F.isFaceOf_latticeCone_generator ρ).le) := by
   let y : affineToric k ρ.1 := orbitPoint k (F.isFaceOf_latticeCone_generator ρ).le
   let p : PrimeSpectrum (AddMonoidAlgebra k (dualMonoid ρ.1)) := y
-  letI : Algebra (AddMonoidAlgebra k (dualMonoid ρ.1)) ((affineToric k ρ.1).presheaf.stalk y) :=
-    (((affineToric k ρ.1).presheaf.germ ⊤ y trivial).hom.comp
+  let : Algebra (AddMonoidAlgebra k (dualMonoid ρ.1)) ((affineToric k ρ.1).presheaf.stalk y) :=
+    (((affineToric k ρ.1).presheaf.germ ⊤ y _root_.trivial).hom.comp
       (Scheme.ΓSpecIso (CommRingCat.of (AddMonoidAlgebra k (dualMonoid ρ.1)))).inv.hom).toAlgebra
-  haveI h : IsLocalization.AtPrime ((affineToric k ρ.1).presheaf.stalk y) p.asIdeal :=
+  have h : IsLocalization.AtPrime ((affineToric k ρ.1).presheaf.stalk y) p.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk (AddMonoidAlgebra k (dualMonoid ρ.1)) p
   exact (IsLocalization.isLocalization_iff_of_ringEquiv _
     (stalkRingEquivOfIsOpenImmersion (F.toricChart k (F.rayCone ρ)) y).symm).mp h
@@ -158,13 +155,13 @@ def rayChar (m : dualMonoid ρ.1) : FF (F.toNormalVariety k hF) :=
 theorem ordAt_rayChar (m : dualMonoid ρ.1) :
     ordAt (F.rayChar k ρ hF m) (F.rayDivisor k hF ρ) = (m : Fin n → ℤ) ⬝ᵥ F.generator ρ := by
   have hS := F.mem_dualMonoid_ray_iff ρ
-  haveI : IsDiscreteValuationRing
+  have : IsDiscreteValuationRing
       ((F.toNormalVariety k hF).toScheme.presheaf.stalk (F.rayDivisor k hF ρ).1) :=
     isDiscreteValuationRing_stalk_primeDivisor (F.rayDivisor k hF ρ)
-  letI : Algebra (AddMonoidAlgebra k (dualMonoid ρ.1))
+  let : Algebra (AddMonoidAlgebra k (dualMonoid ρ.1))
       ((F.toNormalVariety k hF).toScheme.presheaf.stalk (F.rayDivisor k hF ρ).1) :=
     (F.rayStalkHom k ρ).toAlgebra
-  haveI : IsLocalization.AtPrime
+  have : IsLocalization.AtPrime
       ((F.toNormalVariety k hF).toScheme.presheaf.stalk (F.rayDivisor k hF ρ).1)
       (orbitIdeal k (F.isFaceOf_latticeCone_generator ρ).le) :=
     F.isLocalization_rayStalkHom k ρ
@@ -189,9 +186,9 @@ theorem ordAt_rayChar (m : dualMonoid ρ.1) :
       (single m 1) ≠ 0 := by
     rw [heq, map_mul, map_pow]
     exact mul_ne_zero (pow_ne_zero _ hirr.ne_zero) hunit.ne_zero
-  have hne : F.rayChar k ρ hF m ≠ 0 := by
-    rw [rayChar, ne_eq, map_eq_zero_iff _ (IsFractionRing.injective _ _)]
-    exact hx
+  have hne : F.rayChar k ρ hF m ≠ 0 := fun h => hx <|
+    IsFractionRing.injective ((F.toNormalVariety k hF).toScheme.presheaf.stalk
+      (F.rayDivisor k hF ρ).1) (FF (F.toNormalVariety k hF)) (h.trans (map_zero _).symm)
   unfold ordAt
   rw [Scheme.ord_eq_iff (F.rayDivisor k hF ρ).2 hne]
   change Ring.ordFrac ((F.toNormalVariety k hF).toScheme.presheaf.stalk (F.rayDivisor k hF ρ).1)
