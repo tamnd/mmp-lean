@@ -898,6 +898,102 @@ status:
       kind: theorem
       status: proved
       note: "Check F3 for S48. The variant without the DCC on I is false in dimension one: the thresholds 1 - 1 / (i + 2) of [∞] with respect to (ℙ¹, 1 / (i + 2) [∞]) increase strictly."
+    - name: MinimalModel.smooth_affineLine_str
+      kind: instance
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The structure morphism of 𝔸¹ is smooth, because k[X] is a smooth k-algebra."
+    - name: MinimalModel.isSmooth_affineLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The affine line is smooth over k."
+    - name: MinimalModel.isSmoothAt_affineLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The affine line is smooth over k at each point."
+    - name: MinimalModel.iSup_opensRange_chart
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The ranges of the two charts 𝔸¹ ⟶ ℙ¹ cover ℙ¹."
+    - name: MinimalModel.isSmooth_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The projective line is smooth over k: the charts are open immersions from 𝔸¹ and cover ℙ¹."
+    - name: MinimalModel.pointAt_one_notMem_supp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The closed point 1 of 𝔸¹ is not in the support of c [0]."
+    - name: MinimalModel.zeroPoint_mem_supp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The closed point 0 of 𝔸¹ is in the support of c [0] when c > 0."
+    - name: MinimalModel.affineLinePair_mldBound_one
+      kind: theorem
+      status: proved
+      note: "Check F2 for S51. On (𝔸¹, c [0]) the mld at the closed point 1 is the dimension 1, 𝔸¹ is smooth at 1, and 1 is not in the support of c [0]: the equality case of S51 is attained and its conclusion holds."
+    - name: MinimalModel.affineLinePair_mldBound_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for S51. On (𝔸¹, c [0]) with 0 < c ≤ 1 the mld at the closed point 0 is 1 - c < 1, so the conclusion of S51 holds at 0."
+    - name: MinimalModel.MldBoundStrict
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S51 with the strict bound mld < dim X."
+    - name: MinimalModel.not_mldBoundStrict
+      kind: theorem
+      status: proved
+      note: "Check F3 for S51. The variant with a strict bound is false at the point 1 of (𝔸¹, 0)."
+    - name: MinimalModel.MldBoundGlobalBoundary
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S51 in which the equality case forces Δ = 0, in place of x ∉ Supp Δ."
+    - name: MinimalModel.not_mldBoundGlobalBoundary
+      kind: theorem
+      status: proved
+      note: "Check F3 for S51. The variant in which the equality case forces Δ = 0 is false at the point 1 of (𝔸¹, ½ [0])."
+    - name: MinimalModel.encMldACC_one
+      kind: theorem
+      status: proved
+      note: "Checks F3 and F4 for S52. The statement in dimension one is vacuous, since no pair of dimension one is enc."
+    - name: MinimalModel.isFree_zero_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The divisor 0 of ℙ¹ is free."
+    - name: MinimalModel.IsFree.add_projectiveLine
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The sum of two free divisors of ℙ¹ is free."
+    - name: MinimalModel.isFree_nsmul_infinity
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The divisor n [∞] of ℙ¹ is free for each n ≥ 0."
+    - name: MinimalModel.not_isFree_single_infinity_neg
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. A divisor a [∞] of ℙ¹ with a < 0 is not free, since a free divisor of ℙ¹ has a degree at least zero."
+    - name: MinimalModel.projectiveLine_fujitaFreeness_instance
+      kind: theorem
+      status: proved
+      note: "Check F2 for S56. ℙ¹ is smooth and projective, [∞] is ample, and K + m [∞] = (m - 2) [∞] is free for each m ≥ dim ℙ¹ + 1 = 2."
+    - name: MinimalModel.FujitaFreenessWeak
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S56 with the bound m ≥ dim X."
+    - name: MinimalModel.not_fujitaFreenessWeak
+      kind: theorem
+      status: proved
+      note: "Check F3 for S56. The variant with m ≥ dim X is false on ℙ¹ with L = [∞] and m = 1, since K + L = -[∞] is not free."
+    - name: MinimalModel.FujitaFreenessNoAmple
+      kind: def
+      status: proved
+      note: "In MinimalModel/Fidelity/MldFujita.lean. The variant of S56 without the hypothesis that L is ample."
+    - name: MinimalModel.not_fujitaFreenessNoAmple
+      kind: theorem
+      status: proved
+      note: "Check F3 for S56. The variant without ampleness is false on ℙ¹ with L = 0, since K = -2 [∞] is not free."
+    - name: MinimalModel.projectiveSpace4_sections_canonical_eq_bot
+      kind: theorem
+      status: proved
+      note: "Check F4 for S57. The canonical divisor -5 H of ℙ⁴ has no nonzero section, so sections is not ≠ ⊥ for each divisor."
     - name: MinimalModel.IndexConj
       kind: statement
       status: open
