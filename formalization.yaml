@@ -5638,3 +5638,27 @@ status:
       kind: theorem
       status: proved
       note: "Step B4 of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneCurveDegree.lean. The degree of a curve of the projective plane defined from its places is the degree of its equation: planeCurveDegree C = primeDegree C, over an algebraically closed field of characteristic zero."
+    - name: MinimalModel.IsIntersectionNumber.add_divisorOf
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/DotPrincipal.lean. A witness of IsIntersectionNumber D C d gives a witness of IsIntersectionNumber (D + div f) C d: replace the rational function g of the witness by g f⁻¹. It does not use H6."
+    - name: MinimalModel.IntersectionData.dot_divisorOf
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/DotPrincipal.lean. With H6 (IntersectionNumberBasics), a principal divisor meets each curve of a smooth projective surface with intersection number 0, for each IntersectionData. The centres of a witness for D · C give a witness for 0 · C = 0, and the uniqueness of H6 compares it with div f · C."
+    - name: MinimalModel.IntersectionData.dot_eq_of_isPrincipal_sub
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/DotPrincipal.lean. With H6, linearly equivalent Cartier divisors have the same intersection numbers."
+    - name: MinimalModel.IntersectionData.dot_nonneg_of_nonneg
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/DotPrincipal.lean. With H6, an effective Cartier divisor meets each curve outside its support nonnegatively, and with intersection number at least 1 when the closure of the curve meets the support (one_le_dot_of_nonneg). For two distinct curves: dot_single_nonneg and one_le_dot_single."
+    - name: MinimalModel.Surface.inter_comm_of_single
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/IntersectionForm.lean. The intersection number Surface.inter I D E is symmetric once it is symmetric on prime divisors (part 1 of H3) and each prime divisor is Cartier (part 1 of H1 on a smooth surface), by bilinearity."
+    - name: MinimalModel.Surface.h0_eq_zero_of_inter_neg
+      kind: theorem
+      status: proved
+      note: "Step A3 of milestone S5, in MinimalModel/Surface/IntersectionForm.lean. With H6, h0 D = 0 when H · D < 0 for a nef divisor H, given the symmetry on prime divisors and that prime divisors are Cartier. A nonzero section φ would give the effective divisor D + div φ, which meets H nonnegatively, and H · div φ = 0 (inter_divisorOf_right)."
