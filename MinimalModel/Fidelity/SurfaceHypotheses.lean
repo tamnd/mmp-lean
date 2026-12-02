@@ -155,10 +155,13 @@ theorem freeContractionAt_projectivePlane_line [IsAlgClosed k] [CharZero k] :
 /-- The structure morphism `F₁ → Spec k` gives isomorphisms of the sections over each open set of `Spec k`. It is the blow-down `F₁ → ℙ²` followed by `ℙ² → Spec k`, and both give isomorphisms of the sections. -/
 theorem isIso_app_blowUpPlane_str (U : (Spec (CommRingCat.of k)).Opens) :
     IsIso ((blowUpPlane k).str.app U) := by
-  have e : (blowUpPlane k).str = blowDown k ≫ (projectivePlane k).str :=
-    (blowDown_comp_P2Str (k := k)).symm
-  rw [e, Scheme.Hom.comp_app]
-  exact IsIso.comp_isIso' (isIso_app_projectivePlane_str U) (isIso_blowDown_app _)
+  have h1 : IsIso ((P2Str k).app U) := isIso_app_projectivePlane_str U
+  have h2 : IsIso ((blowDown k).app (P2Str k ⁻¹ᵁ U)) := isIso_blowDown_app _
+  have h3 : IsIso ((blowDown k ≫ P2Str k).app U) := by
+    rw [Scheme.Hom.comp_app]
+    exact IsIso.comp_isIso' h1 h2
+  rw [blowDown_comp_P2Str] at h3
+  exact h3
 
 /-- The structure morphism `F₁ → Spec k` is a contraction. -/
 theorem isContraction_blowUpPlane_str :
