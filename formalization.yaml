@@ -5698,6 +5698,38 @@ status:
       kind: theorem
       status: proved
       note: An invariant with values in an ACC set that strictly increases at each step gives termination. The lemmas not_exists_chain_of_lsc and shokurovLemma_pi reduce to it.
+    - name: MinimalModel.HasChain
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. Part HASH1 of the claim arXiv-2609-33679 of tamnd/mmp (route R1). HasChain step a n says that there is a chain of n steps of the relation step from a."
+    - name: MinimalModel.HasChain.mono
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. A chain of n steps gives a chain of m steps when m <= n."
+    - name: MinimalModel.hasChain_succ
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. A chain of n + 1 steps from a is a step from a to b and a chain of n steps from b."
+    - name: MinimalModel.HasChain.transport
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. A chain moves along a relation r that is compatible with the steps on the states that a chain from a0 reaches."
+    - name: MinimalModel.exists_step_forall_hasChain
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. If the chains from a reachable state have no bound, then a next state has the same property. The proof is the pigeonhole principle, Finite.exists_infinite_fiber, on a finite set of next states that represents each next state up to r."
+    - name: MinimalModel.exists_seq_of_forall_hasChain
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. If the chains from a0 have no bound, then an infinite chain of steps starts at a0."
+    - name: MinimalModel.exists_bound_of_finite_branching
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. Step 1 of part HASH1 (Hashizume, arXiv:2609.33679, Theorem 7.2), a form of Koenig's lemma. With finite branching up to a compatible relation r, and no infinite chain from a0, one N bounds the length of each chain from a0. The relation r need not be an equivalence."
+    - name: MinimalModel.exists_len_le_of_finite_branching
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HashizumeBound.lean. Step 2 of part HASH1 (Hashizume, arXiv:2609.33679, Theorem 7.2). If no infinite sequence of steps starts at a pair model A, and the next steps are finite up to a compatible relation r, then one N bounds the length of each Program A. Termination and the finite branching are named hypotheses, so S25 is not proved."
     - name: Ideal.height_add_ringKrullDim_quotient_of_finiteType
       kind: theorem
       status: proved
