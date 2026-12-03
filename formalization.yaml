@@ -6006,3 +6006,23 @@ status:
       kind: theorem
       status: proved
       note: "Step B3a of milestone S5. The dimension of the space of sections of a divisor D of ℙ² is C(deg D + 2, 2), and it is zero when deg D < 0 (Hartshorne, Algebraic Geometry, Proposition II.5.13)."
+    - name: MinimalModel.planeDegree_projectivePlaneCanonical
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean. The canonical divisor K = -3 L of ℙ² has degree -3."
+    - name: MinimalModel.planeDegreeReal_pos_of_isAmple
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. An ample ℝ-divisor of ℙ² has a positive degree."
+    - name: MinimalModel.inter_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. The intersection number of two divisors of ℙ² is the product of their degrees."
+    - name: MinimalModel.h0_add_h0_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. Riemann-Roch and Serre duality on ℙ²: h⁰(D) + h⁰(K - D) = 1 + D · (D - K) / 2 for each divisor D (Hartshorne, Algebraic Geometry, Theorem V.1.6)."
+    - name: MinimalModel.surfaceRiemannRochAt_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 for H2 of S5 on ℙ², step B3b. The model (ℙ², 0) is a smooth surface, and the conclusion of H2 holds for it with χ = 1."

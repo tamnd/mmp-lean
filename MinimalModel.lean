@@ -322,3 +322,4 @@ import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound
 import MinimalModel.ForMathlib.MvPolynomialDegreeCount
 import MinimalModel.Fidelity.ProjectivePlaneSections
+import MinimalModel.Fidelity.ProjectivePlaneRiemannRoch
