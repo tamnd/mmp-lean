@@ -185,7 +185,7 @@ theorem mul_inv_mem_stalkSubmodule {x : X.toScheme} (hx : coheight x = 1) {D : D
     exact (stalkSubring x).zero_mem
   have hφ' := (mem_sections_iff.mp hφ).resolve_left h0
   refine (mem_stalkSubring_iff ⟨x, hx⟩ (mul_ne_zero h0 (inv_ne_zero hg))).mpr ?_
-  rw [ordAt_mul_of_ne_zero h0 (inv_ne_zero hg), ordAt_inv hg]
+  rw [ordAt_mul_of_ne_zero h0 (inv_ne_zero hg) ⟨x, hx⟩, ordAt_inv hg ⟨x, hx⟩]
   have := hφ' ⟨x, hx⟩
   omega
 
@@ -220,14 +220,14 @@ theorem ker_restrictSections {x : X.toScheme} (hx : coheight x = 1) {D : Divisor
     rw [map_zero] at ht
     exact mul_ne_zero h0 (inv_ne_zero hg) ht.symm
   have hφ := (mem_sections_iff.mp φ.2).resolve_left h0
-  rw [residue_eq_zero_iff_one_le_ordAt hx ht0, ht, ordAt_mul_of_ne_zero h0 (inv_ne_zero hg),
-    ordAt_inv hg, mem_sections_iff]
+  rw [residue_eq_zero_iff_one_le_ordAt hx ht0, ht,
+    ordAt_mul_of_ne_zero h0 (inv_ne_zero hg) ⟨x, hx⟩, ordAt_inv hg ⟨x, hx⟩, mem_sections_iff]
   constructor
   · intro h1
     refine Or.inr fun P => ?_
     rw [Finsupp.sub_apply]
     by_cases hP : P = ⟨x, hx⟩
-    · rw [hP, Finsupp.single_eq_same]
+    · rw [hP, Finsupp.single_eq_same (a := (⟨x, hx⟩ : PrimeDivisor X))]
       omega
     · rw [Finsupp.single_eq_of_ne hP]
       have := hφ P
@@ -235,7 +235,7 @@ theorem ker_restrictSections {x : X.toScheme} (hx : coheight x = 1) {D : Divisor
   · rintro (h | h)
     · exact absurd h h0
     have := h ⟨x, hx⟩
-    rw [Finsupp.sub_apply, Finsupp.single_eq_same] at this
+    rw [Finsupp.sub_apply, Finsupp.single_eq_same (a := (⟨x, hx⟩ : PrimeDivisor X))] at this
     omega
 
 /-- The divisor `D - P` is at most `D`. -/
