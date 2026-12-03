@@ -110,6 +110,8 @@ theorem exists_algebraMap_stalk_eq_of_ord_nonneg_of_isAffineOpen
   have := hX ((⟨hU.fromSpec Q, hxU⟩ : U) : X)
   obtain ⟨t, ht⟩ := exists_algebraMap_eq_of_ord_nonneg (x := ((⟨hU.fromSpec Q, hxU⟩ : U) : X))
     hx1 (h _ hx1 hxy)
+  -- The point is not a variable of `U`, so the instance search does not find this algebra.
+  letI := X.presheaf.algebra_section_stalk (⟨hU.fromSpec Q, hxU⟩ : U)
   have hloc : IsLocalization.AtPrime
       (X.presheaf.stalk ((⟨hU.fromSpec Q, hxU⟩ : U) : X)) q :=
     hU.isLocalization_stalk' Q hxU
