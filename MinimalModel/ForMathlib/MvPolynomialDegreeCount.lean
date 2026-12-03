@@ -7,6 +7,7 @@ import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-!
 # The dimension of the polynomials of bounded total degree
