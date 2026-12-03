@@ -7,7 +7,7 @@ import MinimalModel.ForMathlib.MonoidAlgebraAway
 /-!
 # The homogeneous localization of a graded monoid algebra at a singular vertex
 
-Let `M` be a commutative additive monoid with a degree `deg : M →+ ℕ`, and let `k[M]` have the grading by `deg`. Let `s` be an element of degree one, and let `π : M →+ N` be an additive map with `π s = 0`, with a section `ℓ : N →+ M`. Let the degree and `π` together be injective on `M`. Then the degree zero part `k[M]_(s)` of the localization at `s` is the monoid algebra `k[N]` (`AddMonoidAlgebra.AwayMonoidChart.awayEquiv`).
+Let `M` be a commutative additive monoid with a degree `deg : M →+ ℕ`, and let `k[M]` have the grading by `deg`. Let `s` be an element of degree one, and let `π : M →+ N` be an additive map with `π s = 0`, with a section `ℓ : N → M`. The section need not be additive. Let the degree and `π` together be injective on `M`. Then the degree zero part `k[M]_(s)` of the localization at `s` is the monoid algebra `k[N]` (`AddMonoidAlgebra.AwayMonoidChart.awayEquiv`).
 
 This is the chart of a projective toric variety at a vertex `s` of the polytope that need not be smooth: `N` is the monoid of the lattice points in the cone of the polytope at `s`. The charts of `MinimalModel/ForMathlib/MonoidAlgebraAway.lean` are the case where `N` is free.
 
@@ -26,14 +26,14 @@ namespace AddMonoidAlgebra
 
 variable {k : Type u} [Field k] {M : Type v} [AddCommMonoid M] {deg : M →+ ℕ}
 
-/-- The data of an affine chart of `Proj k[M]` at a vertex: an element `s` of degree one, and an additive map `π : M →+ N` with `π s = 0` and a section `ℓ`, such that the degree and `π` are injective on `M`. -/
+/-- The data of an affine chart of `Proj k[M]` at a vertex: an element `s` of degree one, and an additive map `π : M →+ N` with `π s = 0` and a section `ℓ` (a map, not necessarily additive), such that the degree and `π` are injective on `M`. -/
 structure AwayMonoidChart (deg : M →+ ℕ) (N : Type w) [AddCommMonoid N] where
   /-- The element at which the chart localizes. -/
   s : M
   /-- The map to the monoid of the chart. -/
   π : M →+ N
-  /-- A section of `π`. -/
-  ℓ : N →+ M
+  /-- A section of `π`. It need not be additive. -/
+  ℓ : N → M
   deg_s : deg s = 1
   π_s : π s = 0
   π_ℓ : ∀ n, π (ℓ n) = n
