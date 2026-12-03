@@ -74,7 +74,7 @@ theorem valueAt_algebraMap (x : X.toScheme) (t : X.toScheme.presheaf.stalk x) :
   exact congrArg (X.toScheme.residue x).hom (injective_algebraMap_stalk x h.choose_spec)
 
 /-- The constants of the function field are in the stalk at each point. -/
-theorem algebraMap_mem_stalkSubring (x : X.toScheme) (c : k) :
+theorem constant_mem_stalkSubring (x : X.toScheme) (c : k) :
     algebraMap k (FF X) c ∈ stalkSubring x :=
   RingHom.mem_range.mpr ⟨_, algebraMap_germ_toΓ x c⟩
 
@@ -85,7 +85,7 @@ def stalkSubmodule (x : X.toScheme) : Submodule k (FF X) where
   zero_mem' := (stalkSubring x).zero_mem
   smul_mem' c f hf := by
     rw [Algebra.smul_def]
-    exact (stalkSubring x).mul_mem (algebraMap_mem_stalkSubring x c) hf
+    exact (stalkSubring x).mul_mem (constant_mem_stalkSubring x c) hf
 
 theorem mem_stalkSubmodule_iff {x : X.toScheme} {f : FF X} :
     f ∈ stalkSubmodule x ↔ f ∈ stalkSubring x :=
@@ -128,7 +128,12 @@ private theorem ordAt_algebraMap_of_isUnit {x : X.toScheme} (hx : coheight x = 1
   have h0 := left_ne_zero_of_mul_eq_one h1
   have h0' := right_ne_zero_of_mul_eq_one h1
   have e := ordAt_mul_of_ne_zero h0 h0' ⟨x, hx⟩
-  rw [h1, ← map_one (algebraMap k (FF X)), ordAt_algebraMap] at e
+  rw [h1] at e
+  -- The order of `1` is zero.
+  have e1 : ordAt ((1 : FF X) * 1) ⟨x, hx⟩ = ordAt (1 : FF X) ⟨x, hx⟩ + ordAt (1 : FF X) ⟨x, hx⟩ :=
+    ordAt_mul_of_ne_zero one_ne_zero one_ne_zero _
+  have e2 : ordAt ((1 : FF X) * 1) ⟨x, hx⟩ = ordAt (1 : FF X) ⟨x, hx⟩ :=
+    congrArg (fun f => ordAt f ⟨x, hx⟩) (mul_one 1)
   have a1 := (mem_stalkSubring_iff ⟨x, hx⟩ h0).mp (RingHom.mem_range.mpr ⟨_, rfl⟩)
   have a2 := (mem_stalkSubring_iff ⟨x, hx⟩ h0').mp (RingHom.mem_range.mpr ⟨_, rfl⟩)
   omega
