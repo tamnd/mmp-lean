@@ -5986,3 +5986,23 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. The algebraic Hartogs property. Let R be a noetherian domain that is integrally closed, with fraction field K. An element of K that is in the localization of R at each prime of height one is in R."
+    - name: MvPolynomial.finrank_restrictTotalDegree
+      kind: theorem
+      status: proved
+      note: "Step B3a of milestone S5, in MinimalModel/ForMathlib/MvPolynomialDegreeCount.lean. The polynomials in n + 1 variables of total degree at most d form a module of rank C(d + n + 1, n + 1). The proof counts the monomials with stars and bars and adds the counts with the hockey-stick identity."
+    - name: MinimalModel.exists_algebraMap_plane_eq_of_ordAt_nonneg
+      kind: theorem
+      status: proved
+      note: "Step B3a of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneSections.lean. A nonzero rational function on the affine plane with no pole is a polynomial."
+    - name: MinimalModel.sections_planeLine_eq_map
+      kind: theorem
+      status: proved
+      note: "Step B3a of milestone S5. Let L be the line X₀ = 0 of ℙ² and let d ≥ 0. The sections of d L are the functions given by the polynomials of total degree at most d on the chart X₀ ≠ 0."
+    - name: MinimalModel.sections_planeLine_eq_bot
+      kind: theorem
+      status: proved
+      note: "Step B3a of milestone S5. Let L be the line X₀ = 0 of ℙ² and let d < 0. Then d L has no nonzero section."
+    - name: MinimalModel.h0_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3a of milestone S5. The dimension of the space of sections of a divisor D of ℙ² is C(deg D + 2, 2), and it is zero when deg D < 0 (Hartshorne, Algebraic Geometry, Proposition II.5.13)."
