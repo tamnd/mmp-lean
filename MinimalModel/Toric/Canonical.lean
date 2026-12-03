@@ -156,10 +156,10 @@ theorem smul_logWedge_mem (P : PrimeDivisor (F.toNormalVariety k hF))
 
 /-- Replace the vector `e_p` of the standard basis by `v`. The log form of the new basis is `v_p ω`. -/
 theorem logWedge_update (p : Fin (F.toNormalVariety k hF).dim) (v : Fin n → ℤ) :
-    F.logWedge k hF (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p v) =
+    F.logWedge k hF (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p v) =
       ((v (F.formIndex k hF p) : ℤ) : FF (F.toNormalVariety k hF)) • F.logForm k hF := by
   have h1 : (fun i => F.logDiff k hF
-      (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p v i)) =
+      (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p v i)) =
       Function.update (fun i => F.logDiff k hF (Pi.single (F.formIndex k hF i) 1)) p
         (∑ j, ((v (F.formIndex k hF j) : ℤ) : FF (F.toNormalVariety k hF)) •
           F.logDiff k hF (Pi.single (F.formIndex k hF j) 1)) := by
@@ -169,10 +169,10 @@ theorem logWedge_update (p : Fin (F.toNormalVariety k hF).dim) (v : Fin n → �
       exact ((F.formIndex k hF).sum_comp fun l =>
         ((v l : ℤ) : FF (F.toNormalVariety k hF)) • F.logDiff k hF (Pi.single l 1)).symm
     · simp only [Function.update_of_ne hi]
-  have h2 : F.logWedge k hF (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p v) =
+  have h2 : F.logWedge k hF (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p v) =
       exteriorPower.ιMulti (FF (F.toNormalVariety k hF)) (F.toNormalVariety k hF).dim
         (fun i => F.logDiff k hF
-          (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p v i)) := rfl
+          (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p v i)) := rfl
   have h3 : F.logForm k hF =
       exteriorPower.ιMulti (FF (F.toNormalVariety k hF)) (F.toNormalVariety k hF).dim
         (fun i => F.logDiff k hF (Pi.single (F.formIndex k hF i) 1)) := rfl
@@ -199,7 +199,7 @@ theorem logWedge_rayFamily (u m₀ : Fin n → ℤ) (p : Fin (F.toNormalVariety 
       Function.update (fun i => ((u (F.formIndex k hF i) : ℤ) : FF (F.toNormalVariety k hF))) p 0
         i • F.logDiff k hF (F.rayFamily k hF u m₀ p p)) =
       fun i => F.logDiff k hF
-        (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p m₀ i) := by
+        (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p m₀ i) := by
     funext i
     by_cases hi : i = p
     · rw [hi]
@@ -250,7 +250,7 @@ theorem logForm_eq_sum {u m₀ : Fin n → ℤ} (hm₀ : m₀ ⬝ᵥ u = 1) :
 def rayDerivs (u m₀ : Fin n → ℤ) (p l : Fin (F.toNormalVariety k hF).dim) :
     Derivation k (FF (F.toNormalVariety k hF)) (FF (F.toNormalVariety k hF)) :=
   Pi.mulSingle p (F.character k hF m₀)⁻¹ l •
-    F.logDeriv k hF (Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p u l)
+    F.logDeriv k hF (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p u l)
 
 /-- The coefficient map of `rayDerivs u m₀ p` sends `ω` to `u_p / χ^{m₀}`. -/
 theorem wedgeCoeff_rayDerivs_logForm (u m₀ : Fin n → ℤ) (p : Fin (F.toNormalVariety k hF).dim) :
@@ -261,7 +261,7 @@ theorem wedgeCoeff_rayDerivs_logForm (u m₀ : Fin n → ℤ) (p : Fin (F.toNorm
         (F.logDiff k hF (Pi.single (F.formIndex k hF r) 1))).det :=
     wedgeCoeff_ιMulti _ fun r => F.logDiff k hF (Pi.single (F.formIndex k hF r) 1)
   have hA : ∀ r l, (Pi.single (F.formIndex k hF r) 1 : Fin n → ℤ) ⬝ᵥ
-      Function.update (fun i => Pi.single (F.formIndex k hF i) 1) p u l =
+      Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p u l =
       Matrix.updateCol (1 : Matrix (Fin (F.toNormalVariety k hF).dim)
         (Fin (F.toNormalVariety k hF).dim) ℤ) p (fun r => u (F.formIndex k hF r)) r l := by
     intro r l
@@ -483,7 +483,7 @@ theorem smul_logForm_mem_iff_rayDivisor (ρ : F.Ray) {g : FF (F.toNormalVariety 
         F.rayDerivs k hF (F.generator ρ) m₀ p l x ∈ stalkSubring (F.rayDivisor k hF ρ).1 := by
       intro p l x hx
       by_cases hl : l = p
-      · rw [hl, rayDerivs, Pi.mulSingle_eq_same, Function.update_self]
+      · rw [hl, rayDerivs, Pi.mulSingle_eq_same p (F.character k hF m₀)⁻¹, Function.update_self]
         exact F.map_mem_stalkSubring_rayDivisor k hF ρ
           ((F.character k hF m₀)⁻¹ • F.logDeriv k hF (F.generator ρ))
           (F.exists_rayDeriv k hF ρ hm₀) hx
@@ -513,7 +513,12 @@ theorem smul_logForm_mem_iff_rayDivisor (ρ : F.Ray) {g : FF (F.toNormalVariety 
   · intro h
     rw [F.logForm_eq_sum k hF hm₀, Finset.smul_sum]
     refine sum_mem fun p _ => ?_
-    rw [smul_comm, Int.cast_smul_eq_zsmul (FF (F.toNormalVariety k hF))]
+    have e : g • (((F.generator ρ (F.formIndex k hF p) : ℤ) : FF (F.toNormalVariety k hF)) •
+        F.logWedge k hF (F.rayFamily k hF (F.generator ρ) m₀ p)) =
+        F.generator ρ (F.formIndex k hF p) •
+          (g • F.logWedge k hF (F.rayFamily k hF (F.generator ρ) m₀ p)) := by
+      rw [smul_comm, Int.cast_smul_eq_zsmul]
+    refine (congrArg (· ∈ formLattice (stalkSubring (F.rayDivisor k hF ρ).1)) e).mpr ?_
     refine zsmul_mem (F.smul_logWedge_mem k hF (F.rayDivisor k hF ρ)
       (F.rayFamily k hF (F.generator ρ) m₀ p) hg (fun i => ?_) ?_) _
     · rw [F.ordAt_character k hF, F.rayFamily_dotProduct k hF hm₀]
