@@ -40,11 +40,11 @@ theorem exists_int_of_real_fintype {ι : Type*} [Fintype ι] (c : ι → ℝ) (Z
   obtain ⟨m, hmZ, hmP⟩ := exists_int_of_real (fun j => c (e.symm j))
     (Z.image fun z j => z (e.symm j)) (P.image fun p j => p (e.symm j))
     (fun z hz => by
-      obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hz
-      exact (e.symm.sum_comp fun i => c i * (z i : ℝ)).trans (hZ z hz))
+      obtain ⟨z', hz', rfl⟩ := Finset.mem_image.mp hz
+      exact (e.symm.sum_comp fun i => c i * (z' i : ℝ)).trans (hZ z' hz'))
     (fun p hp => by
-      obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hp
-      exact (hP p hp).trans_eq (e.symm.sum_comp fun i => c i * (p i : ℝ)).symm)
+      obtain ⟨p', hp', rfl⟩ := Finset.mem_image.mp hp
+      exact (hP p' hp').trans_eq (e.symm.sum_comp fun i => c i * (p' i : ℝ)).symm)
   refine ⟨fun i => m (e i), fun z hz => ?_, fun p hp => ?_⟩
   · have h := hmZ _ (Finset.mem_image_of_mem (fun z j => z (e.symm j)) hz)
     have h2 := e.sum_comp fun j => m j * z (e.symm j)
@@ -84,8 +84,8 @@ theorem sum_mul_convexityVec [DecidableEq F.Ray] [DecidableEq F.MaximalCone] {R 
       x (Sum.inl ρ) + ∑ i, x (Sum.inr (σ, i)) * (F.generator ρ i : R) := by
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
   simp only [convexityVec, Sum.elim_inl, Sum.elim_inr, Int.cast_ite, Int.cast_one, Int.cast_zero,
-    mul_ite, mul_one, mul_zero, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    mul_ite, mul_one, mul_zero, Finset.sum_ite_irrel, Finset.sum_const_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- The value of the linear expression `a_ρ + ⟨m_σ, u_ρ⟩` at an integral vector of unknowns. -/
 theorem sum_mul_convexityVec_int [DecidableEq F.Ray] [DecidableEq F.MaximalCone]
