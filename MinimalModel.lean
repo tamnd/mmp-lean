@@ -320,3 +320,4 @@ import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.Fidelity.IntersectionNumberUnique
 import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound
+import MinimalModel.Fidelity.BlowUpPlaneFreeContraction
