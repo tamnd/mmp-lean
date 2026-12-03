@@ -136,7 +136,7 @@ theorem isContraction_blowDown :
 theorem exists_isDivOn_preimage_blowDown (y : (projectivePlane k).toScheme) :
     ∃ V : (projectivePlane k).toScheme.Opens, y ∈ V ∧ ∃ φ : FF (blowUpPlane k),
       IsDivOn (Finsupp.single (blowUpLine k) 1) φ
-        (blowDown k ⁻¹ᵁ V : Set (blowUpPlane k).toScheme) := by
+        (blowDown k ⁻¹ᵁ V : Set (BlP2 k)) := by
   by_cases h1 : y ∈ Set.range (planeChart k (0 : Fin 2).succ)
   · have hc : ∀ P : PrimeDivisor (blowUpPlane k),
         P.1 ∈ (blowDown k ⁻¹ᵁ (planeChart k (0 : Fin 2).succ).opensRange : Set (BlP2 k)) →
