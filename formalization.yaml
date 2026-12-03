@@ -5986,3 +5986,7 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. The algebraic Hartogs property. Let R be a noetherian domain that is integrally closed, with fraction field K. An element of K that is in the localization of R at each prime of height one is in R."
+    - name: MinimalModel.Toric.Fan.IsProjectiveFan.exists_isRelAmple
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step B2, in MinimalModel/Toric/IntegralAmple.lean. Let k be a field and Sigma a projective fan with a cone. Then there is a torus-invariant divisor E with integer coefficients that satisfies the integral strict convexity condition (MinimalModel.Toric.Fan.IsStrictlyConvex), and the Weil divisor of E is ample relative to X_Sigma -> Spec k (Cox, Little and Schenck, Theorem 6.1.14 and Section 7.2). The real data of the ample divisor solve a system of equations and strict inequalities with integer coefficients, so the system has an integral solution (MinimalModel.Toric.Fan.IsAmple.exists_isStrictlyConvex)."
