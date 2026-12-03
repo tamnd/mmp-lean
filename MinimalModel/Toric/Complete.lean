@@ -81,8 +81,7 @@ theorem Fan.exists_int_notMem_support (F : Fan n) (hc : ¬F.IsComplete) :
       F.finite.isClosed_biUnion fun σ hσ => F.isClosed_of_mem hσ
   obtain ⟨x, hx⟩ : ∃ x, x ∉ F.support := by
     by_contra h
-    push_neg at h
-    exact hc (Set.eq_univ_of_forall h)
+    exact hc (Set.eq_univ_of_forall (not_exists_not.mp h))
   obtain ⟨r, hr⟩ := (DenseRange.piMap fun _ : Fin n => Rat.denseRange_cast (𝕜 := ℝ)).exists_mem_open
     hclosed.isOpen_compl ⟨x, hx⟩
   obtain ⟨d, hd, v, hv⟩ := exists_int_smul_eq r
@@ -107,15 +106,16 @@ the point `λ_v(t)` of the torus `T_N = Spec k[M]` over the field `k((t))` of La
 def oneParamHom (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) :
     AddMonoidAlgebra k (dualMonoid σ) →ₐ[k] LaurentSeries k :=
   AddMonoidAlgebra.lift k (LaurentSeries k) (dualMonoid σ)
-    { toFun := fun m => HahnSeries.single ((Multiplicative.toAdd m : Fin n → ℤ) ⬝ᵥ v) 1
+    { toFun := fun m =>
+        HahnSeries.single (((Multiplicative.toAdd m : dualMonoid σ) : Fin n → ℤ) ⬝ᵥ v) 1
       map_one' := by simp
-      map_mul' := fun a b => by simp [add_dotProduct] }
+      map_mul' := fun a b => by simp [add_dotProduct, HahnSeries.single_mul_single] }
 
 theorem oneParamHom_single (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) (m : dualMonoid σ)
     (r : k) :
     oneParamHom k v σ (single m r) = r • HahnSeries.single ((m : Fin n → ℤ) ⬝ᵥ v) 1 := by
   rw [oneParamHom, lift_single]
-  rfl
+  try rfl
 
 /-- The maps `k[S_σ] → k((t))` of a cone and of a face agree on `k[S_σ]`. -/
 theorem oneParamHom_comp_dualMonoidMap (v : Fin n → ℤ) {σ τ : PointedCone ℝ (NR n)}
@@ -133,8 +133,22 @@ theorem oneParamHom_comp_dualMonoidMap (v : Fin n → ℤ) {σ τ : PointedCone 
 theorem oneParamHom_comp_algebraMap (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) :
     (oneParamHom k v σ).toRingHom.comp (algebraMap k (AddMonoidAlgebra k (dualMonoid σ))) =
       (algebraMap (PowerSeries k) (LaurentSeries k)).comp (algebraMap k (PowerSeries k)) := by
-  ext r
-  simp [PowerSeries.algebraMap_apply, HahnSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
+  rw [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap]
+  refine RingHom.ext fun r => ?_
+  simp [HahnSeries.algebraMap_apply, PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
+
+/-- The point `Spec k((t)) ⟶ U_σ` of the map `k[S_σ] → k((t))`, `χ^m ↦ t^{⟨m, v⟩}`. -/
+def oneParamChart (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) :
+    Spec (CommRingCat.of (LaurentSeries k)) ⟶ affineToric k σ :=
+  Spec.map (CommRingCat.ofHom (oneParamHom k v σ).toRingHom)
+
+/-- The points `Spec k((t)) ⟶ U_τ ⟶ U_σ` and `Spec k((t)) ⟶ U_σ` agree for a face `τ ≤ σ`. -/
+theorem oneParamChart_affineToricMap (v : Fin n → ℤ) {σ τ : PointedCone ℝ (NR n)} (h : τ ≤ σ) :
+    oneParamChart k v τ ≫ affineToricMap k h = oneParamChart k v σ := by
+  have e := Spec.map_comp (CommRingCat.ofHom (dualMonoidMap k h))
+    (CommRingCat.ofHom (oneParamHom k v τ).toRingHom)
+  rw [← CommRingCat.ofHom_comp, oneParamHom_comp_dualMonoidMap] at e
+  exact e.symm
 
 namespace Fan
 
@@ -143,18 +157,20 @@ variable (F : Fan n) (hF : F.cones.Nonempty)
 /-- **The point `λ_v(t)` of `X_Σ` over `k((t))`.** It is the point of the torus `T_N` given by
 `oneParamHom`, followed by the chart `T_N ⟶ X_Σ` of the zero cone. -/
 def oneParamPoint (v : Fin n → ℤ) : Spec (CommRingCat.of (LaurentSeries k)) ⟶ F.toricVariety k :=
-  Spec.map (CommRingCat.ofHom (oneParamHom k v (F.torusCone hF).1).toRingHom) ≫
-    F.toricChart k (F.torusCone hF)
+  oneParamChart k v (F.torusCone hF).1 ≫ F.toricChart k (F.torusCone hF)
 
 /-- Over `Spec k`, the point `λ_v(t)` is the point of `Spec k[[t]]` over `k((t))`. -/
 theorem oneParamPoint_toricVarietyHom (v : Fin n → ℤ) :
     F.oneParamPoint k hF v ≫ F.toricVarietyHom k =
       Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k))) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))) := by
-  rw [oneParamPoint, Category.assoc, toricChart_toricVarietyHom, affineToricHom, ← Spec.map_comp,
-    ← Spec.map_comp]
-  congr 1
-  rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, oneParamHom_comp_algebraMap]
+  rw [oneParamPoint, Category.assoc, toricChart_toricVarietyHom]
+  have e := Spec.map_comp
+    (CommRingCat.ofHom (algebraMap k (AddMonoidAlgebra k (dualMonoid (F.torusCone hF).1))))
+    (CommRingCat.ofHom (oneParamHom k v (F.torusCone hF).1).toRingHom)
+  rw [← CommRingCat.ofHom_comp, oneParamHom_comp_algebraMap, CommRingCat.ofHom_comp,
+    Spec.map_comp] at e
+  exact e.symm
 
 /-- **The curve `λ_v(t)` has no limit at `t = 0` when `v` is outside the support** (Cox, Little
 and Schenck, Proposition 3.2.2 and the proof of Theorem 3.4.6). Let `v` be a lattice point that
@@ -171,28 +187,32 @@ theorem not_exists_lift {v : Fin n → ℤ} (hv : ∀ σ ∈ F.cones, toNR v ∉
     rintro _ ⟨p, rfl⟩
     exact ((IsLocalRing.specializes_closedPoint p).map l.continuous).mem_open
       (F.toricChart k σ).isOpenEmbedding.isOpen_range ⟨y, hy⟩
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective (IsOpenImmersion.lift (F.toricChart k σ) l hrange)
-  have hφl : Spec.map φ ≫ F.toricChart k σ = l := by
-    rw [hφ, IsOpenImmersion.lift_fac]
+  obtain ⟨g, hg⟩ : ∃ g : Spec (CommRingCat.of (PowerSeries k)) ⟶ affineToric k σ.1,
+      g ≫ F.toricChart k σ = l :=
+    ⟨IsOpenImmersion.lift (F.toricChart k σ) l hrange, IsOpenImmersion.lift_fac _ _ _⟩
   have hle : (F.torusCone hF).1 ≤ σ.1 := bot_le
   -- so the map `k[S_σ] → k((t))` factors through `k[[t]]`
-  have h2 : Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k))) ≫
-      Spec.map φ = Spec.map (CommRingCat.ofHom (oneParamHom k v σ.1).toRingHom) := by
-    rw [← cancel_mono (F.toricChart k σ), Category.assoc, hφl, hl, oneParamPoint,
-      ← F.affineToricMap_toricChart k hle, ← Category.assoc, affineToricMap, ← Spec.map_comp,
-      ← CommRingCat.ofHom_comp, oneParamHom_comp_dualMonoidMap]
-  rw [← Spec.map_comp, Spec.map_inj] at h2
+  have h2 : Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k))) ≫ g =
+      oneParamChart k v σ.1 := by
+    refine (cancel_mono (F.toricChart k σ)).mp ?_
+    rw [Category.assoc, hg, hl, oneParamPoint, ← F.affineToricMap_toricChart k hle,
+      ← Category.assoc, oneParamChart_affineToricMap]
+  obtain ⟨φ, rfl⟩ := Spec.map_surjective g
+  have h3 : φ ≫ CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k)) =
+      CommRingCat.ofHom (oneParamHom k v σ.1).toRingHom :=
+    Spec.map_injective ((Spec.map_comp _ _).trans h2)
   -- a point `m ∈ S_σ` with `⟨m, v⟩ < 0` gives `t^{⟨m, v⟩}`, which is not a power series
   obtain ⟨m, hm, hneg⟩ := exists_mem_dualMonoid_dotProduct_neg (F.rational σ.1 σ.2) (hv σ.1 σ.2)
-  have h3 := congrArg (fun f => (f.hom (single (⟨m, hm⟩ : dualMonoid σ.1) (1 : k))).coeff
-    (m ⬝ᵥ v)) h2
+  have h4 := congrArg (fun f : CommRingCat.of (AddMonoidAlgebra k (dualMonoid σ.1)) ⟶
+      CommRingCat.of (LaurentSeries k) =>
+    (f.hom (single (⟨m, hm⟩ : dualMonoid σ.1) (1 : k))).coeff (m ⬝ᵥ v)) h3
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe, oneParamHom_single, one_smul,
-    LaurentSeries.coe_algebraMap] at h3
-  rw [PowerSeries.coeff_coe, if_pos hneg] at h3
-  rw [HahnSeries.coeff_single_same] at h3
-  exact zero_ne_one h3
+    LaurentSeries.coe_algebraMap, PowerSeries.coeff_coe, hneg, ↓reduceIte,
+    HahnSeries.coeff_single_same] at h4
+  exact zero_ne_one h4
 
+include hF in
 /-- **If `X_Σ` is universally closed over `k`, then the fan is complete** (Cox, Little and
 Schenck, Theorem 3.4.6, one direction). Let `k` be a field and `Σ` a fan with a cone. If the
 structure morphism `X_Σ → Spec k` is universally closed, then each vector of `N_ℝ` is in a cone of
@@ -214,7 +234,7 @@ theorem isComplete_of_universallyClosed [UniversallyClosed (F.toricVarietyHom k)
       i₁ := F.oneParamPoint k hF v
       i₂ := Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k)))
       commSq := ⟨F.oneParamPoint_toricVarietyHom k hF v⟩ }
-  obtain ⟨l, hl, -⟩ := (hE S).exists_lift
+  obtain ⟨⟨l, hl, -⟩⟩ := (hE S).exists_lift
   exact F.not_exists_lift k hF hv ⟨l, hl⟩
 
 end Fan
