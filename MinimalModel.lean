@@ -318,3 +318,4 @@ import MinimalModel.Fidelity.IitakaStrict
 import MinimalModel.Fidelity.KawamataViehwegDegreeZero
 import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.Fidelity.IntersectionNumberUnique
+import MinimalModel.ForMathlib.HeightOneIntersection
