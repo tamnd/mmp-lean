@@ -11,6 +11,8 @@ Let `f : X ⟶ Spec R` satisfy the existence part of the valuative criterion, fo
 
 The proof applies the valuative criterion to the valuation ring of `v`. The lift sends the closed point to the centre, and its map of stalks gives the map to the valuation ring.
 
+Let `f` satisfy the uniqueness part of the valuative criterion, for example a separated morphism. Then the centre is unique (`AlgebraicGeometry.Scheme.eq_of_specializes_valuation_le_one`). A centre `p` gives a morphism from the spectrum of the valuation ring of `v` to `X`, through the stalk at `p`, that sends the closed point to `p`. Two centres give two lifts of the same square, and the valuative criterion makes them equal.
+
 This is a general fact that is not in Mathlib. It can go upstream.
 -/
 
@@ -81,5 +83,77 @@ theorem exists_specializes_valuation_le_one (f : X ⟶ Spec R)
     refine isUnit_iff_exists_inv.mpr ⟨⟨(φ s : X.residueField x)⁻¹, ?_⟩, Subtype.ext ?_⟩
     · exact (v.mem_valuationSubring_iff _).mpr (by rw [map_inv₀, h1, inv_one])
     · exact mul_inv_cancel₀ h0
+
+/-- Let `p` be a centre of `v` on the closure of `x`. Then there is a morphism `l` from the spectrum of the valuation ring of `v` to `X` that sends the closed point to `p`. The composition of `Spec κ(x) ⟶ Spec O` and `l` is the point `x`. -/
+theorem exists_lift_of_specializes {x : X} {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation (X.residueField x) Γ₀) {p : X} (h : x ⤳ p)
+    (hle : ∀ s, v ((X.presheaf.stalkSpecializes h ≫ X.residue x) s) ≤ 1)
+    (hlt : ∀ s ∈ maximalIdeal (X.presheaf.stalk p),
+      v ((X.presheaf.stalkSpecializes h ≫ X.residue x) s) < 1) :
+    ∃ l : Spec (CommRingCat.of v.valuationSubring) ⟶ X,
+      Spec.map (CommRingCat.ofHom (algebraMap v.valuationSubring (X.residueField x))) ≫ l =
+        X.fromSpecResidueField x ∧ l (closedPoint v.valuationSubring) = p := by
+  let φ : X.presheaf.stalk p ⟶ CommRingCat.of v.valuationSubring :=
+    CommRingCat.ofHom ((X.presheaf.stalkSpecializes h ≫ X.residue x).hom.codRestrict
+      v.valuationSubring fun s => (v.mem_valuationSubring_iff _).mpr (hle s))
+  have : IsLocalHom φ.hom := by
+    refine ⟨fun s hs => ?_⟩
+    by_contra hns
+    have h1 := hlt s ((mem_maximalIdeal s).mpr hns)
+    obtain ⟨b, hb⟩ := hs.exists_right_inv
+    have hb' : (X.presheaf.stalkSpecializes h ≫ X.residue x) s * (b : X.residueField x) = 1 :=
+      congrArg Subtype.val hb
+    have hvb : v (b : X.residueField x) ≤ 1 := (v.mem_valuationSubring_iff _).mp b.2
+    have h2 := congrArg v hb'
+    rw [map_mul, map_one] at h2
+    exact absurd h2 ((mul_le_of_le_one_right' hvb).trans_lt h1).ne
+  have e : φ ≫ CommRingCat.ofHom (algebraMap v.valuationSubring (X.residueField x)) =
+      X.presheaf.stalkSpecializes h ≫ X.residue x :=
+    CommRingCat.hom_ext (RingHom.ext fun _ => rfl)
+  refine ⟨Spec.map φ ≫ X.fromSpecStalk p, ?_, ?_⟩
+  · rw [← Category.assoc, ← Spec.map_comp, e, Spec.map_comp, Category.assoc,
+      SpecMap_stalkSpecializes_fromSpecStalk]
+    rfl
+  · have h1 : Spec.map φ (closedPoint v.valuationSubring) = closedPoint (X.presheaf.stalk p) :=
+      comap_closedPoint φ.hom
+    show X.fromSpecStalk p (Spec.map φ (closedPoint v.valuationSubring)) = p
+    rw [h1, fromSpecStalk_closedPoint]
+
+/-- Let `f : X ⟶ Spec R` satisfy the uniqueness part of the valuative criterion, for example a separated morphism. Let `v` be a valuation of `κ(x)`. Then `v` has at most one centre on the closure of `x`: two points `p` and `p'` that satisfy the conclusion of `exists_specializes_valuation_le_one` are equal. -/
+theorem eq_of_specializes_valuation_le_one (f : X ⟶ Spec R)
+    (hf : ValuativeCriterion.Uniqueness f) (x : X) {Γ₀ : Type*}
+    [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation (X.residueField x) Γ₀) {p p' : X}
+    (h : x ⤳ p) (h' : x ⤳ p')
+    (hle : ∀ s, v ((X.presheaf.stalkSpecializes h ≫ X.residue x) s) ≤ 1)
+    (hlt : ∀ s ∈ maximalIdeal (X.presheaf.stalk p),
+      v ((X.presheaf.stalkSpecializes h ≫ X.residue x) s) < 1)
+    (hle' : ∀ s, v ((X.presheaf.stalkSpecializes h' ≫ X.residue x) s) ≤ 1)
+    (hlt' : ∀ s ∈ maximalIdeal (X.presheaf.stalk p'),
+      v ((X.presheaf.stalkSpecializes h' ≫ X.residue x) s) < 1) : p = p' := by
+  obtain ⟨l, hl, hlp⟩ := exists_lift_of_specializes v h hle hlt
+  obtain ⟨l', hl', hlp'⟩ := exists_lift_of_specializes v h' hle' hlt'
+  have h2 : l ≫ f = l' ≫ f := by
+    obtain ⟨a, ha⟩ := Spec.map_surjective (l ≫ f)
+    obtain ⟨b, hb⟩ := Spec.map_surjective (l' ≫ f)
+    have hab : Spec.map (a ≫ CommRingCat.ofHom
+          (algebraMap v.valuationSubring (X.residueField x))) =
+        Spec.map (b ≫ CommRingCat.ofHom (algebraMap v.valuationSubring (X.residueField x))) := by
+      rw [Spec.map_comp, Spec.map_comp, ha, hb, ← Category.assoc, ← Category.assoc, hl, hl']
+    have hab' := Spec.map_injective hab
+    have hab'' : a = b :=
+      CommRingCat.hom_ext (RingHom.ext fun s => Subtype.ext (congrArg (fun g => g.hom s) hab'))
+    rw [← ha, ← hb, hab'']
+  let S : ValuativeCommSq f :=
+    { R := v.valuationSubring
+      K := X.residueField x
+      i₁ := X.fromSpecResidueField x
+      i₂ := l' ≫ f
+      commSq := ⟨(congrArg (fun g => g ≫ f) hl').symm.trans (Category.assoc _ _ _)⟩ }
+  have hu : Subsingleton S.commSq.LiftStruct := hf S
+  have hll : (⟨l, hl, h2⟩ : S.commSq.LiftStruct) = ⟨l', hl', rfl⟩ := Subsingleton.elim _ _
+  have hll' : l = l' := congrArg CommSq.LiftStruct.l hll
+  calc p = l (closedPoint v.valuationSubring) := hlp.symm
+    _ = l' (closedPoint v.valuationSubring) := by rw [hll']
+    _ = p' := hlp'
 
 end AlgebraicGeometry.Scheme
