@@ -322,3 +322,4 @@ import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound
 import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
+import MinimalModel.Surface.Restriction
