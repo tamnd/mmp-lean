@@ -322,3 +322,5 @@ import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound
 import MinimalModel.Toric.SectionRing
 import MinimalModel.Toric.VertexChart
+import MinimalModel.ForMathlib.MvPolynomialDegreeCount
+import MinimalModel.Fidelity.ProjectivePlaneSections
