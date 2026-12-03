@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.22 - 2026-12-03
+
 ### Added
 
 - The sections of the divisors of `ℙ²`, step B3a of milestone S5. The new file `MinimalModel/Fidelity/ProjectivePlaneSections.lean` shows that the sections of `d L`, where `L` is the line `X₀ = 0` and `d ≥ 0`, are the polynomials of total degree at most `d` on the chart `X₀ ≠ 0` (`MinimalModel.sections_planeLine_eq_map`). So `h⁰(D) = C(deg D + 2, 2)` for each divisor `D` of `ℙ²`, and `h⁰(D) = 0` when `deg D < 0` (`MinimalModel.h0_projectivePlane`). The new file `MinimalModel/ForMathlib/MvPolynomialDegreeCount.lean` counts the monomials of bounded total degree (`MvPolynomial.finrank_restrictTotalDegree`).
@@ -20,6 +22,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The toric variety of a simplicial fan is `ℚ`-factorial, the third part of step C3 (milestone S6). The new file `MinimalModel/Toric/QFactorial.lean` shows that a principal divisor is Cartier and that a sum of Cartier divisors is Cartier. With steps C2 and C3 this gives `MinimalModel.Toric.Fan.isQFactorial_of_isSimplicialFan` (Cox, Little and Schenck, Proposition 4.2.7). The `ℚ`-factorial condition is a hypothesis of the toric MMP statements.
 - Each Weil divisor of the toric variety `X_Σ` is a torus-invariant divisor plus a principal divisor, the fourth part of step C2 (milestone S6). The new file `MinimalModel/Toric/ClassGroup.lean` shows that the ring `k[M]` of the torus is a unique factorization domain (`MinimalModel.Toric.uniqueFactorizationMonoid_dualMonoid_bot`). A prime divisor that meets the torus has a rational function of order one along it and of order zero along the other prime divisors that meet the torus (`MinimalModel.Toric.Fan.exists_ordAt_eq_one`). So the map `Div_T(X_Σ) → Cl(X_Σ)` is onto (`MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor`, Cox, Little and Schenck, Theorem 4.1.3).
 - A strictly convex torus-invariant divisor is ample on the toric variety `X_Σ`, the first part of step C4 (milestone S6). The new file `MinimalModel/Toric/Ample.lean` defines the integral strict convexity condition `MinimalModel.Toric.Fan.IsStrictlyConvex`. It shows that a point outside the chart `U_σ` lies on a divisor `D_ρ` of a ray outside `σ`. With this result, `MinimalModel.Toric.Fan.isRelAmple_toDivisor` shows that the Weil divisor is ample relative to `X_Σ → Spec k`.
+- The section ring of an integral divisor on a toric variety, step B3a of milestone S6. The new file `MinimalModel/Toric/SectionRing.lean` defines the section monoid `S_D` of an integral torus-invariant divisor `D` (`MinimalModel.Toric.Fan.sectionMonoid`) and the graded section ring `k[S_D]`. Gordan's lemma shows that `S_D` is finitely generated. For a complete fan, the part of degree zero of `k[S_D]` is `k`, and `Proj k[S_D]` is proper over `k` (`MinimalModel.Toric.Fan.isProper_sectionProjStr`).
+- The vertex charts of `Proj k[S_D]`, step B3b of milestone S6. The new file `MinimalModel/Toric/VertexChart.lean` shows that for a vertex `m_σ` of an integral divisor `D` at a cone `σ`, the open set `D₊(s_σ)` of `Proj k[S_D]`, with `s_σ = (m_σ, 1)`, is the chart `Spec k[S_σ]` (`MinimalModel.Toric.Fan.opensRange_vertexChart`). The chart data `AddMonoidAlgebra.AwayMonoidChart` now allows a section `ℓ` that is not additive.
 
 ## v0.0.21 - 2026-12-02
 
