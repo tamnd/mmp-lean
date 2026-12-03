@@ -204,7 +204,7 @@ theorem vertexAboveHom_fromZeroRingHom (hF : F.IsComplete) (v : VertexAbove F D 
     change Localization.mk (a : F.SectionRing k D)
       ⟨((1 : F.sectionGrading k D 0) : F.SectionRing k D), _⟩ = _
     congr 1
-    exact Subtype.ext (by simp)
+    all_goals exact Subtype.ext (by simp)
   rw [h0, vertexAboveHom_mk]
   simp only [ha, AwayMonoidChart.dehomogenize_single, map_zero, dualMonoidMap_single]
   try rfl
