@@ -323,3 +323,4 @@ import MinimalModel.Routes.R1Claims.HashizumeBound
 import MinimalModel.Toric.SectionRing
 import MinimalModel.Toric.VertexChart
 import MinimalModel.Toric.ProjGlue
+import MinimalModel.Toric.IntegralAmple
