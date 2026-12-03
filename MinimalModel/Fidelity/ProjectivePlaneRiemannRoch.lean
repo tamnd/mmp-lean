@@ -148,6 +148,7 @@ theorem h0_projectivePlane_eq_of_le {D : Divisor ℤ (projectivePlane k)}
   push_cast
   ring
 
+omit [IsAlgClosed k] [CharZero k] in
 /-- Let `H` be ample and let `n ≥ |deg D|`. Then `D + n H` has degree at least `-2`, since `deg H ≥ 1`. -/
 theorem le_planeDegree_add_smul {H : Divisor ℤ (projectivePlane k)}
     (hH : IsRelAmple H (projectivePlane k).str) (D : Divisor ℤ (projectivePlane k)) {n : ℕ}
