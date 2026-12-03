@@ -200,7 +200,7 @@ theorem torusFun_algebraMap (c : k) :
       (algebraMap k (AddMonoidAlgebra k (dualMonoid (⊥ : PointedCone ℝ (NR n)))))))
   change (functionFieldEquivOfIsOpenImmersion (F.toricChart k (F.torusCone hF))).symm
     (torusFF k (algebraMap k _ c)) = _
-  rw [RingEquiv.symm_apply_eq]
+  refine (RingEquiv.symm_apply_eq _).mpr ?_
   refine Eq.trans ?_ h1.symm
   exact (congrArg (fun s => ((affineToric k (⊥ : PointedCone ℝ (NR n))).presheaf.germ ⊤
     (genericPoint (affineToric k (⊥ : PointedCone ℝ (NR n)))) _root_.trivial).hom s) h3).trans
@@ -280,9 +280,8 @@ theorem logCoeff_logForm : F.logCoeff k hF (F.logForm k hF) = 1 := by
     ext r l
     by_cases h : r = l
     · subst h
-      simp [single_dotProduct]
-    · simp [single_dotProduct, Pi.single_apply, Matrix.one_apply_ne h,
-        (F.formIndex k hF).injective.ne h]
+      simp
+    · simp [Pi.single_apply, Matrix.one_apply_ne h, h, Ne.symm h]
   have h2 := F.formCoeff_logWedge k hF (fun l => Pi.single (F.formIndex k hF l) 1)
     (fun i => Pi.single (F.formIndex k hF i) 1)
   simp only [h1, Matrix.det_one, Int.cast_one] at h2
