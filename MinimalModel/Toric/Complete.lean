@@ -113,12 +113,10 @@ def oneParamHom (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) :
 
 theorem oneParamHom_single (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) (m : dualMonoid σ)
     (r : k) :
-    oneParamHom k v σ (single m r) = r • HahnSeries.single ((m : Fin n → ℤ) ⬝ᵥ v) 1 := by
-  rw [oneParamHom, lift_single]
-  first
-    | rfl
-    | (simp only [MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]; done)
-    | simp
+    oneParamHom k v σ (single m r) =
+      algebraMap k (LaurentSeries k) r * HahnSeries.single ((m : Fin n → ℤ) ⬝ᵥ v) 1 := by
+  rw [oneParamHom, lift_single, Algebra.smul_def]
+  simp only [MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]
 
 /-- The maps `k[S_σ] → k((t))` of a cone and of a face agree on `k[S_σ]`. -/
 theorem oneParamHom_comp_dualMonoidMap (v : Fin n → ℤ) {σ τ : PointedCone ℝ (NR n)}
@@ -138,9 +136,10 @@ theorem oneParamHom_comp_algebraMap (v : Fin n → ℤ) (σ : PointedCone ℝ (N
       (algebraMap (PowerSeries k) (LaurentSeries k)).comp (algebraMap k (PowerSeries k)) := by
   rw [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap]
   refine RingHom.ext fun r => ?_
-  simp [HahnSeries.algebraMap_apply, PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
+  rw [RingHom.comp_apply, LaurentSeries.coe_algebraMap]
   first
-    | (rw [← HahnSeries.C_eq_algebraMap, HahnSeries.C_apply]; done)
+    | exact HahnSeries.algebraMap_apply' r
+    | exact HahnSeries.algebraMap_apply' ℤ r
     | rfl
 
 /-- The point `Spec k((t)) ⟶ U_σ` of the map `k[S_σ] → k((t))`, `χ^m ↦ t^{⟨m, v⟩}`. -/
@@ -213,7 +212,7 @@ theorem not_exists_lift {v : Fin n → ℤ} (hv : ∀ σ ∈ F.cones, toNR v ∉
       CommRingCat.of (LaurentSeries k) =>
     (f.hom (single (⟨m, hm⟩ : dualMonoid σ.1) (1 : k))).coeff (m ⬝ᵥ v)) h3
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
-    AlgHom.toRingHom_eq_coe, RingHom.coe_coe, oneParamHom_single, one_smul,
+    AlgHom.toRingHom_eq_coe, RingHom.coe_coe, oneParamHom_single, map_one, one_mul, one_smul,
     LaurentSeries.coe_algebraMap, PowerSeries.coeff_coe, hneg, ↓reduceIte,
     HahnSeries.coeff_single_same] at h4
   exact zero_ne_one h4
