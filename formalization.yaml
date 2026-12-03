@@ -5986,3 +5986,7 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. The algebraic Hartogs property. Let R be a noetherian domain that is integrally closed, with fraction field K. An element of K that is in the localization of R at each prime of height one is in R."
+    - name: MinimalModel.Toric.Fan.isComplete_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step B1, in MinimalModel/Toric/Complete.lean. Let k be a field and Sigma a fan with a cone. If the structure morphism X_Sigma -> Spec k is universally closed, then the support of Sigma is all of N_R (Cox, Little and Schenck, Theorem 3.4.6, one direction). For a lattice point v outside the support, the one-parameter subgroup gives a point of the torus over k((t)) that does not extend to Spec k[[t]] (MinimalModel.Toric.Fan.not_exists_lift). The valuative criterion of Mathlib then gives a contradiction."
