@@ -6022,3 +6022,27 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step B1, in MinimalModel/Toric/Complete.lean. Let k be a field and Sigma a fan with a cone. If the structure morphism X_Sigma -> Spec k is universally closed, then the support of Sigma is all of N_R (Cox, Little and Schenck, Theorem 3.4.6, one direction). For a lattice point v outside the support, the one-parameter subgroup gives a point of the torus over k((t)) that does not extend to Spec k[[t]] (MinimalModel.Toric.Fan.not_exists_lift). The valuative criterion of Mathlib then gives a contradiction."
+    - name: MinimalModel.isFree_blowUpLine
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5, in MinimalModel/Fidelity/BlowUpPlaneFreeContraction.lean. The line C₂ of F₁, the pullback of a line of ℙ² that misses the blown-up point, is free. In each chart, the local equation of C₂ gives a section that does not vanish on the chart."
+    - name: MinimalModel.isContraction_blowDown
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5. The blow-down F₁ ⟶ ℙ² is a contraction: it is proper, E + 2 F is ample relative to it, and it gives isomorphisms of the sections."
+    - name: MinimalModel.exists_isDivOn_preimage_blowDown
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5. Each point of ℙ² has an open neighbourhood V such that C₂ is principal on the inverse image of V."
+    - name: MinimalModel.blowUpLDeg_sub_blowUpFDeg_pos
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5. Let k be algebraically closed of characteristic zero, and let a curve C of F₁ meet the chart 0 or the chart 1. Then L(C) - F(C) > 0. A coordinate of the chart is transcendental at C, and a place at a pole of this coordinate has its centre outside of the chart."
+    - name: MinimalModel.isContracted_blowDown_iff
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5. The blow-down contracts a curve C of F₁ exactly when C₂ · C = 0."
+    - name: MinimalModel.freeContractionAt_blowUpPlane_line
+      kind: theorem
+      status: proved
+      note: "Step B2c of milestone S5. F2 for H4 on F₁ with L the line C₂, the pullback of a line of ℙ², and f the blow-down F₁ ⟶ ℙ² (Kollár and Mori, Theorem 3.7 (4))."

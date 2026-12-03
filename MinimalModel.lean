@@ -326,3 +326,4 @@ import MinimalModel.ForMathlib.MvPolynomialDegreeCount
 import MinimalModel.Fidelity.ProjectivePlaneSections
 import MinimalModel.Toric.IntegralAmple
 import MinimalModel.Toric.Complete
+import MinimalModel.Fidelity.BlowUpPlaneFreeContraction

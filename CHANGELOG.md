@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The free contraction of the line `C₂` of `F₁`, step B2c of milestone S5. The new file `MinimalModel/Fidelity/BlowUpPlaneFreeContraction.lean` shows that the line `C₂` of `F₁`, the pullback of a line of `ℙ²` that misses the blown-up point, is free (`MinimalModel.isFree_blowUpLine`), and that the blow-down `F₁ ⟶ ℙ²` is a contraction for it (`MinimalModel.isContraction_blowDown`). The blow-down contracts a curve `C` exactly when `C₂ · C = 0` (`MinimalModel.isContracted_blowDown_iff`), and `C₂` is principal on the inverse image of a neighbourhood of each point of `ℙ²` (`MinimalModel.exists_isDivOn_preimage_blowDown`). This gives the check F2 of H4 on `F₁` (`MinimalModel.freeContractionAt_blowUpPlane_line`), in the shape that step D3 uses.
+
 ## v0.0.22 - 2026-12-03
 
 ### Added
