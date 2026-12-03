@@ -325,3 +325,4 @@ import MinimalModel.Toric.VertexChart
 import MinimalModel.Toric.ProjGlue
 import MinimalModel.Toric.IntegralAmple
 import MinimalModel.Toric.ProjIso
+import MinimalModel.Toric.CompleteProper

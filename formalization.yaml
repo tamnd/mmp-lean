@@ -6006,3 +6006,11 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step B4b, in MinimalModel/Toric/ProjIso.lean. Let the fan be complete and D a strictly convex integral torus-invariant divisor. The sets D+(s_sigma) of the vertices cover Proj k[S_D], and the morphism X_Sigma -> Proj k[S_D] of step B4a is injective, so it is an isomorphism (MinimalModel.Toric.Fan.isIso_toricVarietyToProj). Proj k[S_D] is proper over k, so X_Sigma is proper over k. With step B2, this holds for each projective fan. Cox, Little and Schenck, Theorem 7.1.13."
+    - name: MinimalModel.Toric.CompleteToricProper
+      kind: statement
+      status: known
+      note: "Milestone S6, step B1b, in MinimalModel/Toric/CompleteProper.lean. For each field k and each complete fan Sigma, the toric variety X_Sigma is proper over k (Cox, Little and Schenck, Theorem 3.4.6; Fulton, Section 2.4). This is a definition of a proposition. This package proves it only for a projective fan (MinimalModel.Toric.completeToricProper_of_isProjectiveFan). For a fan that is not projective, the proof is cut (plan of milestone S6, phase B)."
+    - name: MinimalModel.Toric.completeToricProper_of_isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step B1b, in MinimalModel/Toric/CompleteProper.lean. The statement MinimalModel.Toric.CompleteToricProper holds for each complete fan that is projective. The proof is step B4b: X_Sigma is isomorphic to Proj k[S_D] for an integral ample divisor D, and Proj k[S_D] is proper over k. Cox, Little and Schenck, Theorem 7.1.13."
