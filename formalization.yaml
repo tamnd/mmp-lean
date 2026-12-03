@@ -6046,3 +6046,11 @@ status:
       kind: theorem
       status: proved
       note: "Step B2c of milestone S5. F2 for H4 on F₁ with L the line C₂, the pullback of a line of ℙ², and f the blow-down F₁ ⟶ ℙ² (Kollár and Mori, Theorem 3.7 (4))."
+    - name: MinimalModel.Toric.Fan.logDeriv_character
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E1 (first part), in MinimalModel/Toric/LogForm.lean. For u in Z^n, the map chi^m -> <m, u> chi^m is a derivation of k[S_sigma] (MinimalModel.Toric.weightDeriv). The function field of X_Sigma is the fraction field of k[M], so this derivation of k[M] extends to a derivation d_u of k(X_Sigma) with d_u chi^m = <m, u> chi^m."
+    - name: MinimalModel.Toric.Fan.logForm_ne_zero
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E1 (first part), in MinimalModel/Toric/LogForm.lean. The log form omega = dchi^(e_1) / chi^(e_1) ^ ... ^ dchi^(e_n) / chi^(e_n) of X_Sigma is not zero (Cox, Little and Schenck, Section 8.2). The derivations d_(e_1), ..., d_(e_n) give a linear map from the top forms to k(X_Sigma) that sends g omega to g (MinimalModel.Toric.Fan.logCoeff_smul_logForm)."

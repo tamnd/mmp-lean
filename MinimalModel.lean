@@ -327,3 +327,4 @@ import MinimalModel.Fidelity.ProjectivePlaneSections
 import MinimalModel.Toric.IntegralAmple
 import MinimalModel.Toric.Complete
 import MinimalModel.Fidelity.BlowUpPlaneFreeContraction
+import MinimalModel.Toric.LogForm
