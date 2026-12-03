@@ -3,6 +3,7 @@ Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import Mathlib.RingTheory.KrullDimension.Field
 import MinimalModel.ForMathlib.FunctionFieldSections
 import MinimalModel.ForMathlib.HeightOneIntersection
 
@@ -44,7 +45,8 @@ theorem isDiscreteValuationRing_stalk_of_coheight_eq_one {x : X} (hx : coheight 
   have huniq : ∃! I : Ideal (X.presheaf.stalk x), I ≠ ⊥ ∧ I.IsPrime :=
     ⟨IsLocalRing.maximalIdeal _, ⟨hm, inferInstance⟩, fun I hI =>
       IsLocalRing.eq_maximalIdeal ((Ring.krullDimLE_one_iff_of_isPrime_bot.mp h1) I hI.1 hI.2)⟩
-  exact ((IsDiscreteValuationRing.TFAE _ hnf).out 1 4).mpr ⟨inferInstance, huniq⟩
+  have key := (IsDiscreteValuationRing.TFAE _ hnf).out 1 4
+  exact key.mpr ⟨inferInstance, huniq⟩
 
 /-- Let `x` be a point of coheight one with an integrally closed stalk. A nonzero rational function `f` is in the image of the stalk at `x` if and only if `ord f x ≥ 0`. -/
 theorem ord_nonneg_iff {x : X} (hx : coheight x = 1) [IsIntegrallyClosed (X.presheaf.stalk x)]
@@ -70,6 +72,7 @@ theorem exists_algebraMap_eq_of_ord_nonneg {x : X} (hx : coheight x = 1)
   · exact ⟨0, by rw [h0, map_zero]⟩
   exact (ord_nonneg_iff hx h0).mp hf
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The algebraic Hartogs property at a point of an affine open set `U`. This is the main step of `exists_algebraMap_stalk_eq_of_ord_nonneg`. -/
 theorem exists_algebraMap_stalk_eq_of_ord_nonneg_of_isAffineOpen
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {U : X.Opens} (hU : IsAffineOpen U)
@@ -96,8 +99,9 @@ theorem exists_algebraMap_stalk_eq_of_ord_nonneg_of_isAffineOpen
     rw [← SetLike.mem_coe, ← hU.range_fromSpec]
     exact Set.mem_range_self Q
   have hx1 : coheight (hU.fromSpec Q) = 1 := by
-    rw [coheight_eq_of_isOpenImmersion, ← idealHeight_eq_coheight]
-    exact hq1
+    have e1 := coheight_eq_of_isOpenImmersion (x := (Q : Spec Γ(X, U))) hU.fromSpec
+    have e2 := idealHeight_eq_coheight Γ(X, U) Q
+    exact e1.trans (e2.symm.trans hq1)
   have hxy : hU.fromSpec Q ⤳ (y : X) := by
     have h1 : Q ⤳ hU.primeIdealOf y := (PrimeSpectrum.le_iff_specializes _ _).mp hqp
     have h2 := h1.map hU.fromSpec.continuous
@@ -143,6 +147,6 @@ theorem ord_germToFunctionField_nonneg (W : X.Opens) [Nonempty W] (t : Γ(X, W))
   by_cases h0 : X.germToFunctionField W t = 0
   · simp [h0]
   exact (ord_nonneg_iff hx h0).mpr
-    ⟨X.presheaf.germ W x hxW t, algebraMap_germ_eq_germToFunctionField hxW t⟩
+    ⟨X.presheaf.germ W x hxW t, algebraMap_germ_eq_germToFunctionField (X := X) hxW t⟩
 
 end AlgebraicGeometry.Scheme
