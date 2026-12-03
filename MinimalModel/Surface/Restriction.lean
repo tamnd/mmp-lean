@@ -237,7 +237,7 @@ theorem ker_restrictSections {x : X.toScheme} (hx : coheight x = 1) {D : Divisor
   · rintro (h | h)
     · exact absurd h h0
     have := h ⟨x, hx⟩
-    have hsub : (D - Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ 1) ⟨x, hx⟩ =
+    have hsub : (D - Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ 1 : Divisor ℤ X) ⟨x, hx⟩ =
         D ⟨x, hx⟩ - Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ 1 ⟨x, hx⟩ :=
       Finsupp.sub_apply ..
     have hs : Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ (1 : ℤ) ⟨x, hx⟩ = 1 :=
