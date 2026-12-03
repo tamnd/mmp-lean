@@ -228,7 +228,7 @@ theorem ker_restrictSections {x : X.toScheme} (hx : coheight x = 1) {D : Divisor
     rw [Finsupp.sub_apply]
     by_cases hP : P = ⟨x, hx⟩
     · subst hP
-      have hs : Finsupp.single (⟨x, hx⟩ : PrimeDivisor X) (1 : ℤ) ⟨x, hx⟩ = 1 :=
+      have hs : Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ (1 : ℤ) ⟨x, hx⟩ = 1 :=
         Finsupp.single_eq_same
       omega
     · rw [Finsupp.single_eq_of_ne hP]
@@ -237,10 +237,10 @@ theorem ker_restrictSections {x : X.toScheme} (hx : coheight x = 1) {D : Divisor
   · rintro (h | h)
     · exact absurd h h0
     have := h ⟨x, hx⟩
-    have hsub : (D - Finsupp.single (⟨x, hx⟩ : PrimeDivisor X) 1) ⟨x, hx⟩ =
-        D ⟨x, hx⟩ - Finsupp.single (⟨x, hx⟩ : PrimeDivisor X) 1 ⟨x, hx⟩ :=
+    have hsub : (D - Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ 1) ⟨x, hx⟩ =
+        D ⟨x, hx⟩ - Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ 1 ⟨x, hx⟩ :=
       Finsupp.sub_apply ..
-    have hs : Finsupp.single (⟨x, hx⟩ : PrimeDivisor X) (1 : ℤ) ⟨x, hx⟩ = 1 :=
+    have hs : Finsupp.single (α := PrimeDivisor X) ⟨x, hx⟩ (1 : ℤ) ⟨x, hx⟩ = 1 :=
       Finsupp.single_eq_same
     omega
 
