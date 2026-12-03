@@ -249,7 +249,8 @@ theorem logForm_eq_sum {u m₀ : Fin n → ℤ} (hm₀ : m₀ ⬝ᵥ u = 1) :
 /-- The derivations `∂_{e_l}` for `l ≠ p`, and `(χ^{m₀})⁻¹ ∂ᵤ` at the place `p`. -/
 def rayDerivs (u m₀ : Fin n → ℤ) (p l : Fin (F.toNormalVariety k hF).dim) :
     Derivation k (FF (F.toNormalVariety k hF)) (FF (F.toNormalVariety k hF)) :=
-  Pi.mulSingle p (F.character k hF m₀)⁻¹ l •
+  (Pi.mulSingle p (F.character k hF m₀)⁻¹ :
+      Fin (F.toNormalVariety k hF).dim → FF (F.toNormalVariety k hF)) l •
     F.logDeriv k hF (Function.update (fun i => (Pi.single (F.formIndex k hF i) 1 : Fin n → ℤ)) p u l)
 
 /-- The coefficient map of `rayDerivs u m₀ p` sends `ω` to `u_p / χ^{m₀}`. -/
@@ -276,7 +277,8 @@ theorem wedgeCoeff_rayDerivs_logForm (u m₀ : Fin n → ℤ) (p : Fin (F.toNorm
       ((Matrix.updateCol (1 : Matrix (Fin (F.toNormalVariety k hF).dim)
         (Fin (F.toNormalVariety k hF).dim) ℤ) p fun r => u (F.formIndex k hF r)).map
           fun x => (x : FF (F.toNormalVariety k hF))) *
-        Matrix.diagonal (Pi.mulSingle p (F.character k hF m₀)⁻¹) := by
+        Matrix.diagonal (Pi.mulSingle p (F.character k hF m₀)⁻¹ :
+          Fin (F.toNormalVariety k hF).dim → FF (F.toNormalVariety k hF)) := by
     ext r l
     rw [Matrix.mul_diagonal, Matrix.map_apply, Matrix.of_apply, ← hA, logDiff, map_smul,
       Derivation.liftKaehlerDifferential_comp_D, rayDerivs, Derivation.smul_apply,
@@ -483,7 +485,7 @@ theorem smul_logForm_mem_iff_rayDivisor (ρ : F.Ray) {g : FF (F.toNormalVariety 
         F.rayDerivs k hF (F.generator ρ) m₀ p l x ∈ stalkSubring (F.rayDivisor k hF ρ).1 := by
       intro p l x hx
       by_cases hl : l = p
-      · rw [hl, rayDerivs, Pi.mulSingle_eq_same p (F.character k hF m₀)⁻¹, Function.update_self]
+      · rw [hl, rayDerivs, Pi.mulSingle_eq_same, Function.update_self]
         exact F.map_mem_stalkSubring_rayDivisor k hF ρ
           ((F.character k hF m₀)⁻¹ • F.logDeriv k hF (F.generator ρ))
           (F.exists_rayDeriv k hF ρ hm₀) hx
@@ -517,7 +519,7 @@ theorem smul_logForm_mem_iff_rayDivisor (ρ : F.Ray) {g : FF (F.toNormalVariety 
         F.logWedge k hF (F.rayFamily k hF (F.generator ρ) m₀ p)) =
         F.generator ρ (F.formIndex k hF p) •
           (g • F.logWedge k hF (F.rayFamily k hF (F.generator ρ) m₀ p)) := by
-      rw [smul_comm, Int.cast_smul_eq_zsmul]
+      exact (smul_comm g _ _).trans (Int.cast_smul_eq_zsmul (FF (F.toNormalVariety k hF)) _ _)
     refine (congrArg (· ∈ formLattice (stalkSubring (F.rayDivisor k hF ρ).1)) e).mpr ?_
     refine zsmul_mem (F.smul_logWedge_mem k hF (F.rayDivisor k hF ρ)
       (F.rayFamily k hF (F.generator ρ) m₀ p) hg (fun i => ?_) ?_) _
