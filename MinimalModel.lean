@@ -77,6 +77,7 @@ import MinimalModel.Toric.CartierDivisor
 import MinimalModel.Toric.SimplicialQCartier
 import MinimalModel.Toric.ClassGroup
 import MinimalModel.Toric.QFactorial
+import MinimalModel.Toric.Ample
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
 import MinimalModel.Fidelity.AffineLinePairs
@@ -317,4 +318,5 @@ import MinimalModel.Fidelity.IitakaStrict
 import MinimalModel.Fidelity.KawamataViehwegDegreeZero
 import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.Fidelity.IntersectionNumberUnique
+import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound

@@ -2437,7 +2437,23 @@ status:
     - name: MinimalModel.KahlerThreefoldMMP.exists_minimalModel
       kind: theorem
       status: proved
-      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). No compact Kähler threefold is built yet, so the hypotheses of S59 have no instance."
+      note: "Check F2 for S59, in MinimalModel/Fidelity/KahlerMMP.lean. The space that S59 gives is a minimal model in the sense of HP16, Q-factorial and compact Kähler with terminal singularities and K nef, since each program keeps these conditions (IsKahlerMMPProgram.isTerminal_isCompactKahler_isQFactorial). On each open set of C^n the canonical class is nef and pseudoeffective (ofOpen_isCanonicalNef, ofOpen_isCanonicalPseudoeffective), so the point is a compact Kähler space with K nef, and a space with K nef satisfies the conclusion of S59 with the program with no step (kahlerThreefoldMMP_of_isCanonicalNef). The torus ℂ³ / ℤ[i]³ is an instance of S59 (complexTorus_kahlerThreefoldMMP)."
+    - name: MinimalModel.ComplexTorus.complexSpace_isCanonicalNef
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The canonical class of the torus ℂⁿ / ℤ[i]ⁿ is nef. The frame dz₁ ∧ ⋯ ∧ dzₙ of step P6 makes the canonical bundle trivial, and the trivial line bundle on a Kähler space is nef (LineBundle.trivial_isNef).
+    - name: MinimalModel.ComplexTorus.complexSpace_isCanonicalPseudoeffective
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The canonical class of the torus ℂⁿ / ℤ[i]ⁿ is pseudoeffective, with the same frame and LineBundle.trivial_isPseudoeffective. For n = 3 this is the hypothesis IsCanonicalPseudoeffective of S59.
+    - name: MinimalModel.complexTorus_kahlerThreefoldMMP_hypotheses
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The torus ℂ³ / ℤ[i]³ meets all the hypotheses of S59. It is compact Kähler (step P4), of dimension three at each point (step P5), Q-factorial (step P7g), with terminal singularities (step P6), and its canonical class is pseudoeffective.
+    - name: MinimalModel.complexTorus_kahlerThreefoldMMP
+      kind: theorem
+      status: proved
+      note: Check F2 for S59, step P8, in MinimalModel/Fidelity/KahlerMMP.lean. The torus ℂ³ / ℤ[i]³ is an instance of S59. It meets all the hypotheses, and the program with no step gives the conclusion, because the canonical class of the torus is nef.
     - name: MinimalModel.kahlerThreefoldMMP_without_nef
       kind: theorem
       status: proved
@@ -2846,6 +2862,10 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C3 (third part), in MinimalModel/Toric/QFactorial.lean. The toric variety X_Sigma of a simplicial fan is Q-factorial in the sense of Statements/Basic.lean (Cox, Little and Schenck, Proposition 4.2.7). Each Weil divisor E is D + div f with D torus-invariant (MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor). A positive multiple c D is Cartier on the fan (MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan), so it is Cartier on X_Sigma (MinimalModel.Toric.Fan.isCartier_toDivisor). A principal divisor is Cartier and a sum of Cartier divisors is Cartier, so c E is Cartier.
+    - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
+      kind: theorem
+      status: proved
+      note: Milestone S6, step C4 (first part), in MinimalModel/Toric/Ample.lean. Let D be a torus-invariant divisor with integer coefficients, and for each maximal cone sigma let m_sigma in M satisfy <m_sigma, u_rho> = -a_rho for the rays of sigma and <m_sigma, u_rho> > -a_rho for the other rays (MinimalModel.Toric.Fan.IsStrictlyConvex). Then the Weil divisor of D is ample relative to X_Sigma -> Spec k in the sense of Statements/Basic.lean (Cox, Little and Schenck, Section 6.1). The divisor D + div chi^(m_sigma) is effective and vanishes nowhere exactly on the affine chart U_sigma (MinimalModel.Toric.Fan.nonvanishing_toDivisor_eq).
     - name: MinimalModel.Toric.Fan.IsRCartier.exists_isSupportFunctionOf
       kind: theorem
       status: proved
@@ -5934,3 +5954,35 @@ status:
       kind: theorem
       status: proved
       note: "Part 1 of H6 on F1 (step B2a of milestone S5), in MinimalModel/Fidelity/IntersectionNumberUnique.lean. On F1, a divisor and a curve have at most one intersection number."
+    - name: MinimalModel.isContracted_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5, in MinimalModel/Fidelity/SurfaceHypotheses.lean. The structure morphism of a variety contracts each curve, because Spec k is a point."
+    - name: MinimalModel.freeContractionAt_projectivePlane_line
+      kind: theorem
+      status: proved
+      note: "Check F2 for H4 of S5 with a nonzero L, step B2b. The line L of ℙ² is free, and the identity of ℙ² is its contraction. The identity contracts no curve, and L · C = deg C is not zero, because the intersection numbers are unique."
+    - name: MinimalModel.isIso_app_blowUpPlane_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5. The structure morphism F₁ → Spec k gives isomorphisms of the sections. It is the blow-down followed by ℙ² → Spec k."
+    - name: MinimalModel.isContraction_blowUpPlane_str
+      kind: theorem
+      status: proved
+      note: "Step B2b of milestone S5. The structure morphism F₁ → Spec k is a contraction."
+    - name: MinimalModel.freeContractionAt_blowUpPlane_zero
+      kind: theorem
+      status: proved
+      note: "Check F2 for H4 of S5 on F₁, step B2b. The divisor 0 of F₁ is free, and the structure morphism F₁ → Spec k is its contraction: it contracts each curve C, and 0 · C = 0."
+    - name: IsLocalRing.isDiscreteValuationRing_of_dvd_mul
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. Let A be a noetherian local domain that is integrally closed. Let b be nonzero, let b not divide c, and let b divide z c for each z in the maximal ideal. Then A is a discrete valuation ring. The proof uses the integrality of c / b (Matsumura, Commutative ring theory, Theorem 11.5)."
+    - name: IsIntegrallyClosed.exists_height_eq_one_of_not_dvd
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. Let R be a noetherian domain that is integrally closed. Let b be nonzero and let b not divide a. Then there is a prime P of height one such that b does not divide s a for each s outside P."
+    - name: IsIntegrallyClosed.exists_algebraMap_eq_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 1, of milestone S5, in MinimalModel/ForMathlib/HeightOneIntersection.lean. The algebraic Hartogs property. Let R be a noetherian domain that is integrally closed, with fraction field K. An element of K that is in the localization of R at each prime of height one is in R."
