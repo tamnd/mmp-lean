@@ -115,7 +115,10 @@ theorem oneParamHom_single (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) (m 
     (r : k) :
     oneParamHom k v σ (single m r) = r • HahnSeries.single ((m : Fin n → ℤ) ⬝ᵥ v) 1 := by
   rw [oneParamHom, lift_single]
-  try rfl
+  first
+    | rfl
+    | (simp only [MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]; done)
+    | simp
 
 /-- The maps `k[S_σ] → k((t))` of a cone and of a face agree on `k[S_σ]`. -/
 theorem oneParamHom_comp_dualMonoidMap (v : Fin n → ℤ) {σ τ : PointedCone ℝ (NR n)}
@@ -136,6 +139,9 @@ theorem oneParamHom_comp_algebraMap (v : Fin n → ℤ) (σ : PointedCone ℝ (N
   rw [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap]
   refine RingHom.ext fun r => ?_
   simp [HahnSeries.algebraMap_apply, PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
+  first
+    | (rw [← HahnSeries.C_eq_algebraMap, HahnSeries.C_apply]; done)
+    | rfl
 
 /-- The point `Spec k((t)) ⟶ U_σ` of the map `k[S_σ] → k((t))`, `χ^m ↦ t^{⟨m, v⟩}`. -/
 def oneParamChart (v : Fin n → ℤ) (σ : PointedCone ℝ (NR n)) :
