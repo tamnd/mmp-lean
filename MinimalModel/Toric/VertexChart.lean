@@ -155,9 +155,10 @@ def vertexChart (hσ : σ ∈ F.cones) (h : F.IsVertex D σ m) : affineToric k �
       (single_vertexElem_mem k hσ h) one_pos
 
 /-- The vertex chart is an open immersion. -/
-instance (hσ : σ ∈ F.cones) (h : F.IsVertex D σ m) : IsOpenImmersion (vertexChart k hσ h) := by
-  unfold vertexChart
-  infer_instance
+instance (hσ : σ ∈ F.cones) (h : F.IsVertex D σ m) : IsOpenImmersion (vertexChart k hσ h) :=
+  IsOpenImmersion.comp (Spec.map (vertexAwayEquiv k hσ h).toCommRingCatIso.hom)
+    (Proj.awayι (F.sectionGrading k D) (single (vertexElem h) (1 : k))
+      (single_vertexElem_mem k hσ h) one_pos)
 
 /-- **The image of the vertex chart is `D₊(s_σ)`.** The chart `U_σ ⟶ Proj k[S_D]` at a vertex `m_σ` is an isomorphism onto the open set `D₊(s_σ)` where `s_σ = (m_σ, 1)` does not vanish (Cox, Little and Schenck, proof of Theorem 7.1.13). -/
 theorem opensRange_vertexChart (hσ : σ ∈ F.cones) (h : F.IsVertex D σ m) :
