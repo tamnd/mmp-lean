@@ -85,9 +85,15 @@ theorem inter_projectivePlane (D E : Divisor ℝ (projectivePlane k)) :
   have hE : planeDegreeReal k E = E.sum fun P c => c * (primeDegree P : ℝ) := rfl
   rw [hE, Finsupp.mul_sum, Surface.inter]
   refine Finsupp.sum_congr fun P _ => ?_
-  have hP := height_primeDivisor_projectivePlane P
-  change E P * (if h : Order.height P.1 = 1 then (planeIntersectionData k).dot D ⟨P.1, h⟩ else 0) = _
-  rw [dif_pos hP, planeIntersectionData_dot, planeCurveDegree_eq_primeDegree P, Int.cast_natCast]
+  have h1 : (planeIntersectionData k).dot D ⟨P.1, height_primeDivisor_projectivePlane P⟩ =
+      planeDegreeReal k D * primeDegree P := by
+    calc _ = planeDegreeReal k D *
+          planeCurveDegree ⟨P.1, height_primeDivisor_projectivePlane P⟩ :=
+          planeIntersectionData_dot _ _
+      _ = planeDegreeReal k D * primeDegree P := by
+          rw [planeCurveDegree_eq_primeDegree P (height_primeDivisor_projectivePlane P),
+            Int.cast_natCast]
+  rw [dif_pos (height_primeDivisor_projectivePlane P), h1]
   ring
 
 /-- The intersection number `D · E` of two divisors of `ℙ²` is `deg D · deg E`. -/
