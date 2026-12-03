@@ -129,7 +129,8 @@ theorem vertexAboveChart_congr (v₁ v₂ : VertexAbove F D τ) :
   have hx2 : (x : (Fin n → ℤ) × ℤ).2 = (i : ℤ) := by omega
   rw [hx2]
   funext j
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply,
+    Pi.natCast_apply]
   ring
 
 /-- The chart of a cone `τ ≤ σ` is the chart of `σ` on `U_τ`. -/
@@ -206,7 +207,7 @@ theorem vertexAboveHom_fromZeroRingHom (hF : F.IsComplete) (v : VertexAbove F D 
     exact Subtype.ext (by simp)
   rw [h0, vertexAboveHom_mk]
   simp only [ha, AwayMonoidChart.dehomogenize_single, map_zero, dualMonoidMap_single]
-  rfl
+  try rfl
 
 /-- The chart of a cone `τ` is a morphism over `k`. -/
 theorem vertexAboveChart_sectionProjStr (hF : F.IsComplete) (v : VertexAbove F D τ) :
