@@ -12,8 +12,8 @@ The first part of step E1 of milestone S6. Let `X_Σ` be the toric variety of a 
 
 * For `u ∈ ℤⁿ`, the map `χ^m ↦ ⟨m, u⟩ χ^m` is a derivation of the ring `k[S_σ]` of each cone `σ` (`MinimalModel.Toric.weightDeriv`). It commutes with the maps `k[S_σ] → k[S_τ]` for `τ ≤ σ` (`MinimalModel.Toric.weightDeriv_dualMonoidMap`).
 * The function field `k(X_Σ)` is the fraction field of the ring `k[M]` of the torus (`MinimalModel.Toric.Fan.isFractionRing_torusFun`). So the derivation of `k[M]` extends to a derivation `∂ᵤ` of `k(X_Σ)` with `∂ᵤ χ^m = ⟨m, u⟩ χ^m` (`MinimalModel.Toric.Fan.logDeriv_character`).
-* A family `δ₁, ..., δₙ` of derivations of `k(X)` gives a linear map from the top forms of `X` to `k(X)`. It sends `da₁ ∧ ... ∧ daₙ` to the determinant of the matrix `δⱼ(aᵢ)` (`MinimalModel.formCoeff`). If each `δⱼ` keeps a subring `O`, then this map sends the forms that are regular over `O` into `O` (`MinimalModel.formCoeff_mem`).
-* For lattice points `m₁, ..., mₙ`, the form `dχ^{m₁} / χ^{m₁} ∧ ... ∧ dχ^{mₙ} / χ^{mₙ}` goes to the determinant of the integer matrix `⟨mᵢ, uⱼ⟩` under the map of the derivations `∂_{u₁}, ..., ∂_{uₙ}` (`MinimalModel.Toric.Fan.formCoeff_logWedge`).
+* A family `δ₁, ..., δₙ` of derivations of `k(X)` gives a linear map from the top forms of `X` to `k(X)`. It sends `da₁ ∧ ... ∧ daₙ` to the determinant of the matrix `δⱼ(aᵢ)` (`MinimalModel.wedgeCoeff`). If each `δⱼ` keeps a subring `O`, then this map sends the forms that are regular over `O` into `O` (`MinimalModel.wedgeCoeff_mem`).
+* For lattice points `m₁, ..., mₙ`, the form `dχ^{m₁} / χ^{m₁} ∧ ... ∧ dχ^{mₙ} / χ^{mₙ}` goes to the determinant of the integer matrix `⟨mᵢ, uⱼ⟩` under the map of the derivations `∂_{u₁}, ..., ∂_{uₙ}` (`MinimalModel.Toric.Fan.wedgeCoeff_logWedge`).
 * The log form `ω` goes to `1` under the map of `∂_{e₁}, ..., ∂_{eₙ}` (`MinimalModel.Toric.Fan.logCoeff_smul_logForm`). So `ω ≠ 0` (`MinimalModel.Toric.Fan.logForm_ne_zero`).
 -/
 
@@ -34,35 +34,35 @@ section FormCoeff
 variable {X : NormalVariety k}
 
 /-- The linear map from the top forms of `X` to `k(X)` given by a family `δ₁, ..., δₙ` of derivations of `k(X)`, where `n = dim X`. It sends `da₁ ∧ ... ∧ daₙ` to the determinant of the matrix `δⱼ(aᵢ)`. -/
-def formCoeff (δ : Fin X.dim → Derivation k (FF X) (FF X)) : TopForm X →ₗ[FF X] FF X :=
+def wedgeCoeff (δ : Fin X.dim → Derivation k (FF X) (FF X)) : TopForm X →ₗ[FF X] FF X :=
   exteriorPower.alternatingMapLinearEquiv
     (Matrix.detRowAlternating.compLinearMap
       (LinearMap.pi fun l => (δ l).liftKaehlerDifferential))
 
 /-- The value of the coefficient map on a wedge product of one-forms. -/
-theorem formCoeff_ιMulti (δ : Fin X.dim → Derivation k (FF X) (FF X))
+theorem wedgeCoeff_ιMulti (δ : Fin X.dim → Derivation k (FF X) (FF X))
     (w : Fin X.dim → KaehlerDifferential k (FF X)) :
-    formCoeff δ (exteriorPower.ιMulti (FF X) X.dim w) =
+    wedgeCoeff δ (exteriorPower.ιMulti (FF X) X.dim w) =
       Matrix.det (Matrix.of fun r l => (δ l).liftKaehlerDifferential (w r)) := by
-  rw [formCoeff, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
+  rw [wedgeCoeff, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   rfl
 
 /-- The coefficient map sends `da₁ ∧ ... ∧ daₙ` to the determinant of the matrix `δⱼ(aᵢ)`. -/
-theorem formCoeff_ιMulti_D (δ : Fin X.dim → Derivation k (FF X) (FF X)) (a : Fin X.dim → FF X) :
-    formCoeff δ (exteriorPower.ιMulti (FF X) X.dim fun i => KaehlerDifferential.D k (FF X) (a i)) =
+theorem wedgeCoeff_ιMulti_D (δ : Fin X.dim → Derivation k (FF X) (FF X)) (a : Fin X.dim → FF X) :
+    wedgeCoeff δ (exteriorPower.ιMulti (FF X) X.dim fun i => KaehlerDifferential.D k (FF X) (a i)) =
       Matrix.det (Matrix.of fun r l => δ l (a r)) := by
-  rw [formCoeff_ιMulti]
+  rw [wedgeCoeff_ιMulti]
   simp only [Derivation.liftKaehlerDifferential_comp_D]
 
 /-- Let each derivation `δⱼ` send a subring `O` of `k(X)` into `O`. Then the coefficient map sends the forms that are regular over `O` into `O`. -/
-theorem formCoeff_mem (δ : Fin X.dim → Derivation k (FF X) (FF X)) {O : Subring (FF X)}
+theorem wedgeCoeff_mem (δ : Fin X.dim → Derivation k (FF X) (FF X)) {O : Subring (FF X)}
     (hδ : ∀ l, ∀ a ∈ O, δ l a ∈ O) {ω : TopForm X} (hω : ω ∈ formLattice O) :
-    formCoeff δ ω ∈ O := by
-  have hle : formLattice O ≤ O.toAddSubgroup.comap (formCoeff δ).toAddMonoidHom := by
+    wedgeCoeff δ ω ∈ O := by
+  have hle : formLattice O ≤ O.toAddSubgroup.comap (wedgeCoeff δ).toAddMonoidHom := by
     refine (AddSubgroup.closure_le _).mpr ?_
     rintro ω ⟨c, hc, a, ha, rfl⟩
-    change formCoeff δ (c • _) ∈ O
-    rw [map_smul, formCoeff_ιMulti_D, smul_eq_mul, Matrix.det_apply]
+    change wedgeCoeff δ (c • _) ∈ O
+    rw [map_smul, wedgeCoeff_ιMulti_D, smul_eq_mul, Matrix.det_apply]
     refine Subring.mul_mem _ hc (Subring.sum_mem _ fun σ _ => ?_)
     rw [Units.smul_def]
     exact zsmul_mem (Subring.prod_mem _ fun i _ => hδ _ _ (ha _)) _
@@ -254,10 +254,10 @@ def logWedge (m : Fin (F.toNormalVariety k hF).dim → Fin n → ℤ) : TopForm 
       KaehlerDifferential.D k (FF (F.toNormalVariety k hF)) (F.character k hF (m i))
 
 /-- **The coefficient of a log form.** Under the coefficient map of the derivations `∂_{u₁}, ..., ∂_{uₙ}`, the form `dχ^{m₁} / χ^{m₁} ∧ ... ∧ dχ^{mₙ} / χ^{mₙ}` goes to the determinant of the integer matrix `⟨mᵢ, uⱼ⟩`. -/
-theorem formCoeff_logWedge (u m : Fin (F.toNormalVariety k hF).dim → Fin n → ℤ) :
-    formCoeff (fun l => F.logDeriv k hF (u l)) (F.logWedge k hF m) =
+theorem wedgeCoeff_logWedge (u m : Fin (F.toNormalVariety k hF).dim → Fin n → ℤ) :
+    wedgeCoeff (fun l => F.logDeriv k hF (u l)) (F.logWedge k hF m) =
       ((Matrix.of fun r l => m r ⬝ᵥ u l).det : FF (F.toNormalVariety k hF)) := by
-  rw [logWedge, formCoeff_ιMulti, Int.cast_det]
+  rw [logWedge, wedgeCoeff_ιMulti, Int.cast_det]
   congr 1
   ext r l
   simp only [Matrix.of_apply, Matrix.map_apply, map_smul,
@@ -271,7 +271,7 @@ def logForm : TopForm (F.toNormalVariety k hF) :=
 /-- The linear map from the top forms of `X_Σ` to `k(X_Σ)` given by the derivations `∂_{e₁}, ..., ∂_{eₙ}`. It sends `g ω` to `g`. -/
 def logCoeff : TopForm (F.toNormalVariety k hF) →ₗ[FF (F.toNormalVariety k hF)]
     FF (F.toNormalVariety k hF) :=
-  formCoeff fun l => F.logDeriv k hF (Pi.single (F.formIndex k hF l) 1)
+  wedgeCoeff fun l => F.logDeriv k hF (Pi.single (F.formIndex k hF l) 1)
 
 /-- The log form `ω` goes to `1` under the coefficient map of `∂_{e₁}, ..., ∂_{eₙ}`. -/
 theorem logCoeff_logForm : F.logCoeff k hF (F.logForm k hF) = 1 := by
@@ -282,7 +282,7 @@ theorem logCoeff_logForm : F.logCoeff k hF (F.logForm k hF) = 1 := by
     · subst h
       simp
     · simp [Pi.single_apply, Matrix.one_apply_ne h, h, Ne.symm h]
-  have h2 := F.formCoeff_logWedge k hF (fun l => Pi.single (F.formIndex k hF l) 1)
+  have h2 := F.wedgeCoeff_logWedge k hF (fun l => Pi.single (F.formIndex k hF l) 1)
     (fun i => Pi.single (F.formIndex k hF i) 1)
   simp only [h1, Matrix.det_one, Int.cast_one] at h2
   exact h2
