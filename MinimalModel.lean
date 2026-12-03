@@ -324,3 +324,4 @@ import MinimalModel.Toric.SectionRing
 import MinimalModel.Toric.VertexChart
 import MinimalModel.Toric.ProjGlue
 import MinimalModel.Toric.IntegralAmple
+import MinimalModel.Toric.ProjIso

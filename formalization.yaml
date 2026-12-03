@@ -6002,3 +6002,7 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step B2, in MinimalModel/Toric/IntegralAmple.lean. Let k be a field and Sigma a projective fan with a cone. Then there is a torus-invariant divisor E with integer coefficients that satisfies the integral strict convexity condition (MinimalModel.Toric.Fan.IsStrictlyConvex), and the Weil divisor of E is ample relative to X_Sigma -> Spec k (Cox, Little and Schenck, Theorem 6.1.14 and Section 7.2). The real data of the ample divisor solve a system of equations and strict inequalities with integer coefficients, so the system has an integral solution (MinimalModel.Toric.Fan.IsAmple.exists_isStrictlyConvex)."
+    - name: MinimalModel.Toric.Fan.IsProjectiveFan.isProper_toricVarietyHom
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step B4b, in MinimalModel/Toric/ProjIso.lean. Let the fan be complete and D a strictly convex integral torus-invariant divisor. The sets D+(s_sigma) of the vertices cover Proj k[S_D], and the morphism X_Sigma -> Proj k[S_D] of step B4a is injective, so it is an isomorphism (MinimalModel.Toric.Fan.isIso_toricVarietyToProj). Proj k[S_D] is proper over k, so X_Sigma is proper over k. With step B2, this holds for each projective fan. Cox, Little and Schenck, Theorem 7.1.13."
