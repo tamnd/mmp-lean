@@ -86,7 +86,7 @@ theorem inter_projectivePlane (D E : Divisor ℝ (projectivePlane k)) :
   rw [hE, Finsupp.mul_sum, Surface.inter]
   refine Finsupp.sum_congr fun P _ => ?_
   have hP := height_primeDivisor_projectivePlane P
-  change E P * (if h : height P.1 = 1 then (planeIntersectionData k).dot D ⟨P.1, h⟩ else 0) = _
+  change E P * (if h : Order.height P.1 = 1 then (planeIntersectionData k).dot D ⟨P.1, h⟩ else 0) = _
   rw [dif_pos hP, planeIntersectionData_dot, planeCurveDegree_eq_primeDegree P, Int.cast_natCast]
   ring
 
@@ -172,7 +172,7 @@ theorem surfaceRiemannRochAt_projectivePlane :
       SurfaceRiemannRochAt (projectivePlanePairModel k) :=
   ⟨projectivePlanePairModel_isSmoothSurface, 1,
     fun D => (h0_add_h0_projectivePlane (k := k) D).ge,
-    fun H hH D => ⟨(planeDegree k D).natAbs, fun _ hn =>
+    fun _ hH D => ⟨(planeDegree k D).natAbs, fun _ hn =>
       h0_projectivePlane_eq_of_le (k := k) (le_planeDegree_add_smul hH D hn)⟩⟩
 
 end F2
