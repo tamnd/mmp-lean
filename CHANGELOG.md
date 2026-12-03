@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.22 - 2026-12-03
+
 ### Added
 
 - The complex torus `ℂ³ / ℤ[i]³` is an instance of S59 (`KahlerThreefoldMMP`). This is step P8 of the plan `docs/fidelity/S59-instance.md` for the check F2 of S59, route R9 (milestone S6). The file `MinimalModel/Fidelity/KahlerMMP.lean` shows that the canonical class of the torus is nef and pseudoeffective (`MinimalModel.ComplexTorus.complexSpace_isCanonicalNef`, `MinimalModel.ComplexTorus.complexSpace_isCanonicalPseudoeffective`), because the frame `dz₁ ∧ dz₂ ∧ dz₃` makes the canonical bundle trivial. Thus the torus meets all the hypotheses of S59 (`MinimalModel.complexTorus_kahlerThreefoldMMP_hypotheses`), and the program with no step gives the conclusion (`MinimalModel.complexTorus_kahlerThreefoldMMP`). The hypotheses of S59 now have an instance in dimension three.
