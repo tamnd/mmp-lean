@@ -24,9 +24,9 @@ open AlgebraicGeometry CategoryTheory Order
 
 namespace MinimalModel
 
-namespace Surface
-
 variable {k : Type u} [Field k]
+
+namespace Surface
 
 /-- If `2 n a + b ≤ 0` for each integer `n`, then `a = 0`. -/
 theorem eq_zero_of_forall_int_mul_add_nonpos {a b : ℝ} (h : ∀ n : ℤ, 2 * n * a + b ≤ 0) :
@@ -60,20 +60,20 @@ theorem inter_eq_zero_of_inter_self_eq_zero [IsAlgClosed k] (h1 : RegularSurface
   have hcomm : ∀ D E : Divisor ℝ A.X, inter A.I D E = inter A.I E D :=
     inter_comm_of_single A.I hsingle hsymm
   have key : ∀ P : PrimeDivisor A.X,
-      inter A.I D.toReal (Finsupp.single P (1 : ℤ)).toReal = 0 := by
+      inter A.I D.toReal (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal = 0 := by
     intro P
     have hHH := inter_self_pos_of_isRelAmple A.I h6 A.projective hA.1 hd hcart hsymm hH
       (A.X.primeDivisorEquivCurve hd P)
     obtain ⟨h, hh⟩ := exists_inter_eq_intCast A.I (hcart H) H
     obtain ⟨e, he⟩ := exists_inter_eq_intCast A.I (hcart H) (Finsupp.single P 1)
     have hGr : (h • Finsupp.single P 1 - e • H : Divisor ℤ A.X).toReal =
-        (h : ℝ) • (Finsupp.single P (1 : ℤ)).toReal - (e : ℝ) • H.toReal := by
+        (h : ℝ) • (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal - (e : ℝ) • H.toReal := by
       rw [Divisor.toReal_sub, Divisor.toReal_zsmul, Divisor.toReal_zsmul]
     have hHG : inter A.I H.toReal (h • Finsupp.single P 1 - e • H : Divisor ℤ A.X).toReal = 0 := by
       rw [hGr, inter_sub_right, inter_smul_right, inter_smul_right, hh, he]
       ring
     have hDG : inter A.I D.toReal (h • Finsupp.single P 1 - e • H : Divisor ℤ A.X).toReal =
-        h * inter A.I D.toReal (Finsupp.single P (1 : ℤ)).toReal := by
+        h * inter A.I D.toReal (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal := by
       rw [hGr, inter_sub_right, inter_smul_right, inter_smul_right, hcomm D.toReal H.toReal, hHD]
       ring
     have hn : ∀ n : ℤ, 2 * n * inter A.I D.toReal
@@ -179,11 +179,12 @@ theorem PairModel.dot_mul_eq_of_isotropic [IsAlgClosed k] (h1 : RegularSurfacePo
   have hd := hA.2.1
   have hcart : ∀ D : Divisor ℤ A.X, IsCartier D := (h1 A.X hd).1 hA.1
   obtain ⟨P, hP, rfl, hPD⟩ := exists_inter_single_eq_dot A.I hd C
-  have hMC' : inter A.I M.toReal (Finsupp.single P (1 : ℤ)).toReal = 0 := by
+  have hMC' : inter A.I M.toReal (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal = 0 := by
     rw [hPD]
     exact hMC
   obtain ⟨hle, heq⟩ := inter_self_nonpos_of_isotropic h1 h2 h3 h6 A hA hH hMM hHM hMC'
-  have hCC : inter A.I (Finsupp.single P (1 : ℤ)).toReal (Finsupp.single P (1 : ℤ)).toReal = 0 := by
+  have hCC : inter A.I (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal
+      (Finsupp.single P (1 : ℤ) : Divisor ℤ A.X).toReal = 0 := by
     refine le_antisymm hle (not_lt.mp fun hlt => ?_)
     rw [hPD] at hlt
     have hKΔ : A.P.KΔ = A.P.K.K.toReal := by rw [Pair.KΔ, hA.2.2, add_zero]
