@@ -6122,6 +6122,22 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step B4b, in MinimalModel/Toric/ProjIso.lean. Let the fan be complete and D a strictly convex integral torus-invariant divisor. The sets D+(s_sigma) of the vertices cover Proj k[S_D], and the morphism X_Sigma -> Proj k[S_D] of step B4a is injective, so it is an isomorphism (MinimalModel.Toric.Fan.isIso_toricVarietyToProj). Proj k[S_D] is proper over k, so X_Sigma is proper over k. With step B2, this holds for each projective fan. Cox, Little and Schenck, Theorem 7.1.13."
+    - name: MinimalModel.Toric.Fan.IsProjectiveFan.isProjective
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step C4b, in MinimalModel/Toric/Projective.lean. The toric variety of a projective fan is projective over k: X_Σ → Spec k is proper (step B4b) and X_Σ has an integral ample Cartier divisor (steps B2 and C4a). Cox, Little and Schenck, Theorem 7.1.13 and Proposition 7.2.3."
+    - name: MinimalModel.Toric.Fan.isComplete_of_isProjective
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step C4b, in MinimalModel/Toric/Projective.lean. A projective toric variety has a complete fan, by step B1. Cox, Little and Schenck, Theorem 3.4.6."
+    - name: MinimalModel.Toric.Fan.isAmple_toRDivisor
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step C4b, in MinimalModel/Toric/Projective.lean. A torus-invariant divisor with real coefficients whose support function is strictly convex at each maximal cone gives an ample R-divisor of X_Σ: it is a positive combination of integral strictly convex divisors, which are ample by step C4a. Cox, Little and Schenck, Theorem 6.1.14 and Proposition 6.3.25."
+    - name: MinimalModel.Toric.exists_sum_int_of_real
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step C4b, in MinimalModel/Toric/Projective.lean. A real solution of a finite system of linear equations and strict inequalities with integer coefficients is a positive combination of integral solutions."
     - name: MinimalModel.Toric.Fan.isDivOfForm_logForm
       kind: theorem
       status: proved
