@@ -6394,6 +6394,18 @@ status:
       kind: theorem
       status: proved
       note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. From H1, H2, H3 and H6, if L = H + t D at the nef threshold t has L² > 0, where H is ample and D is not nef, then L · C = 0 for some curve C. Otherwise a multiple of H + s D has a section for a rational s slightly above t, by exists_h0_nsmul_pos, which contradicts false_of_forall_dot_pos."
+    - name: MinimalModel.exists_int_sub_mul_mem_Ioo
+      kind: theorem
+      status: proved
+      note: "Step E2, part 2, of milestone S5, in MinimalModel/Surface/Rationality.lean. For an irrational real number ξ and a natural number N, there are integers q ≥ N and p with 0 < p - q ξ < 1/3. From Dirichlet's approximation theorem."
+    - name: MinimalModel.Surface.nefThreshold_eq_div
+      kind: theorem
+      status: proved
+      note: "Step E2, part 2, of milestone S5, in MinimalModel/Surface/Rationality.lean. The rationality lemma (KM98 Theorem 1.24 in dimension 2), from H1, H2, H3 and H6: on a smooth projective surface whose canonical divisor K is not nef, the nef threshold of an ample divisor H and K is a fraction u/v of natural numbers. If it were irrational, L = H + t K would meet each curve positively with L² = 0, and Riemann-Roch would give a section of q H + p K for large integers with 0 < p - q t < 1/3, against false_of_forall_dot_pos. The denominator is not bounded, unlike in S07."
+    - name: MinimalModel.Surface.nefThreshold_KΔ_eq_div
+      kind: theorem
+      status: proved
+      note: "Step E2, part 2, of milestone S5, in MinimalModel/Surface/Rationality.lean. The rationality lemma for K + Δ, which is K on a smooth projective surface since the boundary is 0. From H1, H2, H3 and H6."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
