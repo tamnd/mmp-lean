@@ -249,9 +249,6 @@ sources:
     relationship: bridges
     note: The package MinimalModelBridge in bridge/ will prove that the statements of this project agree with the statements of AxiomMath/MMP where both apply. At S0 the bridge has no proof yet.
     author_endorsement: false
-classification:
-  arxiv: [math.AG]
-  msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
   - title: On the non-vanishing conjecture and existence of log minimal models
     authors: [Kenta Hashizume]
     id: "mmp:Has16"
@@ -260,6 +257,9 @@ classification:
     relationship: background
     note: The source of the statement HashizumeReduction of row T9-07 of spec 07 (Theorem 1.4) and of the non-vanishing conjecture for smooth varieties (Conjecture 1.3) that it uses.
     author_endorsement: false
+classification:
+  arxiv: [math.AG]
+  msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
 status:
   scope: statements
   sorry_count: 0
