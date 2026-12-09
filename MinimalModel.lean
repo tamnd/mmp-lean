@@ -336,3 +336,5 @@ import MinimalModel.Toric.ProjIso
 import MinimalModel.Toric.Projective
 import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
+import MinimalModel.Surface.AmplePositive
+import MinimalModel.Surface.ContractingDivisor
