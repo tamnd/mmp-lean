@@ -334,6 +334,7 @@ import MinimalModel.Toric.LogForm
 import MinimalModel.Toric.Canonical
 import MinimalModel.Toric.MonomialValuation
 import MinimalModel.Toric.MonomialCentre
+import MinimalModel.Toric.MonomialDiscrepancy
 import MinimalModel.Fidelity.ProjectivePlaneRiemannRoch
 import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
@@ -348,6 +349,7 @@ import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
+import MinimalModel.Surface.SurfaceMMP
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
