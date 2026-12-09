@@ -6270,3 +6270,31 @@ status:
       kind: theorem
       status: proved
       note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3, with the local ring at p = f(E). A rational function on X is the pullback of a function near p if and only if it has no pole at the prime divisors that meet the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, step 3, first part."
+    - name: MinimalModel.Surface.IsCurveContraction
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. A morphism f from a normal surface X to a normal surface Y over k contracts the prime divisor E to the closed point p: f is proper, f(E) = p, the fibre over p is the closure of E, and f is an isomorphism over Y minus p. This is the shape of the conclusion of Surface.castelnuovo."
+    - name: MinimalModel.Surface.IsCurveContraction.fieldEquiv
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The isomorphism k(Y) = k(X) of the function fields, the map of stalks of f at the generic point of X. It keeps the order of vanishing along each prime divisor other than E (ordAt_fieldEquiv)."
+    - name: MinimalModel.Surface.IsCurveContraction.strictPrime
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The strict transform of a prime divisor P of Y: the prime divisor of X over P. Each prime divisor of X is E or a strict transform (eq_or_exists_strictPrime), and strictCurve is the same map on curves."
+    - name: MinimalModel.Surface.IsCurveContraction.isContracted_iff
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The contraction f contracts the curve E and no other curve."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback f^* D of a divisor D of Y: the coefficient along the strict transform of P is D P, and the coefficient along E is the order along E of the pullback of a local equation of D near p."
+    - name: MinimalModel.Surface.IsCurveContraction.isDivOn_pullback
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. If phi is a local equation of D on an open set U, then its pullback is a local equation of f^* D on the inverse image of U. So the pullback of a Cartier divisor is Cartier (isCartier_pullback) and the pullback of the divisor of phi is the divisor of its pullback (pullback_divisorOf)."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback_add
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback of Cartier divisors is additive. It also commutes with negation, subtraction and integer multiples (pullback_neg, pullback_sub, pullback_zsmul), and it keeps effective divisors effective (pullback_nonneg)."
