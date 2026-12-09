@@ -111,7 +111,7 @@ theorem irrelevant_le_span_single :
   rw [SetLike.mem_coe] at ha
   rw [SetLike.mem_coe, ← sum_coeff_single a, Finsupp.sum]
   refine sum_mem fun x hx => ?_
-  have hdeg : F.sectionDeg D x = i := (mem_gradeBy_iff _ _ _).mp ha (Finset.mem_coe.mpr hx)
+  have hdeg : F.sectionDeg D x = i := (mem_gradeBy_iff _ _ _ a).mp ha (Finset.mem_coe.mpr hx)
   have e : single x (a.coeff x) = single 0 (a.coeff x) * single x (1 : k) := by
     rw [single_mul_single, zero_add, mul_one]
   rw [e]
