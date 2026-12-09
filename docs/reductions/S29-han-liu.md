@@ -4,7 +4,7 @@ S29 `HanLiuReduction` (`MinimalModel/Statements/Termination.lean`) says: in dime
 
 ## The source
 
-J. Han and J. Liu, "On termination of flips and exceptionally non-canonical singularities", Geom. Topol. 29 (2025) 399–441, arXiv:2209.13122, Section 4.1. The proof of Theorem 1.1 there has two parts.
+J. Han and J. Liu, "On termination of flips and exceptionally non-canonical singularities", Geom. Topol. 29 (2025) 399-441, arXiv:2209.13122, Section 4.1. The proof of Theorem 1.1 there has two parts.
 
 - **The klt case.** Let `(X_i, B_i)` be klt flips of dimension `d`. Let `D(X_i, B_i)≤1` be the exceptional divisors with log discrepancy at most one (Definition 4.2). These sets are finite and decrease, so they are constant from some `i₀` on. For each such divisor `E`, the log discrepancies `a(E, X_i, B_i)` do not decrease, and their values lie in a set `⋃ Γ_i` with the DCC. Lemma 4.3 and the ACC for enc pairs give that this set also has the ACC, so the log discrepancies become constant from some `i₁` on. Then the source extracts the divisors of `D(X_{i₁}, B_{i₁})≤1` on a `ℚ`-factorial model (BCHM Corollary 1.4.3), which is terminal, and lifts the flips to an infinite sequence of `ℚ`-factorial terminal flips. This contradicts the second hypothesis.
 - **The general case.** Lemma 4.1 moves both hypotheses from dimension `d` down to each dimension `m ≤ d`. Induction on the dimension and the klt case give the termination of klt flips in each dimension up to `m`. Special termination then gives the termination of lc flips in dimension `m`.
