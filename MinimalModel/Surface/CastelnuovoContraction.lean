@@ -35,7 +35,7 @@ theorem isUnit_germ_of_ordAt_eq_zero {W : X.toScheme.Opens} [Nonempty W] {x : X.
     IsUnit (X.toScheme.presheaf.germ W x hx t) := by
   set G := X.toScheme.germToFunctionField W t
   have hs : algebraMap _ (FF X) (X.toScheme.presheaf.germ W x hx t) = G :=
-    Scheme.algebraMap_germ_eq_germToFunctionField hx t
+    Scheme.algebraMap_germ_eq_germToFunctionField _ hx t
   obtain ⟨b, hb⟩ := exists_algebraMap_stalk_eq_of_ordAt_nonneg x (f := G⁻¹) fun Q hQ => by
     rw [ordAt_inv ht, h Q hQ, neg_zero]
   refine IsUnit.of_mul_eq_one b (injective_algebraMap_stalk x ?_)
@@ -53,7 +53,7 @@ theorem preimage_map_subset_closure {Y : Scheme.{u}} (f : X.toScheme ⟶ Y)
   set W : X.toScheme.Opens := f ⁻¹ᵁ V
   have hxW : x ∈ W := show f.base x ∈ V from hfx ▸ hpV
   have hEW : E.1 ∈ W := hpV
-  haveI : Nonempty W := ⟨⟨x, hxW⟩⟩
+  have : Nonempty W := ⟨⟨x, hxW⟩⟩
   have hG0 : τ * φ ≠ 0 := mul_ne_zero hτ.1 hφ.1
   -- The divisor of `τ φ` on `W` is `D + n E`.
   have hord : ∀ Q : PrimeDivisor X, Q.1 ∈ W →
@@ -77,13 +77,13 @@ theorem preimage_map_subset_closure {Y : Scheme.{u}} (f : X.toScheme ⟶ Y)
     have hQE : Q ≠ E := by
       rintro rfl
       exact hx (specializes_iff_mem_closure.mp hQ)
-    rw [ht, hord Q hQW, hxD.2 Q hQ, Finsupp.single_eq_of_ne hQE.symm, mul_zero, add_zero]
+    rw [ht, hord Q hQW, hxD.2 Q hQ, Finsupp.single_eq_of_ne hQE, mul_zero, add_zero]
   -- The section `t` vanishes along `E`.
   have hEt : E.1 ∉ X.toScheme.basicOpen t := by
     intro hE
     have hu := (X.toScheme.mem_basicOpen t E.1 hEW).mp hE
     have h0 := (isUnit_iff_ordAt_eq_zero E.2 hu.ne_zero).mp hu
-    rw [Scheme.algebraMap_germ_eq_germToFunctionField hEW t, ht] at h0
+    rw [Scheme.algebraMap_germ_eq_germToFunctionField _ hEW t, ht] at h0
     have h1 : ordAt (τ * φ) E = D E + n := by
       rw [hord E hEW, Finsupp.single_eq_same, mul_one]
     have h2 : 0 ≤ D E := hD0 E
