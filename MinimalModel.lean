@@ -333,5 +333,6 @@ import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
 import MinimalModel.Toric.ProjGlue
 import MinimalModel.Toric.ProjIso
+import MinimalModel.Toric.Projective
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
