@@ -347,6 +347,7 @@ import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
+import MinimalModel.Surface.NefCases
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
