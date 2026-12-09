@@ -6134,3 +6134,7 @@ status:
       kind: theorem
       status: proved
       note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. With the same data, if d < 0, then h0(D - E) = h0(D): each section of D vanishes along E."
+    - name: MinimalModel.Toric.Fan.exists_toricVarietyToProj
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step B4a, in MinimalModel/Toric/ProjGlue.lean. Let the fan be complete and D a strictly convex integral torus-invariant divisor. Each cone tau lies in a cone sigma with a vertex m of D, and the chart U_tau to U_sigma to Proj k[S_D] does not depend on this choice. So the charts glue to a morphism X_Sigma to Proj k[S_D] over k. It is an open immersion on each chart, and on the chart of a cone with a vertex it is the vertex chart onto D+(s). Cox, Little and Schenck, proof of Theorem 7.1.13."
