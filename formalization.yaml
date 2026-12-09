@@ -6546,6 +6546,38 @@ status:
       kind: theorem
       status: proved
       note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. In the conic bundle case L = v H + u K with L² = 0 and H · L > 0, a morphism that contracts a curve and only contracts curves C with L · C = 0 is an extremal contraction, on a surface with no (-1)-curve. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.nonneg_add_divisorOf
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. The member D + div φ of a nonzero section φ of D is effective."
+    - name: MinimalModel.Surface.isDivOn_add_divisorOf_sub
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. The member D + div φ of a nonzero rational function φ differs from D by div φ."
+    - name: MinimalModel.Surface.exists_fixedPart
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. The fixed part F of a linear system |N| with finitely many independent sections: N - F has the same sections as N and no fixed component."
+    - name: MinimalModel.Surface.mul_dot_le_inter
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. E(P) (D · P) ≤ D · E for a nef divisor D, an effective divisor E and a prime divisor P."
+    - name: MinimalModel.Surface.isNef_of_forall_exists_section
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. A divisor with no fixed component is nef. From H6."
+    - name: MinimalModel.Surface.isFree_of_inter_self_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. A divisor M with no fixed component, a nonzero section and M² = 0 is free, over an infinite field. From H6."
+    - name: MinimalModel.Surface.exists_two_le_h0_nsmul
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. If L² = 0, H · L > 0 and K · L < 0, then h⁰(n L) ≥ 2 for some n, by Riemann-Roch. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.exists_isFree_of_conicBundle
+      kind: theorem
+      status: proved
+      note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. In the conic bundle case (L nef, L² = 0, H · L > 0, K · L < 0) there is a free divisor M with M² = 0 and H · M > 0 whose curves M · C = 0 are the curves L · C = 0, and some curve has M · C₀ = 0. From H1, H2, H3 and H6."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved

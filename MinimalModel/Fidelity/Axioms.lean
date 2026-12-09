@@ -222,6 +222,7 @@ import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
 import MinimalModel.Surface.SurfaceMMP
 import MinimalModel.Surface.FibreClass
+import MinimalModel.Surface.ConicFree
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -265,6 +266,8 @@ The file `MinimalModel/Surface/PicardOne.lean` of step E5, part 1, of milestone 
 The file `MinimalModel/Surface/SurfaceMMP.lean` of step E7, part 1, of milestone S5, the minimal model program for surfaces up to the conic bundles, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Surface/FibreClass.lean` of step E4, part 1, of milestone S5, the class of a fibre of a conic bundle, also declares no `axiom` and no `opaque`.
+
+The file `MinimalModel/Surface/ConicFree.lean` of step E4, part 2, of milestone S5, a free multiple in the conic bundle case, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` of step B2 of milestone S5, the check F2 of the second part of H1 at a closed point of `ℙ²` and of `F₁`, also declares no `axiom` and no `opaque`.
 
@@ -483,6 +486,7 @@ run_cmd do
     `MinimalModel.Surface.PicardOne,
     `MinimalModel.Surface.SurfaceMMP,
     `MinimalModel.Surface.FibreClass,
+    `MinimalModel.Surface.ConicFree,
     `MinimalModel.Surface.NefThreshold,
     `MinimalModel.Surface.Rationality,
     `MinimalModel.Surface.NefCases,
