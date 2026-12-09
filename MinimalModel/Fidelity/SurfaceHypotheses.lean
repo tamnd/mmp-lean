@@ -25,7 +25,7 @@ Check F2 of spec 06.3 asks for an instance of the hypotheses of each statement, 
 * F2 for H4 on `F₁`: the divisor `0` of `F₁` is free, and the structure morphism `F₁ → Spec k` is a contraction for it (`freeContractionAt_blowUpPlane_zero`). The structure morphism is the blow-down `F₁ → ℙ²` followed by `ℙ² → Spec k`, and both give isomorphisms of the sections (`isContraction_blowUpPlane_str`).
 * F3 for H4: the variant in which the function `φ` that makes `L` principal is chosen before the point `y` of `Y` is false on `ℙ²` with `L` the line. The inverse images of the neighbourhoods cover `ℙ²`, so the variant makes `L` principal on all of `ℙ²` (`isPrincipal_of_freeContractionOneFunction`, `not_freeContractionOneFunction`).
 
-The instance of H4 on `F₁` with `L` the pullback of a line and `f` the blow-down is a later step (B2c of milestone S5).
+The instance of H4 on `F₁` with `L` the pullback of a line and `f` the blow-down is in `MinimalModel/Fidelity/BlowUpPlaneFreeContraction.lean` (B2c of milestone S5). The F2 check above proves the conclusion of H1 from smoothness. `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` shows that the hypothesis of the second part of H1 also holds, at a closed point of `ℙ²` and at a closed point of `F₁`.
 -/
 
 universe u
