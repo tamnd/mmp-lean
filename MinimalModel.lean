@@ -339,3 +339,4 @@ import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
+import MinimalModel.Surface.ContractedPoint
