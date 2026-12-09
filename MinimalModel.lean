@@ -356,6 +356,9 @@ import MinimalModel.Surface.FibreClass
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
+import MinimalModel.Statements.HodgeIndex
+import MinimalModel.Surface.HodgeIndexTheorem
+import MinimalModel.Fidelity.HodgeIndexPlane
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
