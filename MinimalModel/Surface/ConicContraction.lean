@@ -141,34 +141,19 @@ open Surface
 
 /-! ## The Mori fibre space -/
 
-/-- The contraction of a free divisor of self-intersection zero. Let `X` be a smooth projective surface with an ample divisor `H` and no `(-1)`-curve. Let `M` be a free nef divisor with `M² = 0`, `H · M > 0` and `h⁰(M) ≥ 2`, such that some curve `C₀` has `M · C₀ = 0` and `K · C < 0` for each curve `C` with `M · C = 0`. Then `X` is a Mori fibre space, once `-K` is ample over each extremal contraction of a smooth projective surface on which `K` is negative (the hypothesis `hRA`, the relative Kleiman criterion). The contraction is the one of `M` from H4. Its base has dimension less than two, since `h⁰(M) ≥ 2` (`MinimalModel.Surface.mem_span_singleton_of_isClosed_image`). From the named hypotheses H1, H2, H3, H4 and H6. -/
-theorem PairModel.isMoriFibreSpace_of_isFree [IsAlgClosed k] (h1 : RegularSurfacePoints k)
-    (h2 : SurfaceRiemannRoch k) (h3 : SurfaceIntersectionForm k) (h4 : FreeContraction k)
-    (h6 : IntersectionNumberBasics k)
-    (hRA : ∀ (B : PairModel k) (Y : NormalVariety k) (f : B.X.toScheme ⟶ Y.toScheme),
-      B.IsSmoothSurface → f ≫ Y.str = B.X.str → IsContraction f →
-        IsExtremalContraction B.I f → (∀ C, IsContracted f C → B.I.dot B.P.KΔ C < 0) →
-          IsRAmpleOver (-B.P.KΔ) f)
-    (A : PairModel k) (hA : A.IsSmoothSurface) (hno : A.HasNoMinusOneCurve)
-    {H : Divisor ℤ A.X} (hH : IsRelAmple H A.X.str) {M : Divisor ℤ A.X} (hfree : IsFree M)
-    (hMM : inter A.I M.toReal M.toReal = 0) (hHM : 0 < inter A.I H.toReal M.toReal)
-    (hK : ∀ C : Curve A.X, A.I.dot M.toReal C = 0 → A.I.dot A.P.KΔ C < 0)
-    (hC₀ : ∃ C₀ : Curve A.X, A.I.dot M.toReal C₀ = 0) (hnef : IsNef A.I M.toReal)
-    (hM2 : 2 ≤ h0 M) : IsMoriFibreSpace A := by
-  classical
+/-- The base of the contraction of a free divisor with `h⁰ ≥ 2` and self-intersection zero is a curve or a point. Let `X` be a smooth projective surface, `M` a nef divisor with `M² = 0` and `h⁰(M) ≥ 2`, and `f : X → Y` a contraction that contracts a curve `C` exactly when `M · C = 0`. Then `dim Y < dim X`. Suppose `dim Y ≥ 2`. The components of a member of `|M|` meet `M` trivially, so `f` maps them to closed points. Then each section of `M` is a multiple of one section (`MinimalModel.Surface.mem_span_singleton_of_isClosed_image`), so `h⁰(M) ≤ 1`. From the named hypotheses H1, H3 and H6. -/
+theorem PairModel.dim_lt_of_isFree [IsAlgClosed k] (h1 : RegularSurfacePoints k)
+    (h3 : SurfaceIntersectionForm k) (h6 : IntersectionNumberBasics k) (A : PairModel k)
+    (hA : A.IsSmoothSurface) {M : Divisor ℤ A.X} (hMM : inter A.I M.toReal M.toReal = 0)
+    (hnef : IsNef A.I M.toReal) (hM2 : 2 ≤ h0 M) {Y : NormalVariety k}
+    (f : A.X.toScheme ⟶ Y.toScheme) (hcon : IsContraction f)
+    (hc : ∀ C : Curve A.X, IsContracted f C ↔ A.I.dot M.toReal C = 0) : Y.dim < A.X.dim := by
   have hS := hA.1
   have hd := hA.2.1
   have hX := A.projective
   have hcart : ∀ D : Divisor ℤ A.X, IsCartier D := (h1 A.X hd).1 hS
   have hsingle : ∀ P : PrimeDivisor A.X, IsCartier (Finsupp.single P (1 : ℤ)) := fun P => hcart _
   have hsymm := (h3 A hA).1
-  obtain ⟨Y, f, hcomp, hcon, -, hiff, -⟩ := h4 A.X hX M hfree
-  have hc := Surface.isContracted_iff_dot_eq_zero h6 hX hS hd A.I hfree.1 hiff
-  obtain ⟨C₀, hC₀⟩ := hC₀
-  have hext := A.isExtremalContraction_of_isotropic h1 h2 h3 h6 hA hno hH hMM hHM hK f
-    (fun C h => (hc C).mp h) ((hc C₀).mpr hC₀)
-  refine ⟨Y, f, hcomp, hcon, ?_, hext,
-    hRA A Y f hA hcomp hcon hext fun C h => hK C ((hc C).mp h)⟩
   rw [hd]
   by_contra hY
   push Not at hY
@@ -206,6 +191,31 @@ theorem PairModel.isMoriFibreSpace_of_isFree [IsAlgClosed k] (h1 : RegularSurfac
           Submodule.finrank_mono hle
       _ = 1 := finrank_span_singleton h0'
   omega
+
+/-- The contraction of a free divisor of self-intersection zero. Let `X` be a smooth projective surface with an ample divisor `H` and no `(-1)`-curve. Let `M` be a free nef divisor with `M² = 0`, `H · M > 0` and `h⁰(M) ≥ 2`, such that some curve `C₀` has `M · C₀ = 0` and `K · C < 0` for each curve `C` with `M · C = 0`. Then `X` is a Mori fibre space, once `-K` is ample over each extremal contraction of a smooth projective surface on which `K` is negative (the hypothesis `hRA`, the relative Kleiman criterion). The contraction is the one of `M` from H4. Its base has dimension less than two, since `h⁰(M) ≥ 2` (`MinimalModel.PairModel.dim_lt_of_isFree`). From the named hypotheses H1, H2, H3, H4 and H6. -/
+theorem PairModel.isMoriFibreSpace_of_isFree [IsAlgClosed k] (h1 : RegularSurfacePoints k)
+    (h2 : SurfaceRiemannRoch k) (h3 : SurfaceIntersectionForm k) (h4 : FreeContraction k)
+    (h6 : IntersectionNumberBasics k)
+    (hRA : ∀ (B : PairModel k) (Y : NormalVariety k) (f : B.X.toScheme ⟶ Y.toScheme),
+      B.IsSmoothSurface → f ≫ Y.str = B.X.str → IsContraction f →
+        IsExtremalContraction B.I f → (∀ C, IsContracted f C → B.I.dot B.P.KΔ C < 0) →
+          IsRAmpleOver (-B.P.KΔ) f)
+    (A : PairModel k) (hA : A.IsSmoothSurface) (hno : A.HasNoMinusOneCurve)
+    {H : Divisor ℤ A.X} (hH : IsRelAmple H A.X.str) {M : Divisor ℤ A.X} (hfree : IsFree M)
+    (hMM : inter A.I M.toReal M.toReal = 0) (hHM : 0 < inter A.I H.toReal M.toReal)
+    (hK : ∀ C : Curve A.X, A.I.dot M.toReal C = 0 → A.I.dot A.P.KΔ C < 0)
+    (hC₀ : ∃ C₀ : Curve A.X, A.I.dot M.toReal C₀ = 0) (hnef : IsNef A.I M.toReal)
+    (hM2 : 2 ≤ h0 M) : IsMoriFibreSpace A := by
+  have hS := hA.1
+  have hd := hA.2.1
+  have hX := A.projective
+  obtain ⟨Y, f, hcomp, hcon, -, hiff, -⟩ := h4 A.X hX M hfree
+  have hc := Surface.isContracted_iff_dot_eq_zero h6 hX hS hd A.I hfree.1 hiff
+  obtain ⟨C₀, hC₀⟩ := hC₀
+  have hext := A.isExtremalContraction_of_isotropic h1 h2 h3 h6 hA hno hH hMM hHM hK f
+    (fun C h => (hc C).mp h) ((hc C₀).mpr hC₀)
+  exact ⟨Y, f, hcomp, hcon, A.dim_lt_of_isFree h1 h3 h6 hA hMM hnef hM2 f hcon hc, hext,
+    hRA A Y f hA hcomp hcon hext fun C h => hK C ((hc C).mp h)⟩
 
 /-- The conic bundle case of the nef threshold is a Mori fibre space. Let `X` be a smooth projective surface with an ample divisor `H` and no `(-1)`-curve. Let `L = v H + u K` with `u, v > 0` be nef with `L² = 0`, `H · L > 0` and `K · L < 0`. Then `X` is a Mori fibre space, once the relative Kleiman criterion `hRA` holds. From the named hypotheses H1, H2, H3, H4 and H6. -/
 theorem PairModel.isMoriFibreSpace_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints k)
