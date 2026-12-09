@@ -6398,6 +6398,30 @@ status:
       kind: theorem
       status: proved
       note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3, with the local ring at p = f(E). A rational function on X is the pullback of a function near p if and only if it has no pole at the prime divisors that meet the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, step 3, first part."
+    - name: MinimalModel.Surface.isClosed_singleton_of_map_eq
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. Let f be a morphism from a normal surface that contracts no curve other than E. Each point of the fibre of f over a closed point y other than f(E) is a closed point."
+    - name: MinimalModel.Surface.finite_preimage_singleton
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. Let f be a morphism from a normal surface that contracts no curve other than E. The fibre of f over a closed point other than f(E) is finite."
+    - name: MinimalModel.Surface.quasiFiniteAt_of_map_ne
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. Let f be a proper morphism from a normal surface that maps a curve E to a closed point p and contracts no other curve. Then f is quasi-finite at each point that does not map to p."
+    - name: MinimalModel.Surface.isIso_morphismRestrict_compl
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. Let f be a proper morphism from a normal surface with f_* O_X = O_Y that maps a curve E to a closed point p and contracts no other curve. Then f is an isomorphism over Y \\ {p}: it is finite there, hence affine, and an affine morphism with f_* O_X = O_Y is an isomorphism."
+    - name: MinimalModel.NormalVariety.isSmooth_of_forall_isSmoothAt
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. A normal variety that is smooth at each point is smooth."
+    - name: MinimalModel.PairModel.exists_contraction_isIso
+      kind: theorem
+      status: proved
+      note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3 is a MinimalModel.Surface.IsCurveContraction: Y is a surface, the fibre over the closed point p = f(E) is the closure of E, and f is an isomorphism over Y \\ {p}. If the maximal ideal of the local ring of Y at p has two generators, then Y is smooth. This is the conclusion of S10 except the smoothness of Y at p (Hartshorne, Algebraic Geometry, proof of Theorem V.5.7)."
     - name: MinimalModel.Surface.IsCurveContraction
       kind: definition
       status: proved
