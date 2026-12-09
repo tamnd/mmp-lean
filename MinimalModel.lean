@@ -333,6 +333,8 @@ import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
 import MinimalModel.Toric.ProjGlue
+import MinimalModel.Statements.HanLiuHypotheses
+import MinimalModel.Reductions.HanLiu
 import MinimalModel.Toric.ProjIso
 import MinimalModel.Toric.Projective
 import MinimalModel.Toric.Places
@@ -341,3 +343,4 @@ import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
+import MinimalModel.Surface.CurveContraction
