@@ -6118,6 +6118,26 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step E1 (first part), in MinimalModel/Toric/LogForm.lean. The log form omega = dchi^(e_1) / chi^(e_1) ^ ... ^ dchi^(e_n) / chi^(e_n) of X_Sigma is not zero (Cox, Little and Schenck, Section 8.2). The derivations d_(e_1), ..., d_(e_n) give a linear map from the top forms to k(X_Sigma) that sends g omega to g (MinimalModel.Toric.Fan.logCoeff_smul_logForm)."
+    - name: MinimalModel.planeDegree_projectivePlaneCanonical
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean. The canonical divisor K = -3 L of ℙ² has degree -3."
+    - name: MinimalModel.planeDegreeReal_pos_of_isAmple
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. An ample ℝ-divisor of ℙ² has a positive degree."
+    - name: MinimalModel.inter_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. The intersection number of two divisors of ℙ² is the product of their degrees."
+    - name: MinimalModel.h0_add_h0_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. Riemann-Roch and Serre duality on ℙ²: h⁰(D) + h⁰(K - D) = 1 + D · (D - K) / 2 for each divisor D (Hartshorne, Algebraic Geometry, Theorem V.1.6)."
+    - name: MinimalModel.surfaceRiemannRochAt_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 for H2 of S5 on ℙ², step B3b. The model (ℙ², 0) is a smooth surface, and the conclusion of H2 holds for it with χ = 1."
     - name: AlgebraicGeometry.Scheme.isDiscreteValuationRing_stalk_of_coheight_eq_one
       kind: theorem
       status: proved
@@ -6362,6 +6382,22 @@ status:
       kind: theorem
       status: proved
       note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback of Cartier divisors is additive. It also commutes with negation, subtraction and integer multiples (pullback_neg, pullback_sub, pullback_zsmul), and it keeps effective divisors effective (pullback_nonneg)."
+    - name: MinimalModel.Surface.IsCurveContraction.placeEquiv
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. For a curve C of X over Y minus p, the bijection of the places of f C and of C given by the isomorphism of residue fields. It keeps the degrees (degree_placeEquiv)."
+    - name: MinimalModel.Surface.IsCurveContraction.isIntersectionNumber_of_pullback
+      kind: theorem
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. An intersection number f^* D . C~ = d on X, where C~ is the strict transform of the curve C of Y and D is Cartier, is an intersection number D . C = d on Y."
+    - name: MinimalModel.Surface.IsCurveContraction.pullbackR
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. The R-linear pullback of divisors. When each Weil divisor of Y is Cartier, it extends the pullback of Cartier divisors (pullbackR_toReal) and keeps the R-Cartier divisors (isRCartier_pullbackR)."
+    - name: MinimalModel.Surface.IsCurveContraction.intersectionData
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. When each Weil divisor of Y is Cartier, the intersection data on Y given by D . C = f^* D . C~. The field dot_cartier follows from isIntersectionNumber_of_pullback, and the theorem of the base from the one on X by the pushforward of curve classes (pushClass)."
     - name: MinimalModel.Toric.CompleteToricProper
       kind: statement
       status: known

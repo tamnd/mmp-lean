@@ -328,6 +328,7 @@ import MinimalModel.Toric.IntegralAmple
 import MinimalModel.Toric.Complete
 import MinimalModel.Fidelity.BlowUpPlaneFreeContraction
 import MinimalModel.Toric.LogForm
+import MinimalModel.Fidelity.ProjectivePlaneRiemannRoch
 import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
@@ -343,5 +344,6 @@ import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
 import MinimalModel.Surface.CurveContraction
+import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
