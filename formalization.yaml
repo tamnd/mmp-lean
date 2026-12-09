@@ -6566,6 +6566,34 @@ status:
       kind: theorem
       status: proved
       note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. The drop of the Picard number: with H6, each Weil divisor of X and of Y Cartier and E . E nonzero, dim N1(X) = dim N1(Y) + 1. Hartshorne, Proposition V.3.2."
+    - name: MinimalModel.PairModel.HasNoMinusOneCurve
+      kind: definition
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. A pair model has no (-1)-curve: no prime divisor E has E . E = -1 and K . E = -1. A smooth projective surface with this property is relatively minimal."
+    - name: MinimalModel.isIso_morphismRestrict_of_le
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. A morphism that is an isomorphism over an open set U is an isomorphism over each open set V contained in U."
+    - name: MinimalModel.Surface.IsCurveContraction.isBirationalHom_comp
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The contraction of a curve followed by a proper birational morphism g to a normal variety of positive dimension is birational: it is an isomorphism over the open set of g minus the closed point g(p)."
+    - name: MinimalModel.Surface.IsCurveContraction.pushPair_Δ_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The push of a pair with no boundary along the contraction of a curve has no boundary."
+    - name: MinimalModel.Surface.IsCurveContraction.pairModel_isSmoothSurface
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The pair model on the smooth target of the contraction of a curve on a smooth surface with no boundary is a smooth surface."
+    - name: MinimalModel.Surface.relativelyMinimal
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. Each smooth projective surface has a proper birational morphism onto a smooth projective surface with no (-1)-curve (Hartshorne V.5.8), from H1, H6 and Castelnuovo's theorem S10 as a hypothesis (step D6 proves it). The proof contracts the (-1)-curves one by one, by induction on the Picard number, which drops by one at each contraction (step C3)."
+    - name: MinimalModel.Surface.minimalModel_of_isMoriFibreSpace
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The minimal model program for smooth projective surfaces S12, from H1, H6, Castelnuovo's theorem S10 and a hypothesis: each smooth projective surface with no (-1)-curve whose canonical divisor is not nef is a Mori fibre space. Steps E4 and E5 are to prove that hypothesis."
     - name: MinimalModel.Surface.IsCurveContraction.fieldAlgEquiv
       kind: definition
       status: proved

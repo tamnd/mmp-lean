@@ -355,6 +355,7 @@ import MinimalModel.Surface.ContractionIso
 import MinimalModel.Surface.CurveContraction
 import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Surface.ContractionPicard
+import MinimalModel.Surface.RelativelyMinimal
 import MinimalModel.Surface.ContractionCanonical
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
