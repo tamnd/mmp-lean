@@ -99,7 +99,7 @@ theorem exists_fixedPart {N : Divisor ℤ X} [FiniteDimensional k (sections N)] 
 variable (I : IntersectionData X)
 
 /-- Let `D` be nef and `E` effective on a surface. Then `E(P) (D · P) ≤ D · E` for each prime divisor `P`. -/
-theorem mul_dot_le_inter (hd : X.dim = 2) {D : Divisor ℝ X} (hD : IsNef I D) {E : Divisor ℤ X}
+theorem mul_dot_le_inter {D : Divisor ℝ X} (hD : IsNef I D) {E : Divisor ℤ X}
     (hE : 0 ≤ E) {P : PrimeDivisor X} (hP : height P.1 = 1) :
     (E P : ℝ) * I.dot D ⟨P.1, hP⟩ ≤ inter I D E.toReal := by
   classical
@@ -110,7 +110,8 @@ theorem mul_dot_le_inter (hd : X.dim = 2) {D : Divisor ℝ X} (hD : IsNef I D) {
     split_ifs with h
     · rw [h, sub_self]
     · simpa using Finsupp.le_def.mp hE Q
-  rw [hsplit, inter_add_right, inter_single_right, dif_pos hP]
+  rw [hsplit, inter_add_right, ← Finsupp.smul_single_one, inter_smul_right,
+    inter_single_one_right I _ hP]
   have := inter_nonneg_of_isNef I hD (Divisor.toReal_nonneg hrest)
   linarith
 
@@ -162,7 +163,7 @@ theorem isFree_of_inter_self_eq_zero [IsAlgClosed k] (hH : IntersectionNumberBas
     omega
   have hcard : ((M + divisorOf φ₁).support.card : ℕ∞) < ENat.card k := by
     rw [ENat.card_eq_top_of_infinite]
-    exact ENat.coe_lt_top _
+    exact ENat.natCast_lt_top _
   obtain ⟨ψ, -, hψ⟩ := Set.exists_of_ssubset
     (Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt _ p (fun Q => hp Q) hcard)
   simp only [Set.mem_iUnion, SetLike.mem_coe, not_exists] at hψ
@@ -199,7 +200,7 @@ theorem isFree_of_inter_self_eq_zero [IsAlgClosed k] (hH : IntersectionNumberBas
   have h1 := I.one_le_dot_of_nonneg hH hX hS hd ((hcart M).add_divisorOf hψ0)
     (nonneg_add_divisorOf ψ.2 hψ0) hCsupp ⟨x, ⟨Q, hQ, hQx⟩, hPx⟩
   replace h1 := h1.trans_eq (I.dot_add_divisorOf hH hX hS hd (hcart M) hψ0 ⟨P.1, hP1⟩)
-  have h2 := mul_dot_le_inter I hd hnef (nonneg_add_divisorOf hφ₁ hφ₁0) hP1
+  have h2 := mul_dot_le_inter I hnef (nonneg_add_divisorOf hφ₁ hφ₁0) hP1
   rw [inter_eq_of_isPrincipal_sub I hH hX hS hd (fun _ => hcart _) hsymm _ (D' := M)
     ⟨φ₁, isDivOn_add_divisorOf_sub hφ₁0⟩, hMM] at h2
   have hE1 : (1 : ℝ) ≤ ((M + divisorOf φ₁) P : ℤ) := by
@@ -345,7 +346,7 @@ theorem exists_isFree_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints 
     obtain ⟨P, hP⟩ := Finsupp.support_nonempty_iff.mpr hEne
     have hP1 : height P.1 = 1 := (NormalVariety.coheight_eq_one_iff_height_eq_one hd).mp P.2
     refine ⟨⟨P.1, hP1⟩, ?_⟩
-    have hle := mul_dot_le_inter A.I hd hnef hE0 hP1
+    have hle := mul_dot_le_inter A.I hnef hE0 hP1
     rw [hEM, hMM] at hle
     have hge := hnef ⟨P.1, hP1⟩
     have hEP : (1 : ℝ) ≤ (E P : ℤ) := by
