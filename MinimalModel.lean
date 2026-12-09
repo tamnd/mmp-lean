@@ -335,5 +335,10 @@ import MinimalModel.Toric.ProjGlue
 import MinimalModel.Toric.ProjIso
 import MinimalModel.Toric.Projective
 import MinimalModel.Toric.Places
+import MinimalModel.Surface.RiemannRochCount
+import MinimalModel.Surface.AmplePositive
+import MinimalModel.Surface.ContractingDivisor
+import MinimalModel.Surface.CastelnuovoContraction
+import MinimalModel.Surface.ContractedPoint
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
