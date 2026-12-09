@@ -514,6 +514,70 @@ status:
       kind: statement
       status: known
       note: S29, a reduction. The ACC for the global mlds of enc pairs and the termination of Q-factorial terminal flips in dimension d give the termination of lc flips in each dimension at most d (Han and Liu, Theorem 1.1).
+    - name: MinimalModel.KltTermination
+      kind: def
+      status: proved
+      note: "In MinimalModel/Statements/HanLiuHypotheses.lean. The termination of klt flips in dimension n, the klt case of S20 Termination and the first part of the proof of Han and Liu, Theorem 1.1."
+    - name: MinimalModel.exceptionalDivisorsLeOne
+      kind: def
+      status: proved
+      note: "In MinimalModel/Statements/HanLiuHypotheses.lean. The set D(X, B)≤1 of Han and Liu, Definition 4.2: the divisorial valuations exceptional over X with log discrepancy at most one."
+    - name: MinimalModel.exceptionalLogDiscrepanciesLeOne
+      kind: def
+      status: proved
+      note: "In MinimalModel/Statements/HanLiuHypotheses.lean. The set Γ of Han and Liu, Lemma 4.3: the exceptional log discrepancies of a pair that lie in [0, 1]."
+    - name: MinimalModel.HanLiuDimensionDescent
+      kind: statement
+      status: known
+      note: "HL1, a named hypothesis of S29, discharged later. Han and Liu, Lemma 4.1: for d ≥ 2, the ACC for the global mlds of enc pairs with finite coefficients and the termination of Q-factorial terminal flips in dimension d give the same in each dimension m ≤ d. The proof takes the product with an elliptic curve (KM98 Proposition 2.36; Chen and Han, Lemma 3.3)."
+    - name: MinimalModel.LcTerminationOfKltTermination
+      kind: statement
+      status: known
+      note: "HL2, a named hypothesis of S29, discharged later. Special termination: the termination of klt flips in each dimension at most d gives the termination of lc flips in dimension d. Lazić, Moraga and Tsakanikas, arXiv:2007.06458, Lemma 2.14, from Fujino, Foundations of the minimal model program, Lemmas 4.3.8 and 4.9.3. The source asks only for Q-factorial klt pairs, so this form is weaker."
+    - name: MinimalModel.FlipLogDiscrepancies
+      kind: statement
+      status: known
+      note: "HL3, a named hypothesis of S29, discharged later. (1) A log discrepancy depends only on the valuation (KM98 Definition 2.25). (2) D(X, B)≤1 is finite for a klt pair (KM98 Proposition 2.36(2)). (3) A flip has the same dimension, is a birational map over the base, keeps exceptional divisors exceptional, and does not decrease log discrepancies (KM98 Lemma 3.38; Chen and Tsakanikas, Lemma 2.17)."
+    - name: MinimalModel.HanLiuEncSequence
+      kind: statement
+      status: known
+      note: "HL4, a named hypothesis of S29, discharged later. Han and Liu, Lemma 4.3, with finite coefficients: klt pairs of dimension d with coefficients in a finite set whose sets Γ_i have bounded positive size and a union with the DCC but not the ACC give enc pairs of dimension d with finite coefficients and strictly increasing global mlds. The conclusions on Q-factoriality and the bound on the mlds are dropped."
+    - name: MinimalModel.TerminalLiftOfFlips
+      kind: statement
+      status: known
+      note: "HL5, a named hypothesis of S29, discharged later. The claim in the proof of Han and Liu, Theorem 1.1: a sequence of klt flips of dimension d that keeps the log discrepancies of D(X_i, B_i)≤1 lifts to an infinite sequence of flips of a projective Q-factorial terminal pair of dimension d (BCHM Corollary 1.4.3; compare Chen and Tsakanikas, Lemma 2.18)."
+    - name: MinimalModel.exists_stable_of_acc
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean, the combinatorial core of the klt case of Han and Liu, Theorem 1.1. Finite decreasing sets with nondecreasing values whose union has the ACC whenever it has the DCC become constant, with constant values, from some index on."
+    - name: MinimalModel.IsDivisorial.comap
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean. A divisorial valuation pulled back along an isomorphism of function fields over k of varieties of the same dimension is divisorial."
+    - name: MinimalModel.flipChainEquiv
+      kind: def
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean. The composite of the isomorphisms of function fields of the first i flips of a sequence, from k(X_i) to k(X_0)."
+    - name: MinimalModel.flipChainDivisors
+      kind: def
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean. The set D(X_i, B_i)≤1 of Han and Liu, moved to the valuations of k(X_0)."
+    - name: MinimalModel.flipChainLogDiscrepancy
+      kind: def
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean. The log discrepancy on X_i of a valuation of k(X_0)."
+    - name: MinimalModel.isKlt_of_flip
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean. With HL3, a flip of a klt pair is klt."
+    - name: MinimalModel.kltTermination_of_hypotheses
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Reductions/HanLiu.lean, the klt case of Han and Liu, Theorem 1.1. With HL3, HL4 and HL5, the ACC for the global mlds of enc pairs and the termination of Q-factorial terminal flips in dimension d give the termination of klt flips in dimension d."
+    - name: MinimalModel.Reductions.hanLiu
+      kind: theorem
+      status: proved-mod
+      note: "S29 HanLiuReduction in each dimension d, in MinimalModel/Reductions/HanLiu.lean, proved modulo the named hypotheses HL1 HanLiuDimensionDescent, HL2 LcTerminationOfKltTermination, HL3 FlipLogDiscrepancies, HL4 HanLiuEncSequence and HL5 TerminalLiftOfFlips of MinimalModel/Statements/HanLiuHypotheses.lean. The proof follows Han and Liu, Theorem 1.1: induction on the dimension, the klt case kltTermination_of_hypotheses, and special termination. The plan is docs/reductions/S29-han-liu.md."
     - name: MinimalModel.BCHM
       kind: statement
       status: known
@@ -6270,6 +6334,34 @@ status:
       kind: theorem
       status: proved
       note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3, with the local ring at p = f(E). A rational function on X is the pullback of a function near p if and only if it has no pole at the prime divisors that meet the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, step 3, first part."
+    - name: MinimalModel.Surface.IsCurveContraction
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. A morphism f from a normal surface X to a normal surface Y over k contracts the prime divisor E to the closed point p: f is proper, f(E) = p, the fibre over p is the closure of E, and f is an isomorphism over Y minus p. This is the shape of the conclusion of Surface.castelnuovo."
+    - name: MinimalModel.Surface.IsCurveContraction.fieldEquiv
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The isomorphism k(Y) = k(X) of the function fields, the map of stalks of f at the generic point of X. It keeps the order of vanishing along each prime divisor other than E (ordAt_fieldEquiv)."
+    - name: MinimalModel.Surface.IsCurveContraction.strictPrime
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The strict transform of a prime divisor P of Y: the prime divisor of X over P. Each prime divisor of X is E or a strict transform (eq_or_exists_strictPrime), and strictCurve is the same map on curves."
+    - name: MinimalModel.Surface.IsCurveContraction.isContracted_iff
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The contraction f contracts the curve E and no other curve."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback f^* D of a divisor D of Y: the coefficient along the strict transform of P is D P, and the coefficient along E is the order along E of the pullback of a local equation of D near p."
+    - name: MinimalModel.Surface.IsCurveContraction.isDivOn_pullback
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. If phi is a local equation of D on an open set U, then its pullback is a local equation of f^* D on the inverse image of U. So the pullback of a Cartier divisor is Cartier (isCartier_pullback) and the pullback of the divisor of phi is the divisor of its pullback (pullback_divisorOf)."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback_add
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback of Cartier divisors is additive. It also commutes with negation, subtraction and integer multiples (pullback_neg, pullback_sub, pullback_zsmul), and it keeps effective divisors effective (pullback_nonneg)."
     - name: MinimalModel.isClosed_singleton_of_forall_specializes_mem
       kind: theorem
       status: proved

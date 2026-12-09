@@ -56,4 +56,4 @@ theorem Reductions.hanLiu (h1 : HanLiuDimensionDescent k) (h2 : LcTerminationOfK
 
 ## Status
 
-The proof in parts R1 to R4 is the next PR. Once it merges, S29 is `proved-mod` HL1 to HL5. Discharging a hypothesis is separate work. HL3 needs uniqueness and monotonicity of log discrepancies in the vocabulary. HL1 needs products of varieties. HL2, HL4 and HL5 need the MMP with scaling and the extraction of divisors (BCHM Corollary 1.4.3), so they are far off.
+S29 is `proved-mod` HL1 to HL5. The proof in parts R1 to R4 is `MinimalModel.Reductions.hanLiu` in `MinimalModel/Reductions/HanLiu.lean`. Discharging a hypothesis is separate work. HL3 needs uniqueness and monotonicity of log discrepancies in the vocabulary. HL1 needs products of varieties. HL2, HL4 and HL5 need the MMP with scaling and the extraction of divisors (BCHM Corollary 1.4.3), so they are far off.
