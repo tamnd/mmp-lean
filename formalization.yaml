@@ -6118,6 +6118,14 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step E1 (first part), in MinimalModel/Toric/LogForm.lean. The log form omega = dchi^(e_1) / chi^(e_1) ^ ... ^ dchi^(e_n) / chi^(e_n) of X_Sigma is not zero (Cox, Little and Schenck, Section 8.2). The derivations d_(e_1), ..., d_(e_n) give a linear map from the top forms to k(X_Sigma) that sends g omega to g (MinimalModel.Toric.Fan.logCoeff_smul_logForm)."
+    - name: MinimalModel.Toric.Fan.isDivOfForm_logForm
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E1 (second part), in MinimalModel/Toric/Canonical.lean. The divisor of the log form omega = dchi^(e_1) / chi^(e_1) ^ ... ^ dchi^(e_n) / chi^(e_n) of X_Sigma is -sum D_rho (Cox, Little and Schenck, Theorem 8.2.3). At a prime divisor that meets the torus, g omega is regular if and only if g is regular. Along D_rho, g omega is regular if and only if ord g >= 1."
+    - name: MinimalModel.Toric.Fan.canonicalDivisor
+      kind: def
+      status: proved
+      note: "Milestone S6, step E1 (second part), in MinimalModel/Toric/Canonical.lean. The canonical divisor K = -sum D_rho of the toric variety X_Sigma of a fan with a cone (Cox, Little and Schenck, Theorem 8.2.3). It is the divisor of the log form omega."
     - name: MinimalModel.planeDegree_projectivePlaneCanonical
       kind: theorem
       status: proved
