@@ -274,6 +274,10 @@ status:
       kind: statement
       status: known
       note: S12, the minimal model program for smooth projective surfaces.
+    - name: MinimalModel.HodgeIndexTheorem
+      kind: statement
+      status: proved-mod
+      note: "T3-02, the Hodge index theorem, Hartshorne V.1.9, in MinimalModel/Statements/HodgeIndex.lean: on a smooth projective surface, a divisor D with H · D = 0 for an ample divisor H that meets some curve has D² < 0. Proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm and H6 IntersectionNumberBasics by MinimalModel.Surface.hodgeIndexTheorem. Checks F2 and F3 on ℙ² in MinimalModel/Fidelity/HodgeIndexPlane.lean."
     - name: MinimalModel.Surface.inter
       kind: def
       status: proved
@@ -6514,6 +6518,10 @@ status:
       kind: theorem
       status: proved
       note: "Step E3 of milestone S5, in MinimalModel/Surface/NefCases.lean. The cases on the nef threshold (KM98 Theorem 1.28), from H1, H2, H3 and H6. With u/v the nef threshold of an ample H and K, and L = v H + u K: if L² > 0 there is a (-1)-curve (Hodge index and adjunction); if L² = 0 and H · L > 0, L is nef with K · L < 0 (conic bundle); if L² = 0 and H · L = 0, L · C = 0 for each curve (Picard number one)."
+    - name: MinimalModel.Surface.hodgeIndexTheorem
+      kind: theorem
+      status: proved-mod
+      note: "T3-02 HodgeIndexTheorem, in MinimalModel/Surface/HodgeIndexTheorem.lean, proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm and H6 IntersectionNumberBasics. The strict inequality D² < 0 follows from D² ≤ 0 (Surface.hodge_index) for D and for x D + H² E - (H · E) H, where E is a curve with D · E ≠ 0."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
