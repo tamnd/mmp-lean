@@ -137,6 +137,8 @@ theorem mem_span_singleton_of_isClosed_image [IsAlgClosed k] {X Y : NormalVariet
 
 end Surface
 
+open Surface
+
 /-! ## The Mori fibre space -/
 
 /-- The contraction of a free divisor of self-intersection zero. Let `X` be a smooth projective surface with an ample divisor `H` and no `(-1)`-curve. Let `M` be a free nef divisor with `M² = 0`, `H · M > 0` and `h⁰(M) ≥ 2`, such that some curve `C₀` has `M · C₀ = 0` and `K · C < 0` for each curve `C` with `M · C = 0`. Then `X` is a Mori fibre space, once `-K` is ample over each extremal contraction of a smooth projective surface on which `K` is negative (the hypothesis `hRA`, the relative Kleiman criterion). The contraction is the one of `M` from H4. Its base has dimension less than two, since `h⁰(M) ≥ 2` (`MinimalModel.Surface.mem_span_singleton_of_isClosed_image`). From the named hypotheses H1, H2, H3, H4 and H6. -/

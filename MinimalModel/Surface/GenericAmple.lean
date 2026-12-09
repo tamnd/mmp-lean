@@ -86,6 +86,8 @@ theorem dot_mul_eq_of_forall_single (hd : X.dim = 2)
 
 end Surface
 
+open Surface
+
 /-! ## A prime divisor that is not proportional to `H` -/
 
 /-- On a smooth projective surface of Picard number at least two, with a divisor `H` that is positive on each curve, some prime divisor `P` is not numerically proportional to `H`: there are curves `C`, `C'` with `(P · C) (H · C') ≠ (P · C') (H · C)`. Otherwise each curve class is a multiple of the class of one curve `C₀`, and `N₁` has dimension at most one. From the named hypotheses H1 and H3. -/
