@@ -7174,3 +7174,15 @@ status:
       kind: statement
       status: known
       note: "Row T7-08 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. S38 StrongSarkisov n for each n at most 4: He, arXiv:2311.08750, Corollary 1.9 in dimension 4, Corti in dimension 3, and He Theorem 1.8(1) with the termination of 3-fold flips in dimension at most 3."
+    - name: MinimalModel.haconMcKernanFlips_of_qKltFlips
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ModelsInduction.lean. Check F3 for row T7-01. The flips of Q-factorial klt pairs in dimension n + 1 imply HaconMcKernanFlips in dimension n."
+    - name: MinimalModel.birkarWeakNonVanishing_of_minimalModelConj
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ModelsInduction.lean. Check F3 for row T7-05. S33 in dimension d implies BirkarWeakNonVanishing in dimension d, since a klt pair is lc."
+    - name: MinimalModel.strongSarkisovLe4_of_strongSarkisov
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/ModelsInduction.lean. Check F3 for row T7-08. S38 in each dimension implies StrongSarkisovLe4."
