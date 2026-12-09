@@ -6814,6 +6814,38 @@ status:
       kind: theorem
       status: proved
       note: "Step R4 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Finiteness.lean. If the class of an ℝ-divisor E with E² > 0 and H · E > 0 spans an extremal ray of NE(X), each class of N₁ is a multiple of the class of E."
+    - name: MinimalModel.convexHull_extremePoints_eq
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Minkowski.lean. Minkowski's theorem: a compact convex set in a finite dimensional Hausdorff real topological vector space is the convex hull of its extreme points, by induction on the dimension through supporting hyperplanes."
+    - name: MinimalModel.exists_isExtremalRayGen
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Minkowski.lean. A nonzero closed cone with a continuous linear functional positive off 0 has an extremal ray: an extreme point of its compact base spans one."
+    - name: MinimalModel.exists_sum_isExtremalRayGen
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Minkowski.lean. Each point of a closed cone with a continuous linear functional positive off 0 is a finite sum of generators of extremal rays, by Minkowski's theorem on the base."
+    - name: MinimalModel.exists_pos_mul_le
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Minkowski.lean. A continuous linear functional positive off 0 on a closed cone is at least δ times the reference functional on the cone, for some δ > 0, by compactness of the base."
+    - name: MinimalModel.Surface.ConeSurface.isCompact_base'
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Base.lean. The base NE(X) ∩ (H = 1) in N₁(X) is compact, since H is positive on NE(X) minus 0 by Kleiman's criterion."
+    - name: MinimalModel.Surface.ConeSurface.exists_isNef_add_smul
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Base.lean. If L is positive on each nonzero class of NE(X), then L + s K is nef for some s > 0."
+    - name: MinimalModel.Surface.ConeSurface.exists_sum_extremal
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Base.lean. Each class of a closed subcone of NE(X) is a finite sum of nonzero classes that span extremal rays of the subcone."
+    - name: MinimalModel.Surface.ConeSurface.isExtremal_of_face
+      kind: theorem
+      status: proved
+      note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Base.lean. An extremal generator of the face L^⊥ ∩ NE(X) of a nef divisor L is an extremal generator of NE(X)."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved

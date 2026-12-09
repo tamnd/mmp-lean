@@ -368,6 +368,8 @@ import MinimalModel.Surface.Cone.Classes
 import MinimalModel.Surface.Cone.Hodge
 import MinimalModel.Surface.Cone.ConeOfCurves
 import MinimalModel.Surface.Cone.Finiteness
+import MinimalModel.Surface.Cone.Minkowski
+import MinimalModel.Surface.Cone.Base
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
