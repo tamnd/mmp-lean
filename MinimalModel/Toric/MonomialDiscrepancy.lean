@@ -111,7 +111,10 @@ theorem map_mem_integer_monomialValuation
       algebraMap (AddMonoidAlgebra k (dualMonoid (rayFanRay hu.ne_zero).1))
         (FF (F.toNormalVariety k hF)) c =
       F.torusFun k hF (dualMonoidMap k (bot_le : (⊥ : PointedCone ℝ (NR n)) ≤ _) c) := fun c => by
-    change (F.monomialEquiv k hF hu.ne_zero).symm (algebraMap _ _
+    change (F.monomialEquiv k hF hu.ne_zero).symm (algebraMap
+      (((rayFan hu.ne_zero).toNormalVariety k (rayFan_nonempty hu.ne_zero)).toScheme.presheaf.stalk
+        ((rayFan hu.ne_zero).rayDivisor k (rayFan_nonempty hu.ne_zero) (rayFanRay hu.ne_zero)).1)
+      (FF ((rayFan hu.ne_zero).toNormalVariety k (rayFan_nonempty hu.ne_zero)))
       ((rayFan hu.ne_zero).rayStalkHom k (rayFanRay hu.ne_zero) c)) = _
     rw [(rayFan hu.ne_zero).algebraMap_rayStalkHom k (rayFan_nonempty hu.ne_zero)
       (rayFanRay hu.ne_zero) c, AlgEquiv.symm_apply_eq, monomialEquiv_torusFun]
@@ -216,7 +219,7 @@ theorem formOrd_monomialValuation_logForm :
   obtain ⟨m₀, hm₀⟩ := hu.exists_dotProduct_eq_one
   have hv₀ : F.monomialValuation k hF hu (F.character k hF m₀) = WithZero.exp (-1) := by
     rw [monomialValuation_character, hm₀]
-  intro g hg
+  intro g _
   constructor
   · intro h
     have hδ : ∀ p l, ∀ x ∈ (F.monomialValuation k hF hu).integer,
