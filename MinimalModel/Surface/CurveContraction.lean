@@ -125,11 +125,11 @@ theorem map_lift (y : Y.toScheme) (hy : y ≠ p) : f.base (hf.lift y hy) = y := 
 /-- The point over the image of a point `x` over `V` is `x`. -/
 theorem lift_map (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : hf.lift (f.base x) hx = x := by
   have := hf.isIso_restrict
-  have h : (f ∣_ hf.V).homeomorph ⟨x, hx⟩ = ⟨f.base x, hx⟩ := by
-    rw [Scheme.Hom.homeomorph_apply]
-    exact Subtype.ext (morphismRestrict_base_coe f hf.V _)
-  unfold lift
-  rw [← h, Homeomorph.symm_apply_apply]
+  have e : (f ∣_ hf.V).homeomorph ⟨x, hx⟩ = ⟨f.base x, hx⟩ :=
+    Subtype.ext (morphismRestrict_base_coe f hf.V _)
+  have h : (f ∣_ hf.V).homeomorph.symm ⟨f.base x, hx⟩ = ⟨x, hx⟩ :=
+    (congrArg (f ∣_ hf.V).homeomorph.symm e).symm.trans ((f ∣_ hf.V).homeomorph.symm_apply_apply _)
+  exact congrArg Subtype.val h
 
 /-- The point `p` is the image of the generic point of `E`, and each point of `V` is the image of a point over `V`. So `f` is surjective. -/
 theorem surjective : Function.Surjective f.base := fun y => by
@@ -181,9 +181,10 @@ theorem isBirationalHom : IsBirationalHom f :=
 /-- The morphism `f` is an isomorphism on the stalks at the points over `V`. -/
 theorem isIso_stalkMap (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : IsIso (f.stalkMap x) := by
   have := hf.isIso_restrict
+  have : IsOpenImmersion (f ∣_ hf.V) := inferInstance
   exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
     (morphismRestrictStalkMap f hf.V ⟨x, hx⟩)).mp
-    (inferInstanceAs (IsIso ((f ∣_ hf.V).stalkMap ⟨x, hx⟩)))
+    (inferInstanceAs (IsIso ((f ∣_ hf.V).stalkMap (⟨x, hx⟩ : f ⁻¹ᵁ hf.V))))
 
 /-! ## The function fields -/
 
@@ -420,7 +421,7 @@ theorem pullback_apply_self (D : Divisor ℤ Y) : hf.pullback D E = hf.pullbackC
 /-- The coefficient of `f^* D` along the strict transform of `P` is the coefficient of `D` along `P`. -/
 theorem pullback_apply_strictPrime (D : Divisor ℤ Y) (P : PrimeDivisor Y) :
     hf.pullback D (hf.strictPrime P) = D P := by
-  rw [pullback, Finsupp.add_apply, Finsupp.mapDomain_apply hf.strictPrime_injective,
+  rw [pullback, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective hf.strictPrime_injective,
     Finsupp.single_eq_of_ne (hf.strictPrime_ne P), add_zero]
 
 /-- The coefficient of `f^* D` along a prime divisor `Q ≠ E` is the coefficient of `D` along the image of `Q`. -/
