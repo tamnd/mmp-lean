@@ -3002,6 +3002,26 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step D3, in MinimalModel/Toric/WallIntersection.lean. For a wall of a fan there is a positive integer q = -<m0, u> such that each torus-invariant Cartier divisor D has an intersection number d with the curve V(sigma meet sigma') of the wall, and the wall degree of D is q d (Cox, Little and Schenck, Proposition 6.4.4). The local equation of D near the centre of a place is a power of chi^(m0), and the poles of t, counted with multiplicity, add up to one, since the residue field is k(t)."
+    - name: MinimalModel.IsIntersectionNumber.nonneg
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D4, in MinimalModel/Toric/NefCone.lean. Let C be a curve with a function field of one variable, and let D be an effective divisor that vanishes along each prime divisor through C. Then each intersection number of D with C is nonnegative: at each place, the local equation divided by the function that moves D is regular, and the product formula gives the bound."
+    - name: MinimalModel.Toric.Fan.IsWallPair.degree_eq_mul_dot
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D4, in MinimalModel/Toric/NefCone.lean. For a projective simplicial fan and a wall, there is q > 0 such that the wall degree of each torus-invariant R-divisor E is q times the intersection number of E with the curve V(sigma meet sigma') of the wall, in the intersection data of step D2."
+    - name: MinimalModel.Toric.Fan.isNef_toRDivisor_iff
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D4, in MinimalModel/Toric/NefCone.lean. For a projective simplicial fan, a torus-invariant R-divisor is nef on X_Sigma for the intersection data of step D2 exactly when its support function is convex. One direction uses phi <= m_sigma on a chart, the other the wall degrees and the combinatorial cone theorem."
+    - name: MinimalModel.Toric.Fan.coneOfCurves_eq_hull
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D4, in MinimalModel/Toric/NefCone.lean. The geometric cone theorem for a projective simplicial toric variety: the cone of curves NE(X_Sigma) is the cone spanned by the classes of the finitely many curves V(sigma meet sigma') of the walls (Cox, Little and Schenck, Section 6.3). The proof uses Farkas' lemma on the degrees D_rho . C and the combinatorial cone theorem."
+    - name: MinimalModel.Toric.Fan.isNef_iff_forall_wallCurves
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D4, in MinimalModel/Toric/NefCone.lean. An R-divisor of a projective simplicial toric variety is nef exactly when it is nonnegative on the curves V(sigma meet sigma') of the walls."
     - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
       kind: theorem
       status: proved
