@@ -269,7 +269,9 @@ theorem exists_residue_monomialValuation :
       (orbitProj k hτ).comp (MvPolynomial.aeval (R := k) b) = MvPolynomial.aeval (R := k) b := by
     apply MvPolynomial.algHom_ext
     intro i
-    rw [AlgHom.comp_apply, MvPolynomial.aeval_X]
+    show orbitProj k hτ (MvPolynomial.aeval (R := k) b (MvPolynomial.X i)) =
+      MvPolynomial.aeval (R := k) b (MvPolynomial.X i)
+    rw [MvPolynomial.aeval_X]
     show orbitProj k hτ (single ⟨m i, hmS i⟩ 1) = single ⟨m i, hmS i⟩ 1
     rw [orbitProj_single, if_pos]
     rw [isPerp_latticeCone_singleton_iff, generator_rayFanRay hu]
@@ -278,7 +280,7 @@ theorem exists_residue_monomialValuation :
     intro p hp hmem
     apply hp
     apply hinj
-    rw [map_zero, ← horb, AlgHom.comp_apply]
+    rw [map_zero, ← horb]
     exact RingHom.mem_ker.mp hmem
   -- The polynomials in the characters `χ^{mᵢ}` of `k(X_Σ)`.
   have hcomp : (MvPolynomial.aeval (R := k) fun i => F.character k hF (m i)).toRingHom =
