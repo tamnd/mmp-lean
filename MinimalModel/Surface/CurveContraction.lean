@@ -180,11 +180,9 @@ theorem isBirationalHom : IsBirationalHom f :=
 
 /-- The morphism `f` is an isomorphism on the stalks at the points over `V`. -/
 theorem isIso_stalkMap (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : IsIso (f.stalkMap x) := by
-  have := hf.isIso_restrict
-  have : IsOpenImmersion (f ∣_ hf.V) := inferInstance
+  have h := ((isIso_iff_isIso_stalkMap (f ∣_ hf.V)).mp hf.isIso_restrict).2
   exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
-    (morphismRestrictStalkMap f hf.V ⟨x, hx⟩)).mp
-    (inferInstanceAs (IsIso ((f ∣_ hf.V).stalkMap (⟨x, hx⟩ : f ⁻¹ᵁ hf.V))))
+    (morphismRestrictStalkMap f hf.V ⟨x, hx⟩)).mp (h _)
 
 /-! ## The function fields -/
 
@@ -336,7 +334,7 @@ theorem strictCurve_ne (C : Curve Y) : hf.strictCurve C ≠ hf.exceptionalCurve 
   hf.strictPrime_ne _ ((NormalVariety.primeDivisorEquivCurve hf.dim_X).injective h)
 
 /-- The strict transform of curves is injective. -/
-theorem strictCurve_injective : Function.Injective hf.strictCurve := fun C C' h =>
+theorem strictCurve_injective : Function.Injective hf.strictCurve := fun _ _ h =>
   (NormalVariety.primeDivisorEquivCurve hf.dim_Y).symm.injective
     (hf.strictPrime_injective ((NormalVariety.primeDivisorEquivCurve hf.dim_X).injective h))
 
