@@ -225,6 +225,7 @@ import MinimalModel.Surface.FibreClass
 import MinimalModel.Surface.ConicFree
 import MinimalModel.Surface.ConicContraction
 import MinimalModel.Surface.GenericAmple
+import MinimalModel.Surface.RelativeKleiman
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -276,6 +277,8 @@ The file `MinimalModel/Surface/ConicFree.lean` of step E4, part 2, of milestone 
 The file `MinimalModel/Surface/ConicContraction.lean` of step E4, part 3, of milestone S5, the contraction of a conic bundle, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Surface/GenericAmple.lean` of step E4, part 4, of milestone S5, the choice of an ample divisor outside the third case of the nef threshold, also declares no `axiom` and no `opaque`.
+
+The file `MinimalModel/Surface/RelativeKleiman.lean` of step E4, part 5, of milestone S5, the relative Kleiman criterion for the contraction of a conic bundle, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` of step B2 of milestone S5, the check F2 of the second part of H1 at a closed point of `ℙ²` and of `F₁`, also declares no `axiom` and no `opaque`.
 
@@ -497,6 +500,7 @@ run_cmd do
     `MinimalModel.Surface.ConicFree,
     `MinimalModel.Surface.ConicContraction,
     `MinimalModel.Surface.GenericAmple,
+    `MinimalModel.Surface.RelativeKleiman,
     `MinimalModel.Surface.NefThreshold,
     `MinimalModel.Surface.Rationality,
     `MinimalModel.Surface.NefCases,

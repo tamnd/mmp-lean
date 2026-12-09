@@ -6586,6 +6586,10 @@ status:
       kind: theorem
       status: proved
       note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. Let f : X → Y be an isomorphism on sections with dim Y ≥ 2, and let f map each component of D + div φ' to a closed point. Then each section of D is a multiple of φ'. By the Hartogs property of X and of Y."
+    - name: MinimalModel.PairModel.dim_lt_of_isFree
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. The base of the contraction of a nef divisor M with M² = 0 and h⁰(M) ≥ 2 has dimension less than two. From H1, H3 and H6."
     - name: MinimalModel.PairModel.isMoriFibreSpace_of_isFree
       kind: theorem
       status: proved
@@ -6638,6 +6642,46 @@ status:
       kind: theorem
       status: proved
       note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. S12 from H1 to H6, Castelnuovo's theorem S10 and the relative Kleiman criterion hRA."
+    - name: MinimalModel.IsAmpleOn.sub_nsmul_of_isDivOn
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. B - N M is ample on an open set W, for B ample on W and M the divisor of a function on W."
+    - name: MinimalModel.IsRelAmple.sub_nsmul_of_forall_isDivOn
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. B - N M is ample relative to f, for B ample and M principal on the preimage of a neighbourhood of each point of the base."
+    - name: MinimalModel.isRAmpleOver_of_isAmple_add_smul
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. D is ample relative to f, once D + m M is ample with m > 0 and B - N M is ample relative to f for each ample B and each N."
+    - name: MinimalModel.PairModel.exists_dot_neg_KΔ_eq
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. In the conic bundle case, -K is numerically α H + β M with α > 0. By Riemann-Roch and the Hodge index theorem. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.exists_isAmple_neg_KΔ_add
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. In the conic bundle case, -K + m M is ample for some m > 0, by Kleiman's criterion H5. From H1, H2, H3, H5 and H6."
+    - name: MinimalModel.PairModel.isRAmpleOver_neg_KΔ_of_isFree
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. In the conic bundle case, -K is ample over the contraction of M from H4: the relative Kleiman criterion hRA for this contraction. From H1, H2, H3, H5 and H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_isFree_of_kleiman
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. The contraction of a free divisor of self-intersection zero makes X a Mori fibre space, with no hypothesis beyond H1 to H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_conicBundle_of_kleiman
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. The conic bundle case of the nef threshold is a Mori fibre space. From H1 to H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_not_isMinimal_of_kleiman
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. A smooth projective surface with no (-1)-curve, on which K is not nef, is a Mori fibre space for each ample H outside the third case of the nef threshold. From H1 to H6."
+    - name: MinimalModel.Surface.surfaceMMP
+      kind: theorem
+      status: proved
+      note: "Step E4, part 5, of milestone S5, in MinimalModel/Surface/RelativeKleiman.lean. S12 from H1 to H6 and Castelnuovo's theorem S10. The relative Kleiman criterion hRA is proved, not assumed. S10 stays a hypothesis until step D6."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved
