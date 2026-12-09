@@ -200,6 +200,8 @@ import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
 import MinimalModel.Toric.ProjGlue
+import MinimalModel.Statements.HanLiuHypotheses
+import MinimalModel.Reductions.HanLiu
 import MinimalModel.Toric.ProjIso
 import MinimalModel.Toric.Projective
 import MinimalModel.Toric.Places
@@ -223,6 +225,8 @@ The command below fails the build when one of these conditions does not hold for
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
+The file `MinimalModel/Statements/HanLiuHypotheses.lean` of the named hypotheses HL1 to HL5 of S29 also declares no `axiom` and no `opaque`, and the command checks the conditions above for these hypotheses `HanLiuDimensionDescent`, `LcTerminationOfKltTermination`, `FlipLogDiscrepancies`, `HanLiuEncSequence` and `TerminalLiftOfFlips` as for the statements. The file `MinimalModel/Reductions/HanLiu.lean` of the proof of S29 from these hypotheses also declares no `axiom` and no `opaque`.
+
 `scripts/axioms.py` in CI checks the axioms of each declaration of the package from the record of the build. This file makes the check for these statements a part of `lake build`.
 -/
 
@@ -242,7 +246,9 @@ run_cmd do
     `MinimalModel.LengthOfExtremalRays, `MinimalModel.StrongSarkisov,
     `MinimalModel.RegularSurfacePoints, `MinimalModel.SurfaceRiemannRoch,
     `MinimalModel.SurfaceIntersectionForm, `MinimalModel.FreeContraction,
-    `MinimalModel.IntersectionNumberBasics]
+    `MinimalModel.IntersectionNumberBasics, `MinimalModel.HanLiuDimensionDescent,
+    `MinimalModel.LcTerminationOfKltTermination, `MinimalModel.FlipLogDiscrepancies,
+    `MinimalModel.HanLiuEncSequence, `MinimalModel.TerminalLiftOfFlips]
   let modules : List Name := [`MinimalModel.Statements.Basic, `MinimalModel.Statements.Foundations,
     `MinimalModel.Statements.LowDim, `MinimalModel.Statements.Termination,
     `MinimalModel.Statements.Models, `MinimalModel.Statements.Abundance,
@@ -411,6 +417,8 @@ run_cmd do
     `MinimalModel.Surface.Hartogs,
     `MinimalModel.Surface.Restriction,
     `MinimalModel.Toric.ProjGlue,
+    `MinimalModel.Statements.HanLiuHypotheses,
+    `MinimalModel.Reductions.HanLiu,
     `MinimalModel.Toric.ProjIso,
     `MinimalModel.Toric.Projective,
     `MinimalModel.Toric.Places,
