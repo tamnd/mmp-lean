@@ -82,12 +82,11 @@ theorem exists_fixedPart {N : Divisor ℤ X} [FiniteDimensional k (sections N)] 
     · rw [Finsupp.sub_apply, hF]
       have := he0 P
       omega
-    · have h := congrArg Subtype.val (b.sum_repr ⟨φ, hφ⟩)
-      rw [Submodule.coe_sum] at h
+    · have h : ∑ i, b.repr ⟨φ, hφ⟩ i • (b i : FF X) = φ := by
+        simpa only [Submodule.coe_sum, Submodule.coe_smul] using
+          congrArg Subtype.val (b.sum_repr ⟨φ, hφ⟩)
       rw [← h]
-      exact Submodule.sum_mem _ fun i _ => by
-        rw [Submodule.coe_smul]
-        exact Submodule.smul_mem _ _ (hmem i)
+      exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hmem i)
   refine ⟨F, hF0, hsec, fun P => ?_⟩
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' hne fun i => N P + ordAt (b i : FF X) P
   have hi' : e P = N P + ordAt (b i : FF X) P := hi
@@ -199,7 +198,7 @@ theorem isFree_of_inter_self_eq_zero [IsAlgClosed k] (hH : IntersectionNumberBas
     exact hQ' (by rw [hQ'P]; exact hE₂ P hP)
   have h1 := I.one_le_dot_of_nonneg hH hX hS hd ((hcart M).add_divisorOf hψ0)
     (nonneg_add_divisorOf ψ.2 hψ0) hCsupp ⟨x, ⟨Q, hQ, hQx⟩, hPx⟩
-  rw [I.dot_add_divisorOf hH hX hS hd (hcart M) hψ0] at h1
+  replace h1 := h1.trans_eq (I.dot_add_divisorOf hH hX hS hd (hcart M) hψ0 ⟨P.1, hP1⟩)
   have h2 := mul_dot_le_inter I hd hnef (nonneg_add_divisorOf hφ₁ hφ₁0) hP1
   rw [inter_eq_of_isPrincipal_sub I hH hX hS hd (fun _ => hcart _) hsymm _ (D' := M)
     ⟨φ₁, isDivOn_add_divisorOf_sub hφ₁0⟩, hMM] at h2
@@ -333,6 +332,7 @@ theorem exists_isFree_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints 
         A.I.dot D.toReal C := fun D => by
       rw [hcomm, Divisor.toReal_single, Int.cast_one,
         inter_single_one_right A.I _ (P := (A.X.primeDivisorEquivCurve hd).symm C) C.2]
+      rfl
     rw [hdot, hdot] at hPC
     constructor
     · intro h
