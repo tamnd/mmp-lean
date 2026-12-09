@@ -6118,6 +6118,26 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step E1 (first part), in MinimalModel/Toric/LogForm.lean. The log form omega = dchi^(e_1) / chi^(e_1) ^ ... ^ dchi^(e_n) / chi^(e_n) of X_Sigma is not zero (Cox, Little and Schenck, Section 8.2). The derivations d_(e_1), ..., d_(e_n) give a linear map from the top forms to k(X_Sigma) that sends g omega to g (MinimalModel.Toric.Fan.logCoeff_smul_logForm)."
+    - name: MinimalModel.planeDegree_projectivePlaneCanonical
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5, in MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean. The canonical divisor K = -3 L of ℙ² has degree -3."
+    - name: MinimalModel.planeDegreeReal_pos_of_isAmple
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. An ample ℝ-divisor of ℙ² has a positive degree."
+    - name: MinimalModel.inter_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. The intersection number of two divisors of ℙ² is the product of their degrees."
+    - name: MinimalModel.h0_add_h0_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Step B3b of milestone S5. Riemann-Roch and Serre duality on ℙ²: h⁰(D) + h⁰(K - D) = 1 + D · (D - K) / 2 for each divisor D (Hartshorne, Algebraic Geometry, Theorem V.1.6)."
+    - name: MinimalModel.surfaceRiemannRochAt_projectivePlane
+      kind: theorem
+      status: proved
+      note: "Check F2 for H2 of S5 on ℙ², step B3b. The model (ℙ², 0) is a smooth surface, and the conclusion of H2 holds for it with χ = 1."
     - name: AlgebraicGeometry.Scheme.isDiscreteValuationRing_stalk_of_coheight_eq_one
       kind: theorem
       status: proved
