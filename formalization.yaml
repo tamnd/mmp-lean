@@ -6846,6 +6846,18 @@ status:
       kind: theorem
       status: proved
       note: "Step R8 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Base.lean. An extremal generator of the face L^⊥ ∩ NE(X) of a nef divisor L is an extremal generator of NE(X)."
+    - name: MinimalModel.Surface.ConeSurface.forall_mem_ray_of_sum
+      kind: theorem
+      status: proved
+      note: "Step R6 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Face.lean. If a finite sum of classes of NE(X) lies on an extremal ray, so does each term."
+    - name: MinimalModel.Surface.ConeSurface.exists_curve_of_nonneg
+      kind: theorem
+      status: proved
+      note: "Step R6 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Face.lean. If the nonzero class of an effective ℝ-divisor lies on an extremal ray of NE(X), the class of one of its components is a positive multiple of the generator."
+    - name: MinimalModel.Surface.ConeSurface.exists_curve_of_face
+      kind: theorem
+      status: proved
+      note: "Step R6 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Face.lean. The face lemma: a nef integral divisor L meeting some curve, with a class x of NE(X) such that L · x = 0 and K · x < 0, has a curve C with L · C = 0 and K · C < 0, and either C² ≤ 0 or N₁ is spanned by the class of C. The proof splits on an extremal generator of the face, using the Hodge index theorem and Riemann-Roch."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
