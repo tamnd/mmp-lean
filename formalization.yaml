@@ -6086,6 +6086,34 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. Part 1 of the hypothesis H6 without the Hartogs hypothesis: on a surface, a divisor has at most one intersection number with a curve whose residue field is essentially of finite type over k, of transcendence degree at most one."
+    - name: MinimalModel.valueAtₗ
+      kind: definition
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The value at a point x of a rational function in the stalk at x, as a k-linear map to the residue field."
+    - name: MinimalModel.restrictSections
+      kind: definition
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The restriction map from the sections of a divisor D to the function field of a prime divisor E. It sends a section f to the value of f g⁻¹ on E, where ord_E g = -D(E)."
+    - name: MinimalModel.ker_restrictSections
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The kernel of the restriction map to E is the space of sections of D - E."
+    - name: MinimalModel.restrictSections_mem_rrSpace
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The restriction map sends each section of D into the Riemann-Roch space L(e) of E, where e are the orders of the local equations in the intersection number of D and E. The proof uses the Hartogs property at the centre of each place."
+    - name: MinimalModel.finrank_sections_quotient_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. Let E be a rational curve on a surface over an algebraically closed field of characteristic zero, and let d be the intersection number of D and E. Then dim H0(D) / H0(D - E) is at most d + 1. This is Hartshorne, Algebraic Geometry, proof of Theorem V.1.6."
+    - name: MinimalModel.h0_le_h0_sub_add
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. With the same data, if H0(D) has finite dimension, then h0(D) is at most h0(D - E) + d + 1."
+    - name: MinimalModel.h0_sub_eq_of_neg
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. With the same data, if d < 0, then h0(D - E) = h0(D): each section of D vanishes along E."
     - name: MinimalModel.Toric.Fan.exists_toricVarietyToProj
       kind: theorem
       status: proved
