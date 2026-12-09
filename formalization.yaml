@@ -2994,6 +2994,14 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. The curve of a wall is rational: its residue field is k(t) for a transcendental element t (Cox, Little and Schenck, Proposition 6.3.8)."
+    - name: MinimalModel.exists_isPlaceCentre_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallIntersection.lean. A place w of a curve C of a normal variety that is at most one on the sections of an affine open set U through C has a centre in U: the sections b with w(b) < 1 form a prime ideal, and its point is the centre."
+    - name: MinimalModel.Toric.Fan.IsWallPair.isIntersectionNumber_wallCurve
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallIntersection.lean. For a wall of a fan there is a positive integer q = -<m0, u> such that each torus-invariant Cartier divisor D has an intersection number d with the curve V(sigma meet sigma') of the wall, and the wall degree of D is q d (Cox, Little and Schenck, Proposition 6.4.4). The local equation of D near the centre of a place is a power of chi^(m0), and the poles of t, counted with multiplicity, add up to one, since the residue field is k(t)."
     - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
       kind: theorem
       status: proved
