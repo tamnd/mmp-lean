@@ -156,6 +156,7 @@ import MinimalModel.Fidelity.TerminationLowDim
 import MinimalModel.Fidelity.TerminationBig
 import MinimalModel.Fidelity.FlipsOutput
 import MinimalModel.Fidelity.SurfaceHypotheses
+import MinimalModel.Fidelity.SurfacePointsTwoGenerators
 import MinimalModel.Fidelity.SurfaceAdjunction
 import MinimalModel.ForMathlib.HeightCoheight
 import MinimalModel.Fidelity.AbundanceLct
@@ -212,6 +213,8 @@ import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
+import MinimalModel.Surface.NefThreshold
+import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
@@ -236,9 +239,11 @@ The command below fails the build when one of these conditions does not hold for
 
 The file `MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean` of step B3b of milestone S5, the check F2 of H2 on `ℙ²`, also declares no `axiom` and no `opaque`.
 
-The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`.
+The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefThreshold.lean` of step E2, part 1, of milestone S5, the nef threshold on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Rationality.lean` of step E2, part 2, of milestone S5, the rationality lemma on a surface, also declares no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
+
+The file `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` of step B2 of milestone S5, the check F2 of the second part of H1 at a closed point of `ℙ²` and of `F₁`, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Statements/HanLiuHypotheses.lean` of the named hypotheses HL1 to HL5 of S29 also declares no `axiom` and no `opaque`, and the command checks the conditions above for these hypotheses `HanLiuDimensionDescent`, `LcTerminationOfKltTermination`, `FlipLogDiscrepancies`, `HanLiuEncSequence` and `TerminalLiftOfFlips` as for the statements. The file `MinimalModel/Reductions/HanLiu.lean` of the proof of S29 from these hypotheses also declares no `axiom` and no `opaque`.
 
@@ -388,6 +393,7 @@ run_cmd do
     `MinimalModel.Fidelity.TerminationBig,
     `MinimalModel.Fidelity.FlipsOutput,
     `MinimalModel.Fidelity.SurfaceHypotheses,
+    `MinimalModel.Fidelity.SurfacePointsTwoGenerators,
     `MinimalModel.Fidelity.SurfaceAdjunction,
     `MinimalModel.ForMathlib.HeightCoheight,
     `MinimalModel.Fidelity.AbundanceLct,
@@ -445,6 +451,8 @@ run_cmd do
     `MinimalModel.Surface.RiemannRochCount,
     `MinimalModel.Surface.AmplePositive,
     `MinimalModel.Surface.HodgeIndex,
+    `MinimalModel.Surface.NefThreshold,
+    `MinimalModel.Surface.Rationality,
     `MinimalModel.Surface.ContractingDivisor,
     `MinimalModel.Surface.CastelnuovoContraction,
     `MinimalModel.Surface.ContractedPoint,

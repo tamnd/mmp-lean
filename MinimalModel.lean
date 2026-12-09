@@ -291,6 +291,7 @@ import MinimalModel.Fidelity.TerminationLowDim
 import MinimalModel.Fidelity.TerminationBig
 import MinimalModel.Fidelity.FlipsOutput
 import MinimalModel.Fidelity.SurfaceHypotheses
+import MinimalModel.Fidelity.SurfacePointsTwoGenerators
 import MinimalModel.Fidelity.SurfaceAdjunction
 import MinimalModel.ForMathlib.HeightCoheight
 import MinimalModel.Fidelity.AbundanceLct
@@ -344,6 +345,8 @@ import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
+import MinimalModel.Surface.NefThreshold
+import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
