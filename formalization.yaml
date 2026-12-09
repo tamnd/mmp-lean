@@ -6154,3 +6154,43 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step D1, in MinimalModel/Toric/Places.lean. For a projective fan, each place of a curve of X_Sigma has a centre on the curve, by the valuative criterion, since X_Sigma is proper over k (step B4b)."
+    - name: MinimalModel.exists_restriction_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. The restriction map from the sections of D to the function field of a rational curve E has kernel H0(D - E) and an image of finite dimension."
+    - name: MinimalModel.finiteDimensional_sections_add_single
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. If H0(D) has finite dimension and D + E has an intersection number with the rational curve E, then H0(D + E) has finite dimension."
+    - name: MinimalModel.Surface.IsRRExact
+      kind: definition
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. A divisor D is Riemann-Roch exact if H0(D) has finite dimension, h0(D) = χ + D · (D - K) / 2, and K - D has no nonzero section."
+    - name: MinimalModel.Surface.inter_toReal_single_curve
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. On a surface, D · E as a divisor is the intersection number of D with the curve E."
+    - name: MinimalModel.Surface.dot_add_nsmul_single
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. When each divisor is Cartier, (D + n P) · C = D · C + n (P · C)."
+    - name: MinimalModel.Surface.IsRRExact.add_single
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. Let E be a rational curve with E² = -1 and K · E = -1, and let D be Riemann-Roch exact with D · E ≥ 0. Then D + E is Riemann-Roch exact and h0(D + E) = h0(D) + D · E. This is the induction step in Hartshorne, Algebraic Geometry, proof of Theorem V.5.7."
+    - name: MinimalModel.Surface.IsRRExact.add_nsmul_single
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. With the same data, let D be Riemann-Roch exact and n ≤ D · E. Then D + n E is Riemann-Roch exact."
+    - name: MinimalModel.Surface.exists_mem_sections_not_mem_sub
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. With the same data, let H be Riemann-Roch exact with H · E = d ≥ 1, and let M = H + d E. Some section of M is not a section of M - E: it does not vanish along E."
+    - name: MinimalModel.Surface.isFree_add_nsmul_single
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. With H6, let H be free and let M = H + n E have M · E = 0. If some section of M is not a section of M - E, then M is free."
+    - name: MinimalModel.Surface.exists_isFree_of_isRRExact
+      kind: theorem
+      status: proved
+      note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. Let H be free and Riemann-Roch exact, and let d = H · E ≥ 1. Then M = H + d E is free, M · E = 0, and M · C ≥ H · C for each curve C ≠ E. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7."
