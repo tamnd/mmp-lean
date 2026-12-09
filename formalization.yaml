@@ -6422,6 +6422,18 @@ status:
       kind: theorem
       status: proved
       note: "Step E2, part 2, of milestone S5, in MinimalModel/Surface/Rationality.lean. The rationality lemma for K + Δ, which is K on a smooth projective surface since the boundary is 0. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.exists_inter_single_eq_dot
+      kind: theorem
+      status: proved
+      note: "Step E3 of milestone S5, in MinimalModel/Surface/NefCases.lean. On a surface each curve C is the curve of a prime divisor P, and D · P = D · C for each R-divisor D."
+    - name: MinimalModel.Surface.hodge_index_pair
+      kind: theorem
+      status: proved
+      note: "Step E3 of milestone S5, in MinimalModel/Surface/NefCases.lean. The Hodge index theorem for x F + y G with H · (x F + y G) = 0, written out as x² F² + 2 x y F · G + y² G² ≤ 0. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.nefThreshold_cases
+      kind: theorem
+      status: proved
+      note: "Step E3 of milestone S5, in MinimalModel/Surface/NefCases.lean. The cases on the nef threshold (KM98 Theorem 1.28), from H1, H2, H3 and H6. With u/v the nef threshold of an ample H and K, and L = v H + u K: if L² > 0 there is a (-1)-curve (Hodge index and adjunction); if L² = 0 and H · L > 0, L is nef with K · L < 0 (conic bundle); if L² = 0 and H · L = 0, L · C = 0 for each curve (Picard number one)."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
