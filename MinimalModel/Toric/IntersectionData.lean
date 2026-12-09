@@ -126,9 +126,11 @@ def genCoeff (P : PrimeDivisor X) : ι → ℤ := (hG P).choose
 def genMult : ℕ := (hX.exists_isCartier_smul G).choose
 
 omit [IsAlgClosed k] [CharZero k] in
+/-- The common multiple is positive. -/
 theorem genMult_pos : 0 < genMult hX G := (hX.exists_isCartier_smul G).choose_spec.1
 
 omit [IsAlgClosed k] [CharZero k] in
+/-- The divisor `m G i` is Cartier. -/
 theorem isCartier_genMult_smul (i : ι) : IsCartier ((genMult hX G : ℤ) • G i) :=
   (hX.exists_isCartier_smul G).choose_spec.2 i
 
@@ -137,6 +139,7 @@ def genNum (i : ι) (C : Curve X) : ℤ :=
   ((isCartier_genMult_smul hX G i).exists_isIntersectionNumber (hC C) (hc C)).choose
 
 omit [IsAlgClosed k] in
+/-- The number `N i C` is the intersection number of `m G i` with `C`. -/
 theorem isIntersectionNumber_genNum (i : ι) (C : Curve X) :
     IsIntersectionNumber ((genMult hX G : ℤ) • G i) C (genNum hC hc hX G i C) :=
   ((isCartier_genMult_smul hX G i).exists_isIntersectionNumber (hC C) (hc C)).choose_spec
