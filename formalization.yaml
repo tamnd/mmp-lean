@@ -6450,3 +6450,15 @@ status:
       kind: theorem
       status: proved
       note: "Step C4 of milestone S5, in MinimalModel/Surface/ContractionCanonical.lean. With H6, each Weil divisor of X and of Y Cartier, E . E = -1 and K_X . E = -1, K_X = f^* K_Y + E. Hartshorne, Proposition V.3.3."
+    - name: MinimalModel.Toric.CompleteToricProper
+      kind: statement
+      status: known
+      note: "Step B1b of milestone S6, in MinimalModel/Statements/ToricProper.lean (Cox, Little and Schenck, Theorem 3.4.6; Fulton, Section 2.4). For each field k and each complete fan, the structure morphism X_Σ → Spec k is proper. The converse of step B1. Proved for a projective fan; for a fan that is not projective the proof is cut (plan of milestone S6, phase B)."
+    - name: MinimalModel.Toric.completeToricProper_of_isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "Step B1b of milestone S6, in MinimalModel/Toric/CompleteProper.lean. The statement CompleteToricProper holds for a complete projective fan, by the isomorphism X_Σ ≅ Proj k[S_D] of step B4b."
+    - name: MinimalModel.Toric.completeToricProper_of_not_isProjectiveFan
+      kind: theorem
+      status: proved
+      note: "Step B1b of milestone S6, in MinimalModel/Toric/CompleteProper.lean. The statement CompleteToricProper reduces to the complete fans that are not projective."
