@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import MinimalModel.Surface.GenericAmple
 import MinimalModel.Fidelity.FlopAmple
 import MinimalModel.Fidelity.Places
+import MinimalModel.Surface.FreeMultiple
 
 /-!
 # The relative Kleiman criterion for the contraction of a conic bundle
