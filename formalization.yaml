@@ -6174,6 +6174,18 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step E2 (second part), in MinimalModel/Toric/MonomialCentre.lean. For a cone sigma of the fan and a primitive u in sigma such that every m in S_sigma with <m, u> = 0 vanishes on sigma, the monomial valuation v_u has centre the distinguished point x_sigma of U_sigma: it is at most one on the stalk and less than one on its maximal ideal."
+    - name: MinimalModel.Toric.Fan.formOrd_monomialValuation_logForm
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (last part), in MinimalModel/Toric/MonomialDiscrepancy.lean. The log form omega of X_Sigma has order -1 along the monomial valuation v_u: g omega is regular on the valuation ring of v_u if and only if v_u(g) <= exp(-1)."
+    - name: MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (last part), in MinimalModel/Toric/MonomialDiscrepancy.lean. For a pair (X_Sigma, Delta) whose canonical form is omega, with K + Delta = sum r_i div(chi^(m_i)) on an open set that contains x_sigma, and a primitive u in the relative interior of sigma, the log discrepancy of v_u is -sum r_i <m_i, u>."
+    - name: MinimalModel.Toric.Fan.mld_le_monomialValuation
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (last part), in MinimalModel/Toric/MonomialDiscrepancy.lean. The toric upper bound of the minimal log discrepancy: mld(x_sigma) <= -sum r_i <m_i, u> for each primitive u in the relative interior of sigma."
     - name: MinimalModel.planeDegree_projectivePlaneCanonical
       kind: theorem
       status: proved

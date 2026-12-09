@@ -332,6 +332,7 @@ import MinimalModel.Toric.LogForm
 import MinimalModel.Toric.Canonical
 import MinimalModel.Toric.MonomialValuation
 import MinimalModel.Toric.MonomialCentre
+import MinimalModel.Toric.MonomialDiscrepancy
 import MinimalModel.Fidelity.ProjectivePlaneRiemannRoch
 import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
