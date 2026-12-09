@@ -71,7 +71,7 @@ theorem hodgeIndexTheorem [IsAlgClosed k] (h1 : RegularSurfacePoints k)
   rw [hDD, hDG, hg] at hpair
   have hint : 2 * x * (a * d) + g ≤ 0 := by
     have h : ((2 * x * (a * d) + g : ℤ) : ℝ) ≤ 0 := by
-      push_cast
+      push_cast at hpair ⊢
       linarith
     exact_mod_cast h
   have hc : 1 ≤ (a * d) ^ 2 := by
@@ -82,7 +82,7 @@ theorem hodgeIndexTheorem [IsAlgClosed k] (h1 : RegularSurfacePoints k)
     rw [← hx]
     ring
   rw [hring] at hint
-  linarith [neg_abs_le g]
+  linarith [neg_abs_le g, abs_nonneg g]
 
 end Surface
 
