@@ -358,6 +358,7 @@ import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
 import MinimalModel.Surface.ContractionIso
+import MinimalModel.Surface.ContractionGraded
 import MinimalModel.Surface.CurveContraction
 import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Surface.ContractionPicard
