@@ -373,6 +373,7 @@ import MinimalModel.Surface.Cone.Base
 import MinimalModel.Surface.Cone.Face
 import MinimalModel.Surface.Cone.Rationality
 import MinimalModel.Surface.Cone.Separation
+import MinimalModel.Surface.Cone.Theorem
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint

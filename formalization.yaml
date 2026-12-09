@@ -268,8 +268,8 @@ status:
       note: S10, Castelnuovo's contraction theorem, Hartshorne V.5.7.
     - name: MinimalModel.SurfaceConeTheorem
       kind: statement
-      status: known
-      note: S11, the cone theorem for smooth projective surfaces.
+      status: proved-mod
+      note: "S11, the cone theorem for smooth projective surfaces, row T3-04, in MinimalModel/Statements/LowDim.lean: on a smooth projective surface, NE(X) is the sum of its K-nonnegative part and countably many K-negative extremal rays spanned by classes of curves, finitely many of which meet K + ε H negatively. Proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm, H5 KleimanCriterion and H6 IntersectionNumberBasics by MinimalModel.Surface.surfaceConeTheorem, following docs/reductions/S11-surface-cone.md."
     - name: MinimalModel.SurfaceMMP
       kind: statement
       status: known
@@ -6894,6 +6894,18 @@ status:
       kind: theorem
       status: proved
       note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. Each class of NE(X) is a class a with (K + ε H') · a ≥ 0 plus a nonnegative combination of the classes of the finitely many curves with C² ≥ -1 and bounded H-degree."
+    - name: MinimalModel.Surface.ConeSurface.exists_curve_of_isExtremal
+      kind: theorem
+      status: proved
+      note: "Step R9 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Theorem.lean. Each K-negative extremal ray of NE(X) is spanned by the class of a curve: the separation step with ε small writes a generator as a K + ε H' nonnegative class plus curves, and the extremality puts one of the curves on the ray."
+    - name: MinimalModel.Surface.ConeSurface.mem_of_forall_extremal
+      kind: theorem
+      status: proved
+      note: "Step R9 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Theorem.lean. A set of classes closed under addition that contains 0, the K-nonnegative classes of NE(X) and a positive multiple of each K-negative extremal generator contains NE(X), by Minkowski's theorem."
+    - name: MinimalModel.Surface.surfaceConeTheorem
+      kind: theorem
+      status: proved-mod
+      note: "T3-04 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Theorem.lean, proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm, H5 KleimanCriterion and H6 IntersectionNumberBasics, through ConeSurface.of_hyp. The plan is docs/reductions/S11-surface-cone.md, steps R1 to R9: Minkowski's theorem, the finiteness of the K-negative curves of bounded degree, the rationality lemma, the face lemma and the separation step."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
