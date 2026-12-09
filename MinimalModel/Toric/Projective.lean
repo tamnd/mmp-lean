@@ -205,6 +205,7 @@ theorem exists_sum_int_of_real {ι : Type*} [Fintype ι] (c : ι → ℝ) (Z P :
     have hpos : 0 < ∑ i, q j i * p i := by
       rw [hq]
       have := hrU j p hp
+      beta_reduce at this
       exact_mod_cast this
     have : (0 : ℚ) < ((∑ i, m j i * p i : ℤ) : ℚ) := by
       rw [hm' j p]
@@ -325,7 +326,7 @@ theorem IsAmple.exists_sum_isStrictlyConvex {D : F.TDivisor ℝ} (hD : F.IsAmple
       (fun σ ρ hρ => (hx j).2 _ (Finset.mem_image.mpr
         ⟨(σ, ρ), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hρ⟩, rfl⟩)), ?_⟩
   ext ρ
-  rw [← hcD, hcx, Finsupp.finset_sum_apply]
+  rw [← hcD, hcx, Finsupp.finsetSum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Finsupp.smul_apply, TDivisor.toReal_apply, smul_eq_mul]
   rfl
@@ -388,8 +389,8 @@ A projective `X_Σ` is proper over `k`, so it is universally closed, and step B1
 (`Fan.isComplete_of_universallyClosed`) applies. -/
 theorem isComplete_of_isProjective (h : MinimalModel.IsProjective (F.toNormalVariety k hF)) :
     F.IsComplete := by
-  haveI : IsProper (F.toricVarietyHom k) := h.1
-  exact isComplete_of_universallyClosed k F
+  have : IsProper (F.toricVarietyHom k) := h.1
+  exact isComplete_of_universallyClosed k F hF
 
 end Fan
 
