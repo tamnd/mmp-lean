@@ -213,6 +213,7 @@ import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
+import MinimalModel.Surface.PicardOne
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -246,6 +247,8 @@ The file `MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean` of step B3b of 
 The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefThreshold.lean` of step E2, part 1, of milestone S5, the nef threshold on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Rationality.lean` of step E2, part 2, of milestone S5, the rationality lemma on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefCases.lean` of step E3 of milestone S5, the cases on the nef threshold, also declares no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
+
+The file `MinimalModel/Surface/PicardOne.lean` of step E5, part 1, of milestone S5, the Picard number one case, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` of step B2 of milestone S5, the check F2 of the second part of H1 at a closed point of `ℙ²` and of `F₁`, also declares no `axiom` and no `opaque`.
 
@@ -455,6 +458,7 @@ run_cmd do
     `MinimalModel.Surface.RiemannRochCount,
     `MinimalModel.Surface.AmplePositive,
     `MinimalModel.Surface.HodgeIndex,
+    `MinimalModel.Surface.PicardOne,
     `MinimalModel.Surface.NefThreshold,
     `MinimalModel.Surface.Rationality,
     `MinimalModel.Surface.NefCases,
