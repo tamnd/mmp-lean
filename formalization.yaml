@@ -6798,6 +6798,22 @@ status:
       kind: theorem
       status: proved
       note: "Step R3 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/ConeOfCurves.lean. A class of NE(X) that meets a curve C negatively forces C² < 0."
+    - name: MinimalModel.Surface.ConeSurface.neg_one_le_dot_self
+      kind: theorem
+      status: proved
+      note: "Step R4 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Finiteness.lean. A curve C with K · C < 0 has C² ≥ -1, by the adjunction bound C² + K · C ≥ -2 and the integrality of the intersection numbers."
+    - name: MinimalModel.Surface.ConeSurface.dot_self_eq_neg_one
+      kind: theorem
+      status: proved
+      note: "Step R4 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Finiteness.lean. A curve C with K · C < 0 and C² < 0 has C² = K · C = -1."
+    - name: MinimalModel.Surface.ConeSurface.finite_curveClass
+      kind: theorem
+      status: proved
+      note: "Step R4 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Finiteness.lean. The classes of the curves C with C² ≥ -1 and H · C ≤ B form a finite set: the Hodge index theorem bounds their integral values on finitely many curves that separate N₁."
+    - name: MinimalModel.Surface.ConeSurface.exists_eq_smul_of_isExtremal
+      kind: theorem
+      status: proved
+      note: "Step R4 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Finiteness.lean. If the class of an ℝ-divisor E with E² > 0 and H · E > 0 spans an extremal ray of NE(X), each class of N₁ is a multiple of the class of E."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
