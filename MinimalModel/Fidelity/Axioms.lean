@@ -399,12 +399,11 @@ run_cmd do
     `MinimalModel.Toric.Complete,
     `MinimalModel.Fidelity.BlowUpPlaneFreeContraction,
     `MinimalModel.Toric.LogForm,
-    `MinimalModel.Toric.ProjGlue,
-    `MinimalModel.Toric.ProjIso,
     `MinimalModel.ForMathlib.SchemeHartogs,
     `MinimalModel.Surface.Hartogs,
     `MinimalModel.Surface.Restriction,
-    `MinimalModel.Toric.ProjGlue]
+    `MinimalModel.Toric.ProjGlue,
+    `MinimalModel.Toric.ProjIso]
   -- The axioms of `n` that are not standard.
   let other (n : Name) : CommandElabM (List Name) := do
     let axioms ← liftCoreM <| collectAxioms n
