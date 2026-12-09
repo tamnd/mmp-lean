@@ -283,12 +283,12 @@ that contains `x_σ`. Then the log discrepancy of `v_u` is `-Σ rᵢ ⟨mᵢ, u�
 theorem logDiscrepancyIs_monomialValuation (P : Pair (F.toNormalVariety k hF))
     (hω : P.K.ω = F.logForm k hF) (σ : F.Cone) (huσ : toNR u ∈ σ.1)
     (hint : ∀ m ∈ dualMonoid σ.1, m ⬝ᵥ u = 0 → IsPerp σ.1 m)
-    (U : (F.toNormalVariety k hF).toScheme.Opens) (hU : F.chartPoint k σ (le_refl σ.1) ∈ U)
+    (U : (F.toNormalVariety k hF).toScheme.Opens) (hU : F.chartPoint k hF σ (le_refl σ.1) ∈ U)
     {N : ℕ} (r : Fin N → ℝ) (m : Fin N → Fin n → ℤ)
     (hKΔ : ∀ Q : PrimeDivisor (F.toNormalVariety k hF), Q.1 ∈ U →
       P.KΔ Q = ∑ i, r i * (ordAt (F.character k hF (m i)) Q : ℝ)) :
     LogDiscrepancyIs P (F.monomialValuation k hF hu) (-∑ i, r i * ((m i ⬝ᵥ u : ℤ) : ℝ)) := by
-  refine ⟨F.chartPoint k σ (le_refl σ.1), F.isCentre_monomialValuation k hF hu σ huσ hint, U, hU,
+  refine ⟨F.chartPoint k hF σ (le_refl σ.1), F.isCentre_monomialValuation k hF hu σ huσ hint, U, hU,
     N, r, fun i => F.character k hF (m i), fun i => m i ⬝ᵥ u, -1,
     fun i => F.monomialValuation_character k hF hu (m i), ?_, hKΔ, ?_⟩
   · rw [hω]
@@ -303,11 +303,11 @@ set that contains `x_σ`. Then `mld (x_σ) ≤ -Σ rᵢ ⟨mᵢ, u⟩`. -/
 theorem mld_le_monomialValuation (P : Pair (F.toNormalVariety k hF))
     (hω : P.K.ω = F.logForm k hF) (σ : F.Cone) (huσ : toNR u ∈ σ.1)
     (hint : ∀ m ∈ dualMonoid σ.1, m ⬝ᵥ u = 0 → IsPerp σ.1 m)
-    (U : (F.toNormalVariety k hF).toScheme.Opens) (hU : F.chartPoint k σ (le_refl σ.1) ∈ U)
+    (U : (F.toNormalVariety k hF).toScheme.Opens) (hU : F.chartPoint k hF σ (le_refl σ.1) ∈ U)
     {N : ℕ} (r : Fin N → ℝ) (m : Fin N → Fin n → ℤ)
     (hKΔ : ∀ Q : PrimeDivisor (F.toNormalVariety k hF), Q.1 ∈ U →
       P.KΔ Q = ∑ i, r i * (ordAt (F.character k hF (m i)) Q : ℝ)) :
-    mld P (F.chartPoint k σ (le_refl σ.1)) ≤
+    mld P (F.chartPoint k hF σ (le_refl σ.1)) ≤
       (((-∑ i, r i * ((m i ⬝ᵥ u : ℤ) : ℝ) : ℝ)) : WithBot ℝ) := by
   have hA := F.logDiscrepancyIs_monomialValuation k hF hu P hω σ huσ hint U hU r m hKΔ
   have hv := F.isDivisorial_monomialValuation k hF hu
