@@ -6194,3 +6194,51 @@ status:
       kind: theorem
       status: proved
       note: "Step D2, part 1, of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. Let H be free and Riemann-Roch exact, and let d = H · E ≥ 1. Then M = H + d E is free, M · E = 0, and M · C ≥ H · C for each curve C ≠ E. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7."
+    - name: MinimalModel.Curve.exists_specializes_ne
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. The closure of the point of a curve contains a point other than the curve."
+    - name: MinimalModel.residue_stalkSpecializes_germ
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. Let x ⤳ y. The value at x of the germ at y of a section is the value of the section at x."
+    - name: MinimalModel.mem_range_algebraMap_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. Over an algebraically closed field k, an element of a field extension of k that is integral over k lies in k."
+    - name: MinimalModel.Curve.not_closure_subset_affine
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. On a proper variety over an algebraically closed field, the closure of the point of a curve is not contained in an affine open set. The proof uses the valuative criterion of Mathlib and the centre of a valuation ring of the residue field."
+    - name: MinimalModel.IntersectionData.dot_pos_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. On a smooth projective surface on which each divisor is Cartier, with H6, an ample divisor A has A · C > 0 for each curve C."
+    - name: MinimalModel.Surface.inter_pos_of_forall_dot_pos
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. On a surface, let H have H · C > 0 for each curve C, and let E ≠ 0 be effective. Then H · E > 0."
+    - name: MinimalModel.Surface.inter_self_pos_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. On a smooth projective surface on which each divisor is Cartier, with H6 and a symmetric intersection form, an ample divisor A has A · A > 0."
+    - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. When each divisor is Cartier, (n B) · (n B - K) = n² (B · B) - n (B · K)."
+    - name: MinimalModel.Surface.inter_sub_nsmul
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. (K - n B) · B = K · B - n (B · B)."
+    - name: MinimalModel.Surface.exists_isFree_isRRExact
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. On a smooth projective surface with H2 and H6, there is a divisor H that is ample, free and Riemann-Roch exact. It is a large multiple of an ample divisor, by A4, Serre vanishing and the positivity of A · A."
+    - name: MinimalModel.Surface.exists_isFree_dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. On a smooth projective surface with H2 and H6 and a symmetric intersection form, let E be a rational curve with E² = -1 and K · E = -1. There is a free divisor M with M · E = 0 and M · C > 0 for each curve C ≠ E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, step 1."
+    - name: MinimalModel.PairModel.exists_isFree_dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. With H1, H2, H3 and H6: on a smooth projective surface, let E be a prime divisor with E² = -1 and K · E = -1. There is a free divisor M with M · E = 0 and M · C > 0 for each curve C ≠ E. This is the divisor that step D3 contracts with H4."
