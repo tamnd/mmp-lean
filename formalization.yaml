@@ -6254,3 +6254,19 @@ status:
       kind: theorem
       status: proved
       note: "Step D3 of milestone S5, in MinimalModel/Surface/CastelnuovoContraction.lean. With H1, H2, H3, H4 and H6: on a smooth projective surface, let E be a prime divisor with E² = -1 and K · E = -1. There is a contraction f : X → Y onto a normal projective variety that contracts E and no other curve. The image of E is a closed point p, and the fibre of f over p is the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, steps 1 and 2."
+    - name: MinimalModel.Surface.exists_open_ordAt_nonneg
+      kind: theorem
+      status: proved
+      note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. On a normal variety, a rational function with no pole at the prime divisors through a point z has no pole at the prime divisors that meet some open neighbourhood of z."
+    - name: MinimalModel.Surface.exists_section_of_ordAt_nonneg
+      kind: theorem
+      status: proved
+      note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. Let f : X → Y be universally closed with f_* O_X = O_Y, and let the fibre of f over p be the closure of a prime divisor E. A rational function on X with no pole at the prime divisors that meet the closure of E is the pullback of a function on an open neighbourhood of p."
+    - name: MinimalModel.Surface.ordAt_nonneg_of_section
+      kind: theorem
+      status: proved
+      note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. Let the fibre of f : X → Y over p be the closure of a prime divisor E. The pullback of a function on an open neighbourhood of p has no pole at the prime divisors that meet the closure of E."
+    - name: MinimalModel.PairModel.exists_contraction_localRing
+      kind: theorem
+      status: proved
+      note: "Step D4 of milestone S5, in MinimalModel/Surface/ContractedPoint.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3, with the local ring at p = f(E). A rational function on X is the pullback of a function near p if and only if it has no pole at the prime divisors that meet the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, step 3, first part."
