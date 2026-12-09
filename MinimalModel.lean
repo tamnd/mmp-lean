@@ -81,6 +81,7 @@ import MinimalModel.Toric.IntersectionNumber
 import MinimalModel.Toric.IntersectionData
 import MinimalModel.Toric.WallCurve
 import MinimalModel.Toric.WallIntersection
+import MinimalModel.Toric.NefCone
 import MinimalModel.Toric.Ample
 import MinimalModel.Fidelity.AffineLine
 import MinimalModel.Fidelity.Centre
