@@ -6490,6 +6490,38 @@ status:
       kind: theorem
       status: proved
       note: "Step E7, part 1, of milestone S5, in MinimalModel/Surface/SurfaceMMP.lean. The minimal model program for smooth projective surfaces S12, from H1, H5, H6, Castelnuovo's theorem S10 as a hypothesis (step D6 proves it), and the hypothesis that a smooth projective surface with no (-1)-curve, with Picard number at least two, on which K is not nef, is a Mori fibre space (the conic bundles, steps E4 and E5)."
+    - name: MinimalModel.Surface.eq_zero_of_forall_int_mul_add_nonpos
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. If 2 n a + b ≤ 0 for each integer n, then a = 0."
+    - name: MinimalModel.Surface.inter_eq_zero_of_inter_self_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. The strict Hodge index theorem: if H · D = 0 and D² = 0 for an ample divisor H, then D · E = 0 for each divisor E. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.inter_self_nonpos_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. If M² = 0, H · M > 0 and M · C = 0, then C² ≤ 0, and C is numerically (H · C / H · M) M when C² = 0. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.dot_KΔ_neg_of_dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. For L = v H + u K with u, v > 0 and H ample, a curve with L · C = 0 has K · C < 0. From H1 and H6."
+    - name: MinimalModel.PairModel.dot_mul_eq_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. On a surface with no (-1)-curve, a curve C with M · C = 0 and K · C < 0, where M² = 0 and H · M > 0, is numerically (H · C / H · M) M. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.exists_curveClass_eq_smul_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. On a surface with no (-1)-curve, the curves C with M · C = 0 have proportional classes, when M² = 0, H · M > 0 and K is negative on these curves. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.isExtremalContraction_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. A morphism that contracts a curve and only contracts curves C with M · C = 0 is an extremal contraction, on a surface with no (-1)-curve, when M² = 0, H · M > 0 and K is negative on these curves. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.isExtremalContraction_of_conicBundle
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. In the conic bundle case L = v H + u K with L² = 0 and H · L > 0, a morphism that contracts a curve and only contracts curves C with L · C = 0 is an extremal contraction, on a surface with no (-1)-curve. From H1, H2, H3 and H6."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved
@@ -6553,7 +6585,7 @@ status:
     - name: MinimalModel.Surface.exists_isFree_isRRExact
       kind: theorem
       status: proved
-      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. On a smooth projective surface with H2 and H6, there is a divisor H that is ample, free and Riemann-Roch exact. It is a large multiple of an ample divisor, by A4, Serre vanishing and the positivity of A · A."
+      note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. On a smooth projective surface with H2 and H6, there is a divisor H that is ample, free and Riemann-Roch exact, with H · E ≥ 2. It is a large multiple of an ample divisor, by A4, Serre vanishing and the positivity of A · A."
     - name: MinimalModel.Surface.exists_isFree_dot_eq_zero
       kind: theorem
       status: proved
@@ -6614,6 +6646,34 @@ status:
       kind: theorem
       status: proved
       note: "Part of steps D5 and D6 of milestone S5, in MinimalModel/Surface/ContractionIso.lean. With H1, H2, H3, H4 and H6: the contraction f : X → Y of a (-1)-curve E of step D3 is a MinimalModel.Surface.IsCurveContraction: Y is a surface, the fibre over the closed point p = f(E) is the closure of E, and f is an isomorphism over Y \\ {p}. If the maximal ideal of the local ring of Y at p has two generators, then Y is smooth. This is the conclusion of S10 except the smoothness of Y at p (Hartshorne, Algebraic Geometry, proof of Theorem V.5.7)."
+    - name: MinimalModel.valueAt_mul_inv_mem_rrSpace
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/Restriction.lean. The local form of restrictSections_mem_rrSpace: if φ g⁻¹ is regular at E and φ has no pole beyond D at the prime divisors that meet E, the value of φ g⁻¹ on E lies in the Riemann-Roch space L(e)."
+    - name: MinimalModel.Surface.add_divisorOf_eq_zero_of_specializes
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/RiemannRochCount.lean. With H6, let M · E = 0 and let σ be a section of M that is not a section of M - E. Then M + div σ is zero at each prime divisor that meets the closure of E."
+    - name: MinimalModel.add_ordAt_eq_zero_of_restrictSections_ne_zero
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/ContractionGraded.lean. If the restriction of a section φ of D to the prime divisor E is not zero, then φ ≠ 0 and ord_E φ = -D(E)."
+    - name: MinimalModel.Surface.IsRegularAlong
+      kind: definition
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/ContractionGraded.lean. A rational function is regular along the curve E if it has no pole along the prime divisors that meet the closure of E. By step D4 these are the pullbacks of the functions near p = f(E)."
+    - name: MinimalModel.Surface.IsRRExact.finrank_range_restrictSections
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/ContractionGraded.lean. Step (1): with the Riemann-Roch inequality, let D be Riemann-Roch exact with D · E ≥ 0. The restriction map H⁰(O(D + E)) → κ(E) has kernel H⁰(O(D)) and an image of dimension D · E, so the image is all of L(e) for E ≅ P¹."
+    - name: MinimalModel.Surface.exists_sub_sum_eq_zero_or_le_ordAt
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/ContractionGraded.lean. Step (2): let u and v be regular along E with ord_E u = 1, ord_E v ≥ 1 and v / u not constant on E. Each function φ regular along E with ord_E φ ≥ j is a combination of the monomials u^(j-i) v^i modulo functions with ord_E ≥ j + 1. So I_j = (u, v)^j + I_(j+1) for the ideals I_j = {g : ord_E g ≥ j}."
+    - name: MinimalModel.Surface.exists_regular_pair
+      kind: theorem
+      status: proved
+      note: "Steps (1) and (2) of step D5 of milestone S5, in MinimalModel/Surface/ContractionGraded.lean. With H6 and the Riemann-Roch inequality, let H be Riemann-Roch exact with H · E ≥ 2. There are u and v regular along E with ord_E u = 1, ord_E v ≥ 1 and v / u not constant on E: the quotients s₀ / σ and s₁ / σ of sections of M - E by a section σ of M = H + (H · E) E that does not vanish along E."
     - name: MinimalModel.Surface.IsCurveContraction
       kind: definition
       status: proved

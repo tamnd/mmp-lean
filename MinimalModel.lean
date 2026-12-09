@@ -352,6 +352,7 @@ import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
 import MinimalModel.Surface.SurfaceMMP
+import MinimalModel.Surface.FibreClass
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -359,6 +360,7 @@ import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
 import MinimalModel.Surface.ContractionIso
+import MinimalModel.Surface.ContractionGraded
 import MinimalModel.Surface.CurveContraction
 import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Surface.ContractionPicard
