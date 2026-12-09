@@ -176,9 +176,8 @@ theorem inter_pos_of_dot_pos (hd : X.dim = 2) {H : Divisor ℝ X} (hH : ∀ C, 0
   have hP1 : height P.1 = 1 := (NormalVariety.coheight_eq_one_iff_height_eq_one hd).mp P.2
   have hEP : 0 ≤ E P := by simpa using Finsupp.le_def.mp hE P
   dsimp only
-  split_ifs with h
-  · exact mul_pos (lt_of_le_of_ne hEP (Finsupp.mem_support_iff.mp hP).symm) (hH _)
-  · exact absurd hP1 h
+  split_ifs
+  exact mul_pos (lt_of_le_of_ne hEP (Finsupp.mem_support_iff.mp hP).symm) (hH _)
 
 /-- Linearly equivalent divisors have the same intersection number with each `ℝ`-divisor, once the intersection number is symmetric on prime divisors and each prime divisor is Cartier. -/
 theorem inter_eq_of_isPrincipal_sub
@@ -246,6 +245,7 @@ theorem exists_isNef_add_nsmul
       (Finset.single_le_sum (fun Q _ => abs_nonneg _) hmem).trans hN
     have h2 : -I.dot E.toReal C / I.dot H.toReal C ≤ N := by
       refine le_trans ?_ h1
+      show _ ≤ |I.dot E.toReal (e P) / I.dot H.toReal (e P)|
       rw [hPC, neg_div]
       exact neg_le_abs _
     rw [div_le_iff₀ hHC] at h2
