@@ -16,7 +16,7 @@ This file proves the first facts about the space of sections `sections D` of a d
 * The constants are sections of `0`, so `1 ≤ h0 0` when `sections 0` has finite dimension (`MinimalModel.one_le_h0_zero`).
 * If `E` is the divisor of `f`, then multiplication by `f` maps `sections D` onto `sections (D - E)` (`MinimalModel.sections_sub_eq_map`). So linearly equivalent divisors have the same `h0` (`MinimalModel.h0_eq_of_isPrincipal_sub`).
 
-The equality `h0 0 = 1` on a proper normal variety over an algebraically closed field is `Γ(X, 𝒪_X) = k` (above) together with algebraic Hartogs: a rational function with no poles along the prime divisors is a global function. Hartogs is not in Mathlib, and it is still to come. This file gives `1 ≤ h0 0`.
+The equality `h0 0 = 1` on a proper normal variety over an algebraically closed field is `Γ(X, 𝒪_X) = k` (above) together with algebraic Hartogs: a rational function with no poles along the prime divisors is a global function. This file gives `1 ≤ h0 0`. The equality is `MinimalModel.h0_zero_eq_one` in `MinimalModel/Surface/Hartogs.lean`.
 
 The function `h0 D` is `Module.finrank k (sections D)`, which is `0` when `sections D` has infinite dimension. So the statements about `h0` that need a finite dimension say so.
 

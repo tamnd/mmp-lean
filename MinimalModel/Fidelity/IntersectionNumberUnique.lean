@@ -9,6 +9,7 @@ import MinimalModel.Fidelity.ProjectivePlaneLength
 import MinimalModel.Fidelity.ProjectivePlanePlaces
 import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.ForMathlib.StalkFunctionField
+import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Points
 
 /-!
@@ -16,7 +17,7 @@ import MinimalModel.Surface.Points
 
 Let `k` be an algebraically closed field of characteristic zero. This file proves part 1 of the hypothesis H6 (`IntersectionNumberBasics`) on `ℙ²` and on `F₁`: a divisor `D` and a curve `C` have at most one intersection number (`MinimalModel.IsIntersectionNumber.eq_projectivePlane` and `MinimalModel.IsIntersectionNumber.eq_blowUpPlane`).
 
-The general theorem is `MinimalModel.IsIntersectionNumber.eq`. It applies to a surface `X` with the Hartogs property at each point, and to a curve `C` whose residue field is essentially of finite type over `k`, of transcendence degree at most one. Let `d` and `d'` be two intersection numbers of `D` and `C`. They come from rational functions `g` and `g'`, orders `e` and `e'`, and local equations `s` and `s'`.
+The general theorem is `MinimalModel.IsIntersectionNumber.eq`. It applies to a surface `X` with the Hartogs property at each point, and to a curve `C` whose residue field is essentially of finite type over `k`, of transcendence degree at most one. Each normal variety has the Hartogs property at each point (`MinimalModel.NormalVariety.isHartogsAt`), so `MinimalModel.IsIntersectionNumber.eq_of_residueField` needs only the condition on `C`. Let `d` and `d'` be two intersection numbers of `D` and `C`. They come from rational functions `g` and `g'`, orders `e` and `e'`, and local equations `s` and `s'`.
 
 * A place `w` of `C` has at most one centre, because `X` is separated over `k` (`MinimalModel.IsPlaceCentre.eq`). So the local equations `s` and `s'` at `w` are local equations near the same point `p`.
 * The function `s' g / (s g')` has order zero along each prime divisor through `p`. By the Hartogs property at `p`, it is a unit of the stalk at `p`, and `w` is one on it.
@@ -187,6 +188,15 @@ theorem IsIntersectionNumber.eq (hX : X.dim = 2) (hH : ∀ x : X.toScheme, IsHar
     exact (finsum_congr hlog).trans hprod
   simp only [hdeg, Nat.cast_one, mul_one]
   linarith
+
+/-- Let `X` be a surface. Let `C` be a curve of `X` whose residue field is essentially of finite type over `k`, of transcendence degree at most one. Then a divisor `D` has at most one intersection number with `C`. This is `MinimalModel.IsIntersectionNumber.eq`, where the Hartogs property comes from `MinimalModel.NormalVariety.isHartogsAt`. -/
+theorem IsIntersectionNumber.eq_of_residueField (hX : X.dim = 2) {C : Curve X}
+    (hC : letI := (X.toResidueField C.1).toAlgebra
+      Algebra.EssFiniteType k (X.toScheme.residueField C.1) ∧
+        Algebra.trdeg k (X.toScheme.residueField C.1) ≤ 1)
+    {D : Divisor ℤ X} {d d' : ℤ} (hd : IsIntersectionNumber D C d)
+    (hd' : IsIntersectionNumber D C d') : d = d' :=
+  IsIntersectionNumber.eq hX X.isHartogsAt hC hd hd'
 
 end General
 
