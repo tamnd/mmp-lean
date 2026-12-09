@@ -6482,6 +6482,38 @@ status:
       kind: theorem
       status: proved
       note: "Step E7, part 1, of milestone S5, in MinimalModel/Surface/SurfaceMMP.lean. The minimal model program for smooth projective surfaces S12, from H1, H5, H6, Castelnuovo's theorem S10 as a hypothesis (step D6 proves it), and the hypothesis that a smooth projective surface with no (-1)-curve, with Picard number at least two, on which K is not nef, is a Mori fibre space (the conic bundles, steps E4 and E5)."
+    - name: MinimalModel.Surface.eq_zero_of_forall_int_mul_add_nonpos
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. If 2 n a + b ≤ 0 for each integer n, then a = 0."
+    - name: MinimalModel.Surface.inter_eq_zero_of_inter_self_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. The strict Hodge index theorem: if H · D = 0 and D² = 0 for an ample divisor H, then D · E = 0 for each divisor E. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.inter_self_nonpos_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. If M² = 0, H · M > 0 and M · C = 0, then C² ≤ 0, and C is numerically (H · C / H · M) M when C² = 0. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.dot_KΔ_neg_of_dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. For L = v H + u K with u, v > 0 and H ample, a curve with L · C = 0 has K · C < 0. From H1 and H6."
+    - name: MinimalModel.PairModel.dot_mul_eq_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. On a surface with no (-1)-curve, a curve C with M · C = 0 and K · C < 0, where M² = 0 and H · M > 0, is numerically (H · C / H · M) M. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.exists_curveClass_eq_smul_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. On a surface with no (-1)-curve, the curves C with M · C = 0 have proportional classes, when M² = 0, H · M > 0 and K is negative on these curves. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.isExtremalContraction_of_isotropic
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. A morphism that contracts a curve and only contracts curves C with M · C = 0 is an extremal contraction, on a surface with no (-1)-curve, when M² = 0, H · M > 0 and K is negative on these curves. From H1, H2, H3 and H6."
+    - name: MinimalModel.PairModel.isExtremalContraction_of_conicBundle
+      kind: theorem
+      status: proved
+      note: "Step E4, part 1, of milestone S5, in MinimalModel/Surface/FibreClass.lean. In the conic bundle case L = v H + u K with L² = 0 and H · L > 0, a morphism that contracts a curve and only contracts curves C with L · C = 0 is an extremal contraction, on a surface with no (-1)-curve. From H1, H2, H3 and H6."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved
