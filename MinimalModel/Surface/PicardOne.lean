@@ -78,7 +78,7 @@ theorem mem_of_mem_coneOfCurves {S : Set (CurveSpace X)} (hS : IsClosed S)
 
 /-- `N₁` is closed, because it has finite dimension. -/
 theorem isClosed_N₁ : IsClosed (I.N₁ : Set (CurveSpace X)) := by
-  haveI : FiniteDimensional ℝ I.N₁ := I.finiteDim
+  have : FiniteDimensional ℝ I.N₁ := I.finiteDim
   exact Submodule.closed_of_finiteDimensional _
 
 /-- The cone of curves lies in `N₁`. -/
@@ -95,6 +95,7 @@ theorem nonneg_of_mem_coneOfCurves {D : RCartier X} (hD : ∀ C, 0 ≤ I.dot D.1
     {z : CurveSpace X} (hz : z ∈ I.coneOfCurves) : 0 ≤ z D := by
   refine I.mem_of_mem_coneOfCurves (S := {y | 0 ≤ y D})
     (isClosed_le continuous_const (continuous_apply D)) (fun y hy => ?_) hz
+  change 0 ≤ y D
   induction hy using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨C, rfl⟩ := hx
@@ -155,7 +156,7 @@ theorem PairModel.curveClass_eq_smul_of_finrank_eq_one [IsAlgClosed k]
     have hc : 0 < c := lt_of_le_of_ne (nonneg_of_mul_nonneg_left hn (hpos C₀)) (Ne.symm hc0)
     have hneg : A.I.curveClass C₀ ⟨-A.P.KΔ, hD⟩ = -A.I.dot A.P.KΔ C₀ := by
       change A.I.dot (-A.P.KΔ) C₀ = _
-      rw [← neg_one_smul ℝ A.P.KΔ, A.I.dot_smul _ _ A.P.rCartier, neg_one_mul]
+      rw [← neg_one_smul ℝ A.P.KΔ, A.I.dot_smul (-1) A.P.KΔ A.P.rCartier C₀, neg_one_mul]
     change 0 < c * A.I.curveClass C₀ ⟨-A.P.KΔ, hD⟩
     rw [hneg]
     exact mul_pos hc (neg_pos.mpr hC₀)
