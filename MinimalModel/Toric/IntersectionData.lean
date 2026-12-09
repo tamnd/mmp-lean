@@ -13,7 +13,7 @@ The construction is general. Let `X` be a `ℚ`-factorial normal variety. Let ea
 
   `D · C = Σ_i B i (D) N i C / m`
 
-(`MinimalModel.intersectionDataOfGenerators`). It is linear in `D`, and the curve classes lie in the span of the finitely many functionals `B i`. On a Cartier divisor it is the intersection number, by the uniqueness of intersection numbers. Any intersection data takes these values on Cartier divisors (`MinimalModel.IntersectionData.dot_eq_of_isIntersectionNumber`).
+(`MinimalModel.intersectionDataOfGenerators`). It is linear in `D`, and the curve classes lie in the span of the finitely many functionals `B i`. On a Cartier divisor it is the intersection number, by the uniqueness of intersection numbers. Any intersection data takes these values on Cartier divisors (`MinimalModel.IntersectionData.dot_eq_of_isOneVar`).
 
 On `X_Σ` the generators are the prime divisors `D_ρ` of the rays (`MinimalModel.Toric.Fan.exists_isPrincipal_single_sub_sum`): the map `Div_T(X_Σ) → Cl(X_Σ)` is onto. A simplicial fan gives a `ℚ`-factorial variety, and a projective fan gives a proper variety, whose places have centres. This gives `MinimalModel.Toric.Fan.intersectionData`.
 -/
@@ -108,7 +108,7 @@ section Data
 variable [IsAlgClosed k] [CharZero k] {ι : Type*} [Fintype ι]
 
 /-- **The intersection data is determined on Cartier divisors.** If a curve `C` has a function field of one variable, then each intersection data gives each Cartier divisor `D` its intersection number with `C`. -/
-theorem IntersectionData.dot_eq_of_isIntersectionNumber (I : IntersectionData X) {D : Divisor ℤ X}
+theorem IntersectionData.dot_eq_of_isOneVar (I : IntersectionData X) {D : Divisor ℤ X}
     (hD : IsCartier D) {C : Curve X} (hC : C.IsOneVar) {d : ℤ}
     (hd : IsIntersectionNumber D C d) : I.dot D.toReal C = d := by
   obtain ⟨d', hd', h⟩ := I.dot_cartier D hD C
@@ -251,7 +251,7 @@ theorem intersectionData_dot_eq (h : F.IsProjectiveFan) (hs : F.IsSimplicialFan)
     {D : Divisor ℤ (F.toNormalVariety k hF)} (hD : MinimalModel.IsCartier D)
     {C : Curve (F.toNormalVariety k hF)} {d : ℤ} (hd : IsIntersectionNumber D C d) :
     (intersectionData k hF h hs).dot D.toReal C = d :=
-  IntersectionData.dot_eq_of_isIntersectionNumber _ hD (isOneVar_curve k hF C) hd
+  IntersectionData.dot_eq_of_isOneVar _ hD (isOneVar_curve k hF C) hd
 
 end Toric.Fan
 
