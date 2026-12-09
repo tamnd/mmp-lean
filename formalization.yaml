@@ -2974,6 +2974,26 @@ status:
       kind: def
       status: proved
       note: "Milestone S6, step D2, in MinimalModel/Toric/IntersectionData.lean. The intersection data of the toric variety of a projective simplicial fan over an algebraically closed field of characteristic zero, with the prime divisors D_rho as generators of the class group. It gives each Cartier divisor its intersection number (MinimalModel.Toric.Fan.intersectionData_dot_eq)."
+    - name: MinimalModel.Toric.Fan.IsWallPair.exists_wallCharacter
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. For two maximal cones sigma and sigma' that meet in a wall, the lattice points of (sigma meet sigma')^perp are the multiples of one point m0 with m0 in S_sigma, -m0 in S_sigma' and <m0, u> < 0 for the generator u of the ray of sigma' that is not in sigma."
+    - name: MinimalModel.Toric.Fan.IsWallPair.transcendental_chartResidue
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. The image t of the character chi^(m0) in the residue field of X_Sigma at the wall point is transcendental over k, and the image of each element of k[S_sigma] is a polynomial in t. So the residue field is k(t)."
+    - name: MinimalModel.Toric.Fan.IsWallPair.height_wallPoint
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. The wall point, the point of the chart U_sigma with the orbit ideal I_(sigma meet sigma'), has height one in X_Sigma: its residue field has transcendence degree one over k."
+    - name: MinimalModel.Toric.Fan.IsWallPair.wallCurve
+      kind: def
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. The curve V(sigma meet sigma') of a wall of a fan, the wall point as a curve of X_Sigma."
+    - name: MinimalModel.Toric.Fan.IsWallPair.wallCurve_isRational
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D3, in MinimalModel/Toric/WallCurve.lean. The curve of a wall is rational: its residue field is k(t) for a transcendental element t (Cox, Little and Schenck, Proposition 6.3.8)."
     - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
       kind: theorem
       status: proved
