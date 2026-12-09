@@ -329,3 +329,5 @@ import MinimalModel.Toric.Complete
 import MinimalModel.Fidelity.BlowUpPlaneFreeContraction
 import MinimalModel.Toric.LogForm
 import MinimalModel.Fidelity.ProjectivePlaneRiemannRoch
+import MinimalModel.ForMathlib.SchemeHartogs
+import MinimalModel.Surface.Hartogs

@@ -6074,3 +6074,35 @@ status:
       kind: theorem
       status: proved
       note: "Check F2 for H2 of S5 on ℙ², step B3b. The model (ℙ², 0) is a smooth surface, and the conclusion of H2 holds for it with χ = 1."
+    - name: AlgebraicGeometry.Scheme.isDiscreteValuationRing_stalk_of_coheight_eq_one
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/ForMathlib/SchemeHartogs.lean. On an integral scheme that is locally noetherian, the stalk at a point of coheight one is a discrete valuation ring when it is integrally closed."
+    - name: AlgebraicGeometry.Scheme.ord_nonneg_iff
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/ForMathlib/SchemeHartogs.lean. At a point x of coheight one with an integrally closed stalk, a nonzero rational function f is in the image of the stalk at x if and only if ord f x is at least zero."
+    - name: AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_ord_nonneg
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/ForMathlib/SchemeHartogs.lean. The algebraic Hartogs property at a point (Hartshorne, Algebraic Geometry, Proposition II.6.3A). On an integral scheme that is locally noetherian, with integrally closed stalks, a rational function with no pole at the points of coheight one that specialize to y is in the image of the stalk at y."
+    - name: AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_ord_nonneg
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/ForMathlib/SchemeHartogs.lean. The algebraic Hartogs property on an open set. A rational function with no pole at the points of coheight one in a nonempty open set W is the image of a section on W."
+    - name: MinimalModel.NormalVariety.isHartogsAt
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Surface/Hartogs.lean. A normal variety has the Hartogs property IsHartogsAt at each point. This closes the gap (ii) of the hypothesis H6."
+    - name: MinimalModel.mem_sections_zero_iff
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Surface/Hartogs.lean. On a normal variety, the sections of the zero divisor are the global functions."
+    - name: MinimalModel.h0_zero_eq_one
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Surface/Hartogs.lean. On a normal variety that is proper over an algebraically closed field, h0 0 = 1."
+    - name: MinimalModel.IsIntersectionNumber.eq_of_residueField
+      kind: theorem
+      status: proved
+      note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. Part 1 of the hypothesis H6 without the Hartogs hypothesis: on a surface, a divisor has at most one intersection number with a curve whose residue field is essentially of finite type over k, of transcendence degree at most one."
