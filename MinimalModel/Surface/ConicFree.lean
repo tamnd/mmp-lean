@@ -251,7 +251,7 @@ theorem exists_two_le_h0_nsmul [IsAlgClosed k] (h1 : RegularSurfacePoints k)
   have : (2 : ℝ) < h0 ((n : ℤ) • L) := by nlinarith
   exact_mod_cast this.le
 
-/-- The free divisor of the conic bundle case. Let `H` be an ample divisor on a smooth projective surface, and let `L` be a nef divisor with `L² = 0`, `H · L > 0` and `K · L < 0`. Then there is a free divisor `M` with `M² = 0` and `H · M > 0`, such that `M · C = 0` exactly when `L · C = 0`, and some curve `C₀` has `M · C₀ = 0`. Take `M = n L - F`, where `h⁰(n L) ≥ 2` and `F` is the fixed part of `|n L|`. Then `L · M = 0`, so `M² ≤ 0` by the Hodge index theorem, and `M² ≥ 0` since `M` is nef. So `M² = 0`, `M` is free, and `M` is numerically a positive multiple of `L`. The curve `C₀` is a component of a nonzero member of `|M|`. From the named hypotheses H1, H2, H3 and H6. -/
+/-- The free divisor of the conic bundle case. Let `H` be an ample divisor on a smooth projective surface, and let `L` be a nef divisor with `L² = 0`, `H · L > 0` and `K · L < 0`. Then there is a free divisor `M` with `M² = 0` and `H · M > 0`, such that `M · C = 0` exactly when `L · C = 0`, and some curve `C₀` has `M · C₀ = 0`. Also `M` is nef and `h⁰(M) ≥ 2`. Take `M = n L - F`, where `h⁰(n L) ≥ 2` and `F` is the fixed part of `|n L|`. Then `L · M = 0`, so `M² ≤ 0` by the Hodge index theorem, and `M² ≥ 0` since `M` is nef. So `M² = 0`, `M` is free, and `M` is numerically a positive multiple of `L`. The curve `C₀` is a component of a nonzero member of `|M|`. From the named hypotheses H1, H2, H3 and H6. -/
 theorem exists_isFree_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints k)
     (h2 : SurfaceRiemannRoch k) (h3 : SurfaceIntersectionForm k) (h6 : IntersectionNumberBasics k)
     (A : PairModel k) (hA : A.IsSmoothSurface) {H : Divisor ℤ A.X} (hH : IsRelAmple H A.X.str)
@@ -261,7 +261,7 @@ theorem exists_isFree_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints 
     ∃ M : Divisor ℤ A.X, IsFree M ∧ inter A.I M.toReal M.toReal = 0 ∧
       0 < inter A.I H.toReal M.toReal ∧
       (∀ C : Curve A.X, A.I.dot M.toReal C = 0 ↔ A.I.dot L.toReal C = 0) ∧
-      ∃ C₀ : Curve A.X, A.I.dot M.toReal C₀ = 0 := by
+      (∃ C₀ : Curve A.X, A.I.dot M.toReal C₀ = 0) ∧ IsNef A.I M.toReal ∧ 2 ≤ h0 M := by
   have hS := hA.1
   have hd := hA.2.1
   have hX := A.projective
@@ -324,7 +324,7 @@ theorem exists_isFree_of_conicBundle [IsAlgClosed k] (h1 : RegularSurfacePoints 
     exact inter_pos_of_dot_pos A.I hd (fun C => hH.dot_pos h6 hX hS hd hcart A.I C)
       (Divisor.toReal_nonneg hE0) hEne'
   refine ⟨M, isFree_of_inter_self_eq_zero A.I h6 hX hS hd hcart hsymm hfix hMM φ.2 hφ0', hMM, hHM,
-    fun C => ?_, ?_⟩
+    fun C => ?_, ?_, hnef, hM2⟩
   · -- `M` is numerically `(H · M / H · L) L`.
     have hPC := hprop hMM
       (Divisor.toReal (Finsupp.single ((A.X.primeDivisorEquivCurve hd).symm C) 1))
