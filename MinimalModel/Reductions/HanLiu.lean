@@ -2,7 +2,6 @@
 Copyright (c) 2026 The mmp authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.Order.WellFoundedSet
 import MinimalModel.Fidelity.PositiveNegative
 import MinimalModel.Statements.HanLiuHypotheses
 
@@ -194,7 +193,8 @@ theorem mem_flipChainDivisors {i : ℕ} {w : Valuation (FF (model 0).X) VZ} :
 /-- The sets `flipChainDivisors` are finite when the models are klt, by HL3. -/
 theorem finite_flipChainDivisors {i : ℕ}
     (hfin : (exceptionalDivisorsLeOne (model i).P).Finite) : (flipChainDivisors σ i).Finite := by
-  refine Set.Finite.preimage (f := fun w => w.comap (flipChainEquiv σ i).toRingHom)
+  refine Set.Finite.preimage
+    (f := fun w : Valuation (FF (model 0).X) VZ => w.comap (flipChainEquiv σ i).toRingHom)
     (fun w _ w' _ h => ?_) hfin
   have h' : w.comap (flipChainEquiv σ i).toRingHom = w'.comap (flipChainEquiv σ i).toRingHom := h
   rw [← comap_comap_symm (flipChainEquiv σ i) w, h', comap_comap_symm]
@@ -221,8 +221,10 @@ theorem flipChainLogDiscrepancy_eq (h3 : FlipLogDiscrepancies k) {model : ℕ �
     flipChainLogDiscrepancy σ i w = a := by
   have hex : ∃ a, LogDiscrepancyIs (model i).P (w.comap (flipChainEquiv σ i).toRingHom) a :=
     ⟨a, h⟩
-  rw [flipChainLogDiscrepancy, dif_pos hex]
-  exact h3.1 _ _ _ _ _ hex.choose_spec h
+  rw [flipChainLogDiscrepancy]
+  split_ifs with hh
+  · exact h3.1 _ _ _ _ _ hh.choose_spec h
+  · exact absurd hex hh
 
 /-- A flip of a klt pair is klt, by HL3: the coefficients of the boundary are those of the source, and the log discrepancies do not decrease. -/
 theorem isKlt_of_flip (h3 : FlipLogDiscrepancies k) {A B : PairModel k} (s : MMPStepData A B)
@@ -318,13 +320,12 @@ theorem kltTermination_of_hypotheses (h3 : FlipLogDiscrepancies k) (h4 : HanLiuE
       (fun j => hdimd _) (fun j => hkltI _)
       (fun j Q => Set.mem_insert_of_mem _ (hcoeff _ Q))
       (fun j => by
-        beta_reduce
         rw [hΓ, hst (i₀ + j) (by omega)]
         have hpos := (Set.ncard_pos ((hfin i₀).image (flipChainLogDiscrepancy σ (i₀ + j)))).2
           (hne.image _)
         exact ⟨Nat.one_le_iff_ne_zero.2 (Nat.pos_iff_ne_zero.1 hpos),
           Set.ncard_image_le (hfin i₀)⟩)
-      (by beta_reduce; rw [hU]; exact hwf) (by beta_reduce; rw [hU]; exact hnot)
+      (by rw [hU]; exact hwf) (by rw [hU]; exact hnot)
     exact hacc Γ' hΓ' hΓ'fin a hpairs ha
   obtain ⟨i₁, hi₁⟩ := exists_stable_of_acc (D := flipChainDivisors σ)
     (b := flipChainLogDiscrepancy σ) hfin (fun i w hw => (hstep i w hw).1)
@@ -333,7 +334,6 @@ theorem kltTermination_of_hypotheses (h3 : FlipLogDiscrepancies k) (h4 : HanLiuE
   obtain ⟨A', hdA', hqA', htA', hinf⟩ := h5 d (fun j => model (i₁ + j)) (fun j => s (i₁ + j))
     (fun j => σ (i₁ + j)) (fun j => hdimd _) (fun j => hkltI _) (fun j => hs _)
     (fun j => (hσ _).1) (fun j v hv a ha => by
-      beta_reduce at hv ha ⊢
       obtain ⟨hD1, hb1⟩ := hi₁ (i₁ + j) (by omega)
       obtain ⟨hD2, hb2⟩ := hi₁ (i₁ + j + 1) (by omega)
       have hwv := comap_symm_comap (flipChainEquiv σ (i₁ + j)) v
