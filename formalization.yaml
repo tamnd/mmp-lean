@@ -6138,6 +6138,22 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step C4b, in MinimalModel/Toric/Projective.lean. A real solution of a finite system of linear equations and strict inequalities with integer coefficients is a positive combination of integral solutions."
+    - name: MinimalModel.Toric.Fan.essFiniteType_and_trdeg_residueField
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D1, in MinimalModel/Toric/Places.lean. The residue field of X_Sigma at a curve is essentially of finite type over k, and its transcendence degree is one: it is the quotient field of k[S_sigma] modulo a prime of coheight one, for a chart U_sigma that contains the curve."
+    - name: MinimalModel.Toric.Fan.finite_place_lt_one
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D1, in MinimalModel/Toric/Places.lean. In characteristic zero, a nonzero function on a curve of X_Sigma has finitely many zeros among the places of the curve."
+    - name: MinimalModel.Toric.Fan.finite_place_one_lt
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D1, in MinimalModel/Toric/Places.lean. In characteristic zero, a nonzero function on a curve of X_Sigma has finitely many poles among the places of the curve."
+    - name: MinimalModel.Toric.Fan.IsProjectiveFan.exists_isPlaceCentre
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D1, in MinimalModel/Toric/Places.lean. For a projective fan, each place of a curve of X_Sigma has a centre on the curve, by the valuative criterion, since X_Sigma is proper over k (step B4b)."
     - name: MinimalModel.Toric.CompleteToricProper
       kind: statement
       status: known
