@@ -6242,3 +6242,15 @@ status:
       kind: theorem
       status: proved
       note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/ContractingDivisor.lean. With H1, H2, H3 and H6: on a smooth projective surface, let E be a prime divisor with E² = -1 and K · E = -1. There is a free divisor M with M · E = 0 and M · C > 0 for each curve C ≠ E. This is the divisor that step D3 contracts with H4."
+    - name: MinimalModel.Surface.isUnit_germ_of_ordAt_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step D3 of milestone S5, in MinimalModel/Surface/CastelnuovoContraction.lean. On a normal variety, let g be a section on an open set W that contains x. If g has order 0 at each prime divisor through x, then the germ of g at x is a unit."
+    - name: MinimalModel.Surface.preimage_map_subset_closure
+      kind: theorem
+      status: proved
+      note: "Step D3 of milestone S5, in MinimalModel/Surface/CastelnuovoContraction.lean. Let f : X → Y have f_* O_X = O_Y, let E be a prime divisor of X, and let M = H + n E with H free and n ≥ 1. If M = div φ on f⁻¹ V for an open neighbourhood V of f(E), then each point x with f(x) = f(E) lies in the closure of E."
+    - name: MinimalModel.PairModel.exists_contraction
+      kind: theorem
+      status: proved
+      note: "Step D3 of milestone S5, in MinimalModel/Surface/CastelnuovoContraction.lean. With H1, H2, H3, H4 and H6: on a smooth projective surface, let E be a prime divisor with E² = -1 and K · E = -1. There is a contraction f : X → Y onto a normal projective variety that contracts E and no other curve. The image of E is a closed point p, and the fibre of f over p is the closure of E. This is Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, steps 1 and 2."
