@@ -141,12 +141,12 @@ theorem relativelyMinimal [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoint
   have hBd : B.X.dim ≠ 0 := by
     rw [hB.2.1]
     norm_num
-  refine ⟨B, hB, hBm, f ≫ g, ?_, ?_, hf.isBirationalHom_comp hBd g hgb⟩
-  · rw [Category.assoc, hgc]
-    exact hcomp
-  · have := hprop
-    have := hgp
-    infer_instance
+  have hgc' : g ≫ B.X.str = Y.str := hgc
+  have : IsProper f := hprop
+  have : @IsProper Y.toScheme B.X.toScheme g := hgp
+  refine ⟨B, hB, hBm, f ≫ g, ?_, inferInstance, hf.isBirationalHom_comp hBd g hgb⟩
+  rw [Category.assoc, hgc']
+  exact hcomp
 
 /-- The minimal model program for smooth projective surfaces (S12, `MinimalModel.SurfaceMMP`), from a hypothesis on the relatively minimal surfaces. Assume that each smooth projective surface with no `(-1)`-curve whose canonical divisor is not nef is a Mori fibre space: a conic bundle over a curve or a surface of Picard number one (Hartshorne V.5, KM98 Theorem 1.29). Then each smooth projective surface has a proper birational morphism onto a smooth projective surface that is minimal or a Mori fibre space. The proof applies `MinimalModel.Surface.relativelyMinimal` and then the hypothesis. Steps E4 and E5 are to prove the hypothesis. -/
 theorem minimalModel_of_isMoriFibreSpace [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoints k)
