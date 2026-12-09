@@ -294,11 +294,11 @@ theorem logDiscrepancyIs_monomialValuation (P : Pair (F.toNormalVariety k hF))
   · push_cast
     ring
 
+include hu in
 /-- **The toric upper bound of the minimal log discrepancy.** Let `σ` be a cone of the fan and let
 `u` be a primitive lattice point of the relative interior of `σ`. Let `(X_Σ, Δ)` be a pair whose
 canonical divisor is the divisor of the log form `ω`, and let `K + Δ = Σ rᵢ div(χ^{mᵢ})` on an open
 set that contains `x_σ`. Then `mld (x_σ) ≤ -Σ rᵢ ⟨mᵢ, u⟩`. -/
-include hu in
 theorem mld_le_monomialValuation (P : Pair (F.toNormalVariety k hF))
     (hω : P.K.ω = F.logForm k hF) (σ : F.Cone) (huσ : toNR u ∈ σ.1)
     (hint : ∀ m ∈ dualMonoid σ.1, m ⬝ᵥ u = 0 → IsPerp σ.1 m)
