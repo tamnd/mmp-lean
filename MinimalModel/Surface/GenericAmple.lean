@@ -30,23 +30,7 @@ namespace Surface
 
 variable {X : NormalVariety k} (I : IntersectionData X)
 
-/-! ## Linearity of the curve classes -/
-
-/-- A class of `N₁` is additive on `ℝ`-Cartier divisors. -/
-theorem apply_add_of_mem_N₁ {z : CurveSpace X} (hz : z ∈ I.N₁) {D D' : Divisor ℝ X}
-    (hD : IsRCartier D) (hD' : IsRCartier D') :
-    z ⟨D + D', hD.add hD'⟩ = z ⟨D, hD⟩ + z ⟨D', hD'⟩ := by
-  induction hz using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨C, rfl⟩ := hx
-    exact I.dot_add D D' hD hD' C
-  | zero => simp
-  | add x y _ _ hx hy =>
-    simp only [Pi.add_apply, hx, hy]
-    ring
-  | smul r x _ hx =>
-    simp only [Pi.smul_apply, smul_eq_mul, hx]
-    ring
+/-! ## Linearity of the intersection numbers -/
 
 /-- On a surface whose intersection numbers are symmetric on prime divisors, `D · C` is the intersection number of `C` with `D`, which is linear in `D`. -/
 theorem dot_eq_inter_single (hd : X.dim = 2)
@@ -81,8 +65,11 @@ theorem dot_mul_eq_of_forall_single (hd : X.dim = 2)
   | single P c =>
     have hP := h P
     rw [dot_eq_inter_single I hd hsingle hsymm _ C,
-      dot_eq_inter_single I hd hsingle hsymm _ C', Divisor.toReal_single, Int.cast_one] at hP
-    rw [← Finsupp.smul_single_one, inter_smul_right, inter_smul_right, mul_assoc, mul_assoc, hP]
+      dot_eq_inter_single I hd hsingle hsymm _ C'] at hP
+    simp only [Divisor.toReal_single, Int.cast_one] at hP ⊢
+    rw [show (Finsupp.single P c : Divisor ℝ X) = c • Finsupp.single P 1 from
+      (Finsupp.smul_single_one P c).symm, inter_smul_right, inter_smul_right, mul_assoc,
+      mul_assoc, hP]
 
 end Surface
 
@@ -165,7 +152,7 @@ theorem PairModel.exists_isNef_nsmul_add_single [IsAlgClosed k] (h1 : RegularSur
       rw [Int.natCast_natAbs]
       nlinarith [abs_nonneg d, neg_abs_le d]
     exact_mod_cast this
-  · have hsupp : C.1 ∉ (Finsupp.single P (1 : ℤ)).supp := by
+  · have hsupp : C.1 ∉ Divisor.supp (Finsupp.single P (1 : ℤ)) := by
       rintro ⟨Q, hQ, hQC⟩
       have hQP : Q = P := by
         by_contra hne
@@ -188,7 +175,7 @@ theorem PairModel.isAmple_add_of_isNef [IsAlgClosed k] (h5 : KleimanCriterion k)
     exact Submodule.zero_mem _
   have hpos := (h5 A.X A.projective A.I _ hHR).mp hamp
   refine (h5 A.X A.projective A.I _ (hHR.add hDR)).mpr fun z hz hz0 => ?_
-  rw [Surface.apply_add_of_mem_N₁ A.I (A.I.mem_N₁_of_mem_coneOfCurves hz) hHR hDR]
+  rw [A.I.apply_add_of_mem_N₁ (A.I.mem_N₁_of_mem_coneOfCurves hz) hHR hDR]
   have h1 := hpos z hz hz0
   have h2 := A.I.nonneg_of_mem_coneOfCurves (D := ⟨D, hDR⟩) hD hz
   linarith

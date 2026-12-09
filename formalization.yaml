@@ -6602,10 +6602,6 @@ status:
       kind: theorem
       status: proved
       note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. S12 from H1 to H6, Castelnuovo's theorem S10, the relative Kleiman criterion hRA and a choice of ample divisor outside the third case of the nef threshold."
-    - name: MinimalModel.Surface.apply_add_of_mem_N₁
-      kind: theorem
-      status: proved
-      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. A class of N₁ is additive on ℝ-Cartier divisors."
     - name: MinimalModel.Surface.dot_eq_inter_single
       kind: theorem
       status: proved
