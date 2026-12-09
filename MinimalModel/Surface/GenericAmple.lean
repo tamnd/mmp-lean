@@ -156,7 +156,7 @@ theorem PairModel.exists_isNef_nsmul_add_single [IsAlgClosed k] (h1 : RegularSur
       rintro ⟨Q, hQ, hQC⟩
       have hQP : Q = P := by
         by_contra hne
-        exact hQ (by classical simp [Finsupp.single_apply, hne, Ne.symm hne])
+        exact hQ (by simp [hne])
       rw [hQP] at hQC
       exact hC (Subtype.ext (PrimeDivisor.eq_curve_of_specializes hd P hQC).symm)
     have h0 := A.I.dot_nonneg_of_nonneg h6 hX hS hd (hcart _)
