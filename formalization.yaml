@@ -6306,6 +6306,26 @@ status:
       kind: theorem
       status: proved
       note: "Step D2, part 2, of milestone S5, in MinimalModel/Surface/AmplePositive.lean. On a smooth projective surface on which each divisor is Cartier, with H6 and a symmetric intersection form, an ample divisor A has A · A > 0."
+    - name: MinimalModel.isClosed_singleton_of_forall_specializes_mem
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. Let X be universally closed over an algebraically closed field, U an affine open set and c a point whose closure lies in U. Then c is a closed point. The value at c of a function on U that vanishes at a closed point of the closure of c is not integral over k, and a valuation ring that omits it has a centre in U by the valuative criterion."
+    - name: MinimalModel.IsRelAmple.dot_pos
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, an ample divisor H on a smooth projective surface meets each curve positively, once each divisor is Cartier. A multiple m H is linearly equivalent to an effective divisor E with affine complement; either the closure of the curve meets E and m H · C ≥ 1, or the curve contradicts isClosed_singleton_of_forall_specializes_mem."
+    - name: MinimalModel.Surface.inter_pos_of_dot_pos
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. If H meets each curve positively, then H · E > 0 for each nonzero effective R-divisor E on a surface."
+    - name: MinimalModel.Surface.exists_isNef_add_nsmul
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, E + N H is nef for an effective divisor E, an ample divisor H and a large N, on a smooth projective surface where each divisor is Cartier. The variant exists_isNef_add_nsmul_of_h0_pos asks h0 D > 0 instead of D effective."
+    - name: MinimalModel.Surface.hodge_index
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. The Hodge index theorem (Hartshorne V.1.9) from the named hypotheses H1, H2, H3 and H6: on a smooth projective surface over an algebraically closed field, a divisor D with H · D = 0 for an ample divisor H has D² ≤ 0."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
@@ -6414,6 +6434,22 @@ status:
       kind: theorem
       status: proved
       note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. The drop of the Picard number: with H6, each Weil divisor of X and of Y Cartier and E . E nonzero, dim N1(X) = dim N1(Y) + 1. Hartshorne, Proposition V.3.2."
+    - name: MinimalModel.Surface.IsCurveContraction.fieldAlgEquiv
+      kind: definition
+      status: proved
+      note: "Step C4 of milestone S5, in MinimalModel/Surface/ContractionCanonical.lean. The isomorphism k(Y) = k(X) of k-algebras given by the contraction. Each prime divisor of Y is the same divisor as its strict transform (sameDivisor_strictPrime)."
+    - name: MinimalModel.Surface.IsCurveContraction.canonicalDivisor
+      kind: definition
+      status: proved
+      note: "Step C4 of milestone S5, in MinimalModel/Surface/ContractionCanonical.lean. The canonical divisor K_Y = f_* K_X of Y: the divisor of the top form of Y that corresponds to the top form of K_X under the isomorphism of function fields."
+    - name: MinimalModel.Surface.IsCurveContraction.pushPair
+      kind: definition
+      status: proved
+      note: "Step C4 of milestone S5, in MinimalModel/Surface/ContractionCanonical.lean. When each Weil divisor of Y is Cartier, the pair (Y, f_* Delta) with the canonical divisor f_* K_X. With Y projective it gives a pair model (pairModel), and each prime divisor of Y is the same divisor as a prime divisor of X with the same coefficient (exists_sameDivisor)."
+    - name: MinimalModel.Surface.IsCurveContraction.canonical_eq_pullback_add
+      kind: theorem
+      status: proved
+      note: "Step C4 of milestone S5, in MinimalModel/Surface/ContractionCanonical.lean. With H6, each Weil divisor of X and of Y Cartier, E . E = -1 and K_X . E = -1, K_X = f^* K_Y + E. Hartshorne, Proposition V.3.3."
     - name: MinimalModel.Toric.CompleteToricProper
       kind: statement
       status: known

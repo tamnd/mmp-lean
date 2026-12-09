@@ -340,11 +340,13 @@ import MinimalModel.Toric.Projective
 import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
+import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
 import MinimalModel.Surface.CurveContraction
 import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Surface.ContractionPicard
+import MinimalModel.Surface.ContractionCanonical
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
