@@ -6158,3 +6158,7 @@ status:
       kind: theorem
       status: proved
       note: "Milestone S6, step E2 (first part), in MinimalModel/Toric/MonomialValuation.lean. The monomial valuation v_u is divisorial: it is trivial on k, it takes the value exp(-1) at chi^m with <m, u> = 1, and the characters chi^(m_i) with m_i = u_j e_i - u_i e_j for i /= j give n - 1 elements of the residue field that are algebraically independent over k."
+    - name: MinimalModel.Toric.Fan.isCentre_monomialValuation
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (second part), in MinimalModel/Toric/MonomialCentre.lean. For a cone sigma of the fan and a primitive u in sigma such that every m in S_sigma with <m, u> = 0 vanishes on sigma, the monomial valuation v_u has centre the distinguished point x_sigma of U_sigma: it is at most one on the stalk and less than one on its maximal ideal."

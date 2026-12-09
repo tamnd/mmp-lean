@@ -58,12 +58,6 @@ theorem isStronglyConvex_latticeCone_singleton {u : Fin n → ℤ} (hu : u ≠ 0
   · rw [show r = 0 by linarith, zero_smul]
   · exact absurd h (toNR_ne_zero hu)
 
-/-- The map `k[S_σ] → k[S_τ]` keeps the constants. -/
-theorem dualMonoidMap_algebraMap (k : Type u) [Field k] {σ τ : PointedCone ℝ (NR n)} (h : τ ≤ σ)
-    (c : k) : dualMonoidMap k h (algebraMap k _ c) = algebraMap k _ c := by
-  show dualMonoidMap k h (single 0 c) = single 0 c
-  rw [dualMonoidMap_single, map_zero]
-
 namespace Fan
 
 /-- The fan of the ray `cone(u)` of a nonzero lattice point `u`: the faces of `cone(u)`. -/
@@ -100,8 +94,8 @@ theorem primeValuation_torusFun_lt_one_iff (ρ : F.Ray) (a : AddMonoidAlgebra k 
     primeValuation (F.rayDivisor k hF ρ)
       (F.torusFun k hF (dualMonoidMap k (bot_le : (⊥ : PointedCone ℝ (NR n)) ≤ ρ.1) a)) < 1 ↔
       a ∈ orbitIdeal k (F.isFaceOf_latticeCone_generator ρ).le := by
-  letI := (F.rayStalkHom k ρ).toAlgebra
-  haveI := F.isLocalization_rayStalkHom k ρ
+  let := (F.rayStalkHom k ρ).toAlgebra
+  have := F.isLocalization_rayStalkHom k ρ
   rw [← F.algebraMap_rayStalkHom k hF ρ a]
   constructor
   · intro h
@@ -241,7 +235,7 @@ theorem exists_residue_monomialValuation :
       · subst h
         simp [m, hs_ne l]
       · have hne : s i ≠ s l := fun h' => h (hs_inj h').symm
-        simp [m, Pi.single_apply, hs_ne i, hne, Finsupp.single_apply, h]
+        simp [m, hs_ne i, hne, Finsupp.single_apply, h]
   let φ : (Fin ((F.toNormalVariety k hF).dim - 1) →₀ ℕ) →+ dualMonoid (latticeCone {u}) :=
     φ₀.codRestrict (dualMonoid (latticeCone {u})) fun α =>
       mem_dualMonoid_latticeCone.mpr fun v hv =>
@@ -264,11 +258,11 @@ theorem exists_residue_monomialValuation :
         MvPolynomial (Fin ((F.toNormalVariety k hF).dim - 1)) k →ₐ[k] _) := by
     apply MvPolynomial.algHom_ext
     intro i
-    rw [MvPolynomial.aeval_X, mapDomainAlgHom_apply, MvPolynomial.X,
+    rw [MvPolynomial.aeval_X, mapDomainAlgHom_apply k k, MvPolynomial.X,
       ← MvPolynomial.single_eq_monomial, mapDomain_single, hφ_single]
   have hinj : Function.Injective (MvPolynomial.aeval b) := by
     intro p q h
-    simp only [haeval, mapDomainAlgHom_apply] at h
+    simp only [haeval, mapDomainAlgHom_apply k k] at h
     exact mapDomain_injective hφ_inj h
   have hτ := ((rayFan hu.ne_zero).isFaceOf_latticeCone_generator (rayFanRay hu.ne_zero)).le
   have horb : (orbitProj k hτ).comp (MvPolynomial.aeval b) = MvPolynomial.aeval b := by
