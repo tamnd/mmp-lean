@@ -6858,6 +6858,18 @@ status:
       kind: theorem
       status: proved
       note: "Step R6 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Face.lean. The face lemma: a nef integral divisor L meeting some curve, with a class x of NE(X) such that L · x = 0 and K · x < 0, has a curve C with L · C = 0 and K · C < 0, and either C² ≤ 0 or N₁ is spanned by the class of C. The proof splits on an extremal generator of the face, using the Hodge index theorem and Riemann-Roch."
+    - name: MinimalModel.Surface.ConeSurface.divClass_mem_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step R5 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Rationality.lean. The class of a nef ℝ-divisor D lies in NE(X), as the limit of the classes of D + H / (n + 1)."
+    - name: MinimalModel.Surface.ConeSurface.pos_of_inter_self_pos
+      kind: theorem
+      status: proved
+      note: "Step R5 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Rationality.lean. A divisor L with L² > 0 that is positive on each curve is positive on each nonzero class of NE(X), by the Hodge index theorem and the decomposition lemma."
+    - name: MinimalModel.Surface.ConeSurface.nefThreshold_eq_div
+      kind: theorem
+      status: proved
+      note: "Step R5 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Rationality.lean. For an integral divisor M positive on the nonzero classes of NE(X) and K not nef, the nef threshold of M and K is a fraction u / v of natural numbers. Lane E's argument with numerical facts in place of IsRelAmple, from the named hypothesis H6."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
