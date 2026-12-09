@@ -48,7 +48,7 @@ theorem IsAmpleOn.sub_nsmul_of_isDivOn {B M : Divisor ℤ X} {W : X.toScheme.Ope
     push_cast
     ring
   rw [heq]
-  exact hdiv.mul (hψ.pow (m * N))
+  exact IsDivOn.mul hdiv (IsDivOn.pow hψ (m * N))
 
 /-- Let `f : X → Z` be a morphism of normal varieties, `B` an ample divisor of `X`, and `M` a divisor that is principal on the preimage of an open neighbourhood of each point of `Z`. Then `B - N M` is ample relative to `f` for each `N`, once it is Cartier. Over an affine open set `V` inside such a neighbourhood, `B` is ample on `f⁻¹ V` (`MinimalModel.IsRelAmple.of_str`), and so is `B - N M`. The local criterion `MinimalModel.IsRelAmple.of_cover` concludes. -/
 theorem IsRelAmple.sub_nsmul_of_forall_isDivOn {Z : NormalVariety k}
@@ -59,7 +59,7 @@ theorem IsRelAmple.sub_nsmul_of_forall_isDivOn {Z : NormalVariety k}
   refine IsRelAmple.of_cover f X.isHartogsAt hc fun z => ?_
   obtain ⟨V, hzV, ψ, hψ⟩ := hloc z
   obtain ⟨V', hV', hzV', hV'V⟩ :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (isBasis_affine_open Z.toScheme) hzV
+    TopologicalSpace.Opens.isBasis_iff_nbhd.mp Z.toScheme.isBasis_affineOpens hzV
   exact ⟨V', hzV', ((IsRelAmple.of_str f hB).2 V' hV').sub_nsmul_of_isDivOn
     (hψ.mono fun x hx => show f.base x ∈ V from hV'V hx) N hc⟩
 
@@ -99,8 +99,8 @@ theorem isRAmpleOver_of_isAmple_add_smul {Z : NormalVariety k} (f : X.toScheme �
   · have hsplit : ∑ i, (r i - if i = i₀ then t else 0) • (B i).toReal =
         ∑ i, r i • (B i).toReal - t • (B i₀).toReal := by
       simp only [sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true]
-    unfold RLinEquiv
+        Finset.mem_univ, ite_true]
+    unfold RLinEquiv at hlin ⊢
     rw [Fin.sum_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ]
     rw [hsplit, Divisor.toReal_sub, Divisor.toReal_zsmul, smul_sub, smul_smul, Int.cast_natCast,

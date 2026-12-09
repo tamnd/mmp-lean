@@ -357,6 +357,7 @@ import MinimalModel.Surface.FibreClass
 import MinimalModel.Surface.ConicFree
 import MinimalModel.Surface.ConicContraction
 import MinimalModel.Surface.GenericAmple
+import MinimalModel.Surface.RelativeKleiman
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
