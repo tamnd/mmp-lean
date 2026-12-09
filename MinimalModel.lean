@@ -332,3 +332,4 @@ import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
 import MinimalModel.Toric.ProjGlue
+import MinimalModel.Toric.ProjIso
