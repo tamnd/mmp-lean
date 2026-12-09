@@ -6870,6 +6870,30 @@ status:
       kind: theorem
       status: proved
       note: "Step R5 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Rationality.lean. For an integral divisor M positive on the nonzero classes of NE(X) and K not nef, the nef threshold of M and K is a fraction u / v of natural numbers. Lane E's argument with numerical facts in place of IsRelAmple, from the named hypothesis H6."
+    - name: MinimalModel.addCone
+      kind: def
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. The set of the sums a + ∑ c t • t with a in W and c t ≥ 0 for t in a finite set T."
+    - name: MinimalModel.isClosed_addCone
+      kind: theorem
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. Adding finitely many rays to a closed set W keeps it closed, given a continuous linear functional nonnegative on W and positive on the added rays."
+    - name: MinimalModel.Surface.ConeSurface.exists_integral_of_not_mem
+      kind: theorem
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. A class of NE(X) outside a closed convex cone V in NE(X) is separated from V by an integral divisor, positive on V minus 0 and negative on the class, by the Hahn-Banach theorem and a rational approximation."
+    - name: MinimalModel.Surface.ConeSurface.exists_eq_smul_of_lt
+      kind: theorem
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. For rational c slightly above the largest value t₀ of -M / H' on NE(X), the divisor M + c H' is numerically a multiple of K, by the rationality lemma and the face lemma."
+    - name: MinimalModel.Surface.ConeSurface.false_of_separating
+      kind: theorem
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. No integral divisor is positive on the cone V of the separation step and negative on a class of NE(X): two rational values of c would make H' numerically proportional to K."
+    - name: MinimalModel.Surface.ConeSurface.exists_finset_mem
+      kind: theorem
+      status: proved
+      note: "Step R7 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Separation.lean. Each class of NE(X) is a class a with (K + ε H') · a ≥ 0 plus a nonnegative combination of the classes of the finitely many curves with C² ≥ -1 and bounded H-degree."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
