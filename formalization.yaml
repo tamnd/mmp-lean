@@ -548,8 +548,8 @@ status:
       note: S17, abundance for projective lc 3-folds with a rational boundary (Miyaoka, Kawamata, Keel, Matsuki and McKernan).
     - name: MinimalModel.HanLiuReduction
       kind: statement
-      status: known
-      note: S29, a reduction. The ACC for the global mlds of enc pairs and the termination of Q-factorial terminal flips in dimension d give the termination of lc flips in each dimension at most d (Han and Liu, Theorem 1.1).
+      status: proved-mod
+      note: "S29, a reduction. The ACC for the global mlds of enc pairs and the termination of Q-factorial terminal flips in dimension d give the termination of lc flips in each dimension at most d (Han and Liu, Theorem 1.1). Proved modulo the named hypotheses HL1 to HL5 of MinimalModel/Statements/HanLiuHypotheses.lean by MinimalModel.Reductions.hanLiu (mmp-lean #252)."
     - name: MinimalModel.KltTermination
       kind: def
       status: proved
