@@ -320,6 +320,14 @@ import MinimalModel.ForMathlib.ProductFormula
 import MinimalModel.Fidelity.IntersectionNumberUnique
 import MinimalModel.ForMathlib.HeightOneIntersection
 import MinimalModel.Routes.R1Claims.HashizumeBound
+import MinimalModel.Toric.SectionRing
+import MinimalModel.Toric.VertexChart
+import MinimalModel.ForMathlib.MvPolynomialDegreeCount
+import MinimalModel.Fidelity.ProjectivePlaneSections
+import MinimalModel.Toric.IntegralAmple
+import MinimalModel.Toric.Complete
+import MinimalModel.Fidelity.BlowUpPlaneFreeContraction
+import MinimalModel.Toric.LogForm
 import MinimalModel.ForMathlib.SchemeHartogs
 import MinimalModel.Surface.Hartogs
 import MinimalModel.Surface.Restriction
