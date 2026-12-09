@@ -365,6 +365,7 @@ import MinimalModel.Surface.HodgeIndexTheorem
 import MinimalModel.Fidelity.HodgeIndexPlane
 import MinimalModel.Surface.Cone.Classes
 import MinimalModel.Surface.Cone.Hodge
+import MinimalModel.Surface.Cone.ConeOfCurves
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
