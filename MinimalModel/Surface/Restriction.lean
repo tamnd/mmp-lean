@@ -96,6 +96,19 @@ theorem mem_stalkSubmodule {x : X.toScheme} {f : FF X} :
   rw [mem_stalkSubmodule_iff]
   exact RingHom.mem_range
 
+/-- The value at `x` of a product of two functions in the stalk at `x` is the product of the values. -/
+theorem valueAt_mul {x : X.toScheme} {a b : FF X} (ha : a ∈ stalkSubring x)
+    (hb : b ∈ stalkSubring x) : valueAt x (a * b) = valueAt x a * valueAt x b := by
+  obtain ⟨s, rfl⟩ := RingHom.mem_range.mp ha
+  obtain ⟨t, rfl⟩ := RingHom.mem_range.mp hb
+  rw [← map_mul, valueAt_algebraMap, valueAt_algebraMap, valueAt_algebraMap, map_mul]
+
+/-- The value at `x` of the constant `c` is `c`. -/
+theorem valueAt_algebraMap_const (x : X.toScheme) (c : k) :
+    valueAt x (algebraMap k (FF X) c) = algebraMap k (X.toScheme.residueField x) c := by
+  rw [← algebraMap_germ_toΓ x c, valueAt_algebraMap]
+  exact residue_germ_toΓ x c
+
 /-- The value at `x`, as a `k`-linear map from the stalk at `x` to the residue field `κ(x)`. -/
 def valueAtₗ (x : X.toScheme) : stalkSubmodule x →ₗ[k] X.toScheme.residueField x where
   toFun f := valueAt x f.1
@@ -260,24 +273,26 @@ theorem sub_single_le (D : Divisor ℤ X) (P : PrimeDivisor X) : D - Finsupp.sin
 def Curve.toPrimeDivisor (hX : X.dim = 2) (E : Curve X) : PrimeDivisor X :=
   ⟨E.1, (NormalVariety.coheight_eq_one_iff_height_eq_one hX).mpr E.2⟩
 
-/-- Let `E` be a curve of a surface, and let `D` be a divisor. Let `g`, `e` and the local equations be the data of an intersection number of `D` and `E`. Then the restriction map sends each section of `D` into the Riemann-Roch space `L(e)` of `E`. The proof uses the Hartogs property at the centre of each place. -/
-theorem restrictSections_mem_rrSpace {E : Curve X} (hP : coheight E.1 = 1) {D : Divisor ℤ X}
-    {g : FF X} (hg : g ≠ 0) (hDg : D ⟨E.1, hP⟩ + ordAt g ⟨E.1, hP⟩ = 0) {e : Place E → ℤ}
+/-- The local form of `MinimalModel.restrictSections_mem_rrSpace`. Let `E` be a curve of a surface, and let `D` be a divisor. Let `g`, `e` and the local equations be the data of an intersection number of `D` and `E`. Let `φ` be a rational function with `D + div φ ≥ 0` at the prime divisors that meet the closure of `E`, such that `φ g⁻¹` is in the stalk at `E`. Then the value of `φ g⁻¹` on `E` is in the Riemann-Roch space `L(e)` of `E`. The proof uses the Hartogs property at the centre of each place. -/
+theorem valueAt_mul_inv_mem_rrSpace {E : Curve X} {D : Divisor ℤ X} {g : FF X} (hg : g ≠ 0)
+    {e : Place E → ℤ}
     (hloc : ∀ w : Place E, ∃ p : X.toScheme, ∃ h : E.1 ⤳ p, IsPlaceCentre w p h ∧
       ∃ U : X.toScheme.Opens, p ∈ U ∧ ∃ s : X.toScheme.presheaf.stalk E.1, IsUnit s ∧
         (∀ Q : PrimeDivisor X, Q.1 ∈ U → D Q + ordAt g Q = ordAt (algebraMap _ (FF X) s) Q) ∧
         w.1 (X.toScheme.residue E.1 |>.hom s) = exp (-(e w)))
-    (φ : sections D) : restrictSections E.1 hP D hg hDg φ ∈ E.rrSpace e := by
+    {φ : FF X} (hφ : φ = 0 ∨ ∀ Q : PrimeDivisor X, (∃ z, E.1 ⤳ z ∧ Q.1 ⤳ z) →
+      0 ≤ D Q + ordAt φ Q)
+    (hφg : φ * g⁻¹ ∈ stalkSubring E.1) : valueAt E.1 (φ * g⁻¹) ∈ E.rrSpace e := by
   rw [Curve.mem_rrSpace]
   intro w
-  obtain ⟨t, ht⟩ := mem_stalkSubmodule.mp (mul_inv_mem_stalkSubmodule hP hg hDg φ.2)
-  rw [restrictSections_apply, ← ht, valueAt_algebraMap]
+  obtain ⟨t, ht⟩ := RingHom.mem_range.mp hφg
+  rw [← ht, valueAt_algebraMap]
   by_cases ht0 : t = 0
   · rw [ht0, map_zero, map_zero]
     exact zero_le
-  have hφ0 : (φ : FF X) ≠ 0 := fun h =>
+  have hφ0 : φ ≠ 0 := fun h =>
     ht0 (injective_algebraMap_stalk E.1 (by rw [ht, h, zero_mul, map_zero]))
-  have hφ := (mem_sections_iff.mp φ.2).resolve_left hφ0
+  have hφ := hφ.resolve_left hφ0
   obtain ⟨p, h, hc, U, hpU, s, hs, hD, hw⟩ := hloc w
   have hs0 : algebraMap _ (FF X) s ≠ 0 := (hs.map (algebraMap _ (FF X))).ne_zero
   -- The function `φ g⁻¹ s` has no pole along the prime divisors through `p`.
@@ -286,7 +301,7 @@ theorem restrictSections_mem_rrSpace {E : Curve X} (hP : coheight E.1 = 1) {D : 
       rw [map_mul, ht, ordAt_mul_of_ne_zero (mul_ne_zero hφ0 (inv_ne_zero hg)) hs0,
         ordAt_mul_of_ne_zero hφ0 (inv_ne_zero hg), ordAt_inv hg,
         ← hD Q (hQ.mem_open U.isOpen hpU)]
-      have := hφ Q
+      have := hφ Q ⟨p, h, hQ⟩
       omega
   have hst : (X.toScheme.presheaf.stalkSpecializes h).hom σ = t * s :=
     injective_algebraMap_stalk E.1 ((algebraMap_stalkSpecializes h σ).trans hσ)
@@ -298,6 +313,18 @@ theorem restrictSections_mem_rrSpace {E : Curve X} (hP : coheight E.1 = 1) {D : 
         rw [mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
     _ ≤ 1 * exp (e w) := mul_le_mul_left h1 _
     _ = exp (e w) := one_mul _
+
+/-- Let `E` be a curve of a surface, and let `D` be a divisor. Let `g`, `e` and the local equations be the data of an intersection number of `D` and `E`. Then the restriction map sends each section of `D` into the Riemann-Roch space `L(e)` of `E`. -/
+theorem restrictSections_mem_rrSpace {E : Curve X} (hP : coheight E.1 = 1) {D : Divisor ℤ X}
+    {g : FF X} (hg : g ≠ 0) (hDg : D ⟨E.1, hP⟩ + ordAt g ⟨E.1, hP⟩ = 0) {e : Place E → ℤ}
+    (hloc : ∀ w : Place E, ∃ p : X.toScheme, ∃ h : E.1 ⤳ p, IsPlaceCentre w p h ∧
+      ∃ U : X.toScheme.Opens, p ∈ U ∧ ∃ s : X.toScheme.presheaf.stalk E.1, IsUnit s ∧
+        (∀ Q : PrimeDivisor X, Q.1 ∈ U → D Q + ordAt g Q = ordAt (algebraMap _ (FF X) s) Q) ∧
+        w.1 (X.toScheme.residue E.1 |>.hom s) = exp (-(e w)))
+    (φ : sections D) : restrictSections E.1 hP D hg hDg φ ∈ E.rrSpace e :=
+  valueAt_mul_inv_mem_rrSpace hg hloc
+    ((mem_sections_iff.mp φ.2).imp id fun h Q _ => h Q)
+    (mul_inv_mem_stalkSubmodule hP hg hDg φ.2)
 
 section AlgClosed
 

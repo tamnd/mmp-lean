@@ -50,7 +50,7 @@ section AlgClosed
 
 variable [IsAlgClosed k]
 
-/-- Let `X` be a smooth projective surface over an algebraically closed field on which each divisor is Cartier, with H6 and a symmetric intersection form. Assume part 2 of H2 for the canonical divisor `K` and the integer `χ`, and that `X` has a curve `E`. Then some ample divisor `H` is free and Riemann-Roch exact. -/
+/-- Let `X` be a smooth projective surface over an algebraically closed field on which each divisor is Cartier, with H6 and a symmetric intersection form. Assume part 2 of H2 for the canonical divisor `K` and the integer `χ`, and that `X` has a curve `E`. Then some ample divisor `H` is free and Riemann-Roch exact, with `H · E ≥ 2`. -/
 theorem exists_isFree_isRRExact (hH6 : IntersectionNumberBasics k) (hXp : IsProjective X)
     (hS : X.IsSmooth) (hd : X.dim = 2) (hC : ∀ D : Divisor ℤ X, IsCartier D)
     (hsymm : ∀ P Q : PrimeDivisor X,
@@ -61,7 +61,8 @@ theorem exists_isFree_isRRExact (hH6 : IntersectionNumberBasics k) (hXp : IsProj
       (h0 (D + (n : ℤ) • H) : ℝ) =
         χ + inter I (D + (n : ℤ) • H).toReal (D + (n : ℤ) • H - K).toReal / 2)
     (E : Curve X) :
-    ∃ H : Divisor ℤ X, IsRelAmple H X.str ∧ IsFree H ∧ IsRRExact I K χ H := by
+    ∃ H : Divisor ℤ X, IsRelAmple H X.str ∧ IsFree H ∧ IsRRExact I K χ H ∧
+      2 ≤ I.dot H.toReal E := by
   obtain ⟨A, hA⟩ := hXp.2
   obtain ⟨m, hm, hfree⟩ := hA.exists_isFree
   set B : Divisor ℤ X := (m : ℤ) • A with hBdef
@@ -71,7 +72,7 @@ theorem exists_isFree_isRRExact (hH6 : IntersectionNumberBasics k) (hXp : IsProj
   set b := inter I B.toReal K.toReal with hbdef
   obtain ⟨n₀, hn₀⟩ := hRR B hB 0
   obtain ⟨N, hN⟩ := exists_nat_gt ((|b| + 2 * |(χ : ℝ)| + 1) / a)
-  set n := N + n₀ + 1 with hndef
+  set n := N + n₀ + 2 with hndef
   have hn1 : (1 : ℝ) ≤ n := by
     rw [hndef]
     push_cast
@@ -103,7 +104,21 @@ theorem exists_isFree_isRRExact (hH6 : IntersectionNumberBasics k) (hXp : IsProj
     refine sections_eq_bot_of_inter_neg I hH6 hXp hS hd (fun P => hC _) hsymm hnef ?_
     rw [inter_sub_nsmul]
     linarith [le_abs_self b, abs_nonneg (χ : ℝ)]
-  refine ⟨(n : ℤ) • B, hB.natSMul (by omega), ?_, hfin, hRRn, hbot⟩
+  -- `H · E = n (B · E) ≥ 2`, since `B · E` is a positive integer.
+  have hdotE : 2 ≤ I.dot ((n : ℤ) • B).toReal E := by
+    obtain ⟨b', -, hb'⟩ := I.dot_cartier B (hC B) E
+    have hBE := I.dot_pos_of_isRelAmple hH6 hXp hS hd hC hB E
+    rw [hb'] at hBE
+    have hb1 : (1 : ℝ) ≤ b' := by
+      have : (0 : ℤ) < b' := by exact_mod_cast hBE
+      exact_mod_cast this
+    have hn2 : (2 : ℝ) ≤ n := by
+      rw [hndef]
+      push_cast
+      linarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N), (Nat.cast_nonneg n₀ : (0 : ℝ) ≤ n₀)]
+    rw [Divisor.toReal_zsmul, I.dot_smul _ _ (hC B).isRCartier_toReal, Int.cast_natCast, hb']
+    nlinarith
+  refine ⟨(n : ℤ) • B, hB.natSMul (by omega), ?_, ⟨hfin, hRRn, hbot⟩, hdotE⟩
   rw [← hHeq]
   exact hfree n (by omega)
 
@@ -132,7 +147,7 @@ theorem exists_isFree_dot_eq_zero (hH6 : IntersectionNumberBasics k) (hXp : IsPr
       (∀ C : Curve X, C ≠ E → 0 < I.dot M.toReal C) ∧
       ∃ (H : Divisor ℤ X) (n : ℕ), IsFree H ∧ 1 ≤ n ∧
         M = H + (n : ℤ) • Finsupp.single (E.toPrimeDivisor hd) 1 := by
-  obtain ⟨H, hHa, hHf, hH⟩ := exists_isFree_isRRExact I hH6 hXp hS hd hC hsymm hRR2 E
+  obtain ⟨H, hHa, hHf, hH, -⟩ := exists_isFree_isRRExact I hH6 hXp hS hd hC hsymm hRR2 E
   obtain ⟨d', -, hdot⟩ := I.dot_cartier H (hC H) E
   have hpos := I.dot_pos_of_isRelAmple hH6 hXp hS hd hC hHa
   have hd'0 : (0 : ℤ) < d' := by

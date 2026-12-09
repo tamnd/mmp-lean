@@ -271,6 +271,41 @@ end AlgClosed
 
 /-! ## The free multiple -/
 
+/-- Let `X` be a smooth projective surface over an algebraically closed field with H6. Let `E` be a curve, and let `M` be a Cartier divisor with `M · E = 0`. Let `σ` be a section of `M` that is not a section of `M - E`. Then the effective divisor `M + div σ` is zero at each prime divisor through a point `x` of the closure of `E`. It meets `E` with intersection number `0` and does not contain `E`, so by H6 it misses the closure of `E`. -/
+theorem add_divisorOf_eq_zero_of_specializes [IsAlgClosed k] (hH6 : IntersectionNumberBasics k)
+    (hXp : IsProjective X) (hS : X.IsSmooth) (hX : X.dim = 2) {E : Curve X} {M : Divisor ℤ X}
+    (hM : IsCartier M) (hME : I.dot M.toReal E = 0) {σ : FF X} (hσ : σ ∈ sections M)
+    (hσ' : σ ∉ sections (M - Finsupp.single (E.toPrimeDivisor hX) 1)) {x : X.toScheme}
+    (hx : E.1 ⤳ x) {Q : PrimeDivisor X} (hQ : Q.1 ⤳ x) : (M + divisorOf σ) Q = 0 := by
+  classical
+  set P := E.toPrimeDivisor hX with hPdef
+  have hσ0 : σ ≠ 0 := fun h => hσ' (h ▸ zero_mem _)
+  have hσM := (mem_sections_iff.mp hσ).resolve_left hσ0
+  have hnn : 0 ≤ M + divisorOf σ := Finsupp.le_def.mpr fun Q => by
+    rw [Finsupp.add_apply, divisorOf_apply, Finsupp.zero_apply]
+    exact hσM Q
+  -- The divisor `M + div σ` does not contain `E`.
+  have hP0 : (M + divisorOf σ) P = 0 := by
+    rw [mem_sections_iff] at hσ'
+    push Not at hσ'
+    obtain ⟨Q, hQ⟩ := hσ'.2
+    have hQM := hσM Q
+    rw [Finsupp.sub_apply, Finsupp.single_apply] at hQ
+    split_ifs at hQ with hPQ
+    · subst hPQ
+      rw [Finsupp.add_apply, divisorOf_apply]
+      omega
+    · omega
+  have hEsupp : E.1 ∉ (M + divisorOf σ).supp := by
+    rintro ⟨Q, hQ, hQE⟩
+    have hQP : Q = P := Subtype.ext (PrimeDivisor.eq_curve_of_specializes hX Q hQE)
+    exact hQ (hQP ▸ hP0)
+  by_contra hne
+  have h1 := I.one_le_dot_of_nonneg hH6 hXp hS hX (hM.add_divisorOf hσ0) hnn hEsupp
+    ⟨x, ⟨Q, hne, hQ⟩, hx⟩
+  rw [I.dot_add_divisorOf hH6 hXp hS hX hM hσ0, hME] at h1
+  linarith
+
 /-- Let `X` be a smooth projective surface over an algebraically closed field on which each divisor is Cartier, with H6. Let `E` be a curve, let `H` be a free divisor, and let `M = H + n E` with `M · E = 0`. Assume that some section `σ` of `M` is not a section of `M - E`. Then `M` is free. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7, where the section `σ` comes from the surjection `H⁰(𝒪(M)) → H⁰(𝒪_E)`. -/
 theorem isFree_add_nsmul_single [IsAlgClosed k] (hH6 : IntersectionNumberBasics k)
     (hXp : IsProjective X) (hS : X.IsSmooth) (hX : X.dim = 2) (hC : ∀ D : Divisor ℤ X, IsCartier D)
@@ -288,33 +323,12 @@ theorem isFree_add_nsmul_single [IsAlgClosed k] (hH6 : IntersectionNumberBasics 
   · -- Near the closure of `E`, use the section `σ`.
     have hσ0 : σ ≠ 0 := fun h => hσ' (h ▸ zero_mem _)
     have hσM := (mem_sections_iff.mp hσ).resolve_left hσ0
-    have hnn : 0 ≤ M + divisorOf σ := Finsupp.le_def.mpr fun Q => by
-      rw [Finsupp.add_apply, divisorOf_apply, Finsupp.zero_apply]
-      exact hσM Q
-    -- The divisor `M + div σ` does not contain `E`.
-    have hP0 : (M + divisorOf σ) P = 0 := by
-      rw [mem_sections_iff] at hσ'
-      push Not at hσ'
-      obtain ⟨Q, hQ⟩ := hσ'.2
-      have hQM := hσM Q
-      rw [Finsupp.sub_apply, Finsupp.single_apply] at hQ
-      split_ifs at hQ with hPQ
-      · subst hPQ
-        rw [Finsupp.add_apply, divisorOf_apply]
-        omega
-      · omega
-    have hEsupp : E.1 ∉ (M + divisorOf σ).supp := by
-      rintro ⟨Q, hQ, hQE⟩
-      have hQP : Q = P := Subtype.ext (PrimeDivisor.eq_curve_of_specializes hX Q hQE)
-      exact hQ (hQP ▸ hP0)
-    refine ⟨σ, M + divisorOf σ, ?_, hnn, trivial, fun Q hQ => ?_⟩
+    refine ⟨σ, M + divisorOf σ, ?_, Finsupp.le_def.mpr fun Q => ?_, trivial, fun Q hQ =>
+      add_divisorOf_eq_zero_of_specializes I hH6 hXp hS hX (hC M) hME hσ hσ' hx hQ⟩
     · rw [add_sub_cancel_left]
       exact isDivOn_divisorOf hσ0
-    · by_contra hne
-      have h1 := I.one_le_dot_of_nonneg hH6 hXp hS hX ((hC M).add_divisorOf hσ0) hnn hEsupp
-        ⟨x, ⟨Q, hne, hQ⟩, hx⟩
-      rw [I.dot_add_divisorOf hH6 hXp hS hX (hC M) hσ0, hME] at h1
-      linarith
+    · rw [Finsupp.add_apply, divisorOf_apply, Finsupp.zero_apply]
+      exact hσM Q
   · -- Away from the closure of `E`, use a section of `H`.
     obtain ⟨φ, E₀, hdiv, hE₀, -, hxE₀⟩ := hH.2 x
     refine ⟨φ, E₀ + (n : ℤ) • Finsupp.single P 1, ?_, ?_, trivial, fun Q hQ => ?_⟩
