@@ -6366,6 +6366,34 @@ status:
       kind: theorem
       status: proved
       note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. The Hodge index theorem (Hartshorne V.1.9) from the named hypotheses H1, H2, H3 and H6: on a smooth projective surface over an algebraically closed field, a divisor D with H · D = 0 for an ample divisor H has D² ≤ 0."
+    - name: MinimalModel.isNef_nefThreshold
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. For an R-Cartier nef divisor H and an R-Cartier divisor D that is not nef, the divisor H + t D is nef at the nef threshold t. The set of s ≥ 0 with H + s D nef is closed, since each condition on a curve is linear in s."
+    - name: MinimalModel.nefThreshold_le_of_dot_neg
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. If D · C < 0 for a curve C, then the nef threshold of D with respect to a nef divisor H is at most H · C / (-D · C)."
+    - name: MinimalModel.false_of_forall_dot_pos
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. With H6, on a smooth projective surface where each divisor is Cartier, suppose that L = H + t D meets each curve positively at the nef threshold t. Then no effective divisor E is numerically q H + p D with q > 0 and t q < p. Only the curves in the support of E can meet H + s D negatively for s slightly above t, and L is positive on these finitely many curves."
+    - name: MinimalModel.Surface.exists_h0_nsmul_pos
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. From H1, H2, H3 and H6, a divisor M with H · M > 0 and M² > 0 for an ample divisor H on a smooth projective surface has a multiple n M with a nonzero section. The Riemann-Roch inequality bounds h0(n M) + h0(K - n M) from below by a quadratic in n with positive leading term, and h0(K - n M) = 0 for large n since H · (K - n M) < 0."
+    - name: MinimalModel.Surface.inter_self_nonneg_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. From H1, H2, H3 and H6, a nef divisor D on a smooth projective surface with an ample divisor H has D² ≥ 0. The divisors u D + v H have positive self-intersection for positive integers u and v, so they have sections and meet D nonnegatively; let v/u tend to 0."
+    - name: MinimalModel.Surface.inter_self_nefThreshold_nonneg
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. From H1, H2, H3 and H6, the divisor L = H + t D at the nef threshold t has L² ≥ 0, where H is ample and D is not nef. It is the limit of the self-intersections of the nef divisors H + (u/v) D for rational u/v ≤ t."
+    - name: MinimalModel.Surface.exists_dot_eq_zero_of_inter_self_pos
+      kind: theorem
+      status: proved
+      note: "Step E2, part 1, of milestone S5, in MinimalModel/Surface/NefThreshold.lean. From H1, H2, H3 and H6, if L = H + t D at the nef threshold t has L² > 0, where H is ample and D is not nef, then L · C = 0 for some curve C. Otherwise a multiple of H + s D has a section for a rational s slightly above t, by exists_h0_nsmul_pos, which contradicts false_of_forall_dot_pos."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved

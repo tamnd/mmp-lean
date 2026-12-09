@@ -211,6 +211,7 @@ import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
+import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
@@ -235,7 +236,7 @@ The command below fails the build when one of these conditions does not hold for
 
 The file `MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean` of step B3b of milestone S5, the check F2 of H2 on `ℙ²`, also declares no `axiom` and no `opaque`.
 
-The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`.
+The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefThreshold.lean` of step E2, part 1, of milestone S5, the nef threshold on a surface, also declares no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
@@ -445,6 +446,7 @@ run_cmd do
     `MinimalModel.Surface.RiemannRochCount,
     `MinimalModel.Surface.AmplePositive,
     `MinimalModel.Surface.HodgeIndex,
+    `MinimalModel.Surface.NefThreshold,
     `MinimalModel.Surface.ContractingDivisor,
     `MinimalModel.Surface.CastelnuovoContraction,
     `MinimalModel.Surface.ContractedPoint,
