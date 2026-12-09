@@ -107,24 +107,24 @@ theorem mem_preimage_V {Q : PrimeDivisor X} (hQ : Q ≠ E) : Q.1 ∈ f ⁻¹ᵁ 
 
 /-- The point of `X` over a point `y` of `V`. -/
 def lift (y : Y.toScheme) (hy : y ≠ p) : X.toScheme :=
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   ((f ∣_ hf.V).homeomorph.symm ⟨y, hy⟩).1
 
 /-- The point over `y` is over `V`. -/
 theorem lift_mem (y : Y.toScheme) (hy : y ≠ p) : hf.lift y hy ∈ f ⁻¹ᵁ hf.V :=
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   ((f ∣_ hf.V).homeomorph.symm ⟨y, hy⟩).2
 
 /-- The point over `y` maps to `y`. -/
 theorem map_lift (y : Y.toScheme) (hy : y ≠ p) : f.base (hf.lift y hy) = y := by
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   have h := (f ∣_ hf.V).homeomorph.apply_symm_apply ⟨y, hy⟩
   rw [Scheme.Hom.homeomorph_apply] at h
   exact (morphismRestrict_base_coe f hf.V _).symm.trans (congrArg Subtype.val h)
 
 /-- The point over the image of a point `x` over `V` is `x`. -/
 theorem lift_map (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : hf.lift (f.base x) hx = x := by
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   have h : (f ∣_ hf.V).homeomorph ⟨x, hx⟩ = ⟨f.base x, hx⟩ := by
     rw [Scheme.Hom.homeomorph_apply]
     exact Subtype.ext (morphismRestrict_base_coe f hf.V _)
@@ -139,7 +139,7 @@ theorem surjective : Function.Surjective f.base := fun y => by
 
 /-- The morphism `f` keeps the coheight of the points over `V`. -/
 theorem coheight_map (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : coheight (f.base x) = coheight x := by
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   have h1 := coheight_isOpenImmersion (f ⁻¹ᵁ hf.V).ι ⟨x, hx⟩
   have h2 := coheight_isOpenImmersion (f ∣_ hf.V) ⟨x, hx⟩
   have h3 := coheight_isOpenImmersion hf.V.ι ((f ∣_ hf.V) ⟨x, hx⟩)
@@ -180,7 +180,7 @@ theorem isBirationalHom : IsBirationalHom f :=
 
 /-- The morphism `f` is an isomorphism on the stalks at the points over `V`. -/
 theorem isIso_stalkMap (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : IsIso (f.stalkMap x) := by
-  haveI := hf.isIso
+  have := hf.isIso_restrict
   exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
     (morphismRestrictStalkMap f hf.V ⟨x, hx⟩)).mp
     (inferInstanceAs (IsIso ((f ∣_ hf.V).stalkMap ⟨x, hx⟩)))
@@ -189,7 +189,7 @@ theorem isIso_stalkMap (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) : IsIso (f.
 
 /-- The isomorphism `k(Y) ≃ k(X)` of the function fields given by the contraction `f`. It is the map of stalks of `f` at the generic point of `X`. -/
 def fieldEquiv : FF Y ≃+* FF X :=
-  haveI := hf.isIso_stalkMap _ hf.genericPoint_mem
+  have := hf.isIso_stalkMap _ hf.genericPoint_mem
   (Y.toScheme.presheaf.stalkCongr (.of_eq hf.map_genericPoint)).symm.commRingCatIsoToRingEquiv.trans
     (asIso (f.stalkMap (genericPoint X.toScheme))).commRingCatIsoToRingEquiv
 
@@ -210,15 +210,15 @@ theorem fieldEquiv_algebraMap (x : X.toScheme) (a : Y.toScheme.presheaf.stalk (f
 /-- The ring isomorphism of stalks of `f` at a point over `V`. -/
 def stalkEquiv (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) :
     Y.toScheme.presheaf.stalk (f.base x) ≃+* X.toScheme.presheaf.stalk x :=
-  haveI := hf.isIso_stalkMap x hx
+  have := hf.isIso_stalkMap x hx
   (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv
 
 /-- Let `x` be a point of coheight one over `V`. Then the order of vanishing at `x` of the pullback of a rational function `φ` is the order of `φ` at `f x`. -/
 theorem ord_fieldEquiv (x : X.toScheme) (hx : x ∈ f ⁻¹ᵁ hf.V) (hc : coheight x = 1)
     (φ : FF Y) : Scheme.ord (hf.fieldEquiv φ) x = Scheme.ord φ (f.base x) := by
   have hfx : coheight (f.base x) = 1 := (hf.coheight_map x hx).trans hc
-  haveI := isDiscreteValuationRing_stalk (X := X) ⟨x, hc⟩
-  haveI := isDiscreteValuationRing_stalk (X := Y) ⟨f.base x, hfx⟩
+  have := isDiscreteValuationRing_stalk (X := X) ⟨x, hc⟩
+  have := isDiscreteValuationRing_stalk (X := Y) ⟨f.base x, hfx⟩
   rw [Scheme.ord_eq_ordHom_of_coheight_eq_one hfx, Scheme.ord_eq_ordHom_of_coheight_eq_one hc]
   congr 2
   change Ring.ordFrac (X.toScheme.presheaf.stalk x) (hf.fieldEquiv φ) =
@@ -370,13 +370,14 @@ theorem isContracted_iff (C : Curve X) : IsContracted f C ↔ C = hf.exceptional
 
 /-! ## The pullback of Cartier divisors -/
 
-/-- A local equation of the divisor `D` of `Y` near `p`, if there is one, and `1` otherwise. -/
-def localEquation (D : Divisor ℤ Y) : FF Y :=
+omit hf in
+/-- A local equation of the divisor `D` of `Y` near the point `p`, if there is one, and `1` otherwise. -/
+def localEquation (D : Divisor ℤ Y) (p : Y.toScheme) : FF Y :=
   open Classical in
   if h : ∃ φ : FF Y, ∃ U : Y.toScheme.Opens, p ∈ U ∧ IsDivOn D φ U then h.choose else 1
 
 /-- The coefficient along `E` of the pullback of a divisor `D` of `Y`: the order along `E` of the pullback of a local equation of `D` near `p`. -/
-def pullbackCoeff (D : Divisor ℤ Y) : ℤ := ordAt (hf.fieldEquiv (hf.localEquation D)) E
+def pullbackCoeff (D : Divisor ℤ Y) : ℤ := ordAt (hf.fieldEquiv (localEquation D p)) E
 
 /-- The order along `E` of the pullback of a rational function that has order zero along the prime divisors of `Y` through `p` is zero. -/
 theorem ordAt_fieldEquiv_E_eq_zero {φ : FF Y} (hφ : φ ≠ 0)
@@ -506,6 +507,19 @@ theorem pullback_neg {D : Divisor ℤ Y} (hD : IsCartier D) : hf.pullback (-D) =
 theorem pullback_sub {D D' : Divisor ℤ Y} (hD : IsCartier D) (hD' : IsCartier D') :
     hf.pullback (D - D') = hf.pullback D - hf.pullback D' := by
   rw [sub_eq_add_neg, hf.pullback_add hD (isCartier_neg hD'), hf.pullback_neg hD', ← sub_eq_add_neg]
+
+/-- The pullback commutes with integer multiples on Cartier divisors. -/
+theorem pullback_zsmul {D : Divisor ℤ Y} (hD : IsCartier D) (n : ℤ) :
+    hf.pullback (n • D) = n • hf.pullback D := by
+  ext Q
+  by_cases hQE : Q = E
+  · subst hQE
+    obtain ⟨U, hU, φ, hφ⟩ := hD p
+    rw [Finsupp.smul_apply, smul_eq_mul, hf.pullback_apply_self, hf.pullback_apply_self,
+      hf.pullbackCoeff_eq (hφ.zpow n) hU, hf.pullbackCoeff_eq hφ hU, map_zpow₀,
+      ordAt_zpow ((map_ne_zero _).mpr hφ.1)]
+  · rw [Finsupp.smul_apply, hf.pullback_apply_of_ne _ Q hQE, hf.pullback_apply_of_ne _ Q hQE,
+      Finsupp.smul_apply]
 
 /-- The pullback of an effective Cartier divisor is effective. -/
 theorem pullback_nonneg {D : Divisor ℤ Y} (hD : IsCartier D) (h0 : 0 ≤ D) : 0 ≤ hf.pullback D := by
