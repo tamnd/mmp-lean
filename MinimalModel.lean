@@ -347,6 +347,7 @@ import MinimalModel.Toric.Places
 import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
+import MinimalModel.Surface.PicardOne
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -357,6 +358,7 @@ import MinimalModel.Surface.ContractionIso
 import MinimalModel.Surface.CurveContraction
 import MinimalModel.Surface.ContractionIntersection
 import MinimalModel.Surface.ContractionPicard
+import MinimalModel.Surface.RelativelyMinimal
 import MinimalModel.Surface.ContractionCanonical
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper

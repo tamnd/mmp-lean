@@ -6398,6 +6398,50 @@ status:
       kind: theorem
       status: proved
       note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. The Hodge index theorem (Hartshorne V.1.9) from the named hypotheses H1, H2, H3 and H6: on a smooth projective surface over an algebraically closed field, a divisor D with H · D = 0 for an ample divisor H has D² ≤ 0."
+    - name: MinimalModel.NormalVariety.isIso_app_str
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The structure morphism of a projective normal variety over an algebraically closed field gives isomorphisms of the sections over each open set of Spec k, because the global functions are the constants."
+    - name: MinimalModel.NormalVariety.isContraction_str
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The structure morphism X to Spec k of a projective normal variety over an algebraically closed field is a contraction."
+    - name: MinimalModel.NormalVariety.isContracted_str
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The structure morphism X to Spec k contracts each curve, because Spec k is a point."
+    - name: MinimalModel.IntersectionData.mem_of_mem_coneOfCurves
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The cone of curves lies in each closed set that contains the nonnegative combinations of curve classes."
+    - name: MinimalModel.IntersectionData.isClosed_N₁
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The space N₁ of curve classes is closed, because it has finite dimension."
+    - name: MinimalModel.IntersectionData.mem_N₁_of_mem_coneOfCurves
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. The cone of curves lies in N₁."
+    - name: MinimalModel.IntersectionData.nonneg_of_mem_coneOfCurves
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. An R-Cartier divisor that is not negative on the curves is not negative on the cone of curves."
+    - name: MinimalModel.IntersectionData.exists_eq_smul_of_finrank_eq_one
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. When N₁ has dimension one, each class of N₁ is a multiple of a nonzero curve class."
+    - name: MinimalModel.isRCartier_toReal
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. A Cartier divisor is R-Cartier."
+    - name: MinimalModel.PairModel.curveClass_eq_smul_of_finrank_eq_one
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. On a smooth projective surface with Picard number one and a curve C₀ with K . C₀ < 0, the class of each curve is a positive multiple of the class of C₀, and -K is positive on each nonzero class of the cone of curves. From H1 and H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_finrank_eq_one
+      kind: theorem
+      status: proved
+      note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. A smooth projective surface with Picard number one on which K is not nef is a Mori fibre space over the point Spec k. From H1, H5 (Kleiman's criterion) and H6."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved
@@ -6582,6 +6626,34 @@ status:
       kind: theorem
       status: proved
       note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. The drop of the Picard number: with H6, each Weil divisor of X and of Y Cartier and E . E nonzero, dim N1(X) = dim N1(Y) + 1. Hartshorne, Proposition V.3.2."
+    - name: MinimalModel.PairModel.HasNoMinusOneCurve
+      kind: definition
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. A pair model has no (-1)-curve: no prime divisor E has E . E = -1 and K . E = -1. A smooth projective surface with this property is relatively minimal."
+    - name: MinimalModel.isIso_morphismRestrict_of_le
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. A morphism that is an isomorphism over an open set U is an isomorphism over each open set V contained in U."
+    - name: MinimalModel.Surface.IsCurveContraction.isBirationalHom_comp
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The contraction of a curve followed by a proper birational morphism g to a normal variety of positive dimension is birational: it is an isomorphism over the open set of g minus the closed point g(p)."
+    - name: MinimalModel.Surface.IsCurveContraction.pushPair_Δ_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The push of a pair with no boundary along the contraction of a curve has no boundary."
+    - name: MinimalModel.Surface.IsCurveContraction.pairModel_isSmoothSurface
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The pair model on the smooth target of the contraction of a curve on a smooth surface with no boundary is a smooth surface."
+    - name: MinimalModel.Surface.relativelyMinimal
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. Each smooth projective surface has a proper birational morphism onto a smooth projective surface with no (-1)-curve (Hartshorne V.5.8), from H1, H6 and Castelnuovo's theorem S10 as a hypothesis (step D6 proves it). The proof contracts the (-1)-curves one by one, by induction on the Picard number, which drops by one at each contraction (step C3)."
+    - name: MinimalModel.Surface.minimalModel_of_isMoriFibreSpace
+      kind: theorem
+      status: proved
+      note: "Step E6 of milestone S5, in MinimalModel/Surface/RelativelyMinimal.lean. The minimal model program for smooth projective surfaces S12, from H1, H6, Castelnuovo's theorem S10 and a hypothesis: each smooth projective surface with no (-1)-curve whose canonical divisor is not nef is a Mori fibre space. Steps E4 and E5 are to prove that hypothesis."
     - name: MinimalModel.Surface.IsCurveContraction.fieldAlgEquiv
       kind: definition
       status: proved
