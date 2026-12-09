@@ -54,7 +54,9 @@ variable {n : ℕ} (k : Type u) [Field k] {F : Fan n}
 theorem ringKrullDim_quotient_affineToric (σ : PointedCone ℝ (NR n)) (y : affineToric k σ) :
     ringKrullDim (AddMonoidAlgebra k (dualMonoid σ) ⧸
       (y : PrimeSpectrum (AddMonoidAlgebra k (dualMonoid σ))).asIdeal) = height y := by
-  rw [ringKrullDim_quotient_eq_coheight, ← height_toDual]
+  let P : PrimeSpectrum (AddMonoidAlgebra k (dualMonoid σ)) := y
+  change ringKrullDim (AddMonoidAlgebra k (dualMonoid σ) ⧸ P.asIdeal) = _
+  rw [ringKrullDim_quotient_eq_coheight P, ← height_toDual]
   exact congrArg _ (height_orderIso
     (specOrderIsoPrimeSpectrum (CommRingCat.of (AddMonoidAlgebra k (dualMonoid σ)))) y)
 
@@ -86,6 +88,7 @@ theorem exists_ringHom_residueField (hF : F.cones.Nonempty) (C : Curve (F.toNorm
       (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).toAlgebra
   have : IsLocalization.AtPrime (Y.presheaf.stalk y) P.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk A P
+  have : IsOpenImmersion f := F.isOpenImmersion_toricChart k σ
   let e := stalkRingEquivOfIsOpenImmersion f y
   let ρ : A →+* X.residueField (f y) :=
     (X.residue (f y)).hom.comp (e.symm.toRingHom.comp (algebraMap A (Y.presheaf.stalk y)))
@@ -110,14 +113,14 @@ theorem exists_ringHom_residueField (hF : F.cones.Nonempty) (C : Curve (F.toNorm
     rwa [RingEquiv.apply_symm_apply] at this
   refine ⟨σ, ρ, fun a => ?_, fun z => ?_, ?_⟩
   · change X.residue (f y) (e.symm (algebraMap A (Y.presheaf.stalk y) (algebraMap k A a))) =
-      X.residue (f y) (X.presheaf.germ ⊤ (f y) trivial ((F.toNormalVariety k hF).toΓ a))
+      X.residue (f y) (X.presheaf.germ ⊤ (f y) _root_.trivial ((F.toNormalVariety k hF).toΓ a))
     congr 1
     rw [RingEquiv.symm_apply_eq]
-    change Y.presheaf.germ ⊤ y trivial ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+    change Y.presheaf.germ ⊤ y _root_.trivial ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (algebraMap k A a)) =
-      f.stalkMap y (X.presheaf.germ ⊤ (f y) trivial ((F.toNormalVariety k hF).toΓ a))
-    refine Eq.trans ?_ (Scheme.Hom.germ_stalkMap_apply f ⊤ y trivial _).symm
-    exact (congrArg (Y.presheaf.germ ⊤ y trivial) (congrArg (fun g => g.hom a) hmor)).symm
+      f.stalkMap y (X.presheaf.germ ⊤ (f y) _root_.trivial ((F.toNormalVariety k hF).toΓ a))
+    refine Eq.trans ?_ (Scheme.Hom.germ_stalkMap_apply f ⊤ y _root_.trivial _).symm
+    exact (congrArg (Y.presheaf.germ ⊤ y _root_.trivial) (congrArg (fun g => g.hom a) hmor)).symm
   · obtain ⟨s, rfl⟩ := X.residue_surjective (f y) z
     obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj P.asIdeal.primeCompl (e s)
     refine ⟨a, b, ?_, ?_⟩
@@ -128,7 +131,8 @@ theorem exists_ringHom_residueField (hF : F.cones.Nonempty) (C : Curve (F.toNorm
       rw [← map_mul]
       congr 1
       rw [← hab, map_mul, RingEquiv.symm_apply_apply]
-  · rw [hker, ringKrullDim_quotient_affineToric]
+  · have h0 : ringKrullDim (A ⧸ P.asIdeal) = height y := ringKrullDim_quotient_affineToric k σ.1 y
+    rw [hker, h0]
     have h := (height_le_height_of_isOpenImmersion (F.toricChart k σ) y).trans_eq hc
     have h' : 1 ≤ height y := le_add_self.trans (height_add_one_le hlt)
     exact_mod_cast le_antisymm h h'
