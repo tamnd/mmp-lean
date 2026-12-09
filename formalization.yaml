@@ -6362,3 +6362,19 @@ status:
       kind: theorem
       status: proved
       note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback of Cartier divisors is additive. It also commutes with negation, subtraction and integer multiples (pullback_neg, pullback_sub, pullback_zsmul), and it keeps effective divisors effective (pullback_nonneg)."
+    - name: MinimalModel.Surface.IsCurveContraction.placeEquiv
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. For a curve C of X over Y minus p, the bijection of the places of f C and of C given by the isomorphism of residue fields. It keeps the degrees (degree_placeEquiv)."
+    - name: MinimalModel.Surface.IsCurveContraction.isIntersectionNumber_of_pullback
+      kind: theorem
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. An intersection number f^* D . C~ = d on X, where C~ is the strict transform of the curve C of Y and D is Cartier, is an intersection number D . C = d on Y."
+    - name: MinimalModel.Surface.IsCurveContraction.pullbackR
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. The R-linear pullback of divisors. When each Weil divisor of Y is Cartier, it extends the pullback of Cartier divisors (pullbackR_toReal) and keeps the R-Cartier divisors (isRCartier_pullbackR)."
+    - name: MinimalModel.Surface.IsCurveContraction.intersectionData
+      kind: definition
+      status: proved
+      note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. When each Weil divisor of Y is Cartier, the intersection data on Y given by D . C = f^* D . C~. The field dot_cartier follows from isIntersectionNumber_of_pullback, and the theorem of the base from the one on X by the pushforward of curve classes (pushClass)."
