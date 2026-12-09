@@ -87,7 +87,7 @@ theorem inter_eq_zero_of_inter_self_eq_zero [IsAlgClosed k] (h1 : RegularSurface
       push_cast at hp
       linarith
     have h0 := eq_zero_of_forall_int_mul_add_nonpos hn
-    rw [hDG, hh] at h0
+    rw [hDG] at h0
     rw [hh] at hHH
     exact (mul_eq_zero.mp h0).resolve_left hHH.ne'
   induction E using Finsupp.induction_linear with
