@@ -111,7 +111,7 @@ theorem irrelevant_le_span_single :
   rw [SetLike.mem_coe] at ha
   rw [SetLike.mem_coe, ← sum_coeff_single a, Finsupp.sum]
   refine sum_mem fun x hx => ?_
-  have hdeg : F.sectionDeg D x = i := ha hx
+  have hdeg : F.sectionDeg D x = i := (mem_gradeBy_iff _ _ _).mp ha (Finset.mem_coe.mpr hx)
   have e : single x (a.coeff x) = single 0 (a.coeff x) * single x (1 : k) := by
     rw [single_mul_single, zero_add, mul_one]
   rw [e]
@@ -198,12 +198,15 @@ theorem basicOpen_subset_range_affineToricMap (hσ : σ ∈ F.cones) (h : F.IsVe
     show N • (w : Fin n → ℤ) = m₀ + (N • (w : Fin n → ℤ) - m₀)
     abel
   intro p hp
-  rw [opensRange_affineToricMap k (F.rational σ hσ) hm₀ hτ inf_le_left]
   have hp' : p ∈ PrimeSpectrum.basicOpen (single w (1 : k) ^ N) := by
     rw [PrimeSpectrum.basicOpen_pow _ _ (by omega)]
     exact hp
   rw [e] at hp'
-  exact PrimeSpectrum.basicOpen_mul_le_left _ _ hp'
+  have key : (p : ↥(affineToric k σ)) ∈
+      Set.range (affineToricMap k (inf_le_left : σ ⊓ σ' ≤ σ)) := by
+    rw [opensRange_affineToricMap k (F.rational σ hσ) hm₀ hτ inf_le_left]
+    exact PrimeSpectrum.basicOpen_mul_le_left _ _ hp'
+  exact key
 
 /-! ## The morphism `X_Σ ⟶ Proj k[S_D]` is an isomorphism -/
 
