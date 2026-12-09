@@ -252,6 +252,14 @@ sources:
 classification:
   arxiv: [math.AG]
   msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
+  - title: On the non-vanishing conjecture and existence of log minimal models
+    authors: [Kenta Hashizume]
+    id: "mmp:Has16"
+    type: paper
+    location: arXiv:1609.00121
+    relationship: background
+    note: The source of the statement HashizumeReduction of row T9-07 of spec 07 (Theorem 1.4) and of the non-vanishing conjecture for smooth varieties (Conjecture 1.3) that it uses.
+    author_endorsement: false
 status:
   scope: statements
   sorry_count: 0
@@ -7122,3 +7130,15 @@ status:
       kind: theorem
       status: proved
       note: "Step B1b of milestone S6, in MinimalModel/Toric/CompleteProper.lean. The statement CompleteToricProper reduces to the complete fans that are not projective."
+    - name: MinimalModel.SmoothNonVanishing
+      kind: statement
+      status: open
+      note: "Row T9-07 of spec 07, in MinimalModel/Statements/NonVanishingReduction.lean. Hashizume, arXiv:1609.00121, Conjecture 1.3: a smooth projective variety of dimension n with K_X pseudo-effective has K_X Q-linearly equivalent to an effective Q-divisor. The hypothesis of HashizumeReduction."
+    - name: MinimalModel.HashizumeReduction
+      kind: statement
+      status: known
+      note: "Row T9-07 of spec 07, in MinimalModel/Statements/NonVanishingReduction.lean. Hashizume, On the non-vanishing conjecture and existence of log minimal models, arXiv:1609.00121, Theorem 1.4, with the minimal models for klt pairs: non-vanishing for smooth projective varieties of dimension n gives S41 and minimal models in the sense of KM98 3.50 of projective klt pairs in each dimension at most n."
+    - name: MinimalModel.hashizumeReduction_of_nonVanishing
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/NonVanishingReduction.lean. Check F3 for row T9-07. S41 and S33 in each dimension up to n imply HashizumeReduction in dimension n, since a klt pair is lc."
