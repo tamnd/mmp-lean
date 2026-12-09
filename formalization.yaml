@@ -6578,6 +6578,66 @@ status:
       kind: theorem
       status: proved
       note: "Step E4, part 2, of milestone S5, in MinimalModel/Surface/ConicFree.lean. In the conic bundle case (L nef, L² = 0, H · L > 0, K · L < 0) there is a free divisor M with M² = 0 and H · M > 0 whose curves M · C = 0 are the curves L · C = 0, and some curve has M · C₀ = 0. From H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.isContracted_iff_dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. The contraction of a Cartier divisor M from H4 contracts a curve C exactly when M · C = 0. From H6."
+    - name: MinimalModel.Surface.mem_span_singleton_of_isClosed_image
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. Let f : X → Y be an isomorphism on sections with dim Y ≥ 2, and let f map each component of D + div φ' to a closed point. Then each section of D is a multiple of φ'. By the Hartogs property of X and of Y."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_isFree
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. The contraction of a free nef divisor M with M² = 0, H · M > 0 and h⁰(M) ≥ 2, on whose curves K is negative, makes a smooth projective surface with no (-1)-curve a Mori fibre space, given the relative Kleiman criterion hRA. From H1, H2, H3, H4 and H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_conicBundle
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. The conic bundle case of the nef threshold is a Mori fibre space, given the relative Kleiman criterion hRA. From H1, H2, H3, H4 and H6."
+    - name: MinimalModel.PairModel.isMoriFibreSpace_of_not_isMinimal
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. A smooth projective surface with no (-1)-curve on which K is not nef is a Mori fibre space, for an ample H outside the third case of the nef threshold, given the relative Kleiman criterion hRA. From H1, H2, H3, H4 and H6."
+    - name: MinimalModel.Surface.minimalModel_of_relativeKleiman
+      kind: theorem
+      status: proved
+      note: "Step E4, part 3, of milestone S5, in MinimalModel/Surface/ConicContraction.lean. S12 from H1 to H6, Castelnuovo's theorem S10, the relative Kleiman criterion hRA and a choice of ample divisor outside the third case of the nef threshold."
+    - name: MinimalModel.Surface.dot_eq_inter_single
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. D · C is the intersection number of C with D, once the intersection numbers are symmetric on prime divisors."
+    - name: MinimalModel.Surface.dot_mul_eq_of_forall_single
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. A linear relation between two curves that holds on each prime divisor holds on each ℝ-divisor."
+    - name: MinimalModel.PairModel.exists_not_proportional
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. On a smooth projective surface of Picard number at least two, some prime divisor is not numerically proportional to a divisor H that is positive on curves. From H1 and H3."
+    - name: MinimalModel.PairModel.exists_isNef_nsmul_add_single
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. m H + P is nef for some m, for H positive on curves and P a prime divisor. From H1 and H6."
+    - name: MinimalModel.PairModel.isAmple_add_of_isNef
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. H + D is ample for H ample and D nef, by Kleiman's criterion H5."
+    - name: MinimalModel.Surface.dot_eq_of_rLinEquiv
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. ℝ-linearly equivalent divisors have the same intersection numbers with each curve. From H6."
+    - name: MinimalModel.Surface.dot_sum
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. The intersection number of a finite combination of ℝ-Cartier divisors with a curve."
+    - name: MinimalModel.PairModel.exists_isRelAmple_forall_exists_dot_ne_zero
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. On a smooth projective surface of Picard number at least two, there is an ample divisor H outside the third case of the nef threshold. From H1, H3, H5 and H6."
+    - name: MinimalModel.Surface.surfaceMMP_of_relativeKleiman
+      kind: theorem
+      status: proved
+      note: "Step E4, part 4, of milestone S5, in MinimalModel/Surface/GenericAmple.lean. S12 from H1 to H6, Castelnuovo's theorem S10 and the relative Kleiman criterion hRA."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved
