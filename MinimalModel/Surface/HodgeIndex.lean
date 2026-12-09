@@ -40,7 +40,7 @@ theorem exists_algebraMap_eq_of_isIntegral {K : Type*} [IsAlgClosed k] [Field K]
   have h2 : Polynomial.aeval x (minpoly k x) = 0 := minpoly.aeval k x
   rw [Polynomial.eq_X_add_C_of_degree_eq_one h, hq, Polynomial.C_1, one_mul,
     Polynomial.aeval_add, Polynomial.aeval_X, Polynomial.aeval_C, add_eq_zero_iff_eq_neg] at h2
-  exact ⟨-(minpoly k x).coeff 0, by rw [map_neg, h2]⟩
+  exact ⟨-(minpoly k x).coeff 0, by rw [map_neg]; exact h2.symm⟩
 
 /-- Let `X` be universally closed over an algebraically closed field `k`, for example proper. Let `U` be an affine open set and `c` a point such that each point of the closure of `c` lies in `U`. Then `c` is a closed point. So no curve of a proper variety lies in an affine open set together with all its closed points. -/
 theorem isClosed_singleton_of_forall_specializes_mem [IsAlgClosed k] [UniversallyClosed X.str]
@@ -57,7 +57,7 @@ theorem isClosed_singleton_of_forall_specializes_mem [IsAlgClosed k] [Universall
   obtain ⟨g, hgV, hcg⟩ := hU.exists_basicOpen_le (V := V) ⟨c, hne⟩ hcU
   have hqg : q ∉ X.toScheme.basicOpen g := fun h => hgV h rfl
   rw [Scheme.mem_basicOpen _ _ c hcU] at hcg
-  letI : Algebra k (X.toScheme.residueField c) := (X.toResidueField c).toAlgebra
+  let : Algebra k (X.toScheme.residueField c) := (X.toResidueField c).toAlgebra
   -- The value of `g` at `c` is not a constant.
   have hnot : X.toScheme.residue c (X.toScheme.presheaf.germ U c hcU g) ∉
       (integralClosure k (X.toScheme.residueField c)).toSubring := by
@@ -69,7 +69,8 @@ theorem isClosed_singleton_of_forall_specializes_mem [IsAlgClosed k] [Universall
       X.toScheme.presheaf.germ_res_apply _ _ _ _
     have h1 : q ∉ X.toScheme.basicOpen (g - s) := by
       intro hq'
-      have hc' := hcq.mem_open (X.toScheme.basicOpen (g - s)).isOpen hq'
+      have hc' : c ∈ X.toScheme.basicOpen (g - s) :=
+        hcq.mem_open (X.toScheme.basicOpen (g - s)).isOpen hq'
       rw [Scheme.mem_basicOpen _ _ c hcU] at hc'
       refine (hc'.map (X.toScheme.residue c).hom).ne_zero ?_
       change X.toScheme.residue c (X.toScheme.presheaf.germ U c hcU (g - s)) = 0
@@ -124,10 +125,10 @@ theorem IsRelAmple.dot_pos [IsAlgClosed k] (hH : IntersectionNumberBasics k) (hX
   · have h1 := I.one_le_dot_of_nonneg hH hX hS hd (hcart E) hEle hCnot hp
     rw [hdot] at h1
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     nlinarith
   · exfalso
-    push_neg at hp
+    push Not at hp
     have hcl := isClosed_singleton_of_forall_specializes_mem hU (c := C.1) fun p hp' => by
       change p ∈ (U : Set X.toScheme)
       rw [hUE]
@@ -150,7 +151,7 @@ theorem Divisor.toReal_injective :
 theorem exists_nonneg_add_divisorOf_of_h0_pos {D : Divisor ℤ X} (h : 0 < h0 D) :
     ∃ φ : FF X, φ ≠ 0 ∧ 0 ≤ D + divisorOf φ := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have hbot : sections D = ⊥ := by
     rw [Submodule.eq_bot_iff]
     intro φ hφ
@@ -173,9 +174,11 @@ theorem inter_pos_of_dot_pos (hd : X.dim = 2) {H : Divisor ℝ X} (hH : ∀ C, 0
   unfold inter Finsupp.sum
   refine Finset.sum_pos (fun P hP => ?_) (Finsupp.support_nonempty_iff.mpr hne)
   have hP1 : height P.1 = 1 := (NormalVariety.coheight_eq_one_iff_height_eq_one hd).mp P.2
-  rw [dif_pos hP1]
   have hEP : 0 ≤ E P := by simpa using Finsupp.le_def.mp hE P
-  exact mul_pos (lt_of_le_of_ne hEP (Finsupp.mem_support_iff.mp hP).symm) (hH _)
+  dsimp only
+  split_ifs with h
+  · exact mul_pos (lt_of_le_of_ne hEP (Finsupp.mem_support_iff.mp hP).symm) (hH _)
+  · exact absurd hP1 h
 
 /-- Linearly equivalent divisors have the same intersection number with each `ℝ`-divisor, once the intersection number is symmetric on prime divisors and each prime divisor is Cartier. -/
 theorem inter_eq_of_isPrincipal_sub
@@ -226,7 +229,7 @@ theorem exists_isNef_add_nsmul
     {H : Divisor ℤ X} (hA : IsRelAmple H X.str) {E : Divisor ℤ X} (hE : 0 ≤ E) :
     ∃ N : ℕ, IsNef I (E + (N : ℤ) • H).toReal := by
   have hpos := hA.dot_pos hH hX hS hd hcart I
-  let e := primeDivisorEquivCurve hd
+  let e := X.primeDivisorEquivCurve hd
   let f : PrimeDivisor X → ℝ := fun P => |I.dot E.toReal (e P) / I.dot H.toReal (e P)|
   obtain ⟨N, hN⟩ := exists_nat_ge (∑ P ∈ E.support, f P)
   refine ⟨N, fun C => ?_⟩
@@ -316,7 +319,7 @@ theorem hodge_index [IsAlgClosed k] (h1 : RegularSurfacePoints k) (h2 : SurfaceR
     exact hHD
   obtain ⟨χ, hRR1, hRR2⟩ := h2 A hA
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   -- `D ≠ 0`, so the surface has a curve, and `H² > 0`.
   have hD0 : D ≠ 0 := by
     rintro rfl
@@ -324,7 +327,7 @@ theorem hodge_index [IsAlgClosed k] (h1 : RegularSurfacePoints k) (h2 : SurfaceR
     exact lt_irrefl _ hneg
   obtain ⟨P, -⟩ := Finsupp.support_nonempty_iff.mpr hD0
   have hHH := inter_self_pos_of_isRelAmple A.I h6 hX hS hd hcart hsymm hH
-    (primeDivisorEquivCurve hd P)
+    (A.X.primeDivisorEquivCurve hd P)
   -- Step 1: `D + n H` has a section for a large `n`.
   obtain ⟨n₀, hn₀⟩ := hRR2 H hH D
   obtain ⟨n, hn, hQ⟩ := exists_nat_quadratic_pos (half_pos hHH)
