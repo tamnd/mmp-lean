@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - The free contraction of the line `C₂` of `F₁`, step B2c of milestone S5. The new file `MinimalModel/Fidelity/BlowUpPlaneFreeContraction.lean` shows that the line `C₂` of `F₁`, the pullback of a line of `ℙ²` that misses the blown-up point, is free (`MinimalModel.isFree_blowUpLine`), and that the blow-down `F₁ ⟶ ℙ²` is a contraction for it (`MinimalModel.isContraction_blowDown`). The blow-down contracts a curve `C` exactly when `C₂ · C = 0` (`MinimalModel.isContracted_blowDown_iff`), and `C₂` is principal on the inverse image of a neighbourhood of each point of `ℙ²` (`MinimalModel.exists_isDivOn_preimage_blowDown`). This gives the check F2 of H4 on `F₁` (`MinimalModel.freeContractionAt_blowUpPlane_line`), in the shape that step D3 uses.
+- The canonical divisor of the toric variety `X_Σ`, the second part of step E1 (milestone S6). The new file `MinimalModel/Toric/Canonical.lean` shows that the divisor of the log form `ω` is `-Σ D_ρ` (`MinimalModel.Toric.Fan.isDivOfForm_logForm`). So `K = -Σ D_ρ` is a canonical divisor of `X_Σ` (`MinimalModel.Toric.Fan.canonicalDivisor`, Cox, Little and Schenck, Theorem 8.2.3). At a prime divisor that meets the torus, the derivations `∂ᵤ` keep the stalk, and `g ω` is regular if and only if `g` is regular. Along `D_ρ`, fix `m₀` with `⟨m₀, u_ρ⟩ = 1`. The derivation `(χ^{m₀})⁻¹ ∂_{u_ρ}` keeps the stalk, and `g ω` is regular if and only if `ord_{D_ρ} g ≥ 1`.
 
 ## v0.0.22 - 2026-12-03
 
