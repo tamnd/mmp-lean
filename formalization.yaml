@@ -2958,6 +2958,22 @@ status:
       kind: theorem
       status: proved
       note: Milestone S6, step C3 (third part), in MinimalModel/Toric/QFactorial.lean. The toric variety X_Sigma of a simplicial fan is Q-factorial in the sense of Statements/Basic.lean (Cox, Little and Schenck, Proposition 4.2.7). Each Weil divisor E is D + div f with D torus-invariant (MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor). A positive multiple c D is Cartier on the fan (MinimalModel.Toric.Fan.isQCartier_of_isSimplicialFan), so it is Cartier on X_Sigma (MinimalModel.Toric.Fan.isCartier_toDivisor). A principal divisor is Cartier and a sum of Cartier divisors is Cartier, so c E is Cartier.
+    - name: MinimalModel.IsIntersectionNumber.eq_of_isOneVar
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D2, in MinimalModel/Toric/IntersectionNumber.lean. A divisor has at most one intersection number with a curve whose function field has one variable, over an algebraically closed field of characteristic zero, in any dimension. The proof is the one for surfaces, with the Hartogs property at the curve and at the centres, the uniqueness of centres on a separated variety, and the product formula."
+    - name: MinimalModel.IsCartier.exists_isIntersectionNumber
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D2, in MinimalModel/Toric/IntersectionNumber.lean. In characteristic zero, a Cartier divisor has an intersection number with each curve whose function field has one variable and whose places have centres. Finitely many local equations cover X, since X is quasi-compact."
+    - name: MinimalModel.intersectionDataOfGenerators
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step D2, in MinimalModel/Toric/IntersectionData.lean. The intersection data of a Q-factorial variety whose curves have function fields of one variable and whose places have centres, from finitely many generators G_i of the class group: D . C is the sum of B_i(D) N_i(C) / m, where N_i(C) is the intersection number of the Cartier divisor m G_i."
+    - name: MinimalModel.Toric.Fan.intersectionData
+      kind: def
+      status: proved
+      note: "Milestone S6, step D2, in MinimalModel/Toric/IntersectionData.lean. The intersection data of the toric variety of a projective simplicial fan over an algebraically closed field of characteristic zero, with the prime divisors D_rho as generators of the class group. It gives each Cartier divisor its intersection number (MinimalModel.Toric.Fan.intersectionData_dot_eq)."
     - name: MinimalModel.Toric.Fan.isRelAmple_toDivisor
       kind: theorem
       status: proved
