@@ -6146,3 +6146,15 @@ status:
       kind: def
       status: proved
       note: "Milestone S6, step E1 (second part), in MinimalModel/Toric/Canonical.lean. The canonical divisor K = -sum D_rho of the toric variety X_Sigma of a fan with a cone (Cox, Little and Schenck, Theorem 8.2.3). It is the divisor of the log form omega."
+    - name: MinimalModel.Toric.Fan.monomialValuation
+      kind: def
+      status: proved
+      note: "Milestone S6, step E2 (first part), in MinimalModel/Toric/MonomialValuation.lean. The monomial valuation v_u of k(X_Sigma) for a primitive u in N: the valuation of the prime divisor D_u of the toric variety of the ray cone(u), through the isomorphism of function fields (both are the fraction field of k[M])."
+    - name: MinimalModel.Toric.Fan.monomialValuation_character
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (first part), in MinimalModel/Toric/MonomialValuation.lean. The monomial valuation of the character chi^m is exp(-<m, u>)."
+    - name: MinimalModel.Toric.Fan.isDivisorial_monomialValuation
+      kind: theorem
+      status: proved
+      note: "Milestone S6, step E2 (first part), in MinimalModel/Toric/MonomialValuation.lean. The monomial valuation v_u is divisorial: it is trivial on k, it takes the value exp(-1) at chi^m with <m, u> = 1, and the characters chi^(m_i) with m_i = u_j e_i - u_i e_j for i /= j give n - 1 elements of the residue field that are algebraically independent over k."
