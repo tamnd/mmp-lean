@@ -6086,3 +6086,27 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. Part 1 of the hypothesis H6 without the Hartogs hypothesis: on a surface, a divisor has at most one intersection number with a curve whose residue field is essentially of finite type over k, of transcendence degree at most one."
+    - name: MinimalModel.isClosed_singleton_of_forall_specializes_mem
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. Let X be universally closed over an algebraically closed field, U an affine open set and c a point whose closure lies in U. Then c is a closed point. The value at c of a function on U that vanishes at a closed point of the closure of c is not integral over k, and a valuation ring that omits it has a centre in U by the valuative criterion."
+    - name: MinimalModel.IsRelAmple.dot_pos
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, an ample divisor H on a smooth projective surface meets each curve positively, once each divisor is Cartier. A multiple m H is linearly equivalent to an effective divisor E with affine complement; either the closure of the curve meets E and m H · C ≥ 1, or the curve contradicts isClosed_singleton_of_forall_specializes_mem."
+    - name: MinimalModel.Surface.inter_pos_of_dot_pos
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. If H meets each curve positively, then H · E > 0 for each nonzero effective R-divisor E on a surface."
+    - name: MinimalModel.Surface.inter_self_pos_of_isRelAmple
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, an ample divisor H on a smooth projective surface with a curve has H² > 0, given the symmetry on prime divisors and that each divisor is Cartier."
+    - name: MinimalModel.Surface.exists_isNef_add_nsmul
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, E + N H is nef for an effective divisor E, an ample divisor H and a large N, on a smooth projective surface where each divisor is Cartier. The variant exists_isNef_add_nsmul_of_h0_pos asks h0 D > 0 instead of D effective."
+    - name: MinimalModel.Surface.hodge_index
+      kind: theorem
+      status: proved
+      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. The Hodge index theorem (Hartshorne V.1.9) from the named hypotheses H1, H2, H3 and H6: on a smooth projective surface over an algebraically closed field, a divisor D with H · D = 0 for an ample divisor H has D² ≤ 0."
