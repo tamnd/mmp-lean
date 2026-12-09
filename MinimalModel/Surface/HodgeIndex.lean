@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.Valuation.LocalSubring
 import MinimalModel.ForMathlib.ValuativeCentre
+import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.IntersectionForm
 
 /-!
@@ -14,7 +15,7 @@ Let `X` be a smooth projective surface over an algebraically closed field `k`, a
 The proof has four steps.
 
 * No curve of a proper variety lies in an affine open set together with all its closed points (`MinimalModel.isClosed_singleton_of_forall_specializes_mem`). Let `c` be a point that is not closed and whose closure lies in the affine open set `U`. Take a closed point `q` in the closure of `c`, and a function `g` on `U` that does not vanish at `c` but vanishes at `q`. Its value at `c` is not a constant of `k`, so it is not integral over `k`. A valuation ring of `κ(c)` that contains `k` but not this value has a centre on the closure of `c`, by the valuative criterion. The centre lies in `U`, where `g` is regular, a contradiction.
-* An ample divisor `H` meets each curve `C` positively (`MinimalModel.IsRelAmple.dot_pos`). A multiple `m H` is linearly equivalent to an effective divisor `E` whose complement of the support is an affine open set that contains `C`. If the closure of `C` meets the support of `E`, then `m H · C = E · C ≥ 1` by H6. Otherwise the closure of `C` lies in the affine open set, which contradicts the first step. So `H · E > 0` for each nonzero effective divisor `E` (`MinimalModel.Surface.inter_pos_of_dot_pos`), and `H² > 0` (`MinimalModel.Surface.inter_self_pos_of_isRelAmple`).
+* An ample divisor `H` meets each curve `C` positively (`MinimalModel.IsRelAmple.dot_pos`). A multiple `m H` is linearly equivalent to an effective divisor `E` whose complement of the support is an affine open set that contains `C`. If the closure of `C` meets the support of `E`, then `m H · C = E · C ≥ 1` by H6. Otherwise the closure of `C` lies in the affine open set, which contradicts the first step. So `H · E > 0` for each nonzero effective divisor `E` (`MinimalModel.Surface.inter_pos_of_dot_pos`), and `H² > 0` (`MinimalModel.Surface.inter_self_pos_of_isRelAmple`, from step D2).
 * An effective divisor `E` becomes nef after adding a multiple of `H` (`MinimalModel.Surface.exists_isNef_add_nsmul`). The curves outside the support of `E` meet `E` nonnegatively by H6, and only finitely many curves lie in the support.
 * The proof of Hartshorne V.1.9. Let `H · D = 0` and `D² > 0`. Riemann-Roch with Serre vanishing (part 2 of H2) shows that `D + n H` has a section for a large `n`, so by the third step `L = D + n H` is nef for a large `n`, with `L · D = D²`. For a large `j`, `L · (K - j D) < 0`, so `h⁰(K - j D) = 0`, and Riemann-Roch (part 1 of H2) shows that `j D` has a section. It gives an effective divisor `E ∼ j D`. Then `H · E = j H · D = 0`, so `E = 0` by the second step, and `j D` is principal. So `D² = 0`, a contradiction.
 
@@ -193,33 +194,6 @@ theorem inter_eq_of_isPrincipal_sub
   obtain ⟨hf0, hDf⟩ := isDivOn_univ_iff.mp hf
   rw [show D = D' + divisorOf f by rw [← hDf, add_sub_cancel], Divisor.toReal_add,
     inter_add_right, inter_divisorOf_right I hH hX hS hd h hsymm F hf0, add_zero]
-
-/-- With H6, an ample divisor `H` on a smooth projective surface has `H² > 0`, once each divisor is Cartier, the intersection number is symmetric on prime divisors, and the surface has a curve. -/
-theorem inter_self_pos_of_isRelAmple
-    [IsAlgClosed k] (hH : IntersectionNumberBasics k) (hX : IsProjective X) (hS : X.IsSmooth)
-    (hd : X.dim = 2) (hcart : ∀ D : Divisor ℤ X, IsCartier D)
-    (hsymm : ∀ P Q : PrimeDivisor X,
-      inter I (Divisor.toReal (Finsupp.single P 1)) (Divisor.toReal (Finsupp.single Q 1)) =
-        inter I (Divisor.toReal (Finsupp.single Q 1)) (Divisor.toReal (Finsupp.single P 1)))
-    {H : Divisor ℤ X} (hA : IsRelAmple H X.str) (C : Curve X) :
-    0 < inter I H.toReal H.toReal := by
-  obtain ⟨m, hm, φ, E, hdiv, hE0, -⟩ := (hA.2 ⊤ (isAffineOpen_top _)).2 C.1 trivial
-  have hEle : 0 ≤ E := Finsupp.le_def.mpr fun P => hE0 P trivial
-  have hprin : IsPrincipal (E - (m : ℤ) • H) := ⟨φ, hdiv.1, fun P _ => hdiv.2 P trivial⟩
-  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have hpos := hA.dot_pos hH hX hS hd hcart I
-  by_cases hE : E = 0
-  · exfalso
-    have h1 := I.dot_eq_of_isPrincipal_sub hH hX hS hd (hcart _) hprin C
-    rw [hE, Divisor.toReal_zero, dot_zero, Divisor.toReal_zsmul,
-      I.dot_smul _ _ (hcart H).isRCartier_toReal, Int.cast_natCast] at h1
-    have := hpos C
-    nlinarith
-  · have h1 := inter_pos_of_dot_pos I hd hpos (Divisor.toReal_nonneg hEle)
-      (fun h => hE (Divisor.toReal_injective (h.trans Divisor.toReal_zero.symm)))
-    rw [inter_eq_of_isPrincipal_sub I hH hX hS hd (fun P => hcart _) hsymm _ hprin,
-      Divisor.toReal_zsmul, inter_smul_right, Int.cast_natCast] at h1
-    exact pos_of_mul_pos_right h1 hm'.le
 
 /-- With H6, adding a large multiple of an ample divisor `H` to an effective divisor `E` gives a nef divisor, on a smooth projective surface where each divisor is Cartier. The curves outside the support of `E` meet `E` nonnegatively, and only finitely many curves lie in the support. -/
 theorem exists_isNef_add_nsmul

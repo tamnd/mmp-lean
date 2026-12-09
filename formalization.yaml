@@ -6282,10 +6282,6 @@ status:
       kind: theorem
       status: proved
       note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. If H meets each curve positively, then H · E > 0 for each nonzero effective R-divisor E on a surface."
-    - name: MinimalModel.Surface.inter_self_pos_of_isRelAmple
-      kind: theorem
-      status: proved
-      note: "Step E1 of milestone S5, in MinimalModel/Surface/HodgeIndex.lean. With H6, an ample divisor H on a smooth projective surface with a curve has H² > 0, given the symmetry on prime divisors and that each divisor is Cartier."
     - name: MinimalModel.Surface.exists_isNef_add_nsmul
       kind: theorem
       status: proved
