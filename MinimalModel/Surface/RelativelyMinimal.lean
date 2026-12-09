@@ -15,6 +15,7 @@ A smooth projective surface is relatively minimal when it has no `(-1)`-curve: n
 * `MinimalModel.Surface.IsCurveContraction.isBirationalHom_comp`: the contraction of a curve followed by a proper birational morphism is birational.
 * `MinimalModel.Surface.IsCurveContraction.pairModel_isSmoothSurface`: the pair model on the target of the contraction of a curve on a smooth surface is a smooth surface.
 * `MinimalModel.Surface.relativelyMinimal`: each smooth projective surface has a proper birational morphism onto a smooth projective surface with no `(-1)`-curve.
+* `MinimalModel.Surface.minimalModel_of_isMoriFibreSpace`: the minimal model program for smooth projective surfaces (S12), when each smooth projective surface with no `(-1)`-curve and a canonical divisor that is not nef is a Mori fibre space.
 
 The theorem takes Castelnuovo's theorem `MinimalModel.Castelnuovo` as a hypothesis, the statement that step D6 proves. It also takes H1 (`RegularSurfacePoints`) and H6 (`IntersectionNumberBasics`). This is step E6 of milestone S5.
 -/
@@ -147,6 +148,19 @@ theorem relativelyMinimal [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoint
     rw [hgc]
     exact hcomp
   · exact inferInstance
+
+/-- The minimal model program for smooth projective surfaces (S12, `MinimalModel.SurfaceMMP`), from a hypothesis on the relatively minimal surfaces. Assume that each smooth projective surface with no `(-1)`-curve whose canonical divisor is not nef is a Mori fibre space: a conic bundle over a curve or a surface of Picard number one (Hartshorne V.5, KM98 Theorem 1.29). Then each smooth projective surface has a proper birational morphism onto a smooth projective surface that is minimal or a Mori fibre space. The proof applies `MinimalModel.Surface.relativelyMinimal` and then the hypothesis. Steps E4 and E5 are to prove the hypothesis. -/
+theorem minimalModel_of_isMoriFibreSpace [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoints k)
+    (h6 : IntersectionNumberBasics k) (hC : Castelnuovo k)
+    (hM : ∀ B : PairModel k, B.IsSmoothSurface → B.HasNoMinusOneCurve → ¬ IsMinimal B →
+      IsMoriFibreSpace B) :
+    SurfaceMMP k := by
+  intro A hA
+  obtain ⟨B, hB, hBm, f, hfc, hfp, hfb⟩ := relativelyMinimal h1 h6 hC A hA
+  refine ⟨B, hB, f, hfc, hfp, hfb, ?_⟩
+  by_cases h : IsMinimal B
+  · exact Or.inl h
+  · exact Or.inr (hM B hB hBm h)
 
 end Surface
 
