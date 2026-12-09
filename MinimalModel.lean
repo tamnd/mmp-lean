@@ -334,4 +334,5 @@ import MinimalModel.Surface.Restriction
 import MinimalModel.Toric.ProjGlue
 import MinimalModel.Toric.ProjIso
 import MinimalModel.Toric.Projective
+import MinimalModel.Toric.Places
 import MinimalModel.Surface.HodgeIndex
