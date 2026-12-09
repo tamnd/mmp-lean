@@ -117,15 +117,13 @@ theorem map_mem_integer_monomialValuation
       (FF ((rayFan hu.ne_zero).toNormalVariety k (rayFan_nonempty hu.ne_zero)))
       ((rayFan hu.ne_zero).rayStalkHom k (rayFanRay hu.ne_zero) c)) = _
     rw [(rayFan hu.ne_zero).algebraMap_rayStalkHom k (rayFan_nonempty hu.ne_zero)
-      (rayFanRay hu.ne_zero) c, AlgEquiv.symm_apply_eq, monomialEquiv_torusFun]
+      (rayFanRay hu.ne_zero) c, AlgEquiv.symm_apply_eq, F.monomialEquiv_torusFun k hF hu]
   have hA : ∀ a : AddMonoidAlgebra k (dualMonoid (rayFanRay hu.ne_zero).1),
       δ (algebraMap _ (FF (F.toNormalVariety k hF)) a) ∈
         (algebraMap (AddMonoidAlgebra k (dualMonoid (rayFanRay hu.ne_zero).1))
           (FF (F.toNormalVariety k hF))).range := fun a => by
     obtain ⟨b, hb⟩ := hδ a
-    refine RingHom.mem_range.mpr ⟨b, ?_⟩
-    rw [e, e]
-    exact hb
+    exact RingHom.mem_range.mpr ⟨b, (e b).trans (hb.trans (congrArg δ (e a).symm))⟩
   rw [mem_integer_monomialValuation_iff] at hg ⊢
   obtain ⟨s, hs⟩ := RingHom.mem_range.mp hg
   have hy : g ∈ (algebraMap
@@ -300,6 +298,7 @@ theorem logDiscrepancyIs_monomialValuation (P : Pair (F.toNormalVariety k hF))
 `u` be a primitive lattice point of the relative interior of `σ`. Let `(X_Σ, Δ)` be a pair whose
 canonical divisor is the divisor of the log form `ω`, and let `K + Δ = Σ rᵢ div(χ^{mᵢ})` on an open
 set that contains `x_σ`. Then `mld (x_σ) ≤ -Σ rᵢ ⟨mᵢ, u⟩`. -/
+include hu in
 theorem mld_le_monomialValuation (P : Pair (F.toNormalVariety k hF))
     (hω : P.K.ω = F.logForm k hF) (σ : F.Cone) (huσ : toNR u ∈ σ.1)
     (hint : ∀ m ∈ dualMonoid σ.1, m ⬝ᵥ u = 0 → IsPerp σ.1 m)
