@@ -113,7 +113,7 @@ section CharZero
 
 variable [IsAlgClosed k] [CharZero k]
 
-/-- Let `X` be a smooth projective surface over an algebraically closed field `k` of characteristic zero, with canonical divisor `K`. Assume that each divisor is Cartier, that the intersection form is symmetric, H2 for `K` and an integer `χ`, and H6. Let `E` be a rational curve with `E² = -1` and `K · E = -1`. Then there is a free divisor `M` with `M · E = 0` and `M · C > 0` for each curve `C ≠ E`. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7. -/
+/-- Let `X` be a smooth projective surface over an algebraically closed field `k` of characteristic zero, with canonical divisor `K`. Assume that each divisor is Cartier, that the intersection form is symmetric, H2 for `K` and an integer `χ`, and H6. Let `E` be a rational curve with `E² = -1` and `K · E = -1`. Then there is a free divisor `M` with `M · E = 0` and `M · C > 0` for each curve `C ≠ E`. It has the form `M = H + n E` with `H` free and `n ≥ 1`. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7. -/
 theorem exists_isFree_dot_eq_zero (hH6 : IntersectionNumberBasics k) (hXp : IsProjective X)
     (hS : X.IsSmooth) (hd : X.dim = 2) (hC : ∀ D : Divisor ℤ X, IsCartier D)
     (hsymm : ∀ P Q : PrimeDivisor X,
@@ -129,7 +129,9 @@ theorem exists_isFree_dot_eq_zero (hH6 : IntersectionNumberBasics k) (hXp : IsPr
     (hEE : I.dot (Divisor.toReal (Finsupp.single (E.toPrimeDivisor hd) 1)) E = -1)
     (hKE : I.dot K.toReal E = -1) :
     ∃ M : Divisor ℤ X, IsFree M ∧ I.dot M.toReal E = 0 ∧
-      ∀ C : Curve X, C ≠ E → 0 < I.dot M.toReal C := by
+      (∀ C : Curve X, C ≠ E → 0 < I.dot M.toReal C) ∧
+      ∃ (H : Divisor ℤ X) (n : ℕ), IsFree H ∧ 1 ≤ n ∧
+        M = H + (n : ℤ) • Finsupp.single (E.toPrimeDivisor hd) 1 := by
   obtain ⟨H, hHa, hHf, hH⟩ := exists_isFree_isRRExact I hH6 hXp hS hd hC hsymm hRR2 E
   obtain ⟨d', -, hdot⟩ := I.dot_cartier H (hC H) E
   have hpos := I.dot_pos_of_isRelAmple hH6 hXp hS hd hC hHa
@@ -141,13 +143,13 @@ theorem exists_isFree_dot_eq_zero (hH6 : IntersectionNumberBasics k) (hXp : IsPr
     rw [hdot, ← Int.cast_natCast, Int.toNat_of_nonneg hd'0.le]
   obtain ⟨hMf, hME, hMC⟩ :=
     exists_isFree_of_isRRExact I hH6 hXp hS hd hC hsymm hRR1 hE hEE hKE hHf hH hdE (by omega)
-  exact ⟨_, hMf, hME, fun C hCE => lt_of_lt_of_le (hpos C) (hMC C hCE)⟩
+  exact ⟨_, hMf, hME, fun C hCE => lt_of_lt_of_le (hpos C) (hMC C hCE), H, _, hHf, by omega, rfl⟩
 
 end CharZero
 
 end Surface
 
-/-- Let `A` be a pair model over an algebraically closed field `k` of characteristic zero that is a smooth surface, with the hypotheses H1, H2, H3 and H6. Let `E` be a curve on `A` with `E² = -1` and `K · E = -1`. Then there is a free divisor `M` with `M · E = 0` and `M · C > 0` for each curve `C ≠ E`. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7. -/
+/-- Let `A` be a pair model over an algebraically closed field `k` of characteristic zero that is a smooth surface, with the hypotheses H1, H2, H3 and H6. Let `E` be a curve on `A` with `E² = -1` and `K · E = -1`. Then there is a free divisor `M` with `M · E = 0` and `M · C > 0` for each curve `C ≠ E`. It has the form `M = H + n E` with `H` free and `n ≥ 1`. This is step 1 of Hartshorne, Algebraic Geometry, proof of Theorem V.5.7. -/
 theorem PairModel.exists_isFree_dot_eq_zero [IsAlgClosed k] [CharZero k]
     (h1 : RegularSurfacePoints k) (h2 : SurfaceRiemannRoch k) (h3 : SurfaceIntersectionForm k)
     (h6 : IntersectionNumberBasics k) (A : PairModel k) (hA : A.IsSmoothSurface)
@@ -155,7 +157,8 @@ theorem PairModel.exists_isFree_dot_eq_zero [IsAlgClosed k] [CharZero k]
     (hEE : A.I.dot (Divisor.toReal (Finsupp.single E 1)) ⟨E.1, hE⟩ = -1)
     (hKE : A.I.dot A.P.KΔ ⟨E.1, hE⟩ = -1) :
     ∃ M : Divisor ℤ A.X, IsFree M ∧ A.I.dot M.toReal ⟨E.1, hE⟩ = 0 ∧
-      ∀ C : Curve A.X, C ≠ ⟨E.1, hE⟩ → 0 < A.I.dot M.toReal C := by
+      (∀ C : Curve A.X, C ≠ ⟨E.1, hE⟩ → 0 < A.I.dot M.toReal C) ∧
+      ∃ (H : Divisor ℤ A.X) (n : ℕ), IsFree H ∧ 1 ≤ n ∧ M = H + (n : ℤ) • Finsupp.single E 1 := by
   obtain ⟨hS, hd, hΔ⟩ := hA
   have hC := (h1 A.X hd).1 hS
   obtain ⟨χ, hRR1, hRR2⟩ := h2 A ⟨hS, hd, hΔ⟩
