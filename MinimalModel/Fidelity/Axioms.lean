@@ -236,6 +236,8 @@ import MinimalModel.Surface.Cone.Classes
 import MinimalModel.Surface.Cone.Hodge
 import MinimalModel.Surface.Cone.ConeOfCurves
 import MinimalModel.Surface.Cone.Finiteness
+import MinimalModel.Surface.Cone.Minkowski
+import MinimalModel.Surface.Cone.Base
 import MinimalModel.Surface.ContractingDivisor
 import MinimalModel.Surface.CastelnuovoContraction
 import MinimalModel.Surface.ContractedPoint
@@ -264,7 +266,7 @@ The file `MinimalModel/Surface/RelativelyMinimal.lean` of step E6 of milestone S
 
 The file `MinimalModel/Fidelity/ProjectivePlaneRiemannRoch.lean` of step B3b of milestone S5, the check F2 of H2 on `ℙ²`, also declares no `axiom` and no `opaque`.
 
-The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefThreshold.lean` of step E2, part 1, of milestone S5, the nef threshold on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Rationality.lean` of step E2, part 2, of milestone S5, the rationality lemma on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefCases.lean` of step E3 of milestone S5, the cases on the nef threshold, also declares no `axiom` and no `opaque`. The file `MinimalModel/Statements/HodgeIndex.lean` of the statement `HodgeIndexTheorem` of row T3-02, the Hodge index theorem, also declares no `axiom` and no `opaque`, and the command checks the conditions above for this statement. The file `MinimalModel/Surface/HodgeIndexTheorem.lean` of its proof from H1, H2, H3 and H6, and the file `MinimalModel/Fidelity/HodgeIndexPlane.lean` of its checks F2 and F3 on `ℙ²`, also declare no `axiom` and no `opaque`. The files `MinimalModel/Surface/Cone/Classes.lean` and `MinimalModel/Surface/Cone/Hodge.lean` of steps R1 and R2 of the plan for S11 `SurfaceConeTheorem`, the classes of divisors and curves on a surface and the Hodge index theorem for `ℝ`-divisors, also declare no `axiom` and no `opaque`. The file `MinimalModel/Surface/Cone/ConeOfCurves.lean` of step R3 of the same plan, the cone of curves and the curves of negative square, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Cone/Finiteness.lean` of step R4 of the same plan, the local finiteness of the `K`-negative curves, also declares no `axiom` and no `opaque`.
+The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the Hodge index theorem, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefThreshold.lean` of step E2, part 1, of milestone S5, the nef threshold on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Rationality.lean` of step E2, part 2, of milestone S5, the rationality lemma on a surface, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/NefCases.lean` of step E3 of milestone S5, the cases on the nef threshold, also declares no `axiom` and no `opaque`. The file `MinimalModel/Statements/HodgeIndex.lean` of the statement `HodgeIndexTheorem` of row T3-02, the Hodge index theorem, also declares no `axiom` and no `opaque`, and the command checks the conditions above for this statement. The file `MinimalModel/Surface/HodgeIndexTheorem.lean` of its proof from H1, H2, H3 and H6, and the file `MinimalModel/Fidelity/HodgeIndexPlane.lean` of its checks F2 and F3 on `ℙ²`, also declare no `axiom` and no `opaque`. The files `MinimalModel/Surface/Cone/Classes.lean` and `MinimalModel/Surface/Cone/Hodge.lean` of steps R1 and R2 of the plan for S11 `SurfaceConeTheorem`, the classes of divisors and curves on a surface and the Hodge index theorem for `ℝ`-divisors, also declare no `axiom` and no `opaque`. The file `MinimalModel/Surface/Cone/ConeOfCurves.lean` of step R3 of the same plan, the cone of curves and the curves of negative square, also declares no `axiom` and no `opaque`. The file `MinimalModel/Surface/Cone/Finiteness.lean` of step R4 of the same plan, the local finiteness of the `K`-negative curves, also declares no `axiom` and no `opaque`. The files `MinimalModel/Surface/Cone/Minkowski.lean` and `MinimalModel/Surface/Cone/Base.lean` of step R8 of the same plan, Minkowski's theorem and the compact base of the cone of curves, also declare no `axiom` and no `opaque`.
 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
@@ -513,6 +515,8 @@ run_cmd do
     `MinimalModel.Surface.Cone.Hodge,
     `MinimalModel.Surface.Cone.ConeOfCurves,
     `MinimalModel.Surface.Cone.Finiteness,
+    `MinimalModel.Surface.Cone.Minkowski,
+    `MinimalModel.Surface.Cone.Base,
     `MinimalModel.Surface.ContractingDivisor,
     `MinimalModel.Surface.CastelnuovoContraction,
     `MinimalModel.Surface.ContractedPoint,
