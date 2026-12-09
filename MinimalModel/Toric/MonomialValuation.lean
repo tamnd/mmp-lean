@@ -235,7 +235,7 @@ theorem exists_residue_monomialValuation :
       · subst h
         simp [m, hs_ne l]
       · have hne : s i ≠ s l := fun h' => h (hs_inj h').symm
-        simp [m, hs_ne i, hne, Finsupp.single_apply, h]
+        simp [m, hs_ne i, hne, h]
   let φ : (Fin ((F.toNormalVariety k hF).dim - 1) →₀ ℕ) →+ dualMonoid (latticeCone {u}) :=
     φ₀.codRestrict (dualMonoid (latticeCone {u})) fun α =>
       mem_dualMonoid_latticeCone.mpr fun v hv =>
@@ -253,19 +253,20 @@ theorem exists_residue_monomialValuation :
   let b : Fin ((F.toNormalVariety k hF).dim - 1) →
       AddMonoidAlgebra k (dualMonoid (latticeCone {u})) :=
     fun i => single ⟨m i, hmS i⟩ 1
-  have haeval : MvPolynomial.aeval b =
+  have haeval : MvPolynomial.aeval (R := k) b =
       (mapDomainAlgHom k k φ :
         MvPolynomial (Fin ((F.toNormalVariety k hF).dim - 1)) k →ₐ[k] _) := by
     apply MvPolynomial.algHom_ext
     intro i
     rw [MvPolynomial.aeval_X, mapDomainAlgHom_apply k k, MvPolynomial.X,
       ← MvPolynomial.single_eq_monomial, mapDomain_single, hφ_single]
-  have hinj : Function.Injective (MvPolynomial.aeval b) := by
+  have hinj : Function.Injective (MvPolynomial.aeval (R := k) b) := by
     intro p q h
     simp only [haeval, mapDomainAlgHom_apply k k] at h
     exact mapDomain_injective hφ_inj h
   have hτ := ((rayFan hu.ne_zero).isFaceOf_latticeCone_generator (rayFanRay hu.ne_zero)).le
-  have horb : (orbitProj k hτ).comp (MvPolynomial.aeval b) = MvPolynomial.aeval b := by
+  have horb :
+      (orbitProj k hτ).comp (MvPolynomial.aeval (R := k) b) = MvPolynomial.aeval (R := k) b := by
     apply MvPolynomial.algHom_ext
     intro i
     rw [AlgHom.comp_apply, MvPolynomial.aeval_X]
@@ -273,16 +274,16 @@ theorem exists_residue_monomialValuation :
     rw [orbitProj_single, if_pos]
     rw [isPerp_latticeCone_singleton_iff, generator_rayFanRay hu]
     exact hmu i
-  have hnot : ∀ p, p ≠ 0 → MvPolynomial.aeval b p ∉ orbitIdeal k hτ := by
+  have hnot : ∀ p, p ≠ 0 → MvPolynomial.aeval (R := k) b p ∉ orbitIdeal k hτ := by
     intro p hp hmem
     apply hp
     apply hinj
     rw [map_zero, ← horb, AlgHom.comp_apply]
     exact RingHom.mem_ker.mp hmem
   -- The polynomials in the characters `χ^{mᵢ}` of `k(X_Σ)`.
-  have hcomp : (MvPolynomial.aeval fun i => F.character k hF (m i)).toRingHom =
+  have hcomp : (MvPolynomial.aeval (R := k) fun i => F.character k hF (m i)).toRingHom =
       ((F.torusFun k hF).comp (dualMonoidMap k (bot_le : (⊥ : PointedCone ℝ (NR n)) ≤ _))).comp
-        (MvPolynomial.aeval b).toRingHom := by
+        (MvPolynomial.aeval (R := k) b).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
     · simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
         MvPolynomial.aeval_C]
