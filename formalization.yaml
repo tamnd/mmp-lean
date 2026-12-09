@@ -6438,6 +6438,14 @@ status:
       kind: theorem
       status: proved
       note: "Step E5, part 1, of milestone S5, in MinimalModel/Surface/PicardOne.lean. A smooth projective surface with Picard number one on which K is not nef is a Mori fibre space over the point Spec k. From H1, H5 (Kleiman's criterion) and H6."
+    - name: MinimalModel.PairModel.finrank_N₁_pos_of_not_isMinimal
+      kind: theorem
+      status: proved
+      note: "Step E7, part 1, of milestone S5, in MinimalModel/Surface/SurfaceMMP.lean. When K + Δ is not nef, the space N₁ of curve classes is not zero."
+    - name: MinimalModel.Surface.minimalModel_of_conicBundle
+      kind: theorem
+      status: proved
+      note: "Step E7, part 1, of milestone S5, in MinimalModel/Surface/SurfaceMMP.lean. The minimal model program for smooth projective surfaces S12, from H1, H5, H6, Castelnuovo's theorem S10 as a hypothesis (step D6 proves it), and the hypothesis that a smooth projective surface with no (-1)-curve, with Picard number at least two, on which K is not nef, is a Mori fibre space (the conic bundles, steps E4 and E5)."
     - name: MinimalModel.isNef_nefThreshold
       kind: theorem
       status: proved

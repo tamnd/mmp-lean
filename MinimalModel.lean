@@ -347,6 +347,7 @@ import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
+import MinimalModel.Surface.SurfaceMMP
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
