@@ -6694,6 +6694,46 @@ status:
       kind: theorem
       status: proved-mod
       note: "T3-02 HodgeIndexTheorem, in MinimalModel/Surface/HodgeIndexTheorem.lean, proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm and H6 IntersectionNumberBasics. The strict inequality D² < 0 follows from D² ≤ 0 (Surface.hodge_index) for D and for x D + H² E - (H · E) H, where E is a curve with D · E ≠ 0."
+    - name: MinimalModel.Surface.divClass
+      kind: def
+      status: proved
+      note: "Step R1 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Classes.lean. The class of an ℝ-divisor E: the function D ↦ D · E on the ℝ-Cartier divisors, linear in E."
+    - name: MinimalModel.Surface.exists_divClass_eq
+      kind: theorem
+      status: proved
+      note: "Step R1 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Classes.lean. On a surface each element of N₁ is the class of an ℝ-divisor; with divClass_mem_N₁, the classes of the ℝ-divisors are exactly N₁."
+    - name: MinimalModel.Surface.exists_fin_curves
+      kind: theorem
+      status: proved
+      note: "Step R1 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Classes.lean. There are finitely many curves C₁, …, Cₙ such that an ℝ-Cartier divisor that meets each Cⱼ with 0 meets each curve with 0, since N₁ has finite dimension."
+    - name: MinimalModel.Surface.NumericalSurface.of_hyp
+      kind: theorem
+      status: proved-mod
+      note: "Step R1 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Classes.lean. A smooth projective surface has dimension 2, each divisor is Cartier and the intersection number of ℝ-divisors is symmetric, proved modulo the named hypotheses H1 RegularSurfacePoints and H3 SurfaceIntersectionForm."
+    - name: MinimalModel.Surface.NumericalSurface.countable_range_curveClass
+      kind: theorem
+      status: proved
+      note: "Step R1 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Classes.lean. On a smooth projective surface the classes of the curves form a countable set: a class is determined by its integral values on finitely many curves."
+    - name: MinimalModel.Surface.inter_mul_inter_le_of_isRelAmple
+      kind: theorem
+      status: proved-mod
+      note: "Step R2 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Hodge.lean. H² D² ≤ (H · D)² for an ample integral divisor H and an ℝ-divisor D on a smooth projective surface, by approximation from the integral case inter_mul_inter_le_of_int, proved modulo the named hypotheses H1, H2, H3 and H6."
+    - name: MinimalModel.Surface.NumericalSurface.inter_mul_inter_le_of_pos
+      kind: theorem
+      status: proved
+      note: "Step R2 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Hodge.lean. If the reverse Cauchy-Schwarz inequality holds for one ℝ-divisor of positive square, it holds for each ℝ-divisor Y with Y² > 0."
+    - name: MinimalModel.Surface.HodgeSurface.of_hyp
+      kind: theorem
+      status: proved-mod
+      note: "Step R2 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Hodge.lean. On a smooth projective surface Y² D² ≤ (Y · D)² for ℝ-divisors with Y² > 0, proved modulo the named hypotheses H1 RegularSurfacePoints, H2 SurfaceRiemannRoch, H3 SurfaceIntersectionForm and H6 IntersectionNumberBasics."
+    - name: MinimalModel.Surface.HodgeSurface.dot_eq_zero
+      kind: theorem
+      status: proved
+      note: "Step R2 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Hodge.lean. The strict Hodge index theorem for ℝ-divisors: a divisor D with Y · D = 0 and D² = 0, where Y² > 0, meets each curve with 0."
+    - name: MinimalModel.Surface.HodgeSurface.divClass_smul_eq
+      kind: theorem
+      status: proved
+      note: "Step R2 of the plan for S11 SurfaceConeTheorem, in MinimalModel/Surface/Cone/Hodge.lean. Two orthogonal ℝ-divisors D and E of square zero have proportional classes: (E · Y) D and (D · Y) E have the same class for each Y with Y² > 0."
     - name: MinimalModel.Surface.inter_nsmul_nsmul_sub
       kind: theorem
       status: proved
