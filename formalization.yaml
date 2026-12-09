@@ -6398,3 +6398,19 @@ status:
       kind: definition
       status: proved
       note: "Step C2 of milestone S5, in MinimalModel/Surface/ContractionIntersection.lean. When each Weil divisor of Y is Cartier, the intersection data on Y given by D . C = f^* D . C~. The field dot_cartier follows from isIntersectionNumber_of_pullback, and the theorem of the base from the one on X by the pushforward of curve classes (pushClass)."
+    - name: MinimalModel.Surface.IsCurveContraction.dot_pullbackR_exceptionalCurve
+      kind: theorem
+      status: proved
+      note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. With H6 and each Weil divisor of Y Cartier, the pullback of an R-divisor of Y meets the contracted curve E with intersection number 0."
+    - name: MinimalModel.Surface.IsCurveContraction.inter_pullbackR_pullbackR
+      kind: theorem
+      status: proved
+      note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. With H6 and each Weil divisor of Y Cartier, f^* D . f^* D' on X is D . D' for the intersection data on Y."
+    - name: MinimalModel.Surface.IsCurveContraction.eq_pullbackR_pushR_add
+      kind: theorem
+      status: proved
+      note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. Each R-divisor D of X is the pullback of its pushforward f_* D (push) plus a multiple of E."
+    - name: MinimalModel.Surface.IsCurveContraction.finrank_N₁
+      kind: theorem
+      status: proved
+      note: "Step C3 of milestone S5, in MinimalModel/Surface/ContractionPicard.lean. The drop of the Picard number: with H6, each Weil divisor of X and of Y Cartier and E . E nonzero, dim N1(X) = dim N1(Y) + 1. Hartshorne, Proposition V.3.2."
