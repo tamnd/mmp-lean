@@ -156,7 +156,8 @@ theorem PairModel.curveClass_eq_smul_of_finrank_eq_one [IsAlgClosed k]
     have hneg : A.I.curveClass C₀ ⟨-A.P.KΔ, hD⟩ = -A.I.dot A.P.KΔ C₀ := by
       change A.I.dot (-A.P.KΔ) C₀ = _
       rw [← neg_one_smul ℝ A.P.KΔ, A.I.dot_smul _ _ A.P.rCartier, neg_one_mul]
-    rw [Pi.smul_apply, smul_eq_mul, hneg]
+    change 0 < c * A.I.curveClass C₀ ⟨-A.P.KΔ, hD⟩
+    rw [hneg]
     exact mul_pos hc (neg_pos.mpr hC₀)
 
 /-- The Picard number one case of step E5. Let `A` be a smooth projective surface over an algebraically closed field, whose space `N₁` of curve classes has dimension one, and on which `K` is not nef. Then `A` is a Mori fibre space over the point `Spec k`. The structure morphism is a contraction to a point, the class of each curve is a positive multiple of the class of a curve `C₀` with `K · C₀ < 0`, and `-K` is ample by Kleiman's criterion. From the named hypotheses H1, H5 and H6. -/
@@ -166,8 +167,7 @@ theorem PairModel.isMoriFibreSpace_of_finrank_eq_one [IsAlgClosed k]
     (hK : ¬ IsMinimal A) : IsMoriFibreSpace A := by
   obtain ⟨C₀, hC₀⟩ : ∃ C₀, A.I.dot A.P.KΔ C₀ < 0 := by
     by_contra h
-    push_neg at h
-    exact hK h
+    exact hK fun C => not_lt.mp fun hC => h ⟨C, hC⟩
   obtain ⟨hray, hcone⟩ := A.curveClass_eq_smul_of_finrank_eq_one h1 h6 hA hρ hC₀
   have hD : IsRCartier (-A.P.KΔ) := Submodule.neg_mem _ A.P.rCartier
   have hamp : IsAmple (-A.P.KΔ) := (h5 A.X A.projective A.I _ hD).mpr (hcone hD)
