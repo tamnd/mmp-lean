@@ -215,6 +215,7 @@ import MinimalModel.Surface.RiemannRochCount
 import MinimalModel.Surface.AmplePositive
 import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
+import MinimalModel.Surface.SurfaceMMP
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
@@ -250,6 +251,8 @@ The file `MinimalModel/Surface/HodgeIndex.lean` of step E1 of milestone S5, the 
 The command also checks itself: it must find that `sorryAx`, the axiom that Lean uses for an unproved goal, is not a standard axiom.
 
 The file `MinimalModel/Surface/PicardOne.lean` of step E5, part 1, of milestone S5, the Picard number one case, also declares no `axiom` and no `opaque`.
+
+The file `MinimalModel/Surface/SurfaceMMP.lean` of step E7, part 1, of milestone S5, the minimal model program for surfaces up to the conic bundles, also declares no `axiom` and no `opaque`.
 
 The file `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` of step B2 of milestone S5, the check F2 of the second part of H1 at a closed point of `ℙ²` and of `F₁`, also declares no `axiom` and no `opaque`.
 
@@ -461,6 +464,7 @@ run_cmd do
     `MinimalModel.Surface.AmplePositive,
     `MinimalModel.Surface.HodgeIndex,
     `MinimalModel.Surface.PicardOne,
+    `MinimalModel.Surface.SurfaceMMP,
     `MinimalModel.Surface.NefThreshold,
     `MinimalModel.Surface.Rationality,
     `MinimalModel.Surface.NefCases,
