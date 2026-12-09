@@ -71,7 +71,7 @@ theorem isBirationalHom_comp {Z : NormalVariety k} (hZ : Z.dim ≠ 0) (g : Y.toS
     rw [← h] at hq
     have h0 := Scheme.isClosed_singleton_iff_height_eq_zero.mp hq
     have h1 : coheight (genericPoint Z.toScheme) = 0 :=
-      Order.coheight_eq_zero.mpr fun y _ => (genericPoint_specializes y).le
+      Order.coheight_eq_zero.mpr fun y _ => Scheme.le_iff_specializes.mpr (genericPoint_specializes y)
     have h2 := Z.height_add_coheight (genericPoint Z.toScheme)
     rw [h0, h1, add_zero] at h2
     exact hZ (by exact_mod_cast h2.symm)
@@ -82,7 +82,7 @@ theorem isBirationalHom_comp {Z : NormalVariety k} (hZ : Z.dim ≠ 0) (g : Y.toS
     refine isIso_morphismRestrict_of_le f ?_ hf.isIso
     intro y hy h
     exact hy.2 (congrArg g.base h)
-  exact IsIso.comp_isIso
+  exact IsIso.comp_isIso' hfW hgW
 
 /-- The push of a pair with no boundary has no boundary. -/
 theorem pushPair_Δ_eq_zero {P : Pair X} (hP : P.Δ = 0) (hYC : ∀ D : Divisor ℤ Y, IsCartier D) :
@@ -134,20 +134,19 @@ theorem relativelyMinimal [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoint
     rw [hc, hs, hEE]
     norm_num
   have hrk := hf.finrank_N₁ h6 A.projective hA.1 A.I hYC hXC hE2
-  obtain ⟨B, hB, hBm, g, hgc, hgp, hgb⟩ :=
-    ih _ (by omega) (hf.pairModel A.P A.I hYC hYp) rfl
+  obtain ⟨B, hB, hBm, (g : Y.toScheme ⟶ B.X.toScheme), hgc, hgp, hgb⟩ :=
+    ih (Module.finrank ℝ (hf.intersectionData A.I hYC).N₁) (by omega)
+      (hf.pairModel A.P A.I hYC hYp) rfl
       (IsCurveContraction.pairModel_isSmoothSurface A hA hf hYS hYC hYp)
-  have := hprop
-  have := hgp
   have hBd : B.X.dim ≠ 0 := by
     rw [hB.2.1]
     norm_num
   refine ⟨B, hB, hBm, f ≫ g, ?_, ?_, hf.isBirationalHom_comp hBd g hgb⟩
-  · rw [Category.assoc]
-    change f ≫ g ≫ B.X.str = A.X.str
-    rw [hgc]
+  · rw [Category.assoc, hgc]
     exact hcomp
-  · exact inferInstance
+  · have := hprop
+    have := hgp
+    infer_instance
 
 /-- The minimal model program for smooth projective surfaces (S12, `MinimalModel.SurfaceMMP`), from a hypothesis on the relatively minimal surfaces. Assume that each smooth projective surface with no `(-1)`-curve whose canonical divisor is not nef is a Mori fibre space: a conic bundle over a curve or a surface of Picard number one (Hartshorne V.5, KM98 Theorem 1.29). Then each smooth projective surface has a proper birational morphism onto a smooth projective surface that is minimal or a Mori fibre space. The proof applies `MinimalModel.Surface.relativelyMinimal` and then the hypothesis. Steps E4 and E5 are to prove the hypothesis. -/
 theorem minimalModel_of_isMoriFibreSpace [IsAlgClosed k] [CharZero k] (h1 : RegularSurfacePoints k)
