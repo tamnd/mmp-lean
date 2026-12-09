@@ -352,6 +352,7 @@ import MinimalModel.Surface.HodgeIndex
 import MinimalModel.Surface.PicardOne
 import MinimalModel.Surface.SurfaceMMP
 import MinimalModel.Surface.FibreClass
+import MinimalModel.Surface.ConicFree
 import MinimalModel.Surface.NefThreshold
 import MinimalModel.Surface.Rationality
 import MinimalModel.Surface.NefCases
