@@ -6086,3 +6086,59 @@ status:
       kind: theorem
       status: proved
       note: "Step A-gap, part 2, of milestone S5, in MinimalModel/Fidelity/IntersectionNumberUnique.lean. Part 1 of the hypothesis H6 without the Hartogs hypothesis: on a surface, a divisor has at most one intersection number with a curve whose residue field is essentially of finite type over k, of transcendence degree at most one."
+    - name: MinimalModel.valueAtₗ
+      kind: definition
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The value at a point x of a rational function in the stalk at x, as a k-linear map to the residue field."
+    - name: MinimalModel.restrictSections
+      kind: definition
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The restriction map from the sections of a divisor D to the function field of a prime divisor E. It sends a section f to the value of f g⁻¹ on E, where ord_E g = -D(E)."
+    - name: MinimalModel.ker_restrictSections
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The kernel of the restriction map to E is the space of sections of D - E."
+    - name: MinimalModel.restrictSections_mem_rrSpace
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. The restriction map sends each section of D into the Riemann-Roch space L(e) of E, where e are the orders of the local equations in the intersection number of D and E. The proof uses the Hartogs property at the centre of each place."
+    - name: MinimalModel.finrank_sections_quotient_le
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. Let E be a rational curve on a surface over an algebraically closed field of characteristic zero, and let d be the intersection number of D and E. Then dim H0(D) / H0(D - E) is at most d + 1. This is Hartshorne, Algebraic Geometry, proof of Theorem V.1.6."
+    - name: MinimalModel.h0_le_h0_sub_add
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. With the same data, if H0(D) has finite dimension, then h0(D) is at most h0(D - E) + d + 1."
+    - name: MinimalModel.h0_sub_eq_of_neg
+      kind: theorem
+      status: proved
+      note: "Step D1, part 2, of milestone S5, in MinimalModel/Surface/Restriction.lean. With the same data, if d < 0, then h0(D - E) = h0(D): each section of D vanishes along E."
+    - name: MinimalModel.Surface.IsCurveContraction
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. A morphism f from a normal surface X to a normal surface Y over k contracts the prime divisor E to the closed point p: f is proper, f(E) = p, the fibre over p is the closure of E, and f is an isomorphism over Y minus p. This is the shape of the conclusion of Surface.castelnuovo."
+    - name: MinimalModel.Surface.IsCurveContraction.fieldEquiv
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The isomorphism k(Y) = k(X) of the function fields, the map of stalks of f at the generic point of X. It keeps the order of vanishing along each prime divisor other than E (ordAt_fieldEquiv)."
+    - name: MinimalModel.Surface.IsCurveContraction.strictPrime
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The strict transform of a prime divisor P of Y: the prime divisor of X over P. Each prime divisor of X is E or a strict transform (eq_or_exists_strictPrime), and strictCurve is the same map on curves."
+    - name: MinimalModel.Surface.IsCurveContraction.isContracted_iff
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The contraction f contracts the curve E and no other curve."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback
+      kind: definition
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback f^* D of a divisor D of Y: the coefficient along the strict transform of P is D P, and the coefficient along E is the order along E of the pullback of a local equation of D near p."
+    - name: MinimalModel.Surface.IsCurveContraction.isDivOn_pullback
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. If phi is a local equation of D on an open set U, then its pullback is a local equation of f^* D on the inverse image of U. So the pullback of a Cartier divisor is Cartier (isCartier_pullback) and the pullback of the divisor of phi is the divisor of its pullback (pullback_divisorOf)."
+    - name: MinimalModel.Surface.IsCurveContraction.pullback_add
+      kind: theorem
+      status: proved
+      note: "Step C1 of milestone S5, in MinimalModel/Surface/CurveContraction.lean. The pullback of Cartier divisors is additive. It also commutes with negation, subtraction and integer multiples (pullback_neg, pullback_sub, pullback_zsmul), and it keeps effective divisors effective (pullback_nonneg)."
