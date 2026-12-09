@@ -386,3 +386,4 @@ import MinimalModel.Surface.RelativelyMinimal
 import MinimalModel.Surface.ContractionCanonical
 import MinimalModel.Statements.ToricProper
 import MinimalModel.Toric.CompleteProper
+import MinimalModel.Statements.ModelsInduction

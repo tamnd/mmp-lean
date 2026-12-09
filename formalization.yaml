@@ -177,6 +177,30 @@ sources:
     relationship: background
     note: The source of statement S38 (Conjecture 3.2, proved in dimension at most four in Corollary 1.9) and of the Sarkisov degree (Definition 2.9), the pairs with linear systems (Definition 2.4), the square isomorphisms (Definition 2.10), the maximal extractions (Definition 2.13) and the untwisting links (Construction 3.1) that it uses.
     author_endorsement: false
+  - title: On the existence of flips
+    authors: [Christopher D. Hacon, James McKernan]
+    id: "mmp:HM05"
+    type: paper
+    location: arXiv:math/0507597
+    relationship: background
+    note: The source of the statement HaconMcKernanFlips of row T7-01 of spec 07 (Theorem 1.1) and of the conjectures (1.4) and (1.5) that it uses.
+    author_endorsement: false
+  - title: On existence of log minimal models
+    authors: [Caucher Birkar]
+    id: "mmp:Bir09"
+    type: paper
+    location: arXiv:0706.1792
+    relationship: background
+    note: The source of the statement BirkarEffectiveFive of row T7-05 of spec 07 (Corollary 1.5) and of the log minimal models (Definition 2.1).
+    author_endorsement: false
+  - title: On existence of log minimal models II
+    authors: [Caucher Birkar]
+    id: "mmp:Bir11"
+    type: paper
+    location: arXiv:0907.4170
+    relationship: background
+    note: The source of the statement BirkarWeakNonVanishing of row T7-05 of spec 07 (Theorem 1.4) and of the weak non-vanishing conjecture (Conjecture 1.3).
+    author_endorsement: false
   - title: Full termination of MMP for klt pairs with big boundaries
     authors: [Kenta Hashizume]
     id: "mmp:Has26"
@@ -7122,3 +7146,31 @@ status:
       kind: theorem
       status: proved
       note: "Step B1b of milestone S6, in MinimalModel/Toric/CompleteProper.lean. The statement CompleteToricProper reduces to the complete fans that are not projective."
+    - name: MinimalModel.QKltFlips
+      kind: def
+      status: proved
+      note: "Row T7-01 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. The existence of flips for projective Q-factorial klt pairs of dimension d with a rational boundary, (1.4) with K = Q of Hacon and McKernan, math/0507597. A hypothesis and the conclusion of HaconMcKernanFlips, not a claim."
+    - name: MinimalModel.QFactorialKltTermination
+      kind: def
+      status: proved
+      note: "Row T7-01 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. The termination of flips for projective Q-factorial klt pairs of dimension d, (1.5) with K = R of Hacon and McKernan, math/0507597. A hypothesis of HaconMcKernanFlips, not a claim."
+    - name: MinimalModel.HaconMcKernanFlips
+      kind: statement
+      status: known
+      note: "Row T7-01 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. Hacon and McKernan, On the existence of flips, math/0507597, Theorem 1.1: the real minimal model program in dimension n, (1.4) with K = Q and (1.5) with K = R, gives the flips in dimension n + 1. The proof constructs the pl flips by extension theorems."
+    - name: MinimalModel.WeakNonVanishing
+      kind: statement
+      status: open
+      note: "Row T7-05 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. Birkar, arXiv:0907.4170, Conjecture 1.3: a Q-factorial dlt pair of dimension d, projective over a quasi-projective base, with K + Delta pseudo-effective over the base, has K + Delta numerically equivalent over the base to an effective R-Cartier divisor. The hypothesis of BirkarWeakNonVanishing."
+    - name: MinimalModel.BirkarWeakNonVanishing
+      kind: statement
+      status: known
+      note: "Row T7-05 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. Birkar, On existence of log minimal models II, arXiv:0907.4170, Theorem 1.4, for projective klt pairs: weak non-vanishing in dimension d gives a minimal model in the sense of KM98 3.50 of each projective klt pair of dimension d with K + Delta pseudo-effective."
+    - name: MinimalModel.BirkarEffectiveFive
+      kind: statement
+      status: known
+      note: "Row T7-05 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. Birkar, On existence of log minimal models, arXiv:0706.1792, Corollary 1.5, for projective klt pairs: each projective klt pair of dimension 5 with K + Delta numerically equivalent to an effective divisor has a minimal model in the sense of KM98 3.50."
+    - name: MinimalModel.StrongSarkisovLe4
+      kind: statement
+      status: known
+      note: "Row T7-08 of spec 07, in MinimalModel/Statements/ModelsInduction.lean. S38 StrongSarkisov n for each n at most 4: He, arXiv:2311.08750, Corollary 1.9 in dimension 4, Corti in dimension 3, and He Theorem 1.8(1) with the termination of 3-fold flips in dimension at most 3."
