@@ -7453,6 +7453,98 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-12. The sets of coefficients empty and {1} satisfy the hypotheses of AlexeevLiuAccumulation."
+    - name: MinimalModel.BieDuYu.sigma
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. Part BDY1 of the claim arXiv-2611-12786 of tamnd/mmp (route R1). The sum sigma_5 of the entries n_r of a tail n."
+    - name: MinimalModel.BieDuYu.tailWeight
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The left side n_5 + 2 (n_6 + n_7 + ...) of the equation (3.1)."
+    - name: MinimalModel.BieDuYu.tailVolume
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The right side of the inequality (3.2) for a tail with any indices."
+    - name: MinimalModel.BieDuYu.sum_support_eq
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. A sum over the support of a tail in r >= 5 is the term at 5 plus the sum over the indices r >= 6."
+    - name: MinimalModel.BieDuYu.tail_of_large
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. Under (3.1), an index r >= 6 with n_r > 0 has n_r = 1, and then n_5 <= 1 and the other entries with index at least 6 are zero."
+    - name: MinimalModel.BieDuYu.tail_index_le_eight
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. Lemma 3.1 of Bie, Du and Yu: under (3.1) and (3.2), each index r of the tail with n_r > 0 is at most 8."
+    - name: MinimalModel.BieDuYu.n12
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The multiplicity n_{1,2} = 5x - 4p_3 + p_4 of the initial basket."
+    - name: MinimalModel.BieDuYu.n13
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The multiplicity n_{1,3} = 4x + 2p_3 - 3p_4 + p_5 of the initial basket."
+    - name: MinimalModel.BieDuYu.n14
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The multiplicity n_{1,4} = x + p_3 + 2p_4 - p_5 - sigma_5 of the initial basket."
+    - name: MinimalModel.BieDuYu.eps5
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The number epsilon_5 = 2x - p_3 + 2p_5 - p_6 - sigma_5."
+    - name: MinimalModel.BieDuYu.Basket
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. A basket as a list of entries (b, r, m)."
+    - name: MinimalModel.BieDuYu.volume
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The volume (2.2) of a basket."
+    - name: MinimalModel.BieDuYu.basketFive
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The basket B^(5) for the tail (n_5, n_6, n_7, n_8)."
+    - name: MinimalModel.BieDuYu.volume_basketFive
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The formula (3.2) is the formula (2.2) for the basket B^(5)."
+    - name: MinimalModel.BieDuYu.Data
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The data (p_3, p_4, p_5, p_6, P_7, n_5, n_6, n_7, n_8) of an initial basket."
+    - name: MinimalModel.BieDuYu.IsInitial
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The conditions of the paper on the data of an initial basket."
+    - name: MinimalModel.BieDuYu.initialTest
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The same conditions in integer arithmetic."
+    - name: MinimalModel.BieDuYu.box
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The finite box of data that contains each initial basket, by Lemma 3.1 and (3.1)."
+    - name: MinimalModel.BieDuYu.initialBaskets
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The finite set of the initial baskets for x = chi(O_Y)."
+    - name: MinimalModel.BieDuYu.one_div_le_volume_iff
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The condition V(B^(5)) >= 1/1680 in integer arithmetic."
+    - name: MinimalModel.BieDuYu.mem_initialBaskets
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. The finite set initialBaskets x is the set of the data that satisfy the conditions of the paper."
+    - name: MinimalModel.BieDuYu.card_initialBaskets_two
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. There are 25 initial baskets for chi(O_Y) = 2, by decide."
+    - name: MinimalModel.BieDuYu.card_initialBaskets_three
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/BieDuYuBasket.lean. There are 31 initial baskets for chi(O_Y) = 3, by decide."
     - name: MinimalModel.Han.psi
       kind: def
       status: proved
