@@ -394,3 +394,5 @@ import MinimalModel.Statements.NonVanishingReduction
 import MinimalModel.Fidelity.NonVanishingReduction
 import MinimalModel.Statements.DltExtension
 import MinimalModel.Fidelity.DltExtension
+import MinimalModel.Statements.LogSurfaces
+import MinimalModel.Fidelity.LogSurfaces

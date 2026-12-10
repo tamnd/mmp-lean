@@ -328,6 +328,46 @@ sources:
     relationship: background
     note: The source of the statement DHPReduction of row T9-04 of spec 07 (Theorem 7.1, which gives Theorem 1.4) and of the consequence of Conjectures 1.2 and 1.3 that it assumes.
     author_endorsement: false
+  - title: The theorem of Riemann-Roch for high multiples of an effective divisor on an algebraic surface
+    authors: [Oscar Zariski]
+    id: "mmp:Zar62"
+    type: paper
+    location: Ann. of Math. 76 (1962); Fujita, Proc. Japan Acad. 55 (1979); Bauer, J. Algebraic Geom. 18 (2009)
+    relationship: background
+    note: The source of the statement ZariskiDecomposition of row T3-06 of spec 07, for R-divisors as in Fujita and Bauer.
+    author_endorsement: false
+  - title: Some numerical criteria for contractability of curves on algebraic surfaces
+    authors: [Michael Artin]
+    id: "mmp:Art62"
+    type: paper
+    location: Amer. J. Math. 84 (1962), Theorem 2.3; Artin, Amer. J. Math. 88 (1966), Theorem 3; Lipman, Publ. IHES 36 (1969), Theorem 27.1
+    relationship: background
+    note: The source of the statement ArtinContraction of row T3-07 of spec 07, in the projective form for rational configurations.
+    author_endorsement: false
+  - title: Minimal model program for excellent surfaces
+    authors: [Hiromu Tanaka]
+    id: "mmp:Tan18"
+    type: paper
+    location: Ann. Inst. Fourier 68 (2018), arXiv:1608.07676, Theorem 1.1; Tanaka, Nagoya Math. J. 216 (2014), arXiv:1201.5699, Theorems 1.1 and 1.2
+    relationship: background
+    note: The source of the statements LcSurfaceProgram and AllCharSurfaceAbundance of row T3-10 of spec 07.
+    author_endorsement: false
+  - title: Abundance for log surfaces with boundary coefficients at most one
+    authors: [Makoto Enokizono, Tomoki Moriyama]
+    id: "mmp:EM26"
+    type: paper
+    location: arXiv:2609.12478, Theorem 1.1
+    relationship: background
+    note: The source of the statement LogSurfaceAbundance of row T3-11 of spec 07. A preprint, so the statement is claimed.
+    author_endorsement: false
+  - title: Open surfaces of small volume
+    authors: [Valery Alexeev, Wenfei Liu]
+    id: "mmp:AL19"
+    type: paper
+    location: Algebraic Geometry 6 (2019), arXiv:1612.09116, Theorem 1.4; Alexeev and Liu, Izv. Math. 83 (2019), arXiv:1803.09582, Corollary 1.3
+    relationship: background
+    note: The source of the statements AlexeevLiuSmallVolumes and AlexeevLiuAccumulation of row T3-12 of spec 07.
+    author_endorsement: false
 classification:
   arxiv: [math.AG]
   msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
@@ -7329,3 +7369,87 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/DltExtension.lean. Check F3 for row T9-04. KltGoodMinimalModels in dimension n implies DHPReduction in dimension n."
+    - name: MinimalModel.Surface.IsNegativeDefiniteOn
+      kind: def
+      status: proved
+      note: "In MinimalModel/Statements/LogSurfaces.lean. The intersection form is negative definite on the R-divisors supported on a set S of prime divisors. Used by rows T3-06 and T3-07 of spec 07."
+    - name: MinimalModel.IsZariskiDecomposition
+      kind: def
+      status: proved
+      note: "In MinimalModel/Statements/LogSurfaces.lean. D = P + N with P nef, N effective, P orthogonal to each component of N, and the form negative definite on the support of N. Used by row T3-06 of spec 07."
+    - name: MinimalModel.ZariskiDecomposition
+      kind: statement
+      status: known
+      note: "Row T3-06 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. Each pseudo-effective R-divisor on a smooth projective surface has a unique Zariski decomposition. Zariski 1962, Fujita 1979, Bauer 2009."
+    - name: MinimalModel.ArtinContraction
+      kind: statement
+      status: known
+      note: "Row T3-07 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. A connected negative definite configuration of curves on a smooth projective surface with p_a(Z) at most 0 for each positive cycle Z on it contracts to a point of a projective normal surface, with vanishing higher direct images of the structure sheaf. Artin 1962 and 1966, Lipman 1969."
+    - name: MinimalModel.LcSurfaceProgram
+      kind: statement
+      status: known
+      note: "Row T3-10 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. Over any field, each projective lc pair of dimension 2 has a complete program. Tanaka, arXiv:1608.07676, Theorem 1.1."
+    - name: MinimalModel.AllCharSurfaceAbundance
+      kind: statement
+      status: known
+      note: "Row T3-10 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. Over an algebraically closed field of any characteristic, K + Δ nef on a projective lc surface pair is semiample. Tanaka, arXiv:1201.5699, Theorems 1.1 and 1.2, and Fujino, Publ. RIMS 48 (2012), Theorem 8.1."
+    - name: MinimalModel.LogSurfaceAbundance
+      kind: statement
+      status: claimed
+      note: "Row T3-11 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. K + Δ nef on a projective normal surface with boundary coefficients at most 1 is semiample, with no condition on the singularities. Enokizono and Moriyama, arXiv:2609.12478, Theorem 1.1, a preprint."
+    - name: MinimalModel.AlexeevLiuSmallVolumes
+      kind: statement
+      status: known
+      note: "Row T3-12 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. There is a projective klt surface with K ample and K^2 = 1/48983, and a projective lc surface with nonzero reduced boundary, K + Δ ample and (K + Δ)^2 = 1/462. Alexeev and Liu, arXiv:1612.09116, Theorem 1.4."
+    - name: MinimalModel.AlexeevLiuAccumulation
+      kind: statement
+      status: known
+      note: "Row T3-12 of spec 07, in MinimalModel/Statements/LogSurfaces.lean. For a well ordered set C of coefficients in (0, 1], each accumulation point of the volumes of projective lc surfaces with coefficients in C and K + Δ ample is such a volume with coefficients in C together with 1. Alexeev and Liu, arXiv:1803.09582, Corollary 1.3."
+    - name: MinimalModel.zariskiDecompositionNoNef
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-06. Without the condition that P is nef, D = D + 0 is a decomposition."
+    - name: MinimalModel.projectivePlanePairModel_zariski
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-06. On the projective plane, 0 = 0 + 0 is a Zariski decomposition of the pseudo-effective divisor 0."
+    - name: MinimalModel.artinContractionNoFibre
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-07. Without the conditions on the fibre and on the higher direct images, the identity satisfies the conclusion."
+    - name: MinimalModel.blowUpPlanePairModel_artin_hyp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-07. The exceptional curve of the blow-up of the plane at a point satisfies the hypotheses of ArtinContraction."
+    - name: MinimalModel.lcSurfaceProgram_of_lcSurfaceMMP
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-10. In characteristic zero, S13 gives LcSurfaceProgram."
+    - name: MinimalModel.allCharSurfaceAbundance_iff
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-10. In characteristic zero, AllCharSurfaceAbundance is S14."
+    - name: MinimalModel.spaceToricModel_lcSurfaceProgram
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-10. The toric pair on the projective plane is an lc surface with a complete program."
+    - name: MinimalModel.allCharSurfaceAbundance_of_logSurfaceAbundance
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-11. LogSurfaceAbundance gives AllCharSurfaceAbundance."
+    - name: MinimalModel.spaceToricModel_logSurfaceAbundance
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-11. The toric pair on the projective plane satisfies the hypotheses and the conclusion of LogSurfaceAbundance."
+    - name: MinimalModel.surfaceVolumes_mono
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-12. The set of volumes grows with the set of coefficients."
+    - name: MinimalModel.mem_surfaceVolumes_of_alexeevLiuSmallVolumes
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F3 for row T3-12. AlexeevLiuSmallVolumes puts 1/48983 among the volumes with no boundary and 1/462 among the volumes with reduced boundary."
+    - name: MinimalModel.alexeevLiuAccumulation_hyp
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-12. The sets of coefficients empty and {1} satisfy the hypotheses of AlexeevLiuAccumulation."
