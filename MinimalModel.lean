@@ -390,3 +390,5 @@ import MinimalModel.Statements.ModelsInduction
 import MinimalModel.Fidelity.ModelsInduction
 import MinimalModel.Statements.TerminationKnown
 import MinimalModel.Fidelity.TerminationKnown
+import MinimalModel.Statements.NonVanishingReduction
+import MinimalModel.Fidelity.NonVanishingReduction
