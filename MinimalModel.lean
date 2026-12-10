@@ -392,3 +392,5 @@ import MinimalModel.Statements.TerminationKnown
 import MinimalModel.Fidelity.TerminationKnown
 import MinimalModel.Statements.NonVanishingReduction
 import MinimalModel.Fidelity.NonVanishingReduction
+import MinimalModel.Statements.DltExtension
+import MinimalModel.Fidelity.DltExtension
