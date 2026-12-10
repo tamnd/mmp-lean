@@ -74,16 +74,16 @@ noncomputable def act (t : Fin 8 → K) :
 theorem act_invF (t c : Fin 8 → K) :
     act K t (invF K c) = invF K c - C (∑ i, c i * t i) * ∏ j, x K j := by
   have h : ∀ i, C (c i) * (y K i - C (t i) * x K i) * ∏ j ∈ Finset.univ.erase i, x K j
-      = C (c i) * y K i * ∏ j ∈ Finset.univ.erase i, x K j - C (c i * t i) * ∏ j, x K j := by
+      = C (c i) * y K i * ∏ j ∈ Finset.univ.erase i, x K j - C (c i) * C (t i) * ∏ j, x K j := by
     intro i
-    rw [← Finset.mul_prod_erase Finset.univ (x K) (Finset.mem_univ i), map_mul]
+    rw [← Finset.mul_prod_erase Finset.univ (x K) (Finset.mem_univ i)]
     ring
   have hx : ∀ j, aeval (Sum.elim (fun i => x K i) (fun i => y K i - C (t i) * x K i)) (x K j)
       = x K j := fun j => by simp [x]
   have hy : ∀ j, aeval (Sum.elim (fun i => x K i) (fun i => y K i - C (t i) * x K i)) (y K j)
       = y K j - C (t j) * x K j := fun j => by simp [y]
   simp only [invF, act, map_sum, map_mul, aeval_C, map_prod, hx, hy, algebraMap_eq]
-  rw [Finset.sum_congr rfl (fun i _ => h i), Finset.sum_sub_distrib, map_sum, Finset.sum_mul]
+  rw [Finset.sum_congr rfl (fun i _ => h i), Finset.sum_sub_distrib, Finset.sum_mul]
 
 /-- The vector `t` of Theorem 2.4 for `u = (a, b, c, d)`. -/
 def totaroT (a b c d : K) : Fin 8 → K :=
@@ -133,13 +133,12 @@ theorem cvec_linearIndependent : LinearIndependent K (cvec K) := by
   have e6 := congrFun hg 6
   have e7 := congrFun hg 7
   simp [Fin.sum_univ_four, cvec] at e3 e5 e6 e7
-  have g3 : g 3 = 0 := by linear_combination -e7
+  have g0 : g 0 = 0 := by linear_combination e3 - e7
+  have g1 : g 1 = 0 := by linear_combination e5 - e7
+  have g2 : g 2 = 0 := by linear_combination e6 - e7
   intro i
   fin_cases i
-  · linear_combination e3 - g3
-  · linear_combination e5 - g3
-  · linear_combination e6 - g3
-  · exact g3
+  exacts [g0, g1, g2, e7]
 
 /-- Step 1 for the four invariants of (5.2). -/
 theorem act_invF_cvec (k : Fin 4) (a b c d : K) :
@@ -150,35 +149,42 @@ theorem act_invF_cvec (k : Fin 4) (a b c d : K) :
 noncomputable def twelve : Fin 8 ⊕ Fin 4 → MvPolynomial (Fin 8 ⊕ Fin 8) K :=
   Sum.elim (x K) (fun k => invF K (cvec K k))
 
+/-- The ring `K[x₁, ..., x₈, z₁, ..., z₄]` of step 3. -/
+abbrev RingXZ := MvPolynomial (Fin 8 ⊕ Fin 4) K
+
+/-- The field of fractions of `K[x₁, ..., x₈, z₁, ..., z₄]`. -/
+abbrev FieldXZ := FractionRing (RingXZ K)
+
 /-- Step 3: the twelve invariants are algebraically independent over `K`. -/
 theorem algebraicIndependent_twelve : AlgebraicIndependent K (twelve K) := by
   rw [algebraicIndependent_iff_injective_aeval]
-  let L := FractionRing (MvPolynomial (Fin 8 ⊕ Fin 4) K)
-  let xs : Fin 8 → L := fun i => algebraMap _ L (X (Sum.inl i))
-  let zs : Fin 4 → L := fun k => algebraMap _ L (X (Sum.inr k))
-  let w : Fin 8 → L := ![0, 0, 0, zs 0, 0, zs 1, zs 2, zs 0 + zs 1 + zs 2 - zs 3]
-  let ψ : MvPolynomial (Fin 8 ⊕ Fin 8) K →ₐ[K] L :=
+  let xs : Fin 8 → FieldXZ K := fun i => algebraMap (RingXZ K) (FieldXZ K) (X (Sum.inl i))
+  let zs : Fin 4 → FieldXZ K := fun k => algebraMap (RingXZ K) (FieldXZ K) (X (Sum.inr k))
+  let w : Fin 8 → FieldXZ K := ![0, 0, 0, zs 0, 0, zs 1, zs 2, zs 0 + zs 1 + zs 2 - zs 3]
+  let ψ : MvPolynomial (Fin 8 ⊕ Fin 8) K →ₐ[K] FieldXZ K :=
     aeval (Sum.elim xs (fun i => w i / ∏ j ∈ Finset.univ.erase i, xs j))
-  have hxs : ∀ j, xs j ≠ 0 := fun j => by
-    simp only [xs, ne_eq, map_eq_zero_iff _ (IsFractionRing.injective _ L)]
-    exact X_ne_zero _
+  have hinj : Function.Injective (algebraMap (RingXZ K) (FieldXZ K)) :=
+    IsFractionRing.injective (RingXZ K) (FieldXZ K)
+  have hxs : ∀ j, xs j ≠ 0 := fun j =>
+    (map_ne_zero_iff _ hinj).mpr (X_ne_zero _)
   have hP : ∀ i, ∏ j ∈ Finset.univ.erase i, xs j ≠ 0 := fun i =>
     Finset.prod_ne_zero_iff.mpr fun j _ => hxs j
-  have hcomp : ψ.comp (aeval (twelve K)) = IsScalarTower.toAlgHom K _ L := by
+  have hcomp : ψ.comp (aeval (twelve K)) = IsScalarTower.toAlgHom K (RingXZ K) (FieldXZ K) := by
     apply MvPolynomial.algHom_ext
     rintro (i | k)
-    · simp [ψ, twelve, x, xs]
+    · simp [ψ, twelve, x, xs, IsScalarTower.coe_toAlgHom']
     · simp only [AlgHom.comp_apply, aeval_X, twelve, Sum.elim_inr, invF, map_sum, map_mul,
-        map_prod, ψ, y, x, aeval_C, Sum.elim_inl, Sum.elim_inr, IsScalarTower.coe_toAlgHom']
-      have key : ∀ i, algebraMap K L (cvec K k i) * (w i / ∏ j ∈ Finset.univ.erase i, xs j) *
-          ∏ j ∈ Finset.univ.erase i, xs j = algebraMap K L (cvec K k i) * w i := fun i => by
+        map_prod, ψ, y, x, aeval_C, Sum.elim_inl, IsScalarTower.coe_toAlgHom']
+      have key : ∀ i, algebraMap K (FieldXZ K) (cvec K k i) *
+          (w i / ∏ j ∈ Finset.univ.erase i, xs j) * ∏ j ∈ Finset.univ.erase i, xs j
+          = algebraMap K (FieldXZ K) (cvec K k i) * w i := fun i => by
         rw [mul_assoc, div_mul_cancel₀ _ (hP i)]
-      rw [Finset.sum_congr rfl (fun i _ => key i)]
+      simp only [key]
       fin_cases k <;> simp [Fin.sum_univ_eight, cvec, w, zs] <;> ring
-  intro p₁ p₂ h
-  apply IsFractionRing.injective (MvPolynomial (Fin 8 ⊕ Fin 4) K) L
-  have := congrArg ψ h
-  rw [← AlgHom.comp_apply, ← AlgHom.comp_apply, hcomp] at this
-  simpa using this
+  have h : Function.Injective (ψ.comp (aeval (twelve K))) := by
+    rw [hcomp, IsScalarTower.coe_toAlgHom']
+    exact hinj
+  rw [AlgHom.coe_comp] at h
+  exact h.of_comp
 
 end MinimalModel.LiuWang
