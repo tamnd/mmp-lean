@@ -7453,3 +7453,99 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/LogSurfaces.lean. Check F2 for row T3-12. The sets of coefficients empty and {1} satisfy the hypotheses of AlexeevLiuAccumulation."
+    - name: MinimalModel.Han.psi
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. Part HAN4 of the claim arXiv-2609-01574 of tamnd/mmp (route R1). The function psi(z) = 2 log(1 - z) / log z of the proof of Proposition 5.1."
+    - name: MinimalModel.Han.zMax
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The point z_max = phi^(-2), with phi the golden ratio."
+    - name: MinimalModel.Han.zMax_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The point z_max is positive."
+    - name: MinimalModel.Han.zMax_lt_one
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The point z_max is less than 1."
+    - name: MinimalModel.Han.one_sub_zMax
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. 1 - phi^(-2) = phi^(-1)."
+    - name: MinimalModel.Han.psi_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi(0) = 0, with the convention log 0 = 0 of Mathlib."
+    - name: MinimalModel.Han.psi_zMax
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi(z_max) = 1."
+    - name: MinimalModel.Han.tendsto_psi_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi(z) tends to 0 as z tends to 0 from the right."
+    - name: MinimalModel.Han.psiDeriv
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The derivative of psi on the open interval (0, 1)."
+    - name: MinimalModel.Han.hasDerivAt_psi
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi has the derivative psiDeriv z at each z in (0, 1)."
+    - name: MinimalModel.Han.integrand
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The integrand of the constant C_0 of Han."
+    - name: MinimalModel.Han.rpow_three_halves
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. z^(3/2) = z sqrt z for z > 0."
+    - name: MinimalModel.Han.psiDeriv_mul
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The integrand of C_0 is (1 - z) / sqrt z times psi'(z)."
+    - name: MinimalModel.Han.integrand_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The integrand of C_0 is positive on (0, 1)."
+    - name: MinimalModel.Han.psiDeriv_pos
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi'(z) > 0 on (0, 1)."
+    - name: MinimalModel.Han.continuousOn_psi
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi is continuous on [0, 1)."
+    - name: MinimalModel.Han.strictMonoOn_psi
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi is strictly increasing on [0, 1)."
+    - name: MinimalModel.Han.Icc_zMax_subset
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. [0, z_max] lies in [0, 1)."
+    - name: MinimalModel.Han.bijOn_psi
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi is a bijection from [0, phi^(-2)] onto [0, 1]."
+    - name: MinimalModel.Han.exists_psi_eq
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. For 0 < b <= n there is z in (0, z_max] with psi(z) = b / n."
+    - name: MinimalModel.Han.entropy_bound
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. (a + c)^(a + c) / (a^a c^c) <= u^(-a) (1 - u)^(-c) for a, c >= 0 and 0 < u < 1."
+    - name: MinimalModel.Han.one_sub_eq_rpow_of_psi_eq
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. psi(z) = b / n gives 1 - z = z^(b / (2n))."
+    - name: MinimalModel.Han.bound_eight
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. The estimate (8) of Han."
+    - name: MinimalModel.Han.summand_le
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. A summand of the sum in the proof of Proposition 5.1 is at most n (psi(z) - psi(z')) (1 - z) / sqrt z."
