@@ -320,6 +320,14 @@ sources:
     relationship: background
     note: The source of the statement HashizumeReduction of row T9-07 of spec 07 (Theorem 1.4) and of the non-vanishing conjecture for smooth varieties (Conjecture 1.3) that it uses.
     author_endorsement: false
+  - title: Extension theorems, non-vanishing and the existence of good minimal models
+    authors: [Jean-Pierre Demailly, Christopher D. Hacon, Mihai Păun]
+    id: "mmp:DHP13"
+    type: paper
+    location: Acta Math. 210 (2013), arXiv:1012.0493
+    relationship: background
+    note: The source of the statement DHPReduction of row T9-04 of spec 07 (Theorem 7.1, which gives Theorem 1.4) and of the consequence of Conjectures 1.2 and 1.3 that it assumes.
+    author_endorsement: false
 classification:
   arxiv: [math.AG]
   msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
@@ -7301,3 +7309,23 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/NonVanishingReduction.lean. Check F3 for row T9-07. S41 and S33 in each dimension up to n imply HashizumeReduction in dimension n, since a klt pair is lc."
+    - name: MinimalModel.DltBoundaryNonVanishing
+      kind: statement
+      status: open
+      note: "Row T9-04 of spec 07, in MinimalModel/Statements/DltExtension.lean. For a projective Q-factorial dlt pair of dimension n with rational boundary, K + Δ nef, ⌊Δ⌋ nonzero and K + Δ ∼_R D ≥ 0 with each component of ⌊Δ⌋ in D, some D' ≥ 0 with K + Δ ∼_R D' misses a component of ⌊Δ⌋. It follows from Conjectures 1.2 (dimension n - 1, semi-dlt pairs) and 1.3 (dimension n) of Demailly, Hacon and Păun, arXiv:1012.0493. The hypothesis of DHPReduction."
+    - name: MinimalModel.KltGoodMinimalModels
+      kind: statement
+      status: open
+      note: "Row T9-04 of spec 07, in MinimalModel/Statements/DltExtension.lean. Each projective klt pair of dimension n with rational boundary and K + Δ R-linearly equivalent to an effective divisor has a minimal model in the sense of KM98 3.50 with K + Δ semiample. The conclusion of DHPReduction."
+    - name: MinimalModel.DHPReduction
+      kind: statement
+      status: known
+      note: "Row T9-04 of spec 07, in MinimalModel/Statements/DltExtension.lean. Demailly, Hacon and Păun, Extension theorems, non-vanishing and the existence of good minimal models, Acta Math. 210 (2013), arXiv:1012.0493, Theorem 7.1: DltBoundaryNonVanishing in each dimension at most n gives KltGoodMinimalModels in dimension n. The source assumes Conjecture 1.3 and Conjecture 1.2 for semi-dlt pairs, which the vocabulary cannot state; the statement assumes the consequence of the two that the proof uses."
+    - name: MinimalModel.dltBoundaryNonVanishing_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/DltExtension.lean. Check F2 for row T9-04. DltBoundaryNonVanishing holds in dimension zero, where there is no prime divisor."
+    - name: MinimalModel.dhpReduction_of_kltGoodMinimalModels
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/DltExtension.lean. Check F3 for row T9-04. KltGoodMinimalModels in dimension n implies DHPReduction in dimension n."
