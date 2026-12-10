@@ -68,7 +68,7 @@ theorem projectivePlanePairModel_zariski [CharZero k] :
 /-- T3-07 without the condition `f⁻¹(p) = E` on the fibre and without the vanishing of the higher direct images. -/
 def ArtinContractionNoFibre [IsAlgClosed k] : Prop :=
   ∀ A : PairModel k, A.IsSmoothSurface → ∀ S : Finset (PrimeDivisor A.X), S.Nonempty →
-    IsConnected (⋃ E ∈ S, closure ({E.1} : Set A.X.toScheme)) →
+    _root_.IsConnected (⋃ E ∈ S, closure ({E.1} : Set A.X.toScheme)) →
     Surface.IsNegativeDefiniteOn A.I (S : Set (PrimeDivisor A.X)) →
     (∀ Z : Divisor ℤ A.X, 0 ≤ Z → Z ≠ 0 → (∀ E, E ∉ S → Z E = 0) →
       Surface.inter A.I Z.toReal Z.toReal + Surface.inter A.I A.P.KΔ Z.toReal ≤ -2) →
@@ -118,7 +118,7 @@ theorem eq_single_blowUpExceptional {R : Type*} [Zero R] {x : PrimeDivisor (blow
 /-- F2 for T3-07: let `k` have characteristic zero. On the smooth surface `F₁`, the exceptional curve `E` satisfies the hypotheses of `ArtinContraction` with `S = {E}`: `E` is connected, `(c E)² = -c² < 0` for `c ≠ 0`, and `Z² + K · Z = -n² - n ≤ -2` for `Z = n E` with `n ≥ 1`. -/
 theorem blowUpPlanePairModel_artin_hyp :
     (blowUpPlanePairModel k).IsSmoothSurface ∧
-      IsConnected (⋃ E ∈ ({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))),
+      _root_.IsConnected (⋃ E ∈ ({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))),
         closure ({E.1} : Set (blowUpPlane k).toScheme)) ∧
       Surface.IsNegativeDefiniteOn (blowUpPlanePairModel k).I
         (({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))) :

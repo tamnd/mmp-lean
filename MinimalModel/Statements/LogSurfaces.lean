@@ -69,7 +69,7 @@ What the Lean form changes:
 * The row T3-07 also names the elliptic singularities. Their contraction exists as an algebraic space and need not be projective (Artin 1962, Section 3), so they are not part of this statement. -/
 def ArtinContraction [IsAlgClosed k] : Prop :=
   ∀ A : PairModel k, A.IsSmoothSurface → ∀ S : Finset (PrimeDivisor A.X), S.Nonempty →
-    IsConnected (⋃ E ∈ S, closure ({E.1} : Set A.X.toScheme)) →
+    _root_.IsConnected (⋃ E ∈ S, closure ({E.1} : Set A.X.toScheme)) →
     Surface.IsNegativeDefiniteOn A.I (S : Set (PrimeDivisor A.X)) →
     (∀ Z : Divisor ℤ A.X, 0 ≤ Z → Z ≠ 0 → (∀ E, E ∉ S → Z E = 0) →
       Surface.inter A.I Z.toReal Z.toReal + Surface.inter A.I A.P.KΔ Z.toReal ≤ -2) →
