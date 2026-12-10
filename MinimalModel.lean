@@ -399,3 +399,4 @@ import MinimalModel.Fidelity.LogSurfaces
 import MinimalModel.Routes.R1Claims.BieDuYuBasket
 import MinimalModel.Routes.R1Claims.HanFujita
 import MinimalModel.Routes.R1Claims.LiuBoundaryPolynomial
+import MinimalModel.Routes.R1Claims.LiuWangInvariants

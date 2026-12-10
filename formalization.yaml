@@ -7677,3 +7677,39 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Part JLY1 (J. Liu, arXiv:2608.19301 v1, Lemma 3.10 for the data of Set-up 3.9): F solves (3.29) and is the only solution, S = -135/29, F(1) = 0, F'(1) = -p(1), and the only zero of F in (0, 1) is (3 - sqrt 5)/2, of multiplicity two. Theorem A is not checked."
+    - name: MinimalModel.LiuWang.invF
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Part LW1 of the claim arXiv-2608-03258 of tamnd/mmp (route R1). The polynomial F_c = sum of c_i y_i prod_{j != i} x_j of (5.1) of Liu and Wang, arXiv:2608.03258 v1, in K[x_1, ..., x_8, y_1, ..., y_8] for a field K."
+    - name: MinimalModel.LiuWang.act
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. The action (2.5) of t in K^8: the K-algebra map with x_i to x_i and y_i to y_i - t_i x_i."
+    - name: MinimalModel.LiuWang.act_invF
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Step 1 of part LW1: t sends F_c to F_c - (sum of c_i t_i) x_1 ... x_8."
+    - name: MinimalModel.LiuWang.act_invF_of_orth
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Step 1 of part LW1: if c is orthogonal to the four rows of the matrix of Theorem 2.4, then F_c is invariant under each t = (d, c+d, b+d, b+c+d, a+d, a+c+d, a+b+d, a+b+c+d)."
+    - name: MinimalModel.LiuWang.cvec_orth
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Step 2 of part LW1: the four vectors c^(k) of (5.2) are orthogonal to the four rows."
+    - name: MinimalModel.LiuWang.cvec_linearIndependent
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Step 2 of part LW1: the four vectors c^(k) of (5.2) are linearly independent over K."
+    - name: MinimalModel.LiuWang.act_invF_cvec
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. The four polynomials F_{c^(k)} are invariant under U."
+    - name: MinimalModel.LiuWang.twelve
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. The twelve invariants x_1, ..., x_8, F_{c^(1)}, ..., F_{c^(4)} of Lemma 5.4(1)."
+    - name: MinimalModel.LiuWang.algebraicIndependent_twelve
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuWangInvariants.lean. Step 3 of part LW1 (Liu and Wang, arXiv:2608.03258 v1, Lemma 5.4(1)): the twelve invariants are algebraically independent over K. The proof substitutes y_i = w_i / prod_{j != i} x_j in the field of fractions of K[x_1, ..., x_8, z_1, ..., z_4], in place of the Jacobian criterion, and works in every characteristic. Lemma 5.4(2) and Theorem 1.1 are not checked."
