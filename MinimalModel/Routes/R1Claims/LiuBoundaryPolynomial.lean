@@ -6,6 +6,7 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # Route R1: the admissible boundary polynomial of J. Liu (part JLY1)
@@ -86,8 +87,8 @@ theorem ell_eval (i : Fin 4) (x : ℝ) : (ell i).eval x = degM i + degL i * x :=
 theorem p_eval (x : ℝ) :
     p.eval x = 461999 * (1 + 29 * x) * (2327 * (6 - 5 * x)) * (356 * (3 - 2 * x)) *
       (52 * (5 - 2 * x)) := by
-  simp only [p, eval_prod, Fin.prod_univ_four, ell_eval, degM, degL]
-  simp
+  simp only [p, Fin.prod_univ_four]
+  simp [ell_eval, degM, degL]
   ring
 
 theorem q_eval (x : ℝ) :
@@ -95,9 +96,9 @@ theorem q_eval (x : ℝ) :
       - 10590 * ((461999 + 13397971 * x) * (1068 - 712 * x) * (260 - 104 * x))
       - 75 * ((461999 + 13397971 * x) * (13962 - 11635 * x) * (260 - 104 * x))
       - 45 * ((461999 + 13397971 * x) * (13962 - 11635 * x) * (1068 - 712 * x)) := by
-  simp only [q, eval_finset_sum, eval_mul, eval_C, eval_prod, ← Finset.filter_ne',
-    Finset.prod_filter, Fin.sum_univ_four, Fin.prod_univ_four, ell_eval, beta, genus, degM, degL]
-  simp
+  simp only [q, ← Finset.filter_ne', Finset.prod_filter, Fin.sum_univ_four, Fin.prod_univ_four,
+    beta, genus]
+  simp [ell_eval, degM, degL]
   ring
 
 theorem F_eval (x : ℝ) :
