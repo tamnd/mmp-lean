@@ -49,7 +49,7 @@ def ZariskiDecompositionNoNef [IsAlgClosed k] : Prop :=
 /-- F3 for T3-06: without the condition that `P` is nef, `D = D + 0` is a decomposition. -/
 theorem zariskiDecompositionNoNef [IsAlgClosed k] : ZariskiDecompositionNoNef k :=
   fun _ _ D _ => ⟨D, 0, (add_zero D).symm, le_rfl, fun _ h => (h (by simp)).elim,
-    fun _ hx hs => hx (Finsupp.ext fun E => by simpa using hs E (by simp))⟩
+    fun _ hx hs => (hx (Finsupp.ext fun E => by simpa using hs E (by simp))).elim⟩
 
 /-- F2 for T3-06: let `k` have characteristic zero. On the smooth surface `ℙ²`, the divisor `0` is pseudo-effective, and `0 = 0 + 0` is a Zariski decomposition of it. -/
 theorem projectivePlanePairModel_zariski [CharZero k] :
@@ -61,7 +61,7 @@ theorem projectivePlanePairModel_zariski [CharZero k] :
     ⟨0, le_rfl, by rw [RLinEquiv, sub_self]; exact Submodule.zero_mem _⟩
   exact ⟨projectivePlanePairModel_isSmoothSurface, h0.isPseudoEffective hH, (add_zero 0).symm,
     fun C => (Surface.dot_zero _ C).ge, le_rfl, fun _ h => (h (by simp)).elim,
-    fun _ hx hs => hx (Finsupp.ext fun E => by simpa using hs E (by simp))⟩
+    fun _ hx hs => (hx (Finsupp.ext fun E => by simpa using hs E (by simp))).elim⟩
 
 /-! ## T3-07 -/
 
@@ -85,21 +85,21 @@ theorem artinContractionNoFibre [IsAlgClosed k] : ArtinContractionNoFibre k := b
 
 section BlowUp
 
-variable {k} [CharZero k]
+variable {k}
 
 /-- Each `ℝ`-divisor of `F₁` is `ℝ`-Cartier. -/
 theorem blowUpPlane_isRCartier (D : Divisor ℝ (blowUpPlane k)) : IsRCartier D :=
   isRCartier_of_forall_isCartier_single (fun _ => isCartier_blowUpPlane _) D
 
 /-- `D · (c E) = c (D · E)` on `F₁`. -/
-theorem inter_single_blowUpExceptional (D : Divisor ℝ (blowUpPlane k)) (c : ℝ) :
+theorem inter_single_blowUpExceptional [CharZero k] (D : Divisor ℝ (blowUpPlane k)) (c : ℝ) :
     Surface.inter (blowUpIntersectionData k) D (Finsupp.single (blowUpExceptional k) c) =
       c * (blowUpIntersectionData k).dot D (blowUpECurve k) := by
   rw [Surface.inter_single_right, dif_pos height_blowUpExceptional]
   rfl
 
 /-- `(c E) · E = -c` on `F₁`. -/
-theorem dot_single_blowUpExceptional (c : ℝ) :
+theorem dot_single_blowUpExceptional [CharZero k] (c : ℝ) :
     (blowUpIntersectionData k).dot (Finsupp.single (blowUpExceptional k) c) (blowUpECurve k) = -c := by
   rw [Divisor.single_eq_smul_toReal, (blowUpIntersectionData k).dot_smul _ _ (blowUpPlane_isRCartier _),
     dot_exceptional_exceptional, mul_neg_one]
@@ -113,27 +113,34 @@ theorem eq_single_blowUpExceptional {R : Type*} [Zero R] {x : PrimeDivisor (blow
   by_cases h : E = blowUpExceptional k
   · subst h
     simp
-  · rw [hx E (by simpa using h), Finsupp.single_apply, if_neg (Ne.symm h)]
+  · classical
+    rw [hx E (by simpa using h)]
+    simp [Finsupp.single_apply, Ne.symm h]
 
 /-- F2 for T3-07: let `k` have characteristic zero. On the smooth surface `F₁`, the exceptional curve `E` satisfies the hypotheses of `ArtinContraction` with `S = {E}`: `E` is connected, `(c E)² = -c² < 0` for `c ≠ 0`, and `Z² + K · Z = -n² - n ≤ -2` for `Z = n E` with `n ≥ 1`. -/
-theorem blowUpPlanePairModel_artin_hyp :
+theorem blowUpPlanePairModel_artin_hyp [CharZero k] :
     (blowUpPlanePairModel k).IsSmoothSurface ∧
       _root_.IsConnected (⋃ E ∈ ({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))),
         closure ({E.1} : Set (blowUpPlane k).toScheme)) ∧
-      Surface.IsNegativeDefiniteOn (blowUpPlanePairModel k).I
+      Surface.IsNegativeDefiniteOn (blowUpIntersectionData k)
         (({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))) :
           Set (PrimeDivisor (blowUpPlane k))) ∧
       ∀ Z : Divisor ℤ (blowUpPlane k), 0 ≤ Z → Z ≠ 0 →
         (∀ E, E ∉ ({blowUpExceptional k} : Finset (PrimeDivisor (blowUpPlane k))) → Z E = 0) →
-        Surface.inter (blowUpPlanePairModel k).I Z.toReal Z.toReal +
-          Surface.inter (blowUpPlanePairModel k).I (blowUpPlanePairModel k).P.KΔ Z.toReal ≤ -2 := by
+        Surface.inter (blowUpIntersectionData k) Z.toReal Z.toReal +
+          Surface.inter (blowUpIntersectionData k) (blowUpPlanePair k).KΔ Z.toReal ≤ -2 := by
   refine ⟨blowUpPlanePairModel_isSmoothSurface, ?_, ?_, ?_⟩
   · simp only [Finset.mem_singleton, Set.iUnion_iUnion_eq_left]
     exact isConnected_singleton.closure
   · intro x hx hs
-    have hc : x (blowUpExceptional k) ≠ 0 := fun h => hx (by rw [eq_single_blowUpExceptional hs, h,
-      Finsupp.single_zero])
-    change Surface.inter (blowUpIntersectionData k) x x < 0
+    have hc : x (blowUpExceptional k) ≠ 0 := by
+      intro h
+      apply hx
+      ext E
+      by_cases hE : E = blowUpExceptional k
+      · subst hE
+        simpa using h
+      · simpa using hs E (by simpa using hE)
     rw [eq_single_blowUpExceptional hs, inter_single_blowUpExceptional, dot_single_blowUpExceptional]
     rw [mul_neg, neg_lt_zero]
     exact mul_self_pos.2 hc
@@ -146,8 +153,6 @@ theorem blowUpPlanePairModel_artin_hyp :
       have h1 : Z (blowUpExceptional k) ≠ 0 := fun h => hZ0 (by rw [eq_single_blowUpExceptional hs', h,
         Finsupp.single_zero])
       exact_mod_cast (show 1 ≤ Z (blowUpExceptional k) by omega)
-    change Surface.inter (blowUpIntersectionData k) Z.toReal Z.toReal +
-      Surface.inter (blowUpIntersectionData k) (blowUpPlanePair k).KΔ Z.toReal ≤ -2
     rw [eq_single_blowUpExceptional hs', Divisor.toReal_single, inter_single_blowUpExceptional,
       inter_single_blowUpExceptional, dot_single_blowUpExceptional,
       dot_blowUpPlaneCanonical_exceptional]
