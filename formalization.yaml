@@ -273,6 +273,46 @@ sources:
     relationship: bridges
     note: The package MinimalModelBridge in bridge/ will prove that the statements of this project agree with the statements of AxiomMath/MMP where both apply. At S0 the bridge has no proof yet.
     author_endorsement: false
+  - title: ACC for log canonical thresholds and termination of log flips
+    authors: [Caucher Birkar]
+    id: "mmp:Bir07"
+    type: paper
+    location: arXiv:math/0502116
+    relationship: background
+    note: The source of the statement BirkarTermination of row T8-02 of spec 07 (Theorem 1.2) and of the ACC for lc thresholds (Conjecture 1.4) and special termination (Conjecture 1.5) that it uses.
+    author_endorsement: false
+  - title: Termination of 4-fold canonical flips
+    authors: [Osamu Fujino]
+    id: "mmp:Fuj04"
+    type: paper
+    location: arXiv:math/0301154
+    relationship: background
+    note: The source of the statement CanonicalFourfoldTermination of row T8-04 of spec 07 (Theorem 2).
+    author_endorsement: false
+  - title: Termination of (many) 4-dimensional log flips
+    authors: [Valery Alexeev, Christopher D. Hacon, Yujiro Kawamata]
+    id: "mmp:AHK07"
+    type: paper
+    location: arXiv:math/0605137
+    relationship: background
+    note: The source of the statement AHKTermination of row T8-05 of spec 07 (Theorem 3.2).
+    author_endorsement: false
+  - title: Boundedness in general type MMP
+    authors: [Jingjun Han, Lu Qi, Ziquan Zhuang]
+    id: "mmp:HQZ25"
+    type: paper
+    location: arXiv:2506.20183
+    relationship: background
+    note: The source of the statements GeneralTypeMldFinite and GeneralTypeBoundedFibres of row T8-08 of spec 07 (Theorems 1.1 and 1.2).
+    author_endorsement: false
+  - title: Existence of flips for generalized lc pairs
+    authors: [Christopher D. Hacon, Jihao Liu]
+    id: "mmp:HaL21"
+    type: paper
+    location: arXiv:2105.13590
+    relationship: background
+    note: The source of the statement HaconLiuFlips of row T8-12 of spec 07 (Theorem 1.2) and of the NQC nef parts (Definition 2.9) that it uses.
+    author_endorsement: false
 classification:
   arxiv: [math.AG]
   msc2020: [14E30, 14E05, 14J17, 14M25, 03B35]
@@ -7186,3 +7226,59 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Fidelity/ModelsInduction.lean. Check F3 for row T7-08. S38 in each dimension implies StrongSarkisovLe4."
+    - name: MinimalModel.ACCLctFinite
+      kind: def
+      status: proved
+      note: "Row T8-02 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. The ACC for lc thresholds in dimension d, Conjecture 1.4 of Birkar, math/0502116: lc pairs with coefficients in a DCC set and effective R-Cartier divisors with coefficients in a finite set. A hypothesis of BirkarTermination, not a claim."
+    - name: MinimalModel.Pair.nonKltLocus
+      kind: def
+      status: proved
+      note: "Row T8-02 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. The non-klt locus LCS(X, Delta): the closure of the centres of the divisorial valuations with log discrepancy at most 0. A definition, not a claim."
+    - name: MinimalModel.LcSpecialTermination
+      kind: def
+      status: proved
+      note: "Row T8-02 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Special termination for projective lc pairs of dimension d, Conjecture 1.5 of Birkar, math/0502116: from some step on, a sequence of flips is an isomorphism near the non-klt locus. A hypothesis of BirkarTermination, not a claim."
+    - name: MinimalModel.BirkarTermination
+      kind: statement
+      status: known
+      note: "Row T8-02 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Birkar, ACC for log canonical thresholds and termination of log flips, math/0502116, Theorem 1.2, for projective pairs: the ACC for lc thresholds and special termination in dimension d give the termination of flips of projective lc pairs of dimension d with K + Delta R-linearly equivalent to an effective divisor."
+    - name: MinimalModel.CanonicalFourfoldTermination
+      kind: statement
+      status: known
+      note: "Row T8-04 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Fujino, Termination of 4-fold canonical flips, math/0301154, Theorem 2: each sequence of flips of a projective canonical 4-fold pair with a rational boundary is finite. Kawamata, Matsuda and Matsuki proved the terminal case."
+    - name: MinimalModel.AHKTermination
+      kind: statement
+      status: known
+      note: "Row T8-05 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Alexeev, Hacon and Kawamata, math/0605137, Theorem 3.2, with the base a point: each sequence of flips of a projective klt 4-fold pair with -(K + Delta) numerically equivalent to an effective divisor is finite."
+    - name: MinimalModel.GeneralTypeMldFinite
+      kind: statement
+      status: known
+      note: "Row T8-08 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Han, Qi and Zhuang, Boundedness in general type MMP, arXiv:2506.20183, Theorem 1.1: in each program from a projective Q-factorial klt pair with K + Delta or Delta big, the Cartier indices of the Weil divisors are bounded and the mlds lie in a finite set."
+    - name: MinimalModel.GeneralTypeBoundedFibres
+      kind: statement
+      status: known
+      note: "Row T8-08 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Han, Qi and Zhuang, arXiv:2506.20183, Theorem 1.2, with a proper family in place of a projective one: the fibres over closed points of the contractions and the flips of each program from a projective Q-factorial klt pair with K + Delta or Delta big are fibres of one family."
+    - name: MinimalModel.NefPart.IsNQC
+      kind: def
+      status: proved
+      note: "Row T8-12 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. The nef part is NQC, Definition 2.9 of Hacon and Liu, arXiv:2105.13590, with the base a point: its trace pulls back to a combination with nonnegative coefficients of nef Cartier divisors. A definition, not a claim."
+    - name: MinimalModel.HaconLiuFlips
+      kind: statement
+      status: known
+      note: "Row T8-12 of spec 07, in MinimalModel/Statements/TerminationKnown.lean. Hacon and Liu, Existence of flips for generalized lc pairs, arXiv:2105.13590, Theorem 1.2, with the base a point: the flips of projective Q-factorial generalized lc pairs with an NQC nef part exist. The form of S27 GeneralizedLcFlips with the hypotheses of Q-factoriality and NQC."
+    - name: MinimalModel.birkarTermination_of_termination
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationKnown.lean. Check F3 for row T8-02. S20 in dimension d implies BirkarTermination in dimension d."
+    - name: MinimalModel.birkarTermination_zero
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationKnown.lean. Check F2 for row T8-02. BirkarTermination holds in dimension zero, since a variety of dimension zero has no curves."
+    - name: MinimalModel.aHKTermination_of_termination
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationKnown.lean. Check F3 for row T8-05. S20 in dimension four implies AHKTermination, since a klt pair is lc."
+    - name: MinimalModel.haconLiuFlips_of_generalizedLcFlips
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Fidelity/TerminationKnown.lean. Check F3 for row T8-12. S27 GeneralizedLcFlips implies HaconLiuFlips, which only adds hypotheses."
