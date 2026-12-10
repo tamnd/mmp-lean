@@ -7641,3 +7641,39 @@ status:
       kind: theorem
       status: proved
       note: "In MinimalModel/Routes/R1Claims/HanFujita.lean. A summand of the sum in the proof of Proposition 5.1 is at most n (psi(z) - psi(z')) (1 - z) / sqrt z."
+    - name: MinimalModel.LiuBoundary.F
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Part JLY1 of the claim arXiv-2608-19301 of tamnd/mmp (route R1). The polynomial F = 90 C x (1 - x) (x^2 - 3x + 1)^2 of (3.30) of J. Liu, arXiv:2608.19301 v1, with C = 461999 * 2327 * 356 * 52."
+    - name: MinimalModel.LiuBoundary.Sbar
+      kind: def
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. The average scalar curvature S = 2 a1 / a0 of (3.28), with a0 and a1 defined by real interval integrals of the polynomials p and q of (3.26)."
+    - name: MinimalModel.LiuBoundary.F_ode_eval
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Step 1 of part JLY1: the identity 29 F'' = 58 q + 135 p, at each real point."
+    - name: MinimalModel.LiuBoundary.Sbar_eq
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Step 2 of part JLY1: S = -135/29. The proof integrates the identity of step 1 over [0, 1], as in Step 3 of the proof of Lemma 3.10, and uses a0 > 0."
+    - name: MinimalModel.LiuBoundary.F_ode
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. F'' = 2 q - S p, the equation of (3.29)."
+    - name: MinimalModel.LiuBoundary.eq_F_of_ode
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Step 3 of part JLY1: a polynomial G with G'' = 2 q - S p, G(0) = 0 and G'(0) = p(0) equals F."
+    - name: MinimalModel.LiuBoundary.F_eval_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Step 4 of part JLY1: for 0 < x < 1, F(x) = 0 if and only if x = (3 - sqrt 5)/2."
+    - name: MinimalModel.LiuBoundary.rootMultiplicity_F
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Step 4 of part JLY1: the zero (3 - sqrt 5)/2 of F has multiplicity two."
+    - name: MinimalModel.LiuBoundary.jly1
+      kind: theorem
+      status: proved
+      note: "In MinimalModel/Routes/R1Claims/LiuBoundaryPolynomial.lean. Part JLY1 (J. Liu, arXiv:2608.19301 v1, Lemma 3.10 for the data of Set-up 3.9): F solves (3.29) and is the only solution, S = -135/29, F(1) = 0, F'(1) = -p(1), and the only zero of F in (0, 1) is (3 - sqrt 5)/2, of multiplicity two. Theorem A is not checked."
